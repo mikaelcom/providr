@@ -26,4 +26,158 @@ class User extends FOSUSer
      * @ORM\OneToMany(targetEntity="Wsdl", mappedBy="user")
      */
     private $wsdls;
+
+    /**
+     * Set metaTitle
+     *
+     * @param string $metaTitle
+     *
+     * @return User
+     */
+    public function setMetaTitle($metaTitle)
+    {
+        $this->metaTitle = $metaTitle;
+
+        return $this;
+    }
+
+    /**
+     * Get metaTitle
+     *
+     * @return string
+     */
+    public function getMetaTitle()
+    {
+        return $this->metaTitle;
+    }
+
+    /**
+     * Set metaDescription
+     *
+     * @param string $metaDescription
+     *
+     * @return User
+     */
+    public function setMetaDescription($metaDescription)
+    {
+        $this->metaDescription = $metaDescription;
+
+        return $this;
+    }
+
+    /**
+     * Get metaDescription
+     *
+     * @return string
+     */
+    public function getMetaDescription()
+    {
+        return $this->metaDescription;
+    }
+
+    /**
+     * Set metaKeywords
+     *
+     * @param string $metaKeywords
+     *
+     * @return User
+     */
+    public function setMetaKeywords($metaKeywords)
+    {
+        $this->metaKeywords = $metaKeywords;
+
+        return $this;
+    }
+
+    /**
+     * Get metaKeywords
+     *
+     * @return string
+     */
+    public function getMetaKeywords()
+    {
+        return $this->metaKeywords;
+    }
+
+    /**
+     * Set createdAt
+     *
+     * @param \DateTime $createdAt
+     *
+     * @return User
+     */
+    public function setCreatedAt($createdAt)
+    {
+        $this->createdAt = $createdAt;
+
+        return $this;
+    }
+
+    /**
+     * Get createdAt
+     *
+     * @return \DateTime
+     */
+    public function getCreatedAt()
+    {
+        return $this->createdAt;
+    }
+
+    /**
+     * Set updatedAt
+     *
+     * @param \DateTime $updatedAt
+     *
+     * @return User
+     */
+    public function setUpdatedAt($updatedAt)
+    {
+        $this->updatedAt = $updatedAt;
+
+        return $this;
+    }
+
+    /**
+     * Get updatedAt
+     *
+     * @return \DateTime
+     */
+    public function getUpdatedAt()
+    {
+        return $this->updatedAt;
+    }
+
+    /**
+     * Add wsdl
+     *
+     * @param \AppBundle\Entity\Wsdl $wsdl
+     *
+     * @return User
+     */
+    public function addWsdl(\AppBundle\Entity\Wsdl $wsdl)
+    {
+        $this->wsdls[] = $wsdl;
+
+        return $this;
+    }
+
+    /**
+     * Remove wsdl
+     *
+     * @param \AppBundle\Entity\Wsdl $wsdl
+     */
+    public function removeWsdl(\AppBundle\Entity\Wsdl $wsdl)
+    {
+        $this->wsdls->removeElement($wsdl);
+    }
+
+    /**
+     * Get wsdls
+     *
+     * @return \Doctrine\Common\Collections\Collection
+     */
+    public function getWsdls()
+    {
+        return $this->wsdls;
+    }
 }
