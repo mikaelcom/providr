@@ -23,7 +23,7 @@ class User extends FOSUSer
     /**
      * @var boolean $optin
      *
-     * @ORM\Column(type="boolean")
+     * @ORM\Column(type="boolean", nullable=true, options={"default":0})
      */
     private $optin;
     /**

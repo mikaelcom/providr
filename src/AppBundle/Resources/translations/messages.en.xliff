@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
+        <body>
+            <trans-unit id="page_main_title">
+                <source>page.main_title</source>
+                <target>Providr.IO</target>
+            </trans-unit>
+            <trans-unit id="page_personal_title">
+                <source>page.personal_title</source>
+                <target>Personal</target>
+            </trans-unit>
+            <trans-unit id="page_business_title">
+                <source>page.business_title</source>
+                <target>Business</target>
+            </trans-unit>
+            <trans-unit id="page_explore_title">
+                <source>page.explore_title</source>
+                <target>Explore</target>
+            </trans-unit>
+            <trans-unit id="page_login_title">
+                <source>page.login_title</source>
+                <target>Log in</target>
+            </trans-unit>
+            <trans-unit id="page_signup_title">
+                <source>page.signup_title</source>
+                <target>Sign Up</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

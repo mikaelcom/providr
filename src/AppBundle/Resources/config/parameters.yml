@@ -1,0 +1,16 @@
+parameters:
+    # default help page
+    default.page.help.type: "aide"
+    default.page.help.url:  "accueil"
+    
+    # emails
+    mailer_transport: smtp
+    mailer_host:      'smtp.sparkpostmail.com'
+    mailer_user:      'SMTP_Injection'
+    mailer_password:  '956cec968c63fad1ba23406d76a2ec27e8ec1960'
+    mailer_port:      587
+
+twig:
+    globals:
+        default_page_help_type: '%default.page.help.type%'
+        default_page_help_url:  '%default.page.help.url%'

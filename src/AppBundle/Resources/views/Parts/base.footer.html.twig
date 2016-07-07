@@ -1,0 +1,29 @@
+<nav class="navbar-default bottom-navbar">
+    <div class="container">
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+            <ul class="nav navbar-nav">
+                <li class="{{ _route == 'terms_homepage' ? 'active' : ''}}">
+                    <a sref="{{ path('terms_homepage') }}">Terms</a>
+                </li>
+                <li class="{{ _route == 'privacy_homepage' ? 'active' : ''}}">
+                    <a sref="{{ path('privacy_homepage') }}">Privacy</a>
+                </li>
+                <li class="{{ _route == 'security_homepage' ? 'active' : ''}}">
+                    <a sref="{{ path('security_homepage') }}">Security</a>
+                </li>
+                <li class="{{ _route == 'contact_homepage' ? 'active' : ''}}">
+                    <a sref="{{ path('contact_homepage') }}">Contact</a>
+                </li>
+                <li class="{{ _route == 'help_homepage' ? 'active' : ''}}">
+                    <a sref="{{ path('help_homepage') }}">Help</a>
+                </li>
+                <li class="{{ _route == 'pricing_homepage' ? 'active' : ''}}">
+                    <a sref="{{ path('pricing_homepage') }}">Pricing</a>
+                </li>
+            </ul>
+        </div>
+        <!-- /.navbar-collapse -->
+    </div>
+    <!-- /.container-fluid -->
+</nav>

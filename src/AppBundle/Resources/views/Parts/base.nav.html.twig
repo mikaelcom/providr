@@ -1,0 +1,43 @@
+<nav class="navbar-default top-navbar">
+    <div class="container">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+                <span class="sr-only" translate="navbar.togglenav"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="{{ _route == 'homepage' ? 'active' : ''}} navbar-brand" href="{{ path('homepage') }}">{{ 'page.main_title'|trans }}</a>
+        </div>
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+            <ul class="nav navbar-nav">
+                <li class="{{ _route == 'personal_homepage' ? 'active' : ''}}">
+                    <a href="{{ path('personal_homepage') }}">{{ 'page.personal_title'|trans }}</a>
+                </li>
+                <li class="{{ _route == 'business_homepage' ? 'active' : ''}}">
+                    <a href="{{ path('business_homepage') }}">{{ 'page.business_title'|trans }}</a>
+                </li>
+                <li class="{{ _route == 'explore_homepage' ? 'active' : ''}}">
+                    <a href="{{ path('explore_homepage') }}">{{ 'page.explore_title'|trans }}</a>
+                </li>
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+                <form class="navbar-form navbar-left" role="search">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Search" />
+                    </div>
+                </form>
+                <li class="{{ _route == 'fos_user_security_login' ? 'active' : ''}}">
+                    <a href="{{ path('fos_user_security_login') }}">{{ 'page.login_title'|trans }}</a>
+                </li>
+                <li class="{{ _route == 'fos_user_registration_register' ? 'active' : ''}}">
+                    <a href="{{ path('fos_user_registration_register') }}">{{ 'page.signup_title'|trans }}</a>
+                </li>
+            </ul>
+        </div>
+        <!-- /.navbar-collapse -->
+    </div>
+    <!-- /.container-fluid -->
+</nav>

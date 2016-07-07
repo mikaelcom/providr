@@ -1,0 +1,24 @@
+<form action="{{ path('fos_user_resetting_send_email') }}" method="POST" class="fos_user_resetting_request form-signin">
+    <fieldset>
+        <h3 class="form-signin-heading">{{ 'form.title.request_password'|trans }}</h3>
+        <div>
+            {% if invalid_username is defined %}
+                <p class="error">{{ 'resetting.request.invalid_username'|trans({'%username%': invalid_username}) }}</p>
+            {% endif %}
+            <div class="form-group">
+                <label for="username">{{ 'form.username'|trans }}</label>
+                <input class="form-control input-lg" type="text" id="username" name="username" required="required" />
+            </div>
+            <div class="form-group actions">
+                <div class="col-md-4 cancel">
+                    <a href="{{ path("fos_user_security_login") }}">
+                        <em>{{ 'form.cancel'|trans }}</em>
+                    </a>
+                </div>
+                <div class="col-md-8 validate">
+                    <input type="submit" value="{{ 'form.validate'|trans }}" class="pull-right btn btn-lg btn-primary" />
+                </div>
+            </div>
+        </div>
+    </fieldset>
+</form>

@@ -1,0 +1,18 @@
+<form action="{{ path('fos_user_resetting_reset', {'token': token}) }}" {{ form_enctype(form) }} method="POST" class="fos_user_resetting_reset form-signin">
+    <fieldset>
+        <h3 class="form-signin-heading">{{ 'form.title.resetting'|trans }}</h3>
+        <p class="error">{{ form_errors(form) }}</p>
+        {{ form_widget(form._token) }}
+        <div class="form-group">
+            <label for="fos_user_resetting_form_new_first" class="required">{{ 'form.new_password'|trans }}</label>
+            <input class="form-control input-lg" type="password" id="fos_user_resetting_form_new_first" name="fos_user_resetting_form[new][first]" required="required">
+        </div>
+        <div class="form-group">
+            <label for="fos_user_resetting_form_new_second" class="required">{{ 'form.new_password_confirmation'|trans }}</label>
+            <input class="form-control input-lg" type="password" id="fos_user_resetting_form_new_second" name="fos_user_resetting_form[new][second]" required="required">
+        </div>
+        <div class="form-group text-center">
+            <input type="submit" value="{{ 'form.validate'|trans }}" />
+        </div>
+    </fieldset>
+</form>

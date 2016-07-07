@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
+        <body>
+            <trans-unit id="security_login_forgot_password">
+                <source>security.login.forgot_password</source>
+                <target>Forgot password</target>
+            </trans-unit>
+            <trans-unit id="security_login_sign_up_now">
+                <source>security.login.sign_up_now</source>
+                <target>Sign up now</target>
+            </trans-unit>
+            <trans-unit id="security_login_new">
+                <source>security.login.new</source>
+                <target>New?</target>
+            </trans-unit>
+            <trans-unit id="form_optin">
+                <source>form.optin</source>
+                <target>Subscribe to newsletter</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
