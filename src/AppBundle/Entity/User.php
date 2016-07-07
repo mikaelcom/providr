@@ -21,6 +21,12 @@ class User extends FOSUSer
      */
     protected $id;
     /**
+     * @var boolean $optin
+     *
+     * @ORM\Column(type="boolean")
+     */
+    private $optin;
+    /**
      * @var ArrayCollection $wsdls
      *
      * @ORM\OneToMany(targetEntity="Wsdl", mappedBy="user")
@@ -179,5 +185,29 @@ class User extends FOSUSer
     public function getWsdls()
     {
         return $this->wsdls;
+    }
+
+    /**
+     * Set optin
+     *
+     * @param boolean $optin
+     *
+     * @return User
+     */
+    public function setOptin($optin)
+    {
+        $this->optin = $optin;
+
+        return $this;
+    }
+
+    /**
+     * Get optin
+     *
+     * @return boolean
+     */
+    public function getOptin()
+    {
+        return $this->optin;
     }
 }
