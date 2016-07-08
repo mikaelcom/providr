@@ -1,13 +1,9 @@
 {% extends "UserBundle:Layouts:base.html.twig" %}
 
-{% block title %}{{ 'page.request'|trans }} - {{ parent() }}{% endblock %}
+{% trans_default_domain 'FOSUserBundle' %}
+
+{% block title %}{{ 'page.request_new_password_title'|trans }} - {{ parent() }}{% endblock %}
 
 {% block content %}
-    <div class="row">
-        <div class="col-md-3"></div>
-        <div class="col-md-6 col-md-center user_bundle user_forgot_password">
-            {% include "UserBundle:Resetting:request_content.html.twig" %}
-        </div>
-        <div class="col-md-3"></div>
-    </div>
+    {% include "UserBundle:Resetting:request_content.html.twig" %}
 {% endblock content %}

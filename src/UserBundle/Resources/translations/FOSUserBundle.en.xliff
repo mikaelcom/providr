@@ -18,6 +18,39 @@
                 <source>form.optin</source>
                 <target>Subscribe to newsletter</target>
             </trans-unit>
+            <trans-unit id="form_signin_title">
+                <source>form.signin_title</source>
+                <target>Sign in</target>
+            </trans-unit>
+            <trans-unit id="form_signup_title">
+                <source>form.signup_title</source>
+                <target>Sign up</target>
+            </trans-unit>
+            <trans-unit id="form_submit">
+                <source>form.submit</source>
+                <target>Send</target>
+            </trans-unit>
+            <trans-unit id="form_cancel">
+                <source>form.cancel</source>
+                <target>Cancel</target>
+            </trans-unit>
+            <!-- Fogot passsword -->
+            <trans-unit id="page_reset_password_title">
+                <source>page.reset_password_title</source>
+                <target>Reset your password</target>
+            </trans-unit>
+            <trans-unit id="form_reset_password_title">
+                <source>form.reset_password_title</source>
+                <target>Reset your password</target>
+            </trans-unit>
+            <trans-unit id="page_request_new_password_title">
+                <source>page.request_new_password_title</source>
+                <target>Request a new password</target>
+            </trans-unit>
+            <trans-unit id="form_request_new_password_title">
+                <source>form.request_new_password_title</source>
+                <target>Request a new password</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

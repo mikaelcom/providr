@@ -6,7 +6,7 @@
     <div class="container signin">
         <div class="col-md-4 col-md-offset-4 col-xs-12">
             <div class="panel panel-default">
-                <div class="panel-heading">Sign in to Providr.IO</div>
+                <div class="panel-heading text-center">{{ 'form.signin_title'|trans }}</div>
                 <div class="panel-body">
                     {% if error %}
                         <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
