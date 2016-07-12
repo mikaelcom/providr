@@ -1,29 +1,80 @@
-<nav class="navbar-default bottom-navbar">
-    <div class="container">
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-            <ul class="nav navbar-nav">
-                <li class="{{ _route == 'terms_homepage' ? 'active' : ''}}">
-                    <a sref="{{ path('terms_homepage') }}">Terms</a>
-                </li>
-                <li class="{{ _route == 'privacy_homepage' ? 'active' : ''}}">
-                    <a sref="{{ path('privacy_homepage') }}">Privacy</a>
-                </li>
-                <li class="{{ _route == 'security_homepage' ? 'active' : ''}}">
-                    <a sref="{{ path('security_homepage') }}">Security</a>
-                </li>
-                <li class="{{ _route == 'contact_homepage' ? 'active' : ''}}">
-                    <a sref="{{ path('contact_homepage') }}">Contact</a>
-                </li>
-                <li class="{{ _route == 'help_homepage' ? 'active' : ''}}">
-                    <a sref="{{ path('help_homepage') }}">Help</a>
-                </li>
-                <li class="{{ _route == 'pricing_homepage' ? 'active' : ''}}">
-                    <a sref="{{ path('pricing_homepage') }}">Pricing</a>
-                </li>
-            </ul>
-        </div>
-        <!-- /.navbar-collapse -->
-    </div>
-    <!-- /.container-fluid -->
-</nav>
+<!-- ******FOOTER****** -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="container">
+            <div class="row">
+                <div class="footer-col links col-md-2 col-sm-4 col-xs-12">
+                    <div class="footer-col-inner">
+                        <h3 class="title">About us</h3>
+                        <ul class="list-unstyled">
+                            <li><a href="{{ path('who_we_are_homepage') }}"><i class="fa fa-caret-right"></i>Who we are</a></li>
+                            <li><a href="{{ path('blog_homepage') }}"><i class="fa fa-caret-right"></i>Blog</a></li>
+                            <li><a href="{{ path('contact_homepage') }}"><i class="fa fa-caret-right"></i>Contact us</a></li>
+                        </ul>
+                    </div><!--//footer-col-inner-->
+                </div><!--//foooter-col-->
+                <div class="footer-col links col-md-2 col-sm-4 col-xs-12">
+                    <div class="footer-col-inner">
+                        <h3 class="title">Product</h3>
+                        <ul class="list-unstyled">
+                            <li><a href="{{ path('how_it_works_homepage') }}"><i class="fa fa-caret-right"></i>How it works</a></li>
+                            <li><a href="{{ path('api_homepage') }}"><i class="fa fa-caret-right"></i>API</a></li>
+                            <li><a href="{{ path('pricing_homepage') }}"><i class="fa fa-caret-right"></i>Pricing</a></li>
+                        </ul>
+                    </div><!--//footer-col-inner-->
+                </div><!--//foooter-col-->
+                <div class="footer-col links col-md-2 col-sm-4 col-xs-12 sm-break">
+                    <div class="footer-col-inner">
+                        <h3 class="title">Support</h3>
+                        <ul class="list-unstyled">
+                            <li><a href="{{ path('help_homepage') }}"><i class="fa fa-caret-right"></i>Help</a></li>
+                            <li><a href="{{ path('documentation_homepage') }}"><i class="fa fa-caret-right"></i>Documentation</a></li>
+                            <li><a href="{{ path('terms_homepage') }}"><i class="fa fa-caret-right"></i>Terms of services</a></li>
+                            <li><a href="{{ path('privacy_homepage') }}"><i class="fa fa-caret-right"></i>Privacy</a></li>
+                        </ul>
+                    </div><!--//footer-col-inner-->
+                </div><!--//foooter-col-->
+                <div class="footer-col connect col-xs-12 col-md-6">
+                    <div class="footer-col-inner">
+                        <ul class="social list-inline">
+                            <li class="row-end"><a href="{{ path('rss_homepage') }}"><i class="fa fa-rss"></i></a></li>
+                        </ul>
+                        <div class="form-container">
+                            <p class="intro">Stay up to date with the latest news and offers from Providr.IO</p>
+                            <form class="signup-form navbar-form">
+                                <div class="form-group">
+                                    <input type="text" class="form-control" placeholder="Enter your email address">
+                                </div>
+                                <button type="submit" class="btn btn-cta btn-cta-primary">Subscribe Now</button>
+                            </form>
+                        </div><!--//subscription-form-->
+                    </div><!--//footer-col-inner-->
+                </div><!--//foooter-col-->
+                <div class="clearfix"></div>
+            </div><!--//row-->
+            <div class="row has-divider">
+                <div class="footer-col contact col-xs-12">
+                    <div class="footer-col-inner text-center">
+                        <h3 class="title">Contact us</h3>
+                        <p class="adr clearfix">
+                            <i class="fa fa-map-marker"></i>
+                            <span class="adr-group">
+                                <span class="street-address">6 Rue des Mésanges</span><br>
+                                <span class="region">Aquitaine</span><br>
+                                <span class="postal-code">33320, EYSINES</span><br>
+                                <span class="country-name">FRANCE</span>
+                            </span>
+                        </p>
+                        <p class="tel"><i class="fa fa-phone"></i><a href="tel:+33 (0)6 31 36 98 85">+33 (0)6 31 36 98 85</a></p>
+                        <p class="email"><i class="fa fa-envelope-o"></i><a href="mailto:contact@providr.io">contact@providr.io</a></p>
+                    </div><!--//footer-col-inner-->
+                </div><!--//contact-->
+            </div>
+        </div><!--//container-->
+    </div><!--//footer-content-->
+    <div class="bottom-bar">
+        <div class="container text-center">
+            <small class="copyright">Template Copyright @ <a href="http://themes.3rdwavemedia.com/" target="_blank">3rd Wave Media</a></small>
+        </div><!--//container-->
+    </div><!--//bottom-bar-->
+</footer><!--//footer-->

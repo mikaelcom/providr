@@ -2,8 +2,8 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
     <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
         <body>
-            <trans-unit id="page_main_title">
-                <source>page.main_title</source>
+            <trans-unit id="brand_name">
+                <source>brand.name</source>
                 <target>Providr.IO</target>
             </trans-unit>
             <trans-unit id="page_personal_title">
@@ -25,6 +25,10 @@
             <trans-unit id="page_signup_title">
                 <source>page.signup_title</source>
                 <target>Sign Up</target>
+            </trans-unit>
+            <trans-unit id="toggle_navigation">
+                <source>toggle.navigation</source>
+                <target>Toggle navigation</target>
             </trans-unit>
         </body>
     </file>
