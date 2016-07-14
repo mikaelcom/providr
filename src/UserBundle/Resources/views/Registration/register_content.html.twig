@@ -1,41 +1,51 @@
 {% trans_default_domain 'FOSUserBundle' %}
 
 {% block content %}
-    <div class="container signup" id="signup">
-        <div class="col-md-4 col-md-offset-4 col-xs-12">
-            <div class="panel panel-default">
-                <div class="panel-heading text-center">{{ 'form.signup_title'|trans }}</div>
-                <div class="panel-body">
-                    <div class="col-xs-12">
-                        <form method="post" action="{{ path('fos_user_registration_register')}}" class="form-horizontal form-group-lg">
-                            {{ form_widget(form._token) }}
-                            <div class="form-group">
-                                {{ form_widget(form.email, {'label': false, 'attr': {'class':'form-control','placeholder': 'form.email'}}) }}
-                            </div>
-                            <div class="form-group">
-                                {{ form_widget(form.username, {'label': false, 'attr': {'class':'form-control','placeholder': 'form.username'}}) }}
-                            </div>
-                            <div class="form-group">
-                                {{ form_widget(form.plainPassword.children.first, {'label': false, 'attr': {'class':'form-control','placeholder': 'form.password'}}) }}
-                            </div>
-                            <div class="form-group">
-                                {{ form_widget(form.plainPassword.children.second, {'label': false, 'attr': {'class':'form-control','placeholder': 'form.password_confirmation'}}) }}
-                            </div>
-                            <div class="form-group">
-                                <label>
-                                    {{ form_widget(form.optin) }} {{ 'form.optin'|trans }}
-                                </label>
-                            </div>
-                            <div class="form-group text-center">
-                                <button class="btn btn-primary btn-block input-lg" type="submit">{{ 'registration.submit'|trans }}</button>
-                            </div>
-                            <div class="row text-center">
-                                <a href="{{ path('fos_user_security_login') }}">{{ 'form.signin_title'|trans }}</a>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- ******Signup Section****** -->
+    <section class="signup-section access-section section">
+        <div class="container">
+            <div class="row">
+                <div class="form-box col-md-offset-2 col-sm-offset-0 xs-offset-0 col-xs-12 col-md-8">
+                    <div class="form-box-inner">
+                        <h2 class="title text-center">{{ 'form.signup_title'|trans }}</h2>
+                        <p class="intro text-center">{{ 'form.signup_sub_title'|trans }}</p>
+                        <div class="row">
+                            <div class="form-container col-xs-12 col-md-5">
+                                <form class="signup-form">
+                                    <div class="form-group email">
+                                        <label class="sr-only" for="signup-email">{{ 'form.email'|trans }}</label>
+                                        {{ form_widget(form.email, {'label': false, 'attr': {'class':'form-control login-email','placeholder': 'form.email','id': 'signup-email'}}) }}
+                                    </div><!--//form-group-->
+                                    <div class="form-group password">
+                                        <label class="sr-only" for="signup-password">{{ 'form.password'|trans }}</label>
+                                        {{ form_widget(form.plainPassword.children.first, {'label': false, 'attr': {'class':'form-control login-password','placeholder': 'form.password','id': 'signup-password'}}) }}
+                                    </div><!--//form-group-->
+                                    <div class="form-group password confirmation">
+                                        <label class="sr-only" for="signup-password-confirmation">{{ 'form.password_confirmation'|trans }}</label>
+                                        {{ form_widget(form.plainPassword.children.second, {'label': false, 'attr': {'class':'form-control login-password','placeholder': 'form.password_confirmation','id': 'signup-password-confirmation'}}) }}
+                                    </div><!--//form-group-->
+                                    <div class="form-group">
+                                        <span>{{ form_widget(form.optin) }} {{ 'form.optin'|trans }}</span>
+                                    </div>
+                                    <button type="submit" class="btn btn-block btn-cta-primary">{{ 'registration.submit'|trans }}</button>
+                                    <p class="note">{{ 'default.by_signing_you_agree'|trans({}, 'messages') }} <a href="{{ path('terms_homepage') }}">{{ 'default.terms_of_services'|trans({}, 'messages') }}</a> and <a href="{{ path('privacy_homepage') }}">{{ 'default.privacy_policy'|trans({}, 'messages') }}.</a></p>
+                                    <p class="lead">{{ 'default.already_have_an_account'|trans({}, 'messages') }} <a class="login-link" id="login-link" href="{{ path('fos_user_security_login') }}">{{ 'form.signin_title'|trans }}</a></p>
+                                </form>
+                            </div><!--//form-container-->
+                            <div class="social-btns col-md-offset-1 col-sm-offset-0 col-sm-offset-0 col-xs-12 col-md-5">
+                                <div class="divider"><span>Or</span></div>
+                                <ul class="list-unstyled social-login">
+                                    <li><button class="twitter-btn btn" type="button"><i class="fa fa-twitter"></i>Sign up with Twitter</button></li>
+                                    <li><button class="facebook-btn btn" type="button"><i class="fa fa-facebook"></i>Sign up with Facebook</button></li>
+                                    <li><button class="github-btn btn" type="button"><i class="fa fa-github-alt"></i>Sign up with Github</button></li>
+                                    <li><button class="google-btn btn" type="button"><i class="fa fa-google-plus"></i>Sign up with Google</button></li>
+                                </ul>
+                                <p class="note">Don't worry, we won't post anything without your permission.</p>
+                            </div><!--//social-login-->
+                        </div><!--//row-->
+                    </div><!--//form-box-inner-->
+                </div><!--//form-box-->
+            </div><!--//row-->
+        </div><!--//container-->
+    </section><!--//signup-section-->
 {% endblock content %}

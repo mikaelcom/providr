@@ -16,16 +16,34 @@ trait Controller {
         $parameters['_route'] = $this->get('request_stack')
             ->getCurrentRequest()
             ->get('_route');
-        $parameters['_bodyClass'] = $this->getBodyClass();
+        $parameters['_upperClass'] = static::getUpperCssClass();
+        $parameters['_bodyClass'] = static::getBodyCssClass();
+        $parameters['_displayNav'] = static::getDisplayNav();
         return parent::render($view, $parameters, $response);
     }
     /**
      * Default body class
      * @return string
      */
-    public function getBodyClass()
+    public static function getBodyCssClass()
     {
         return 'controller';
+    }
+    /**
+     * Default upper class
+     * @return string
+     */
+    public static function getUpperCssClass()
+    {
+        return 'upper';
+    }
+    /**
+     * Default nav display
+     * @return bool
+     */
+    public static function getDisplayNav()
+    {
+        return true;
     }
 }
 

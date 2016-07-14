@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\Request;
 class DefaultController extends Controller
 {
     use Traits\Controller;
-    public function getBodyClass()
+    public static function getBodyClass()
     {
         return 'home-page';
     }

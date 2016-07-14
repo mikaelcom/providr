@@ -12,7 +12,7 @@
             </trans-unit>
             <trans-unit id="security_login_new">
                 <source>security.login.new</source>
-                <target>New?</target>
+                <target>Don't have a Providr.IO account yet? </target>
             </trans-unit>
             <trans-unit id="form_optin">
                 <source>form.optin</source>
@@ -25,6 +25,10 @@
             <trans-unit id="form_signup_title">
                 <source>form.signup_title</source>
                 <target>Sign up</target>
+            </trans-unit>
+            <trans-unit id="form_signup_sub_title">
+                <source>form.signup_sub_title</source>
+                <target>It's free and it only takes 3 minutes!</target>
             </trans-unit>
             <trans-unit id="form_submit">
                 <source>form.submit</source>
@@ -50,6 +54,10 @@
             <trans-unit id="form_request_new_password_title">
                 <source>form.request_new_password_title</source>
                 <target>Request a new password</target>
+            </trans-unit>
+            <trans-unit id="form_request_password_sub_title">
+                <source>form.request_password_sub_title</source>
+                <target>Please enter your email address below and we'll email you a link to a page where you can easily create a new password.</target>
             </trans-unit>
         </body>
     </file>

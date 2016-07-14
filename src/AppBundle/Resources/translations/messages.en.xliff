@@ -30,6 +30,31 @@
                 <source>toggle.navigation</source>
                 <target>Toggle navigation</target>
             </trans-unit>
+            <!-- default -->
+            <trans-unit id="default_take_me_back">
+                <source>default.take_me_back</source>
+                <target>Take me back to the</target>
+            </trans-unit>
+            <trans-unit id="default_page">
+                <source>default.page</source>
+                <target>page</target>
+            </trans-unit>
+            <trans-unit id="default_terms_of_services">
+                <source>default.terms_of_services</source>
+                <target>terms of services</target>
+            </trans-unit>
+            <trans-unit id="default_privacy_policy">
+                <source>default.privacy_policy</source>
+                <target>privacy policy</target>
+            </trans-unit>
+            <trans-unit id="default_by_signing_you_agree">
+                <source>default.by_signing_you_agree</source>
+                <target>By signing up, you agree to our</target>
+            </trans-unit>
+            <trans-unit id="default_already_have_an_account">
+                <source>default.already_have_an_account</source>
+                <target>Already have an account?</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>
