@@ -15,7 +15,6 @@
     "incenteev/composer-parameter-handler" : "^2.0",
     "wsdltophp/phpgenerator": "dev-master",
     "wsdltophp/packagebase": "dev-master",
-    "gedmo/doctrine-extensions": "^2.4",
     "friendsofsymfony/user-bundle": "dev-master"
   },
   "require-dev" : {

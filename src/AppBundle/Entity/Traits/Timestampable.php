@@ -2,23 +2,39 @@
 namespace AppBundle\Entity\Traits;
 
 use Doctrine\ORM\Mapping as ORM;
-use Gedmo\Mapping\Annotation as Gedmo;
 
+/**
+ * @ORM\HasLifecycleCallbacks()
+ */
 trait Timestampable
 {
     /**
      * @var \DateTime $created
      *
-     * @Gedmo\Timestampable(on="create")
      * @ORM\Column(type="datetime")
      */
     protected $createdAt;
     /**
      * @var \DateTime $updated
      *
-     * @Gedmo\Timestampable(on="update")
-     * @ORM\Column(type="datetime")
+     * @ORM\Column(type="datetime", nullable=true, options={"default":null})
      */
     protected $updatedAt;
+
+    /**
+     * @ORM\PrePersist
+     */
+    public function setCreatedAtOnPrePersist()
+    {
+        $this->createdAt = new \DateTime();
+    }
+
+    /**
+     * @ORM\PreUpdate()
+     */
+    public function setCreatedAtOnPreUpdate()
+    {
+        $this->updatedAt = new \DateTime();
+    }
 }
 

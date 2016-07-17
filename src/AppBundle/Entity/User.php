@@ -8,6 +8,7 @@ use FOS\UserBundle\Model\User as FOSUSer;
 /**
  * @ORM\Entity
  * @ORM\Table(name="user")
+ * @ORM\HasLifecycleCallbacks()
  */
 class User extends FOSUSer
 {
@@ -32,6 +33,16 @@ class User extends FOSUSer
      * @ORM\OneToMany(targetEntity="Wsdl", mappedBy="user")
      */
     private $wsdls;
+
+    /**
+     * @ORM\PrePersist
+     */
+    public function setMeta()
+    {
+        $this->metaTitle = $this->username;
+        $this->metaDescription = $this->username;
+        $this->metaKeywords = $this->username;
+    }
 
     /**
      * Set metaTitle

@@ -54,7 +54,7 @@ class Wsdl
     /**
      * @var ArrayCollection $versions
      *
-     * @ORM\OneToMany(targetEntity="WsdlVersion", mappedBy="Wsdl")
+     * @ORM\OneToMany(targetEntity="WsdlVersion", mappedBy="wsdl")
      */
     private $versions;
     /**

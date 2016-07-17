@@ -1,0 +1,3 @@
+.access-section .form-group.email.username:before {
+    content: "\f234";
+}

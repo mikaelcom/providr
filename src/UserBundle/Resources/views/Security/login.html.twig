@@ -11,19 +11,19 @@
                     <div class="form-box-inner">
                         <h2 class="title text-center">{{ 'form.signin_title'|trans }}</h2>
                         <div class="row">
-                            {% if error %}
-                                <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-                            {% endif %}
                             <div class="form-container col-xs-12 col-md-5">
+                                {% if error %}
+                                    <div class="errors alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                                {% endif %}
                                 <form class="login-form" action="{{ path("fos_user_security_check") }}" method="post">
                                     <input type="hidden" name="_csrf_token" value="{{ csrf_token }}" />
                                     <div class="form-group email">
                                         <label class="sr-only" for="login-email">{{ 'security.login.username'|trans }}</label>
-                                        <input id="login-email" type="text" class="form-control login-email" placeholder="{{ 'security.login.username'|trans }}">
+                                        <input id="login-email" type="text" name="_username" class="form-control login-email" placeholder="{{ 'security.login.username'|trans }}">
                                     </div><!--//form-group-->
                                     <div class="form-group password">
                                         <label class="sr-only" for="login-password">{{ 'security.login.password'|trans }}</label>
-                                        <input id="login-password" type="password" class="form-control login-password" placeholder="{{ 'security.login.password'|trans }}">
+                                        <input id="login-password" type="password" name="_password" class="form-control login-password" placeholder="{{ 'security.login.password'|trans }}">
                                         <p class="forgot-password"><a href="{{ path('fos_user_resetting_request') }}">{{ 'security.login.forgot_password'|trans }}</a></p>
                                     </div><!--//form-group-->
                                     <button type="submit" class="btn btn-block btn-cta-primary">{{ 'security.login.submit'|trans }}</button>
