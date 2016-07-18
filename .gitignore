@@ -18,3 +18,4 @@
 .project
 .settings
 composer.phar
+web/assets/vendor/*

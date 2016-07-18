@@ -17,8 +17,10 @@ trait Controller {
             ->getCurrentRequest()
             ->get('_route');
         $parameters['_upperClass'] = static::getUpperCssClass();
+        $parameters['_upperID'] = static::getUpperID();
         $parameters['_bodyClass'] = static::getBodyCssClass();
         $parameters['_displayNav'] = static::getDisplayNav();
+        $parameters['_ctrl'] = $this;
         return parent::render($view, $parameters, $response);
     }
     /**
@@ -36,6 +38,14 @@ trait Controller {
     public static function getUpperCssClass()
     {
         return 'upper';
+    }
+    /**
+     * Default upper ID
+     * @return string
+     */
+    public static function getUpperID()
+    {
+        return 'wrap';
     }
     /**
      * Default nav display
