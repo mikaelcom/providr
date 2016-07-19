@@ -14,16 +14,34 @@ class AdminController extends Controller
     {
         return 'wrapper';
     }
+    public function getUserName()
+    {
+        /** @var \AppBundle\Entity\User $user */
+        $user = $this->getUser();
+        return $user->getUsername();
+    }
+    public function getUserEmail()
+    {
+        /** @var \AppBundle\Entity\User $user */
+        $user = $this->getUser();
+        return $user->getEmail();
+    }
+    public function getUserOptin()
+    {
+        /** @var \AppBundle\Entity\User $user */
+        $user = $this->getUser();
+        return $user->getOptin();
+    }
     public function getUserFullName()
     {
         /** @var \AppBundle\Entity\User $user */
         $user = $this->getUser();
-        return ucwords($user->getUsername());
+        return ucwords($user->getFullName());
     }
     public function getUserShortName()
     {
         /** @var \AppBundle\Entity\User $user */
         $user = $this->getUser();
-        return substr($user->getUsername(), 0, 1);
+        return substr($user->getFullName(), 0, 1);
     }
 }

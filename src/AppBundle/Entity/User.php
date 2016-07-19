@@ -28,6 +28,12 @@ class User extends FOSUSer
      */
     private $optin;
     /**
+     * @var string name
+     *
+     * @ORM\Column(type="string", nullable=true, options={"default":""})
+     */
+    private $name;
+    /**
      * @var ArrayCollection $wsdls
      *
      * @ORM\OneToMany(targetEntity="Wsdl", mappedBy="user")
@@ -42,6 +48,14 @@ class User extends FOSUSer
         $this->metaTitle = $this->username;
         $this->metaDescription = $this->username;
         $this->metaKeywords = $this->username;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFullName()
+    {
+        return empty($this->name) ? $this->username : $this->name;
     }
 
     /**
