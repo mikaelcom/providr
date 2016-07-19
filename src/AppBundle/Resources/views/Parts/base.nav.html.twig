@@ -2,7 +2,7 @@
 <header id="header" class="header navbar-fixed-top">
     <div class="container">
         <h1 class="logo">
-            <a href="{{ path('homepage') }}"><span class="text">{{ 'brand.name'|trans }}</span></a>
+            <a href="{{ url('homepage') }}"><span class="text">{{ 'brand.name'|trans }}</span></a>
         </h1><!--//logo-->
         {% if _displayNav %}
             <nav class="main-nav navbar-right" role="navigation">
@@ -16,12 +16,12 @@
                 </div><!--//navbar-header-->
                 <div id="navbar-collapse" class="navbar-collapse collapse">
                     <ul class="nav navbar-nav">
-                        <li class="{{ _route == 'homepage' ? 'active' : ''}} nav-item"><a href="{{ path('homepage') }}">{{ 'brand.name'|trans }}</a></li>
-                        <li class="{{ _route == 'personal_homepage' ? 'active' : ''}} nav-item"><a href="{{ path('personal_homepage') }}">{{ 'page.personal_title'|trans }}</a></li>
-                        <li class="{{ _route == 'business_homepage' ? 'active' : ''}} nav-item"><a href="{{ path('business_homepage') }}">{{ 'page.business_title'|trans }}</a></li>
-                        <li class="{{ _route == 'explore_homepage' ? 'active' : ''}} nav-item"><a href="{{ path('explore_homepage') }}">{{ 'page.explore_title'|trans }}</a></li>
-                        <li class="{{ _route == 'fos_user_security_login' ? 'active' : ''}} nav-item"><a href="{{ path('fos_user_security_login') }}">{{ 'page.login_title'|trans }}</a></li>
-                        <li class="{{ _route == 'fos_user_registration_register' ? 'active' : ''}} nav-item nav-item-cta last"><a class="btn btn-cta btn-cta-secondary" href="{{ path('fos_user_registration_register') }}">{{ 'page.signup_title'|trans }}</a></li>
+                        <li class="{{ _route == 'homepage' ? 'active' : ''}} nav-item"><a href="{{ url('homepage') }}">{{ 'brand.name'|trans }}</a></li>
+                        <li class="{{ _route == 'personal_homepage' ? 'active' : ''}} nav-item"><a href="{{ url('personal_homepage') }}">{{ 'page.personal_title'|trans }}</a></li>
+                        <li class="{{ _route == 'business_homepage' ? 'active' : ''}} nav-item"><a href="{{ url('business_homepage') }}">{{ 'page.business_title'|trans }}</a></li>
+                        <li class="{{ _route == 'explore_homepage' ? 'active' : ''}} nav-item"><a href="{{ url('explore_homepage') }}">{{ 'page.explore_title'|trans }}</a></li>
+                        <li class="{{ _route == 'fos_user_security_login' ? 'active' : ''}} nav-item"><a href="{{ url('fos_user_security_login') }}">{{ 'page.login_title'|trans }}</a></li>
+                        <li class="{{ _route == 'fos_user_registration_register' ? 'active' : ''}} nav-item nav-item-cta last"><a class="btn btn-cta btn-cta-secondary" href="{{ url('fos_user_registration_register') }}">{{ 'page.signup_title'|trans }}</a></li>
                     </ul><!--//nav-->
                 </div><!--//navabr-collapse-->
             </nav><!--//main-nav-->

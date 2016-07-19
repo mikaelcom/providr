@@ -7,9 +7,9 @@
                     <div class="footer-col-inner">
                         <h3 class="title">About us</h3>
                         <ul class="list-unstyled">
-                            <li><a href="{{ path('who_we_are_homepage') }}"><i class="fa fa-caret-right"></i>Who we are</a></li>
-                            <li><a href="{{ path('blog_homepage') }}"><i class="fa fa-caret-right"></i>Blog</a></li>
-                            <li><a href="{{ path('contact_homepage') }}"><i class="fa fa-caret-right"></i>Contact us</a></li>
+                            <li><a href="{{ url('who_we_are_homepage') }}"><i class="fa fa-caret-right"></i>Who we are</a></li>
+                            <li><a href="{{ url('blog_homepage') }}"><i class="fa fa-caret-right"></i>Blog</a></li>
+                            <li><a href="{{ url('contact_homepage') }}"><i class="fa fa-caret-right"></i>Contact us</a></li>
                         </ul>
                     </div><!--//footer-col-inner-->
                 </div><!--//foooter-col-->
@@ -17,9 +17,9 @@
                     <div class="footer-col-inner">
                         <h3 class="title">Product</h3>
                         <ul class="list-unstyled">
-                            <li><a href="{{ path('how_it_works_homepage') }}"><i class="fa fa-caret-right"></i>How it works</a></li>
-                            <li><a href="{{ path('api_homepage') }}"><i class="fa fa-caret-right"></i>API</a></li>
-                            <li><a href="{{ path('pricing_homepage') }}"><i class="fa fa-caret-right"></i>Pricing</a></li>
+                            <li><a href="{{ url('how_it_works_homepage') }}"><i class="fa fa-caret-right"></i>How it works</a></li>
+                            <li><a href="{{ url('api_homepage') }}"><i class="fa fa-caret-right"></i>API</a></li>
+                            <li><a href="{{ url('pricing_homepage') }}"><i class="fa fa-caret-right"></i>Pricing</a></li>
                         </ul>
                     </div><!--//footer-col-inner-->
                 </div><!--//foooter-col-->
@@ -27,17 +27,17 @@
                     <div class="footer-col-inner">
                         <h3 class="title">Support</h3>
                         <ul class="list-unstyled">
-                            <li><a href="{{ path('help_homepage') }}"><i class="fa fa-caret-right"></i>Help</a></li>
-                            <li><a href="{{ path('documentation_homepage') }}"><i class="fa fa-caret-right"></i>Documentation</a></li>
-                            <li><a href="{{ path('terms_homepage') }}"><i class="fa fa-caret-right"></i>{{ 'default.terms_of_services'|trans|capitalize }}</a></li>
-                            <li><a href="{{ path('privacy_homepage') }}"><i class="fa fa-caret-right"></i>{{ 'default.privacy_policy'|trans|capitalize }}</a></li>
+                            <li><a href="{{ url('help_homepage') }}"><i class="fa fa-caret-right"></i>Help</a></li>
+                            <li><a href="{{ url('documentation_homepage') }}"><i class="fa fa-caret-right"></i>Documentation</a></li>
+                            <li><a href="{{ url('terms_homepage') }}"><i class="fa fa-caret-right"></i>{{ 'default.terms_of_services'|trans|capitalize }}</a></li>
+                            <li><a href="{{ url('privacy_homepage') }}"><i class="fa fa-caret-right"></i>{{ 'default.privacy_policy'|trans|capitalize }}</a></li>
                         </ul>
                     </div><!--//footer-col-inner-->
                 </div><!--//foooter-col-->
                 <div class="footer-col connect col-xs-12 col-md-6">
                     <div class="footer-col-inner">
                         <ul class="social list-inline">
-                            <li class="row-end"><a href="{{ path('rss_homepage') }}"><i class="fa fa-rss"></i></a></li>
+                            <li class="row-end"><a href="{{ url('rss_homepage') }}"><i class="fa fa-rss"></i></a></li>
                         </ul>
                         <div class="form-container">
                             <p class="intro">Stay up to date with the latest news and offers from Providr.IO</p>
