@@ -6,12 +6,12 @@ use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
- * @Route("/admin")
+ * @Route("/admin/dashboard")
  */
 class AdminDashboardController extends AdminController
 {
     /**
-     * @Route("/dashboard", name="admin_dashboard")
+     * @Route("/", name="admin_dashboard")
      * @Method({"GET"})
      */
     public function dashboardAction(Request $request)

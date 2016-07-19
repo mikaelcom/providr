@@ -1,0 +1,56 @@
+{% extends 'AppBundle:Layouts:admin.base.html.twig' %}
+
+{% block admin_content %}
+<div class="row  border-bottom white-bg dashboard-header">
+    <div class="col-lg-10">
+        <h2>Your projects</h2>
+        <ol class="breadcrumb">
+            <li class="active"><a href="{{ url('admin_dashboard') }}">Dashboard</a></li>
+            <li class="active"><strong>Your projects</strong></li>
+        </ol>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="wrapper wrapper-content animated fadeInUp">
+            <div class="ibox">
+                <div class="ibox-title">
+                    <h5>All the projects</h5>
+                    <div class="ibox-tools">
+                        <a href="{{ url('admin_new_project') }}" class="btn btn-primary btn-xs">Create new project</a>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <div class="row m-b-sm m-t-sm">
+                        <div class="col-md-1">
+                            <button type="button" id="loading-example-btn" class="btn btn-white btn-sm">
+                                <i class="fa fa-refresh"></i> Refresh
+                            </button>
+                        </div>
+                        <div class="col-md-11">
+                            <div class="input-group">
+                                <input type="text" placeholder="Search" class="input-sm form-control"> <span class="input-group-btn">
+                                    <button type="button" class="btn btn-sm btn-primary">Go!</button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-list">
+                        <table class="table table-hover">
+                            <tbody>
+                                {% if _ctrl.getUserProjects().count %}
+                                    {% include 'AppBundle:Admin:User/projects-list.html.twig' %}
+                                {% else %}
+                                    <tr>
+                                        <td class="text-center">No project created yet, start by <a class="btn btn-primary btn-xs" href="{{ url('admin_new_project') }}">creating a new project</a></td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock admin_content %}

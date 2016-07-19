@@ -28,11 +28,16 @@ class User extends FOSUSer
      */
     private $optin;
     /**
-     * @var string name
+     * @var string $name
      *
      * @ORM\Column(type="string", nullable=true, options={"default":""})
      */
     private $name;
+    /**
+     * @var string $currentPassword
+     * used for form
+     */
+    public $currentPassword;
     /**
      * @var ArrayCollection $wsdls
      *
@@ -234,5 +239,29 @@ class User extends FOSUSer
     public function getOptin()
     {
         return $this->optin;
+    }
+
+    /**
+     * Set name
+     *
+     * @param string $name
+     *
+     * @return User
+     */
+    public function setName($name)
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    /**
+     * Get name
+     *
+     * @return string
+     */
+    public function getName()
+    {
+        return $this->name;
     }
 }

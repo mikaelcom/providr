@@ -44,4 +44,18 @@ class AdminController extends Controller
         $user = $this->getUser();
         return substr($user->getFullName(), 0, 1);
     }
+    public function getUserProjects()
+    {
+        /** @var \AppBundle\Entity\User $user */
+        $user = $this->getUser();
+        return $user->getWsdls();
+    }
+    public function displayLeftMenu()
+    {
+        return true;
+    }
+    public function displaySearch()
+    {
+        return true;
+    }
 }

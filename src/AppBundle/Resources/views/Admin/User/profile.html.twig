@@ -3,13 +3,7 @@
 {% block admin_content %}
 <div class="row  border-bottom white-bg dashboard-header">
     <div class="col-lg-10">
-        <h2>
-            {{ _ctrl.getUserFullName() }}
-        </h2>
-        <ol class="breadcrumb">
-            <li><a href="{{ url('admin_dashboard') }}">Home</a></li>
-            <li class="active"><strong>Your profile</strong></li>
-        </ol>
+        <h2>{{ _ctrl.getUserFullName() }}</h2>
     </div>
 </div>
 <div class="wrapper wrapper-content animated fadeInRight">
@@ -20,8 +14,9 @@
                     <h5>Edit your profile</h5>
                 </div>
                 <div class="ibox-content">
-                    <form method="post" class="form-horizontal" action="{{ url('admin_user_profile') }}">
-                        <input type="hidden" name="action" value="update_profile">
+                    {% include 'AppBundle:Parts:form_errors.html.twig' with {form:profile_form} %}
+                    <form method="post" class="form-horizontal" action="{{ url('admin_user_profile_update') }}">
+                        {{ form_widget(profile_form._token) }}
                         <div class="form-group">
                             <label class="col-sm-2 control-label">Username</label>
                             <div class="col-sm-10">
@@ -37,24 +32,19 @@
                         </div>
                         <div class="hr-line-dashed"></div>
                         <div class="form-group">
-                            <label class="col-sm-2 control-label">Full Name</label>
-
+                            <label class="col-sm-2 control-label" for="full_name">Full Name</label>
                             <div class="col-sm-10">
-                                <input type="password" class="form-control" name="name" placeholder="Your full name">
+                                {{ form_widget(profile_form.name, {attr:{class:'form-control'},id:'full_name'}) }}
                                 <span class="help-block m-b-none">Used in emails (mainly technical) and admin interfaces.</span>
                             </div>
                         </div>
                         <div class="hr-line-dashed"></div>
                         <div class="form-group">
                             <label class="col-sm-2 control-label">Newsletter subscription <br> <small class="text-navy">Very few communications</small></label>
-
                             <div class="col-sm-10">
                                 <div>
-                                    <label> <input type="radio" value="1" name="optin" {{ _ctrl.getUserOptin() ? 'checked' : '' }}> Yes, I want to receive your newsletter.
-                                    </label>
-                                </div>
-                                <div>
-                                    <label> <input type="radio" value="0" name="optin" {{ _ctrl.getUserOptin() ? '' : 'checked' }}> No, I don't want to receive your newsletter.
+                                    <label class="checkbox-inline">
+                                        {{ form_widget(profile_form.optin) }} Yes, I want to receive your newsletter.
                                     </label>
                                 </div>
                             </div>
@@ -78,26 +68,26 @@
                     <h5>Change your password</h5>
                 </div>
                 <div class="ibox-content">
-                    <form method="post" class="form-horizontal" action="{{ url('admin_user_profile') }}">
-                        <input type="hidden" name="action" value="update_password">
+                    <form method="post" class="form-horizontal" action="{{ url('admin_user_profile_update_password') }}">
+                        {{ form_widget(password_form._token) }}
                         <div class="form-group">
-                            <label class="col-sm-2 control-label">Current password</label>
+                            <label class="col-sm-2 control-label" for="current_password">Current password</label>
                             <div class="col-sm-10">
-                                <input type="password" class="form-control" name="current_password">
+                                {{ form_widget(password_form.currentPassword, {attr:{class:'form-control'},id:'current_password'}) }}
                             </div>
                         </div>
                         <div class="hr-line-dashed"></div>
                         <div class="form-group">
-                            <label class="col-sm-2 control-label">New password</label>
+                            <label class="col-sm-2 control-label" for="new_password">New password</label>
                             <div class="col-sm-10">
-                                <input type="password" class="form-control" name="new_password">
+                                {{ form_widget(password_form.plainPassword.first, {attr:{class:'form-control'},id:'new_password'}) }}
                             </div>
                         </div>
                         <div class="hr-line-dashed"></div>
                         <div class="form-group">
-                            <label class="col-sm-2 control-label">Confirm new password</label>
+                            <label class="col-sm-2 control-label" for="confirm_new_password">Confirm new password</label>
                             <div class="col-sm-10">
-                                <input type="password" class="form-control" name="new_password_confirmation">
+                                {{ form_widget(password_form.plainPassword.second, {attr:{class:'form-control'},id:'confirm_new_password'}) }}
                             </div>
                         </div>
                         <div class="hr-line-dashed"></div>

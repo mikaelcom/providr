@@ -18,7 +18,7 @@ class WsdlVersion extends Wsdl
      * @var Wsdl $wsdl
      *
      * @ORM\ManyToOne(inversedBy="versions", targetEntity="Wsdl")
-     * @ORM\JoinColumn(name="wsdlId", referencedColumnName="id")
+     * @ORM\JoinColumn(name="wsdlId", referencedColumnName="id", onDelete="cascade")
      */
     private $wsdl;
     /**

@@ -48,7 +48,7 @@ class Wsdl
      * @var Wsdl $wsdl
      *
      * @ORM\ManyToOne(inversedBy="wsdls", targetEntity="User")
-     * @ORM\JoinColumn(name="userId", referencedColumnName="id")
+     * @ORM\JoinColumn(name="userId", referencedColumnName="id", onDelete="cascade")
      */
     private $user;
     /**
