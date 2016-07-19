@@ -55,6 +55,11 @@
                 <source>default.already_have_an_account</source>
                 <target>Already have an account?</target>
             </trans-unit>
+            <!-- Errors -->
+            <trans-unit id="error_repeated_passowrd_mismatch">
+                <source>error.repeated_password.mismatch</source>
+                <target>The passwords don't match</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

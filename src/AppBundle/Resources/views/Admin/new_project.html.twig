@@ -1,0 +1,63 @@
+{% extends 'AppBundle:Layouts:admin.base.html.twig' %}
+
+{% block admin_content %}
+<div class="row  border-bottom white-bg dashboard-header">
+    <div class="col-lg-10">
+        <h2>Project</h2>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Create a new project</h5>
+                </div>
+                <div class="ibox-content">
+                    {% include 'AppBundle:Parts:form_errors.html.twig' with {form:form} %}
+                    <form method="post" class="form-horizontal" action="{{ url('admin_new_project') }}">
+                        {{ form_widget(form._token) }}
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label" for="name">Name</label>
+                            <div class="col-sm-10">
+                                {{ form_widget(form.name, {attr:{class:'form-control'}, id:'name'}) }}
+                                <span class="help-block m-b-none">Give your project a significant name which will help you identify it later easily.</span>
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <h3>The WSDL</h3>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label" for="uri">URL</label>
+                            <div class="col-sm-10">
+                                {{ form_widget(form.uri, {attr:{class:'form-control'}, id:'uri'}) }}
+                                <span class="help-block m-b-none">Ensure that the URL is reachable from public network. If you don't have a URL, use the content field below.</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label" for="content">Content</label>
+                            <div class="col-sm-10">
+                                {{ form_widget(form.content, {attr:{class:'form-control',rows:10}, id:'content'}) }}
+                                <span class="help-block m-b-none">Use this field if you don't have a URL for your WSDL. Otherwise you can use the following upload field.</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label" for="file">File</label>
+                            <div class="col-sm-10">
+                                {{ form_widget(form.file, {attr:{class:'form-control',accept:".wsdl,.zip"}, id:'file'}) }}
+                                <span class="help-block m-b-none">Use this field if you want to upload a WSDL or a ZIP archive containing your Web service files.</span>
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-white" type="reset" onclick="history.back();">Cancel</button>
+                                <button class="btn btn-primary" type="submit">Save changes</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock admin_content %}

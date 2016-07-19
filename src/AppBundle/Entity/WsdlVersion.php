@@ -246,4 +246,28 @@ class WsdlVersion extends Wsdl
     {
         return $this->packages;
     }
+
+    /**
+     * Set status
+     *
+     * @param integer $status
+     *
+     * @return WsdlVersion
+     */
+    public function setStatus($status)
+    {
+        $this->status = $status;
+
+        return $this;
+    }
+
+    /**
+     * Get status
+     *
+     * @return integer
+     */
+    public function getStatus()
+    {
+        return $this->status;
+    }
 }

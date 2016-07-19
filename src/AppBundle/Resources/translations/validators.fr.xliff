@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="fr" target-language="fr" datatype="plaintext" original="file.ext">
+        <body>
+            <!-- Errors -->
+            <trans-unit id="error_current_passowrd_mismatch">
+                <source>error.current_password.mismatch</source>
+                <target>Le mot de passe actuel ne correspond pas</target>
+            </trans-unit>
+            <trans-unit id="error_repeated_passowrd_mismatch">
+                <source>error.repeated_password.mismatch</source>
+                <target>Les mots de passe ne sont pas identiques</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

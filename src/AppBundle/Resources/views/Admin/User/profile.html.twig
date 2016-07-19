@@ -68,6 +68,7 @@
                     <h5>Change your password</h5>
                 </div>
                 <div class="ibox-content">
+                    {% include 'AppBundle:Parts:form_errors.html.twig' with {form:password_form} %}
                     <form method="post" class="form-horizontal" action="{{ url('admin_user_profile_update_password') }}">
                         {{ form_widget(password_form._token) }}
                         <div class="form-group">

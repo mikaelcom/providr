@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
+        <body>
+            <!-- Errors -->
+            <trans-unit id="error_current_passowrd_mismatch">
+                <source>error.current_password.mismatch</source>
+                <target>The current password doesn't match</target>
+            </trans-unit>
+            <trans-unit id="error_repeated_passowrd_mismatch">
+                <source>error.repeated_password.mismatch</source>
+                <target>The passwords don't match</target>
+            </trans-unit>
+            <trans-unit id="error_xml">
+                <source>error.xml</source>
+                <target>The content is not a valid XML string</target>
+            </trans-unit>
+            <trans-unit id="project_file">
+                <source>project.file</source>
+                <target>The WSDL file path should not be empty</target>
+            </trans-unit>
+            <trans-unit id="project_uri">
+                <source>project.uri</source>
+                <target>The WSDL URL is not a valid URL</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

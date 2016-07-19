@@ -3,6 +3,8 @@ namespace AppBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\ArrayCollection;
+use Symfony\Component\Validator\Constraints as Assert;
+use AppBundle\Validator\Constraints as Constraints;
 
 /**
  * @ORM\Entity
@@ -10,10 +12,13 @@ use Doctrine\Common\Collections\ArrayCollection;
  */
 class Wsdl
 {
+    const STATUS_NEW = 0;
+    const STATUS_GENERATING = 1;
+    const STATUS_GENERATED = 2;
+    const STATUS_ERROR = 3;
     use Traits\SeoIndexable, Traits\Timestampable;
     /**
      * @var int $id
-     *
      * @ORM\Column(type="integer")
      * @ORM\Id
      * @ORM\GeneratedValue(strategy="AUTO")
@@ -21,39 +26,47 @@ class Wsdl
     protected $id;
     /**
      * @var string $name
-     *
      * @ORM\Column(type="string", length=100)
      */
     protected $name;
     /**
      * @var string $uri
-     *
-     * @ORM\Column(type="string", length=1024)
+     * @Assert\Url(message="project.uri")
+     * @ORM\Column(type="string", length=1024, nullable=true)
      */
     protected $uri;
     /**
+     * On creation only
+     * @var string $file
+     * @Assert\File(mimeTypes={"application/xml","application/zip"})
+     */
+    public $file;
+    /**
      * @var string $contentMd5
-     *
      * @ORM\Column(type="text")
+     * @Constraints\Xml
      */
     protected $content;
     /**
      * Used in order to ensure unicity
-     * @var string $contentMd5
      *
+     * @var string $contentMd5
      * @ORM\Column(type="string", length=255)
      */
     protected $contentMd5;
     /**
+     * @var integer $status
+     * @ORM\Column(type="integer", options={"default":0})
+     */
+    protected $status;
+    /**
      * @var Wsdl $wsdl
-     *
      * @ORM\ManyToOne(inversedBy="wsdls", targetEntity="User")
      * @ORM\JoinColumn(name="userId", referencedColumnName="id", onDelete="cascade")
      */
     private $user;
     /**
      * @var ArrayCollection $versions
-     *
      * @ORM\OneToMany(targetEntity="WsdlVersion", mappedBy="wsdl")
      */
     private $versions;
@@ -64,7 +77,6 @@ class Wsdl
     {
         $this->versions = new \Doctrine\Common\Collections\ArrayCollection();
     }
-
     /**
      * Get id
      *
@@ -74,7 +86,6 @@ class Wsdl
     {
         return $this->id;
     }
-
     /**
      * Set name
      *
@@ -85,10 +96,8 @@ class Wsdl
     public function setName($name)
     {
         $this->name = $name;
-
         return $this;
     }
-
     /**
      * Get name
      *
@@ -98,7 +107,6 @@ class Wsdl
     {
         return $this->name;
     }
-
     /**
      * Set uri
      *
@@ -109,10 +117,8 @@ class Wsdl
     public function setUri($uri)
     {
         $this->uri = $uri;
-
         return $this;
     }
-
     /**
      * Get uri
      *
@@ -122,7 +128,6 @@ class Wsdl
     {
         return $this->uri;
     }
-
     /**
      * Set content
      *
@@ -133,10 +138,8 @@ class Wsdl
     public function setContent($content)
     {
         $this->content = $content;
-
         return $this;
     }
-
     /**
      * Get content
      *
@@ -146,7 +149,6 @@ class Wsdl
     {
         return $this->content;
     }
-
     /**
      * Set contentMd5
      *
@@ -157,10 +159,8 @@ class Wsdl
     public function setContentMd5($contentMd5)
     {
         $this->contentMd5 = $contentMd5;
-
         return $this;
     }
-
     /**
      * Get contentMd5
      *
@@ -170,7 +170,6 @@ class Wsdl
     {
         return $this->contentMd5;
     }
-
     /**
      * Set metaTitle
      *
@@ -181,10 +180,8 @@ class Wsdl
     public function setMetaTitle($metaTitle)
     {
         $this->metaTitle = $metaTitle;
-
         return $this;
     }
-
     /**
      * Get metaTitle
      *
@@ -194,7 +191,6 @@ class Wsdl
     {
         return $this->metaTitle;
     }
-
     /**
      * Set metaDescription
      *
@@ -205,10 +201,8 @@ class Wsdl
     public function setMetaDescription($metaDescription)
     {
         $this->metaDescription = $metaDescription;
-
         return $this;
     }
-
     /**
      * Get metaDescription
      *
@@ -218,7 +212,6 @@ class Wsdl
     {
         return $this->metaDescription;
     }
-
     /**
      * Set metaKeywords
      *
@@ -229,10 +222,8 @@ class Wsdl
     public function setMetaKeywords($metaKeywords)
     {
         $this->metaKeywords = $metaKeywords;
-
         return $this;
     }
-
     /**
      * Get metaKeywords
      *
@@ -242,7 +233,6 @@ class Wsdl
     {
         return $this->metaKeywords;
     }
-
     /**
      * Set createdAt
      *
@@ -253,10 +243,8 @@ class Wsdl
     public function setCreatedAt($createdAt)
     {
         $this->createdAt = $createdAt;
-
         return $this;
     }
-
     /**
      * Get createdAt
      *
@@ -266,7 +254,6 @@ class Wsdl
     {
         return $this->createdAt;
     }
-
     /**
      * Set updatedAt
      *
@@ -277,10 +264,8 @@ class Wsdl
     public function setUpdatedAt($updatedAt)
     {
         $this->updatedAt = $updatedAt;
-
         return $this;
     }
-
     /**
      * Get updatedAt
      *
@@ -290,7 +275,6 @@ class Wsdl
     {
         return $this->updatedAt;
     }
-
     /**
      * Set user
      *
@@ -301,10 +285,8 @@ class Wsdl
     public function setUser(\AppBundle\Entity\User $user = null)
     {
         $this->user = $user;
-
         return $this;
     }
-
     /**
      * Get user
      *
@@ -314,7 +296,6 @@ class Wsdl
     {
         return $this->user;
     }
-
     /**
      * Add version
      *
@@ -325,10 +306,8 @@ class Wsdl
     public function addVersion(\AppBundle\Entity\WsdlVersion $version)
     {
         $this->versions[] = $version;
-
         return $this;
     }
-
     /**
      * Remove version
      *
@@ -338,7 +317,6 @@ class Wsdl
     {
         $this->versions->removeElement($version);
     }
-
     /**
      * Get versions
      *
@@ -347,5 +325,29 @@ class Wsdl
     public function getVersions()
     {
         return $this->versions;
+    }
+
+    /**
+     * Set status
+     *
+     * @param integer $status
+     *
+     * @return Wsdl
+     */
+    public function setStatus($status)
+    {
+        $this->status = $status;
+
+        return $this;
+    }
+
+    /**
+     * Get status
+     *
+     * @return integer
+     */
+    public function getStatus()
+    {
+        return $this->status;
     }
 }

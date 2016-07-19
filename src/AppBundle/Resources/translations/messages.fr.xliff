@@ -6,6 +6,11 @@
                 <source>page.main_title</source>
                 <target>Providr.IO</target>
             </trans-unit>
+            <!-- Errors -->
+            <trans-unit id="error_repeated_passowrd_mismatch">
+                <source>error.repeated_password.mismatch</source>
+                <target>Les mots de passe ne sont pas identiques</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

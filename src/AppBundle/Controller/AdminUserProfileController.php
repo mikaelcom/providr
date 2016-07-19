@@ -10,6 +10,7 @@ use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\FormInterface;
 use AppBundle\Entity\User;
+use Symfony\Component\Security\Core\Validator\Constraints\UserPassword;
 
 /**
  * @Route("/admin/user/profile")
@@ -18,7 +19,7 @@ class AdminUserProfileController extends AdminUserController
 {
     /**
      * @Route("/", name="admin_user_profile")
-     * @Method({"GET"})
+     * @method({"GET"})
      */
     public function viewUserProfileAction($profileForm = null, $passwordForm = null)
     {
@@ -31,7 +32,7 @@ class AdminUserProfileController extends AdminUserController
     }
     /**
      * @Route("/update/", name="admin_user_profile_update")
-     * @Method({"POST"})
+     * @method({"POST"})
      */
     public function updateUserProfileAction(Request $request)
     {
@@ -41,19 +42,40 @@ class AdminUserProfileController extends AdminUserController
             $em = $this->getDoctrine()->getManager();
             $em->persist($form->getData());
             $em->flush();
-            $this->addFlash('user', 'user.profile.updated');
+            $this->addFlash('success', 'user.profile.updated');
             return $this->redirectToRoute('admin_user_profile');
         } else {
+            $this->addFlash('error', 'user.profile.notupdated');
             return $this->viewUserProfileAction($form);
         }
     }
     /**
      * @Route("/updatepassword/", name="admin_user_profile_update_password")
-     * @Method({"POST"})
+     * @method({"POST"})
      */
     public function updateUserProfilePasswordAction(Request $request)
     {
-        return $this->render('AppBundle:Admin:User/profile.html.twig');
+        $form = $this->getUpdatePasswordForm();
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $user = $form->getData();
+            /**
+             * Update user
+             */
+            $userManager = $this->get('fos_user.user_manager');
+            $userManager->updateUser($user);
+            /**
+             * persist
+             */
+            $em = $this->getDoctrine()->getManager();
+            $em->persist($user);
+            $em->flush();
+            $this->addFlash('success', 'user.profile.updated');
+            return $this->redirectToRoute('admin_user_profile');
+        } else {
+            $this->addFlash('error', 'user.profile.notupdated');
+            return $this->viewUserProfileAction(null, $form);
+        }
     }
     /**
      * @return FormInterface
@@ -81,9 +103,16 @@ class AdminUserProfileController extends AdminUserController
         $form = $this->createFormBuilder($user, array(
             'csrf_protection' => true
         ))
-            ->add('currentPassword', PasswordType::class)
-            ->add('plainPassword', RepeatedType::class);
+            ->add('currentPassword', PasswordType::class, array(
+            'constraints' => new UserPassword(),
+            'error_bubbling' => true,
+            'invalid_message' => 'error.current_password.mismatch'
+        ))
+            ->add('plainPassword', RepeatedType::class, array(
+            'type' => PasswordType::class,
+            'error_bubbling' => true,
+            'invalid_message' => 'error.repeated_password.mismatch'
+        ));
         return $form->getForm();
     }
 }
-
