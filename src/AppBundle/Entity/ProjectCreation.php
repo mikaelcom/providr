@@ -2,10 +2,13 @@
 namespace AppBundle\Entity;
 
 use Symfony\Component\Validator\Constraints as Assert;
-use AppBundle\Validator\Constraints as Constraints;
+use AppBundle\Validator\Constraints;
 use WsdlToPhp\PackageGenerator\Generator\Generator;
 use AppBundle\Generator\Options;
 
+/**
+ *
+ */
 class ProjectCreation
 {
     /**
@@ -18,7 +21,9 @@ class ProjectCreation
      */
     public $updateDetection = false;
     /**
-     * @Assert\Url(message="project.uri")
+     * @Assert\Url(message="project.uri.invalid")
+     * @Constraints\NoLocalhost(message="project.uri.localhost")
+     * @Constraints\NoWindows(description="project.uri.windows.description",operation="project.uri.windows.operation")
      * @var string
      */
     public $uri;

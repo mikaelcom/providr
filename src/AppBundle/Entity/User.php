@@ -4,6 +4,7 @@ namespace AppBundle\Entity;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\ArrayCollection;
 use FOS\UserBundle\Model\User as FOSUSer;
+use EmailChecker\Constraints as EmailCheckerAssert;
 
 /**
  * @ORM\Entity
@@ -21,6 +22,11 @@ class User extends FOSUSer
      * @ORM\GeneratedValue(strategy="AUTO")
      */
     protected $id;
+    /**
+     * @EmailCheckerAssert\NotThrowawayEmail
+     * @var string
+     */
+    protected $email;
     /**
      * @var boolean $optin
      *

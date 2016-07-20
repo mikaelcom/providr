@@ -17,7 +17,8 @@
     "wsdltophp/packagebase": "dev-master",
     "friendsofsymfony/user-bundle": "dev-master",
     "composer/composer": "dev-master",
-    "wsdltophp/packagegenerator": "2.*"
+    "wsdltophp/packagegenerator": "2.*",
+    "mattketmo/email-checker": "^1.5"
   },
   "require-dev" : {
     "sensio/generator-bundle" : "^3.0",

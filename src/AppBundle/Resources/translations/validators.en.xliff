@@ -19,9 +19,21 @@
                 <source>project.file</source>
                 <target>The WSDL file path should not be empty</target>
             </trans-unit>
-            <trans-unit id="project_uri">
-                <source>project.uri</source>
+            <trans-unit id="project.uri.invalid">
+                <source>project.uri.invalid</source>
                 <target>The WSDL URL is not a valid URL</target>
+            </trans-unit>
+            <trans-unit id="project.uri.localhost">
+                <source>project.uri.localhost</source>
+                <target>The WSDL URL you submitted seems to be local to your environment and not accessible from outside network. In this case, you maybe use the File or Content generation method.</target>
+            </trans-unit>
+            <trans-unit id="project.uri.windows.description">
+                <source>project.uri.windows.description</source>
+                <target>The WSDL URL you submitted seems to be associated to Windows Web service and points to its description as it ends with .asmx or .svc. Try to access to this same URI adding ?WSDL at the end in order to validate that this last URI is the right one then submit this one.</target>
+            </trans-unit>
+            <trans-unit id="project.uri.windows.operation">
+                <source>project.uri.windows.operation</source>
+                <target>The WSDL URL you submitted seems to be associated to Windows Web service and points to one operation in particular as it contains .asmx?op= or .svc?op=. Try to access to this same URI after replacing what stands after the ? by "WSDL" (ex: .asmx?WSDL or .svc?WSDL) in order to validate that this last URI is the right one then submit this one.</target>
             </trans-unit>
         </body>
     </file>

@@ -4,8 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-    "hash": "8a81e8dcf954ddd3f0ae040108c2c686",
-    "content-hash": "34ba4ec914d36c932efcea35638ff1ca",
+    "hash": "660541aad59a3885e37b259cd0567c68",
+    "content-hash": "20582a03f5ad757e4bc2904e9ef0ef0b",
     "packages": [
         {
             "name": "composer/ca-bundle",
@@ -1266,6 +1266,58 @@
                 "schema"
             ],
             "time": "2016-06-02 10:59:52"
+        },
+        {
+            "name": "mattketmo/email-checker",
+            "version": "v1.5.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/MattKetmo/EmailChecker.git",
+                "reference": "502677c271c21bda42752c103ef91afb2f118a45"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/MattKetmo/EmailChecker/zipball/502677c271c21bda42752c103ef91afb2f118a45",
+                "reference": "502677c271c21bda42752c103ef91afb2f118a45",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^5.4 || ^7.0"
+            },
+            "require-dev": {
+                "fabpot/php-cs-fixer": "^1.9",
+                "knplabs/gaufrette": "^0.1",
+                "phpunit/phpunit": "^4.8",
+                "symfony/validator": "^2.1"
+            },
+            "suggest": {
+                "knplabs/gaufrette": "Use filesystem abstraction layer to read data",
+                "symfony/validator": "Add validation constraints"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "EmailChecker\\": "src/EmailChecker"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Matthieu Moquet",
+                    "email": "matthieu@moquet.net"
+                }
+            ],
+            "description": "Throwaway email detection library",
+            "keywords": [
+                "check",
+                "disposable",
+                "email",
+                "throwaway"
+            ],
+            "time": "2016-06-21 10:48:38"
         },
         {
             "name": "monolog/monolog",
