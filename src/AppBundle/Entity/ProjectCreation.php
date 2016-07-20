@@ -116,20 +116,14 @@ class ProjectCreation
     public function hydrateWsdl()
     {
         $wsdl = new Wsdl();
-        $wsdlVersion = new WsdlVersion();
         $wsdl->setName($this->name)->setUpdateDetection($this->updateDetection);
-        $wsdlVersion->setName($this->name)->setUpdateDetection($this->updateDetection);
         if (! empty($this->uri)) {
             $wsdl->setUri($this->uri);
-            $wsdlVersion->setUri($this->uri);
         } elseif (! empty($this->content)) {
             $wsdl->setContent($this->content);
-            $wsdlVersion->setUri($this->content);
         } elseif (! empty($this->file)) {
             $wsdl->setFile($this->file);
-            $wsdlVersion->setUri($this->file);
         }
-        $wsdl->addVersion($wsdlVersion);
         return $wsdl;
     }
 }

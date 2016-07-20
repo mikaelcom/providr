@@ -59,7 +59,7 @@ class Wsdl
     protected $user;
     /**
      * @var ArrayCollection $versions
-     * @ORM\OneToMany(targetEntity="\AppBundle\Entity\WsdlVersion", mappedBy="wsdl", cascade={"persist"})
+     * @ORM\OneToMany(targetEntity="\AppBundle\Entity\WsdlVersion", mappedBy="wsdl")
      */
     private $versions;
     /**
@@ -70,6 +70,23 @@ class Wsdl
         $this->metaTitle = $this->name;
         $this->metaDescription = $this->name;
         $this->metaKeywords = $this->name;
+    }
+    /**
+     * @return WsdlVersion
+     */
+    public function hydrateWsdlVersion()
+    {
+        $wsdlVersion = new WsdlVersion();
+        $wsdlVersion->setName($this->name)
+            ->setWsdl($this);
+        if (! empty($this->uri)) {
+            $wsdlVersion->setUri($this->uri);
+        } elseif (! empty($this->content)) {
+            $wsdlVersion->setUri($this->content);
+        } elseif (! empty($this->file)) {
+            $wsdlVersion->setUri($this->file);
+        }
+        return $wsdlVersion;
     }
     /**
      * Constructor
@@ -348,7 +365,6 @@ class Wsdl
     {
         return $this->updateDetection;
     }
-
     /**
      * Set file
      *
@@ -359,10 +375,8 @@ class Wsdl
     public function setFile($file)
     {
         $this->file = $file;
-
         return $this;
     }
-
     /**
      * Get file
      *

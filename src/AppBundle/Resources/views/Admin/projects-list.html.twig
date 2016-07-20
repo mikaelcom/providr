@@ -5,7 +5,7 @@
     </td>
     <td class="project-title">
         <a href="{{ url('admin_view_project', {id:project.id}) }}">{{ project.name }}</a><br />
-        <small>Created {{ project.createdAt }}</small>
+        <small>Created {{ project.createdAt | date }}</small>
     </td>
     <td class="project-completion">
         <small>Completion with: 48%</small>

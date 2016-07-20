@@ -55,8 +55,14 @@ class AdminProjectController extends AdminController
         if ($form->isSubmitted() && $form->isValid()) {
             $projectCreation = $form->getData();
             if ($projectCreation instanceof ProjectCreation) {
+                $wsdl = $projectCreation->hydrateWsdl()->setUser($this->getUser());
+                // Wsdl
                 $em = $this->getDoctrine()->getManager();
-                $em->persist($projectCreation->hydrateWsdl()->setUser($this->getUser()));
+                $em->persist($wsdl);
+                $em->flush();
+                // Wsdl Version
+                $em = $this->getDoctrine()->getManager();
+                $em->persist($wsdl->hydrateWsdlVersion());
                 $em->flush();
             }
             return $this->redirectToRoute('admin_projects');

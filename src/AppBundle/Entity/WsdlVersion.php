@@ -10,10 +10,46 @@ use Doctrine\Common\Collections\ArrayCollection;
  *  name="wsdlVersion",
  *  uniqueConstraints={
  *      @ORM\UniqueConstraint(name="unique_version_per_wsdl", columns={"name", "wsdlId"})
- *  })
+ * })
+ * @ORM\HasLifecycleCallbacks()
  */
-class WsdlVersion extends Wsdl
+class WsdlVersion
 {
+    use Traits\SeoIndexable, Traits\Timestampable;
+    /**
+     * @var int $id
+     * @ORM\Column(type="integer")
+     * @ORM\Id
+     * @ORM\GeneratedValue(strategy="AUTO")
+     */
+    protected $id;
+    /**
+     * @var string $name
+     * @ORM\Column(type="string", length=100)
+     */
+    protected $name;
+    /**
+     * @var string $uri
+     * @ORM\Column(type="string", length=1024, nullable=true)
+     */
+    protected $uri;
+    /**
+     * @var string $contentMd5
+     * @ORM\Column(type="text", nullable=true)
+     */
+    protected $content;
+    /**
+     * @var string $file
+     * @ORM\Column(type="text", nullable=true)
+     */
+    protected $file;
+    /**
+     * Used in order to ensure unicity
+     *
+     * @var string $contentMd5
+     * @ORM\Column(type="string", length=255, nullable=true)
+     */
+    protected $contentMd5;
     /**
      * @var Wsdl $wsdl
      *
@@ -28,11 +64,14 @@ class WsdlVersion extends Wsdl
      */
     private $packages;
     /**
-     * @var User $user
-     * @ORM\ManyToOne(inversedBy="wsdlVersions", targetEntity="\AppBundle\Entity\User")
-     * @ORM\JoinColumn(name="userId", referencedColumnName="id", onDelete="cascade")
+     * @ORM\PrePersist
      */
-    protected $user;
+    public function setMeta()
+    {
+        $this->metaTitle = $this->name;
+        $this->metaDescription = $this->name;
+        $this->metaKeywords = $this->name;
+    }
     /**
      * Constructor
      */
@@ -40,7 +79,6 @@ class WsdlVersion extends Wsdl
     {
         $this->packages = new ArrayCollection();
     }
-
     /**
      * Get id
      *
@@ -50,7 +88,6 @@ class WsdlVersion extends Wsdl
     {
         return $this->id;
     }
-
     /**
      * Set name
      *
@@ -61,10 +98,8 @@ class WsdlVersion extends Wsdl
     public function setName($name)
     {
         $this->name = $name;
-
         return $this;
     }
-
     /**
      * Get name
      *
@@ -74,7 +109,6 @@ class WsdlVersion extends Wsdl
     {
         return $this->name;
     }
-
     /**
      * Set uri
      *
@@ -85,10 +119,8 @@ class WsdlVersion extends Wsdl
     public function setUri($uri)
     {
         $this->uri = $uri;
-
         return $this;
     }
-
     /**
      * Get uri
      *
@@ -98,7 +130,6 @@ class WsdlVersion extends Wsdl
     {
         return $this->uri;
     }
-
     /**
      * Set content
      *
@@ -109,10 +140,8 @@ class WsdlVersion extends Wsdl
     public function setContent($content)
     {
         $this->content = $content;
-
         return $this;
     }
-
     /**
      * Get content
      *
@@ -122,7 +151,6 @@ class WsdlVersion extends Wsdl
     {
         return $this->content;
     }
-
     /**
      * Set contentMd5
      *
@@ -133,10 +161,8 @@ class WsdlVersion extends Wsdl
     public function setContentMd5($contentMd5)
     {
         $this->contentMd5 = $contentMd5;
-
         return $this;
     }
-
     /**
      * Get contentMd5
      *
@@ -146,7 +172,6 @@ class WsdlVersion extends Wsdl
     {
         return $this->contentMd5;
     }
-
     /**
      * Set createdAt
      *
@@ -157,10 +182,8 @@ class WsdlVersion extends Wsdl
     public function setCreatedAt($createdAt)
     {
         $this->createdAt = $createdAt;
-
         return $this;
     }
-
     /**
      * Get createdAt
      *
@@ -170,7 +193,6 @@ class WsdlVersion extends Wsdl
     {
         return $this->createdAt;
     }
-
     /**
      * Set updatedAt
      *
@@ -181,10 +203,8 @@ class WsdlVersion extends Wsdl
     public function setUpdatedAt($updatedAt)
     {
         $this->updatedAt = $updatedAt;
-
         return $this;
     }
-
     /**
      * Get updatedAt
      *
@@ -194,7 +214,6 @@ class WsdlVersion extends Wsdl
     {
         return $this->updatedAt;
     }
-
     /**
      * Set wsdl
      *
@@ -205,10 +224,8 @@ class WsdlVersion extends Wsdl
     public function setWsdl(\AppBundle\Entity\Wsdl $wsdl = null)
     {
         $this->wsdl = $wsdl;
-
         return $this;
     }
-
     /**
      * Get wsdl
      *
@@ -218,7 +235,6 @@ class WsdlVersion extends Wsdl
     {
         return $this->wsdl;
     }
-
     /**
      * Add package
      *
@@ -229,10 +245,8 @@ class WsdlVersion extends Wsdl
     public function addPackage(\AppBundle\Entity\WsdlPackage $package)
     {
         $this->packages[] = $package;
-
         return $this;
     }
-
     /**
      * Remove package
      *
@@ -242,7 +256,6 @@ class WsdlVersion extends Wsdl
     {
         $this->packages->removeElement($package);
     }
-
     /**
      * Get packages
      *
@@ -252,55 +265,6 @@ class WsdlVersion extends Wsdl
     {
         return $this->packages;
     }
-
-    /**
-     * Set status
-     *
-     * @param integer $status
-     *
-     * @return WsdlVersion
-     */
-    public function setStatus($status)
-    {
-        $this->status = $status;
-
-        return $this;
-    }
-
-    /**
-     * Get status
-     *
-     * @return integer
-     */
-    public function getStatus()
-    {
-        return $this->status;
-    }
-
-    /**
-     * Set updateDetection
-     *
-     * @param boolean $updateDetection
-     *
-     * @return WsdlVersion
-     */
-    public function setUpdateDetection($updateDetection)
-    {
-        $this->updateDetection = $updateDetection;
-
-        return $this;
-    }
-
-    /**
-     * Get updateDetection
-     *
-     * @return boolean
-     */
-    public function getUpdateDetection()
-    {
-        return $this->updateDetection;
-    }
-
     /**
      * Set file
      *
@@ -311,10 +275,8 @@ class WsdlVersion extends Wsdl
     public function setFile($file)
     {
         $this->file = $file;
-
         return $this;
     }
-
     /**
      * Get file
      *
@@ -323,5 +285,68 @@ class WsdlVersion extends Wsdl
     public function getFile()
     {
         return $this->file;
+    }
+    /**
+     * Set metaTitle
+     *
+     * @param string $metaTitle
+     *
+     * @return WsdlVersion
+     */
+    public function setMetaTitle($metaTitle)
+    {
+        $this->metaTitle = $metaTitle;
+        return $this;
+    }
+    /**
+     * Get metaTitle
+     *
+     * @return string
+     */
+    public function getMetaTitle()
+    {
+        return $this->metaTitle;
+    }
+    /**
+     * Set metaDescription
+     *
+     * @param string $metaDescription
+     *
+     * @return WsdlVersion
+     */
+    public function setMetaDescription($metaDescription)
+    {
+        $this->metaDescription = $metaDescription;
+        return $this;
+    }
+    /**
+     * Get metaDescription
+     *
+     * @return string
+     */
+    public function getMetaDescription()
+    {
+        return $this->metaDescription;
+    }
+    /**
+     * Set metaKeywords
+     *
+     * @param string $metaKeywords
+     *
+     * @return WsdlVersion
+     */
+    public function setMetaKeywords($metaKeywords)
+    {
+        $this->metaKeywords = $metaKeywords;
+        return $this;
+    }
+    /**
+     * Get metaKeywords
+     *
+     * @return string
+     */
+    public function getMetaKeywords()
+    {
+        return $this->metaKeywords;
     }
 }
