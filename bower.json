@@ -24,6 +24,9 @@
     "flexslider": "^2.6.1",
     "metisMenu": "^2.5.2",
     "jquery-slimscroll": "^1.3.8",
-    "PACE": "pace#^1.0.2"
+    "PACE": "pace#^1.0.2",
+    "jquery.steps": "^1.1.0",
+    "jquery-validation": "^1.15.0",
+    "codemirror": "^5.17.0"
   }
 }

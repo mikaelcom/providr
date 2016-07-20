@@ -1,0 +1,230 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
+        <body>
+            <!--  category -->
+            <trans-unit id="category.title">
+                <source>category.title</source>
+                <target>Class categorization</target>
+            </trans-unit>
+            <trans-unit id="category.placeholder">
+                <source>category.placeholder</source>
+                <target></target>
+            </trans-unit>
+            <trans-unit id="category.option.cat.label">
+                <source>category.option.cat.label</source>
+                <target>By type</target>
+            </trans-unit>
+            <trans-unit id="category.option.cat.tooltip">
+                <source>category.option.cat.tooltip</source>
+                <target>Each type of class is created into a dedicated folder such as StructType, ArrayType, EnumType and ServiceType</target>
+            </trans-unit>
+            <trans-unit id="category.option.none.label">
+                <source>category.option.none.label</source>
+                <target>None</target>
+            </trans-unit>
+            <trans-unit id="category.option.none.tooltip">
+                <source>category.option.none.tooltip</source>
+                <target>No classification</target>
+            </trans-unit>
+            <!-- gather_methods -->
+            <trans-unit id="gather_methods.title">
+                <source>gather_methods.title</source>
+                <target>Methods gathering</target>
+            </trans-unit>
+            <trans-unit id="gather_methods.placeholder">
+                <source>gather_methods.placeholder</source>
+                <target></target>
+            </trans-unit>
+            <trans-unit id="gather_methods.option.start.label">
+                <source>gather_methods.option.start.label</source>
+                <target>By starting name</target>
+            </trans-unit>
+            <trans-unit id="gather_methods.option.start.tooltip">
+                <source>gather_methods.option.start.tooltip</source>
+                <target>Ex: the operations named getList, getListDetails, doAction will be gathered into 2 classes named Get and Do</target>
+            </trans-unit>
+            <trans-unit id="gather_methods.option.end.label">
+                <source>gather_methods.option.end.label</source>
+                <target>By ending name</target>
+            </trans-unit>
+            <trans-unit id="gather_methods.option.end.tooltip">
+                <source>gather_methods.option.end.tooltip</source>
+                <target>Ex: the operations named getList, getListDetails, doAction will be gathered into 3 classes named List, Details and Action</target>
+            </trans-unit>
+            <trans-unit id="gather_methods.option.none.label">
+                <source>gather_methods.option.none.label</source>
+                <target>None</target>
+            </trans-unit>
+            <trans-unit id="gather_methods.option.none.tooltip">
+                <source>gather_methods.option.none.tooltip</source>
+                <target>Ex: the operations named getList, getListDetails, doAction will be gathered into only 1 class</target>
+            </trans-unit>
+            <!-- generic_constants_names -->
+            <trans-unit id="generic_constants_names.title">
+                <source>generic_constants_names.title</source>
+                <target>Constants naming</target>
+            </trans-unit>
+            <trans-unit id="generic_constants_names.placeholder">
+                <source>generic_constants_names.placeholder</source>
+                <target></target>
+            </trans-unit>
+            <trans-unit id="generic_constants_names.option.1.label">
+                <source>generic_constants_names.option.1.label</source>
+                <target>Yes</target>
+            </trans-unit>
+            <trans-unit id="generic_constants_names.option.1.tooltip">
+                <source>generic_constants_names.option.1.tooltip</source>
+                <target>Ex: const ENUM_VALUE_0 = 'Default'</target>
+            </trans-unit>
+            <trans-unit id="generic_constants_names.option..label">
+                <source>generic_constants_names.option..label</source>
+                <target>No</target>
+            </trans-unit>
+            <trans-unit id="generic_constants_names.option..tooltip">
+                <source>generic_constants_names.option..tooltip</source>
+                <target>Ex: const VALUE_DEFAULT = 'Default'</target>
+            </trans-unit>
+            <!-- generate_tutorial_file -->
+            <trans-unit id="generate_tutorial_file.title">
+                <source>generate_tutorial_file.title</source>
+                <target>Generator tutorial file</target>
+            </trans-unit>
+            <trans-unit id="generate_tutorial_file.placeholder">
+                <source>generate_tutorial_file.placeholder</source>
+                <target></target>
+            </trans-unit>
+            <trans-unit id="generate_tutorial_file.option.1.label">
+                <source>generate_tutorial_file.option.1.label</source>
+                <target>Yes</target>
+            </trans-unit>
+            <trans-unit id="generate_tutorial_file.option.1.tooltip">
+                <source>generate_tutorial_file.option.1.tooltip</source>
+                <target>The tutorial.php file will be generated, use it as a starting guide</target>
+            </trans-unit>
+            <trans-unit id="generate_tutorial_file.option..label">
+                <source>generate_tutorial_file.option..label</source>
+                <target>No</target>
+            </trans-unit>
+            <trans-unit id="generate_tutorial_file.option..tooltip">
+                <source>generate_tutorial_file.option..tooltip</source>
+                <target>The tutorial.php file will not be generated</target>
+            </trans-unit>
+            <!-- add_comments -->
+            <trans-unit id="add_comments.title">
+                <source>add_comments.title</source>
+                <target>Add PHP doc comments to every generated files</target>
+            </trans-unit>
+            <trans-unit id="add_comments.placeholder">
+                <source>add_comments.placeholder</source>
+                <target>One comment per line. Ex: @version: 3.2, @date: 2016/01/01, Package generated from the production WSDL.</target>
+            </trans-unit>
+            <!-- namespace_prefix -->
+            <trans-unit id="namespace_prefix.title">
+                <source>namespace_prefix.title</source>
+                <target>Use your namespace prefix</target>
+            </trans-unit>
+            <trans-unit id="namespace_prefix.placeholder">
+                <source>namespace_prefix.placeholder</source>
+                <target>Feel free to set your namespace so you won't have to change it afterward when you'll import the sources into your existing project</target>
+            </trans-unit>
+            <!-- validation -->
+            <trans-unit id="validation.title">
+                <source>validation.title</source>
+                <target>Add validation rules to struct classes</target>
+            </trans-unit>
+            <trans-unit id="validation.placeholder">
+                <source>validation.placeholder</source>
+                <target></target>
+            </trans-unit>
+            <trans-unit id="validation.option.1.label">
+                <source>validation.option.1.label</source>
+                <target>Yes</target>
+            </trans-unit>
+            <trans-unit id="validation.option.1.tooltip">
+                <source>validation.option.1.tooltip</source>
+                <target>The struct classes' setters are populated with validation rules that aim to encure that you pass the right value before actually send the request.</target>
+            </trans-unit>
+            <trans-unit id="validation.option..label">
+                <source>validation.option..label</source>
+                <target>No</target>
+            </trans-unit>
+            <trans-unit id="validation.option..tooltip">
+                <source>validation.option..tooltip</source>
+                <target>No validation rule is added to the struct classes' setters</target>
+            </trans-unit>
+            <!-- prefix -->
+            <trans-unit id="prefix.title">
+                <source>prefix.title</source>
+                <target>Prefix every generated class with your choice</target>
+            </trans-unit>
+            <trans-unit id="prefix.placeholder">
+                <source>prefix.placeholder</source>
+                <target></target>
+            </trans-unit>
+            <!-- suffix -->
+            <trans-unit id="suffix.title">
+                <source>suffix.title</source>
+                <target>Suffix every generated class with your choice</target>
+            </trans-unit>
+            <trans-unit id="suffix.placeholder">
+                <source>suffix.placeholder</source>
+                <target></target>
+            </trans-unit>
+            <!-- basic_login -->
+            <trans-unit id="basic_login.title">
+                <source>basic_login.title</source>
+                <target>Basic authentication login</target>
+            </trans-unit>
+            <trans-unit id="basic_login.placeholder">
+                <source>basic_login.placeholder</source>
+                <target>If you submit a WSDL URL which requires a basic authentication, you must fill in this field in with your login</target>
+            </trans-unit>
+            <!-- basic_password -->
+            <trans-unit id="basic_password.title">
+                <source>basic_password.title</source>
+                <target>Basic authentication password</target>
+            </trans-unit>
+            <trans-unit id="basic_password.placeholder">
+                <source>basic_password.placeholder</source>
+                <target>If you submit a WSDL URL which requires a basic authentication, you must fill in this field in with your password</target>
+            </trans-unit>
+            <!-- structs_folder -->
+            <trans-unit id="structs_folder.title">
+                <source>structs_folder.title</source>
+                <target>Name of the folder containing the struct classes</target>
+            </trans-unit>
+            <trans-unit id="structs_folder.placeholder">
+                <source>structs_folder.placeholder</source>
+                <target>All the struct classes are gathered into a folder named as you wish</target>
+            </trans-unit>
+            <!-- arrays_folder -->
+            <trans-unit id="arrays_folder.title">
+                <source>arrays_folder.title</source>
+                <target>Name of the folder containing the struct array classes</target>
+            </trans-unit>
+            <trans-unit id="arrays_folder.placeholder">
+                <source>arrays_folder.placeholder</source>
+                <target>All the struct array classes are gathered into a folder named as you wish</target>
+            </trans-unit>
+            <!-- enums_folder -->
+            <trans-unit id="enums_folder.title">
+                <source>enums_folder.title</source>
+                <target>Name of the folder containing the enumeration classes</target>
+            </trans-unit>
+            <trans-unit id="enums_folder.placeholder">
+                <source>enums_folder.placeholder</source>
+                <target>All the enumeration classes are gathered into a folder named as you wish</target>
+            </trans-unit>
+            <!-- services_folder -->
+            <trans-unit id="services_folder.title">
+                <source>services_folder.title</source>
+                <target>Name of the folder containing the service classes</target>
+            </trans-unit>
+            <trans-unit id="services_folder.placeholder">
+                <source>services_folder.placeholder</source>
+                <target>All the service classes are gathered into a folder named as you wish</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

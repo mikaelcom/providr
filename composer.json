@@ -1,5 +1,5 @@
 {
-  "name" : "Providr/providr",
+  "name" : "providr/providr",
   "description" : "Providr backend",
   "require" : {
     "php" : ">=5.5.9",
@@ -15,11 +15,9 @@
     "incenteev/composer-parameter-handler" : "^2.0",
     "wsdltophp/phpgenerator": "dev-master",
     "wsdltophp/packagebase": "dev-master",
-    "friendsofsymfony/user-bundle": "dev-master"
-  },
-  "require-dev" : {
-    "sensio/generator-bundle" : "^3.0",
-    "symfony/phpunit-bridge" : "^3.0"
+    "friendsofsymfony/user-bundle": "dev-master",
+    "composer/composer": "dev-master",
+    "wsdltophp/packagegenerator": "2.*"
   },
   "require-dev" : {
     "sensio/generator-bundle" : "^3.0",

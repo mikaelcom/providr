@@ -31,13 +31,13 @@ class WsdlPackage
     /**
      * @var string $options
      *
-     * @ORM\Column(type="text")
+     * @ORM\Column(type="json_array")
      */
     private $options;
     /**
      * @var integer $state
      *
-     * @ORM\Column(type="integer")
+     * @ORM\Column(type="integer", options={"default":-1})
      */
     private $state;
     /**

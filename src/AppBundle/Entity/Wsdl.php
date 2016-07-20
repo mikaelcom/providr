@@ -3,8 +3,6 @@ namespace AppBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\ArrayCollection;
-use Symfony\Component\Validator\Constraints as Assert;
-use AppBundle\Validator\Constraints as Constraints;
 
 /**
  * @ORM\Entity
@@ -12,10 +10,6 @@ use AppBundle\Validator\Constraints as Constraints;
  */
 class Wsdl
 {
-    const STATUS_NEW = 0;
-    const STATUS_GENERATING = 1;
-    const STATUS_GENERATED = 2;
-    const STATUS_ERROR = 3;
     use Traits\SeoIndexable, Traits\Timestampable;
     /**
      * @var int $id
@@ -31,20 +25,12 @@ class Wsdl
     protected $name;
     /**
      * @var string $uri
-     * @Assert\Url(message="project.uri")
      * @ORM\Column(type="string", length=1024, nullable=true)
      */
     protected $uri;
     /**
-     * On creation only
-     * @var string $file
-     * @Assert\File(mimeTypes={"application/xml","application/zip"})
-     */
-    public $file;
-    /**
      * @var string $contentMd5
      * @ORM\Column(type="text")
-     * @Constraints\Xml
      */
     protected $content;
     /**
@@ -55,10 +41,10 @@ class Wsdl
      */
     protected $contentMd5;
     /**
-     * @var integer $status
-     * @ORM\Column(type="integer", options={"default":0})
+     * @var bool $updateDetection
+     * @ORM\Column(type="boolean")
      */
-    protected $status;
+    protected $updateDetection;
     /**
      * @var Wsdl $wsdl
      * @ORM\ManyToOne(inversedBy="wsdls", targetEntity="User")
@@ -326,28 +312,25 @@ class Wsdl
     {
         return $this->versions;
     }
-
     /**
-     * Set status
+     * Set updateDetection
      *
-     * @param integer $status
+     * @param boolean $updateDetection
      *
      * @return Wsdl
      */
-    public function setStatus($status)
+    public function setUpdateDetection($updateDetection)
     {
-        $this->status = $status;
-
+        $this->updateDetection = $updateDetection;
         return $this;
     }
-
     /**
-     * Get status
+     * Get updateDetection
      *
-     * @return integer
+     * @return boolean
      */
-    public function getStatus()
+    public function getUpdateDetection()
     {
-        return $this->status;
+        return $this->updateDetection;
     }
 }

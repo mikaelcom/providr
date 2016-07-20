@@ -1,5 +1,7 @@
 {% extends 'AppBundle:Layouts:admin.base.html.twig' %}
 
+{% trans_default_domain 'GeneratorOptions' %}
+
 {% block admin_content %}
 <div class="row  border-bottom white-bg dashboard-header">
     <div class="col-lg-10">
@@ -15,45 +17,80 @@
                 </div>
                 <div class="ibox-content">
                     {% include 'AppBundle:Parts:form_errors.html.twig' with {form:form} %}
-                    <form method="post" class="form-horizontal" action="{{ url('admin_new_project') }}">
+                    <form method="post" class="form-horizontal wizard steps" action="{{ url('admin_new_project') }}">
                         {{ form_widget(form._token) }}
-                        <div class="form-group">
-                            <label class="col-sm-2 control-label" for="name">Name</label>
-                            <div class="col-sm-10">
-                                {{ form_widget(form.name, {attr:{class:'form-control'}, id:'name'}) }}
-                                <span class="help-block m-b-none">Give your project a significant name which will help you identify it later easily.</span>
+                        <h1>General</h1>
+                        <fieldset>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">Name</label>
+                                <div class="col-sm-10">
+                                    {{ form_widget(form.name, {attr:{class:'form-control',placeholder:'form.name.placeholder'}, id:'name'}) }}
+                                    <span class="help-block m-b-none">Give your project a significant name which will help you identify it later easily.</span>
+                                </div>
                             </div>
-                        </div>
-                        <div class="hr-line-dashed"></div>
-                        <h3>The WSDL</h3>
-                        <div class="form-group">
-                            <label class="col-sm-2 control-label" for="uri">URL</label>
-                            <div class="col-sm-10">
-                                {{ form_widget(form.uri, {attr:{class:'form-control'}, id:'uri'}) }}
-                                <span class="help-block m-b-none">Ensure that the URL is reachable from public network. If you don't have a URL, use the content field below.</span>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">WSDL updates</label>
+                                <div class="col-sm-10">
+                                    <div>
+                                        <label class="checkbox-inline">
+                                            {{ form_widget(form.updateDetection, {attr:{class:''}, id:'updateDetection'}) }} Yes, check WSDL updates, create a new version and notify me by email
+                                            <span class="help-block m-b-none">Your previous WSDL version is kept as its associated packages. You can then generate new packages for both previous and new versions.</span>
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="col-sm-2 control-label" for="content">Content</label>
-                            <div class="col-sm-10">
-                                {{ form_widget(form.content, {attr:{class:'form-control',rows:10}, id:'content'}) }}
-                                <span class="help-block m-b-none">Use this field if you don't have a URL for your WSDL. Otherwise you can use the following upload field.</span>
+                        </fieldset>
+                        <h1>WSDL</h1>
+                        <fieldset>
+                            <h2>Choose one way among the following solutions</h2>
+                            <div class="col-xs-12">
+                                <div class="form-group">
+                                    <label for="uri">URL</label>
+                                    {{ form_widget(form.uri, {attr:{class:'form-control url newProject requireFromGroup-1-newProject',placeholder:'form.uri.placeholder'}, id:'uri'}) }}
+                                    <span class="help-block m-b-none">Ensure that the URL is reachable from public network. If you don't have a URL, use the content field below.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="content">Content</label>
+                                    {{ form_widget(form.content, {attr:{class:'form-control editor codemirror newProject requireFromGroup-1-newProject',rows:10,'data-mode':'application/xml'}, id:'content'}) }}
+                                    <span class="help-block m-b-none">Use this field if you don't have a URL for your WSDL. Otherwise you can use the following upload field.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="file">File</label>
+                                    {{ form_widget(form.file, {attr:{class:'form-control newProject requireFromGroup-1-newProject',accept:".wsdl,.zip"}, id:'file'}) }}
+                                    <span class="help-block m-b-none">Use this field if you want to upload a WSDL or a ZIP archive containing your Web service files.</span>
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="col-sm-2 control-label" for="file">File</label>
-                            <div class="col-sm-10">
-                                {{ form_widget(form.file, {attr:{class:'form-control',accept:".wsdl,.zip"}, id:'file'}) }}
-                                <span class="help-block m-b-none">Use this field if you want to upload a WSDL or a ZIP archive containing your Web service files.</span>
-                            </div>
-                        </div>
-                        <div class="hr-line-dashed"></div>
-                        <div class="form-group">
-                            <div class="col-sm-4 col-sm-offset-2">
-                                <button class="btn btn-white" type="reset" onclick="history.back();">Cancel</button>
-                                <button class="btn btn-primary" type="submit">Save changes</button>
-                            </div>
-                        </div>
+                        </fieldset>
+                        <h1>Options</h1>
+                   	    <fieldset>
+                            <h2>Packages configuration&nbsp;-&nbsp;<small class="text-navy">the options can be seen at the generator <a href="https://github.com/WsdlToPhp/PackageGenerator/blob/2.x/README.md" target="_blank">readme</a>.</small></h2>
+                            {% for name,config in options %}
+                                {% set fieldName = _ctrl.getOptionField(name) %}
+                                    <div class="form-group">
+                                        <label class="col-sm-3 control-label" for="options">{{ (name~'.title')|trans }}{{ data.isRequired(name) ? '&nbsp;*' : '' }}</label>
+                                        <div class="col-sm-9">
+                                        {{ form_widget(form[fieldName]) }}
+                                        {#
+                                        {% if options.isArray(name) %}
+                                            <select class="form-control" name="form[options][]"{{ options.isRequired(name) ? ' required' : '' }}>
+                                                {% for value in config.values %}
+                                                    <option value="{{ value }}" title="{{ (name~'.option.'~value~'.tooltip')|trans }}" {{ value == config.default ? ' selected' : ''}}>{{ (name~'.option.'~value~'.label')|trans }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        {% elseif name == 'add_comments' %}
+                                            <textarea class="form-control editor codemirror" data-mode="yaml" type="text" name="form[options][]"{{ options.isRequired(name) ? ' required' : '' }}></textarea>
+                                            <span class="help-block m-b-none">{{ (name~'.placeholder')|trans }}</span>
+                                        {% elseif name == 'soap_options' %}
+                                        {% else %}
+                                            <input class="form-control" type="text" name="form[options][]" value="{{ config.default }}" placeholder="{{ (name~'.placeholder')|trans({'%default%':config.default}) }}"{{ options.isRequired(name) ? ' required' : '' }}>
+                                        {% endif %}
+                                        #}
+                                        </div>
+                                    </div>
+                                    <div class="hr-line-dashed"></div>
+                            {% endfor %}
+                        </fieldset>
                     </form>
                 </div>
             </div>

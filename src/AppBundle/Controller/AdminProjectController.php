@@ -8,9 +8,13 @@ use AppBundle\Entity\Wsdl;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Validator\Constraints\NotBlank;
-use Symfony\Component\Validator\Constraints\Url;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
+use WsdlToPhp\PackageGenerator\Generator\Generator;
+use AppBundle\Generator\Options;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use AppBundle\Entity\ProjectCreation;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 
 /**
  * @Route("/admin/projects")
@@ -53,7 +57,9 @@ class AdminProjectController extends AdminController
             return $this->redirectToRoute('admin_projects');
         }
         return $this->render('AppBundle:Admin:new_project.html.twig', array(
-            'form' => $form->createView()
+            'form' => $form->createView(),
+            'options' => ProjectCreation::getAllowedOptions(),
+            'data' => $form->getData()
         ));
     }
     /**
@@ -61,14 +67,18 @@ class AdminProjectController extends AdminController
      */
     protected function getNewProjectForm()
     {
-        $wsdl = new Wsdl();
-        $form = $this->createFormBuilder($wsdl, array(
+        $project = new ProjectCreation();
+        $form = $this->createFormBuilder($project, array(
             'csrf_protection' => true
         ))
             ->add('name', TextType::class, array(
             'constraints' => new NotBlank(),
             'error_bubbling' => true,
             'invalid_message' => 'project.name'
+        ))
+            ->add('updateDetection', CheckboxType::class, array(
+            'required' => false,
+            'error_bubbling' => true
         ))
             ->add('uri', TextType::class, array(
             'required' => false,
@@ -85,7 +95,53 @@ class AdminProjectController extends AdminController
             'error_bubbling' => true,
             'invalid_message' => 'project.file'
         ));
+        /**
+         * Dynamic fields
+         */
+        foreach (ProjectCreation::getAllowedOptions() as $option => $config) {
+            $type = TextType::class;
+            $attributes = array(
+                'error_bubbling' => true,
+                'attr' => array(
+                    'class' => 'form-control'
+                ),
+                'required' => ProjectCreation::isRequired($option),
+                'invalid_message' => sprintf('project.%s', $option),
+                'data' => $config['default'],
+                'translation_domain' => 'GeneratorOptions'
+            );
+            if ($option === Options::ADD_COMMENTS) {
+                $type = TextareaType::class;
+                $attributes['data'] = '';
+                $attributes['attr']['class'] .= ' editor codemirror';
+                $attributes['attr']['data-mode'] = 'yaml';
+            } elseif (is_array($config['values'])) {
+                $type = ChoiceType::class;
+                $choices = array();
+                foreach ($config['values'] as $value) {
+                    $choices[sprintf('%s.option.%s.label', $option, $value)] = $value;
+                }
+                $attributes['choices'] = $choices;
+                $attributes['placeholder'] = false;
+                $attributes['choice_attr'] = function ($val, $key, $index) use ($option) {
+                    return array(
+                        'title' => sprintf('%s.option.%s.tooltip', $option, $val)
+                    );
+                };
+            } else {
+                $attributes['attr']['placeholder'] = sprintf('%s.placeholder', $option);
+            }
+            $form->add(self::getOptionField($option), $type, $attributes);
+        }
         return $form->getForm();
+    }
+    /**
+     * @param string $option
+     * @return string
+     */
+    public static function getOptionField($option)
+    {
+        return sprintf('option%s', str_replace(' ', '', ucwords(str_replace('_', ' ', $option))));
     }
 }
 

@@ -60,6 +60,15 @@
                 <source>error.repeated_password.mismatch</source>
                 <target>The passwords don't match</target>
             </trans-unit>
+            <!-- new project -->
+            <trans-unit id="form.name.placeholder">
+                <source>form.name.placeholder</source>
+                <target>eBay SOAP API</target>
+            </trans-unit>
+            <trans-unit id="form.uri.placeholder">
+                <source>form.uri.placeholder</source>
+                <target>http://developer.ebay.com/webservices/latest/ebaysvc.wsdl</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

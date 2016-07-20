@@ -6,7 +6,6 @@
  */
 
 $(document).ready(function() {
-
     // Add body-small class if window less than 768px
     if ($(this).width() < 769) {
         $('body').addClass('body-small')
@@ -177,6 +176,96 @@ $(document).ready(function() {
     $('.full-height-scroll').slimscroll({
         height: '100%'
     })
+
+    // wizard forms with steps
+    function onStepChanging(event, currentIndex, newIndex) {
+        // Always allow going backward even if the current step contains invalid fields!
+        if (currentIndex > newIndex) {
+            return true;
+        }
+
+        var form = $(this);
+
+        // Clean up if user went backward before
+        if (currentIndex < newIndex) {
+            // To remove error styles
+            $(".body:eq(" + newIndex + ") label.error", form).remove();
+            $(".body:eq(" + newIndex + ") .error", form).removeClass("error");
+        }
+        $('.editor.codemirror').each(function() {
+            if (this.codeMirror) {
+                $(this).val(this.codeMirror.getValue());
+            }
+        });
+
+        // Disable validation on fields that are disabled or hidden.
+        form.validate().settings.ignore = ":disabled,:hidden";
+
+        // Start validation; Prevent going forward if false
+        return form.valid();
+    }
+    function onStepChanged(event, currentIndex, priorIndex) {
+        $('.editor.codemirror').each(function() {
+            if (this.codeMirror) {
+                this.codeMirror.refresh();
+            }
+        });
+    }
+    function onFinishing(event, currentIndex) {
+        var form = $(this);
+
+        // Disable validation on fields that are disabled.
+        // At this point it's recommended to do an overall check (mean ignoring only disabled fields)
+        form.validate().settings.ignore = ":disabled";
+
+        // Start validation; Prevent form submission if false
+        return form.valid();
+    }
+    function onFinished(event, currentIndex) {
+        var form = $(this);
+
+        // Submit form input
+        form.submit();
+    }
+    function onCanceled() {
+
+    }
+    $('form.wizard.steps').steps({
+        bodyTag: 'fieldset',
+        onStepChanging: onStepChanging,
+        onStepChanged: onStepChanged,
+        onFinishing: onFinishing,
+        onFinished: onFinished,
+        onCanceled: onCanceled
+    });
+    var formRules = {};
+    if ($('[class*=requireFromGroup]').length > 0) {
+        $('[class*=requireFromGroup]').each(function() {
+            var parts = $(this).attr('class').match(/requireFromGroup\-(\d+)\-(\w+)/);
+            formRules[this.name] = {
+                require_from_group: [parts[1], '.' + parts[2]]
+            }
+        });
+    }
+    $('form.wizard.steps').validate({
+        rules: formRules,
+        errorPlacement: function(error, element) {
+            if ($(element).parent().find('label').length > 0) {
+                element.before(error);
+            } else {
+                element.after(error);
+            }
+        }
+    });
+
+    // yaml textarea
+    $('.editor.codemirror').each(function() {
+        this.codeMirror = CodeMirror.fromTextArea(this, {
+            mode: $(this).data('mode'),
+            lineNumbers: true,
+            indentUnit: 4,
+        });
+    });
 });
 
 // Minimalize menu when screen is less than 768px

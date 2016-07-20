@@ -270,4 +270,28 @@ class WsdlVersion extends Wsdl
     {
         return $this->status;
     }
+
+    /**
+     * Set updateDetection
+     *
+     * @param boolean $updateDetection
+     *
+     * @return WsdlVersion
+     */
+    public function setUpdateDetection($updateDetection)
+    {
+        $this->updateDetection = $updateDetection;
+
+        return $this;
+    }
+
+    /**
+     * Get updateDetection
+     *
+     * @return boolean
+     */
+    public function getUpdateDetection()
+    {
+        return $this->updateDetection;
+    }
 }
