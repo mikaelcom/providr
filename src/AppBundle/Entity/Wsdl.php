@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 /**
  * @ORM\Entity
  * @ORM\Table(name="wsdl")
+ * @ORM\HasLifecycleCallbacks()
  */
 class Wsdl
 {
@@ -30,14 +31,19 @@ class Wsdl
     protected $uri;
     /**
      * @var string $contentMd5
-     * @ORM\Column(type="text")
+     * @ORM\Column(type="text", nullable=true)
      */
     protected $content;
+    /**
+     * @var string $file
+     * @ORM\Column(type="text", nullable=true)
+     */
+    protected $file;
     /**
      * Used in order to ensure unicity
      *
      * @var string $contentMd5
-     * @ORM\Column(type="string", length=255)
+     * @ORM\Column(type="string", length=255, nullable=true)
      */
     protected $contentMd5;
     /**
@@ -46,22 +52,31 @@ class Wsdl
      */
     protected $updateDetection;
     /**
-     * @var Wsdl $wsdl
-     * @ORM\ManyToOne(inversedBy="wsdls", targetEntity="User")
+     * @var User $user
+     * @ORM\ManyToOne(inversedBy="wsdls", targetEntity="\AppBundle\Entity\User")
      * @ORM\JoinColumn(name="userId", referencedColumnName="id", onDelete="cascade")
      */
-    private $user;
+    protected $user;
     /**
      * @var ArrayCollection $versions
-     * @ORM\OneToMany(targetEntity="WsdlVersion", mappedBy="wsdl")
+     * @ORM\OneToMany(targetEntity="\AppBundle\Entity\WsdlVersion", mappedBy="wsdl", cascade={"persist"})
      */
     private $versions;
+    /**
+     * @ORM\PrePersist
+     */
+    public function setMeta()
+    {
+        $this->metaTitle = $this->name;
+        $this->metaDescription = $this->name;
+        $this->metaKeywords = $this->name;
+    }
     /**
      * Constructor
      */
     public function __construct()
     {
-        $this->versions = new \Doctrine\Common\Collections\ArrayCollection();
+        $this->versions = new ArrayCollection();
     }
     /**
      * Get id
@@ -332,5 +347,29 @@ class Wsdl
     public function getUpdateDetection()
     {
         return $this->updateDetection;
+    }
+
+    /**
+     * Set file
+     *
+     * @param string $file
+     *
+     * @return Wsdl
+     */
+    public function setFile($file)
+    {
+        $this->file = $file;
+
+        return $this;
+    }
+
+    /**
+     * Get file
+     *
+     * @return string
+     */
+    public function getFile()
+    {
+        return $this->file;
     }
 }

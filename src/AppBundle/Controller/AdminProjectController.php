@@ -13,6 +13,7 @@ use AppBundle\Generator\Options;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use AppBundle\Entity\ProjectCreation;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use AppBundle\Entity\Wsdl;
 
 /**
  * @Route("/admin/projects")
@@ -52,6 +53,12 @@ class AdminProjectController extends AdminController
         $form = $this->getNewProjectForm();
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
+            $projectCreation = $form->getData();
+            if ($projectCreation instanceof ProjectCreation) {
+                $em = $this->getDoctrine()->getManager();
+                $em->persist($projectCreation->hydrateWsdl()->setUser($this->getUser()));
+                $em->flush();
+            }
             return $this->redirectToRoute('admin_projects');
         }
         return $this->render('AppBundle:Admin:new_project.html.twig', array(

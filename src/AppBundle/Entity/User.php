@@ -47,10 +47,21 @@ class User extends FOSUSer
     /**
      * @var ArrayCollection $wsdls
      *
-     * @ORM\OneToMany(targetEntity="Wsdl", mappedBy="user")
+     * @ORM\OneToMany(targetEntity="\AppBundle\Entity\Wsdl", mappedBy="user")
      */
     private $wsdls;
-
+    /**
+     * @var ArrayCollection $wsdlVersions
+     *
+     * @ORM\OneToMany(targetEntity="\AppBundle\Entity\WsdlVersion", mappedBy="user")
+     */
+    private $wsdlVersions;
+    public function __construct()
+    {
+        parent::__construct();
+        $this->wsdls = new ArrayCollection();
+        $this->wsdlVersions = new ArrayCollection();
+    }
     /**
      * @ORM\PrePersist
      */
@@ -60,7 +71,6 @@ class User extends FOSUSer
         $this->metaDescription = $this->username;
         $this->metaKeywords = $this->username;
     }
-
     /**
      * @return string
      */
@@ -68,7 +78,6 @@ class User extends FOSUSer
     {
         return empty($this->name) ? $this->username : $this->name;
     }
-
     /**
      * Set metaTitle
      *
@@ -79,10 +88,8 @@ class User extends FOSUSer
     public function setMetaTitle($metaTitle)
     {
         $this->metaTitle = $metaTitle;
-
         return $this;
     }
-
     /**
      * Get metaTitle
      *
@@ -92,7 +99,6 @@ class User extends FOSUSer
     {
         return $this->metaTitle;
     }
-
     /**
      * Set metaDescription
      *
@@ -103,10 +109,8 @@ class User extends FOSUSer
     public function setMetaDescription($metaDescription)
     {
         $this->metaDescription = $metaDescription;
-
         return $this;
     }
-
     /**
      * Get metaDescription
      *
@@ -116,7 +120,6 @@ class User extends FOSUSer
     {
         return $this->metaDescription;
     }
-
     /**
      * Set metaKeywords
      *
@@ -127,10 +130,8 @@ class User extends FOSUSer
     public function setMetaKeywords($metaKeywords)
     {
         $this->metaKeywords = $metaKeywords;
-
         return $this;
     }
-
     /**
      * Get metaKeywords
      *
@@ -140,7 +141,6 @@ class User extends FOSUSer
     {
         return $this->metaKeywords;
     }
-
     /**
      * Set createdAt
      *
@@ -151,10 +151,8 @@ class User extends FOSUSer
     public function setCreatedAt($createdAt)
     {
         $this->createdAt = $createdAt;
-
         return $this;
     }
-
     /**
      * Get createdAt
      *
@@ -164,7 +162,6 @@ class User extends FOSUSer
     {
         return $this->createdAt;
     }
-
     /**
      * Set updatedAt
      *
@@ -175,10 +172,8 @@ class User extends FOSUSer
     public function setUpdatedAt($updatedAt)
     {
         $this->updatedAt = $updatedAt;
-
         return $this;
     }
-
     /**
      * Get updatedAt
      *
@@ -188,7 +183,6 @@ class User extends FOSUSer
     {
         return $this->updatedAt;
     }
-
     /**
      * Add wsdl
      *
@@ -199,10 +193,8 @@ class User extends FOSUSer
     public function addWsdl(\AppBundle\Entity\Wsdl $wsdl)
     {
         $this->wsdls[] = $wsdl;
-
         return $this;
     }
-
     /**
      * Remove wsdl
      *
@@ -212,7 +204,6 @@ class User extends FOSUSer
     {
         $this->wsdls->removeElement($wsdl);
     }
-
     /**
      * Get wsdls
      *
@@ -222,7 +213,6 @@ class User extends FOSUSer
     {
         return $this->wsdls;
     }
-
     /**
      * Set optin
      *
@@ -233,10 +223,8 @@ class User extends FOSUSer
     public function setOptin($optin)
     {
         $this->optin = $optin;
-
         return $this;
     }
-
     /**
      * Get optin
      *
@@ -246,7 +234,6 @@ class User extends FOSUSer
     {
         return $this->optin;
     }
-
     /**
      * Set name
      *
@@ -257,10 +244,8 @@ class User extends FOSUSer
     public function setName($name)
     {
         $this->name = $name;
-
         return $this;
     }
-
     /**
      * Get name
      *
@@ -269,5 +254,39 @@ class User extends FOSUSer
     public function getName()
     {
         return $this->name;
+    }
+
+    /**
+     * Add wsdlVersion
+     *
+     * @param \AppBundle\Entity\WsdlVersion $wsdlVersion
+     *
+     * @return User
+     */
+    public function addWsdlVersion(\AppBundle\Entity\WsdlVersion $wsdlVersion)
+    {
+        $this->wsdlVersions[] = $wsdlVersion;
+
+        return $this;
+    }
+
+    /**
+     * Remove wsdlVersion
+     *
+     * @param \AppBundle\Entity\WsdlVersion $wsdlVersion
+     */
+    public function removeWsdlVersion(\AppBundle\Entity\WsdlVersion $wsdlVersion)
+    {
+        $this->wsdlVersions->removeElement($wsdlVersion);
+    }
+
+    /**
+     * Get wsdlVersions
+     *
+     * @return \Doctrine\Common\Collections\Collection
+     */
+    public function getWsdlVersions()
+    {
+        return $this->wsdlVersions;
     }
 }

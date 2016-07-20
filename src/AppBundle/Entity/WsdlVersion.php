@@ -17,22 +17,28 @@ class WsdlVersion extends Wsdl
     /**
      * @var Wsdl $wsdl
      *
-     * @ORM\ManyToOne(inversedBy="versions", targetEntity="Wsdl")
+     * @ORM\ManyToOne(inversedBy="versions", targetEntity="\AppBundle\Entity\Wsdl")
      * @ORM\JoinColumn(name="wsdlId", referencedColumnName="id", onDelete="cascade")
      */
     private $wsdl;
     /**
      * @var ArrayCollection $packages
      *
-     * @ORM\OneToMany(targetEntity="WsdlPackage", mappedBy="WsdlVersion")
+     * @ORM\OneToMany(targetEntity="\AppBundle\Entity\WsdlPackage", mappedBy="WsdlVersion")
      */
     private $packages;
+    /**
+     * @var User $user
+     * @ORM\ManyToOne(inversedBy="wsdlVersions", targetEntity="\AppBundle\Entity\User")
+     * @ORM\JoinColumn(name="userId", referencedColumnName="id", onDelete="cascade")
+     */
+    protected $user;
     /**
      * Constructor
      */
     public function __construct()
     {
-        $this->packages = new \Doctrine\Common\Collections\ArrayCollection();
+        $this->packages = new ArrayCollection();
     }
 
     /**
@@ -293,5 +299,29 @@ class WsdlVersion extends Wsdl
     public function getUpdateDetection()
     {
         return $this->updateDetection;
+    }
+
+    /**
+     * Set file
+     *
+     * @param string $file
+     *
+     * @return WsdlVersion
+     */
+    public function setFile($file)
+    {
+        $this->file = $file;
+
+        return $this;
+    }
+
+    /**
+     * Get file
+     *
+     * @return string
+     */
+    public function getFile()
+    {
+        return $this->file;
     }
 }
