@@ -24,7 +24,7 @@ class AdminProjectController extends AdminController
      * @Route("/", name="admin_projects")
      * @Method({"GET"})
      */
-    public function userProjectsAction()
+    public function projectsAction()
     {
         return $this->render('AppBundle:Admin:Project/projects.html.twig');
     }
@@ -32,10 +32,10 @@ class AdminProjectController extends AdminController
      * @Route("/{id}/view/", name="admin_view_project", requirements={"id":"\d+"})
      * @Method({"GET"})
      */
-    public function userViewProjectAction(Request $request)
+    public function viewProjectAction(Request $request)
     {
         return $this->render('AppBundle:Admin:Project/view_project.html.twig', array(
-            'project' => $this->getWsdlRepository()
+            'entity' => $this->getWsdlRepository()
                 ->findOneByIdAndUser($request->attributes->get('id'), $this->getUser())
         ));
     }
@@ -43,7 +43,7 @@ class AdminProjectController extends AdminController
      * @Route("/{id}/edit/", name="admin_edit_project", requirements={"id":"\d+"})
      * @Method({"GET","POST"})
      */
-    public function userEditProjectAction()
+    public function editProjectAction()
     {
         return $this->render('AppBundle:Admin:Project/edit_project.html.twig');
     }
@@ -51,7 +51,7 @@ class AdminProjectController extends AdminController
      * @Route("/new/", name="admin_new_project")
      * @Method({"GET","POST"})
      */
-    public function userNewProjectAction(Request $request)
+    public function newProjectAction(Request $request)
     {
         $form = $this->getNewProjectForm();
         $form->handleRequest($request);
