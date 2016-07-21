@@ -6,13 +6,13 @@ use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormInterface;
-use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
-use AppBundle\Generator\Options;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
-use AppBundle\Entity\ProjectCreation;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Validator\Constraints\NotBlank;
+use AppBundle\Generator\Options;
+use AppBundle\Entity\ProjectCreation;
 use AppBundle\Entity\Wsdl;
 
 /**
@@ -24,9 +24,9 @@ class AdminProjectController extends AdminController
      * @Route("/", name="admin_projects")
      * @Method({"GET"})
      */
-    public function userProjectsAction(Request $request)
+    public function userProjectsAction()
     {
-        return $this->render('AppBundle:Admin:projects.html.twig');
+        return $this->render('AppBundle:Admin:Project/projects.html.twig');
     }
     /**
      * @Route("/{id}/view/", name="admin_view_project", requirements={"id":"\d+"})
@@ -34,15 +34,18 @@ class AdminProjectController extends AdminController
      */
     public function userViewProjectAction(Request $request)
     {
-        return $this->render('AppBundle:Admin:view_project.html.twig');
+        return $this->render('AppBundle:Admin:Project/view_project.html.twig', array(
+            'project' => $this->getWsdlRepository()
+                ->findOneByIdAndUser($request->attributes->get('id'), $this->getUser())
+        ));
     }
     /**
      * @Route("/{id}/edit/", name="admin_edit_project", requirements={"id":"\d+"})
      * @Method({"GET","POST"})
      */
-    public function userEditProjectAction(Request $request)
+    public function userEditProjectAction()
     {
-        return $this->render('AppBundle:Admin:edit_project.html.twig');
+        return $this->render('AppBundle:Admin:Project/edit_project.html.twig');
     }
     /**
      * @Route("/new/", name="admin_new_project")
@@ -67,7 +70,7 @@ class AdminProjectController extends AdminController
             }
             return $this->redirectToRoute('admin_projects');
         }
-        return $this->render('AppBundle:Admin:new_project.html.twig', array(
+        return $this->render('AppBundle:Admin:Project/new_project.html.twig', array(
             'form' => $form->createView(),
             'options' => ProjectCreation::getAllowedOptions(),
             'data' => $form->getData()

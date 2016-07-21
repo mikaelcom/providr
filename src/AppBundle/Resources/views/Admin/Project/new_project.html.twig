@@ -52,7 +52,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="content">Content</label>
-                                    {{ form_widget(form.content, {attr:{class:'form-control editor codemirror newProject requireFromGroup-1-newProject',rows:10,'data-mode':'application/xml'}, id:'content'}) }}
+                                    {{ form_widget(form.content, {attr:{class:'form-control editor codemirror newProject requireFromGroup-1-newProject','data-mode':'application/xml'}, id:'content'}) }}
                                     <span class="help-block m-b-none">Use this field if you don't have a URL for your WSDL. Otherwise you can use the following upload field.</span>
                                 </div>
                                 <div class="form-group">
@@ -71,21 +71,6 @@
                                         <label class="col-sm-3 control-label" for="options">{{ (name~'.title')|trans }}{{ data.isRequired(name) ? '&nbsp;*' : '' }}</label>
                                         <div class="col-sm-9">
                                         {{ form_widget(form[fieldName]) }}
-                                        {#
-                                        {% if options.isArray(name) %}
-                                            <select class="form-control" name="form[options][]"{{ options.isRequired(name) ? ' required' : '' }}>
-                                                {% for value in config.values %}
-                                                    <option value="{{ value }}" title="{{ (name~'.option.'~value~'.tooltip')|trans }}" {{ value == config.default ? ' selected' : ''}}>{{ (name~'.option.'~value~'.label')|trans }}</option>
-                                                {% endfor %}
-                                            </select>
-                                        {% elseif name == 'add_comments' %}
-                                            <textarea class="form-control editor codemirror" data-mode="yaml" type="text" name="form[options][]"{{ options.isRequired(name) ? ' required' : '' }}></textarea>
-                                            <span class="help-block m-b-none">{{ (name~'.placeholder')|trans }}</span>
-                                        {% elseif name == 'soap_options' %}
-                                        {% else %}
-                                            <input class="form-control" type="text" name="form[options][]" value="{{ config.default }}" placeholder="{{ (name~'.placeholder')|trans({'%default%':config.default}) }}"{{ options.isRequired(name) ? ' required' : '' }}>
-                                        {% endif %}
-                                        #}
                                         </div>
                                     </div>
                                     <div class="hr-line-dashed"></div>

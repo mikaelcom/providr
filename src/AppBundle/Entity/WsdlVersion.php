@@ -60,7 +60,7 @@ class WsdlVersion
     /**
      * @var ArrayCollection $packages
      *
-     * @ORM\OneToMany(targetEntity="\AppBundle\Entity\WsdlPackage", mappedBy="WsdlVersion")
+     * @ORM\OneToMany(targetEntity="\AppBundle\Entity\WsdlPackage", mappedBy="wsdlVersion")
      */
     private $packages;
     /**
@@ -71,6 +71,10 @@ class WsdlVersion
         $this->metaTitle = $this->name;
         $this->metaDescription = $this->name;
         $this->metaKeywords = $this->name;
+    }
+    public function displayName($index)
+    {
+        return sprintf('Version #%s', $index);
     }
     /**
      * Constructor

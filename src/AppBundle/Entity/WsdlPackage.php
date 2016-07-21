@@ -49,7 +49,7 @@ class WsdlPackage
     /**
      * @var WsdlVersion $wsdlVersion
      *
-     * @ORM\ManyToOne(inversedBy="packages", targetEntity="WsdlVersion")
+     * @ORM\ManyToOne(inversedBy="packages", targetEntity="\AppBundle\Entity\WsdlVersion")
      * @ORM\JoinColumn(name="wsdlVersionId", referencedColumnName="id", onDelete="cascade")
      */
     private $wsdlVersion;

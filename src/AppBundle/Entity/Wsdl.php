@@ -8,6 +8,7 @@ use Doctrine\Common\Collections\ArrayCollection;
  * @ORM\Entity
  * @ORM\Table(name="wsdl")
  * @ORM\HasLifecycleCallbacks()
+ * @ORM\Entity(repositoryClass="AppBundle\Repository\WsdlRepository")
  */
 class Wsdl
 {
@@ -87,6 +88,10 @@ class Wsdl
             $wsdlVersion->setUri($this->file);
         }
         return $wsdlVersion;
+    }
+    public function displayName()
+    {
+        return $this->name;
     }
     /**
      * Constructor

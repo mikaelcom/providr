@@ -27,7 +27,19 @@
                     <a href="{{ url('admin_projects') }}">
                         <i class="fa fa-archive"></i>
                         <span class="nav-label">Projects</span>
+                        {% if _ctrl.getProjects().count > 0 %}
+                            <span class="fa arrow"></span>
+                        {% endif %}
                     </a>
+                    {% if _ctrl.getProjects().count > 0 %}
+                        <ul class="nav nav-second-level collapse">
+                            {% for project in _ctrl.getProjects() %}
+                                <li>
+                                    <a href="{{ url('admin_view_project', {id:project.id}) }}">{{ project.displayName() }}</a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
             {% endif %}
         </ul>
 

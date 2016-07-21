@@ -2,6 +2,8 @@
 namespace AppBundle\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use AppBundle\Entity\Wsdl;
+use AppBundle\Repository\WsdlRepository;
 
 class AdminController extends Controller
 {
@@ -13,6 +15,12 @@ class AdminController extends Controller
     public static function getUpperID()
     {
         return 'wrapper';
+    }
+    public function getUserId()
+    {
+        /** @var \AppBundle\Entity\User $user */
+        $user = $this->getUser();
+        return $user->getId();
     }
     public function getUserName()
     {
@@ -44,7 +52,7 @@ class AdminController extends Controller
         $user = $this->getUser();
         return substr($user->getFullName(), 0, 1);
     }
-    public function getUserProjects()
+    public function getProjects()
     {
         /** @var \AppBundle\Entity\User $user */
         $user = $this->getUser();
@@ -57,5 +65,12 @@ class AdminController extends Controller
     public function displaySearch()
     {
         return true;
+    }
+    /**
+     * @return WsdlRepository
+     */
+    public function getWsdlRepository()
+    {
+        return $this->getDoctrine()->getRepository('AppBundle:Wsdl');
     }
 }
