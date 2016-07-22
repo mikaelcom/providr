@@ -4,6 +4,8 @@ namespace AppBundle\Controller;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use AppBundle\Entity\Wsdl;
 use AppBundle\Repository\WsdlRepository;
+use AppBundle\Repository\WsdlVersionRepository;
+use AppBundle\Repository\WsdlPackageRepository;
 
 class AdminController extends Controller
 {
@@ -72,5 +74,19 @@ class AdminController extends Controller
     public function getWsdlRepository()
     {
         return $this->getDoctrine()->getRepository('AppBundle:Wsdl');
+    }
+    /**
+     * @return WsdlVersionRepository
+     */
+    public function getWsdlVersionRepository()
+    {
+        return $this->getDoctrine()->getRepository('AppBundle:WsdlVersion');
+    }
+    /**
+     * @return WsdlPackageRepository
+     */
+    public function getWsdlPackageRepository()
+    {
+        return $this->getDoctrine()->getRepository('AppBundle:WsdlPackage');
     }
 }

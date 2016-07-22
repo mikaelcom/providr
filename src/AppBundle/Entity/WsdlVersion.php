@@ -12,6 +12,7 @@ use Doctrine\Common\Collections\ArrayCollection;
  *      @ORM\UniqueConstraint(name="unique_version_per_wsdl", columns={"name", "wsdlId"})
  * })
  * @ORM\HasLifecycleCallbacks()
+ * @ORM\Entity(repositoryClass="AppBundle\Repository\WsdlVersionRepository")
  */
 class WsdlVersion
 {
@@ -22,34 +23,39 @@ class WsdlVersion
      * @ORM\Id
      * @ORM\GeneratedValue(strategy="AUTO")
      */
-    protected $id;
+    private $id;
     /**
      * @var string $name
      * @ORM\Column(type="string", length=100)
      */
-    protected $name;
+    private $name;
+    /**
+     * @var int $number
+     * @ORM\Column(type="integer")
+     */
+    private $number;
     /**
      * @var string $uri
      * @ORM\Column(type="string", length=1024, nullable=true)
      */
-    protected $uri;
+    private $uri;
     /**
      * @var string $contentMd5
      * @ORM\Column(type="text", nullable=true)
      */
-    protected $content;
+    private $content;
     /**
      * @var string $file
      * @ORM\Column(type="text", nullable=true)
      */
-    protected $file;
+    private $file;
     /**
      * Used in order to ensure unicity
      *
      * @var string $contentMd5
      * @ORM\Column(type="string", length=255, nullable=true)
      */
-    protected $contentMd5;
+    private $contentMd5;
     /**
      * @var Wsdl $wsdl
      *
@@ -72,9 +78,9 @@ class WsdlVersion
         $this->metaDescription = $this->name;
         $this->metaKeywords = $this->name;
     }
-    public function displayName($index)
+    public function displayName()
     {
-        return sprintf('Version #%s', $index);
+        return sprintf('Version #%s', $this->number);
     }
     /**
      * Constructor
@@ -352,5 +358,29 @@ class WsdlVersion
     public function getMetaKeywords()
     {
         return $this->metaKeywords;
+    }
+
+    /**
+     * Set number
+     *
+     * @param integer $number
+     *
+     * @return WsdlVersion
+     */
+    public function setNumber($number)
+    {
+        $this->number = $number;
+
+        return $this;
+    }
+
+    /**
+     * Get number
+     *
+     * @return integer
+     */
+    public function getNumber()
+    {
+        return $this->number;
     }
 }

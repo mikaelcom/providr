@@ -34,9 +34,13 @@ class AdminProjectController extends AdminController
      */
     public function viewProjectAction(Request $request)
     {
+        $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
+        $version = $this->getWsdlVersionRepository()->findLatestOneByWsdl($wsdl, false);
+        $package = $version ? $this->getWsdlPackageRepository()->findLatestOneByVersion($version, false) : null;
         return $this->render('AppBundle:Admin:Project/view_project.html.twig', array(
-            'entity' => $this->getWsdlRepository()
-                ->findOneByIdAndUser($request->attributes->get('id'), $this->getUser())
+            'entity' => $wsdl,
+            'entityVersion' => $version,
+            'entityPackage' => $package
         ));
     }
     /**

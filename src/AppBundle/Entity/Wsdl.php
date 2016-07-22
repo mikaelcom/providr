@@ -19,45 +19,45 @@ class Wsdl
      * @ORM\Id
      * @ORM\GeneratedValue(strategy="AUTO")
      */
-    protected $id;
+    private $id;
     /**
      * @var string $name
      * @ORM\Column(type="string", length=100)
      */
-    protected $name;
+    private $name;
     /**
      * @var string $uri
      * @ORM\Column(type="string", length=1024, nullable=true)
      */
-    protected $uri;
+    private $uri;
     /**
      * @var string $contentMd5
      * @ORM\Column(type="text", nullable=true)
      */
-    protected $content;
+    private $content;
     /**
      * @var string $file
      * @ORM\Column(type="text", nullable=true)
      */
-    protected $file;
+    private $file;
     /**
      * Used in order to ensure unicity
      *
      * @var string $contentMd5
      * @ORM\Column(type="string", length=255, nullable=true)
      */
-    protected $contentMd5;
+    private $contentMd5;
     /**
      * @var bool $updateDetection
      * @ORM\Column(type="boolean")
      */
-    protected $updateDetection;
+    private $updateDetection;
     /**
      * @var User $user
      * @ORM\ManyToOne(inversedBy="wsdls", targetEntity="\AppBundle\Entity\User")
      * @ORM\JoinColumn(name="userId", referencedColumnName="id", onDelete="cascade")
      */
-    protected $user;
+    private $user;
     /**
      * @var ArrayCollection $versions
      * @ORM\OneToMany(targetEntity="\AppBundle\Entity\WsdlVersion", mappedBy="wsdl")
@@ -79,12 +79,13 @@ class Wsdl
     {
         $wsdlVersion = new WsdlVersion();
         $wsdlVersion->setName($this->name)
-            ->setWsdl($this);
-        if (! empty($this->uri)) {
+            ->setWsdl($this)
+            ->setNumber(1);
+        if (!empty($this->uri)) {
             $wsdlVersion->setUri($this->uri);
-        } elseif (! empty($this->content)) {
+        } elseif (!empty($this->content)) {
             $wsdlVersion->setUri($this->content);
-        } elseif (! empty($this->file)) {
+        } elseif (!empty($this->file)) {
             $wsdlVersion->setUri($this->file);
         }
         return $wsdlVersion;

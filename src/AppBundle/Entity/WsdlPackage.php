@@ -6,6 +6,7 @@ use Doctrine\ORM\Mapping as ORM;
 /**
  * @ORM\Entity
  * @ORM\Table(name="wsdlPackage")
+ * @ORM\Entity(repositoryClass="AppBundle\Repository\WsdlPackageRepository")
  */
 class WsdlPackage
 {
@@ -28,6 +29,11 @@ class WsdlPackage
      * @ORM\Column(type="string", length=100)
      */
     private $name;
+    /**
+     * @var int $number
+     * @ORM\Column(type="integer")
+     */
+    private $number;
     /**
      * @var string $options
      *
@@ -302,5 +308,29 @@ class WsdlPackage
     public function getWsdlVersion()
     {
         return $this->wsdlVersion;
+    }
+
+    /**
+     * Set number
+     *
+     * @param integer $number
+     *
+     * @return WsdlPackage
+     */
+    public function setNumber($number)
+    {
+        $this->number = $number;
+
+        return $this;
+    }
+
+    /**
+     * Get number
+     *
+     * @return integer
+     */
+    public function getNumber()
+    {
+        return $this->number;
     }
 }
