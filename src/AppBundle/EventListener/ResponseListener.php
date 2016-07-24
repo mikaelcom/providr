@@ -1,5 +1,4 @@
 <?php
-
 namespace AppBundle\EventListener;
 
 use Symfony\Component\HttpFoundation\Request;
@@ -30,7 +29,6 @@ class ResponseListener
           )             # End alternation group.
         )  # If we made it here, we are not in a blacklist tag.
         %Six';
-
     /**
      * Handle HTML compactification
      *
@@ -40,19 +38,14 @@ class ResponseListener
     {
         $response = $event->getResponse();
         $request = $event->getRequest();
-
         if ($response instanceof Response && $request instanceof Request) {
             $response->prepare($request);
-
-            if (! preg_match('#[a-z]+/(?:html|xml)(?:;|$)#', $response->headers->get('Content-type'))) {
+            if (!preg_match('#[a-z]+/(?:html|xml)(?:;|$)#', $response->headers->get('Content-type'))) {
                 return;
             }
-
             $content = $response->getContent();
-
             $compactedContent = preg_replace(self::COMPACT_REGEX, ' ', $content);
-
-            if (! empty($compactedContent)) {
+            if (!empty($compactedContent)) {
                 $response->setContent($compactedContent);
             }
         }

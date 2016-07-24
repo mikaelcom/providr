@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 class AdminProjectVersionController extends AdminController
 {
     /**
-    /**
+     /**
      * @Route("/{id}/view", name="admin_view_project_version", requirements={"id":"\d+"})
      * @Method({"GET"})
      */

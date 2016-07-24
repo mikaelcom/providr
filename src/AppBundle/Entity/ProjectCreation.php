@@ -111,17 +111,39 @@ class ProjectCreation
         ), true);
     }
     /**
+     * @param string $option
+     * @return string
+     */
+    public static function getOptionField($option)
+    {
+        return sprintf('option%s', str_replace(' ', '', ucwords(str_replace('_', ' ', $option))));
+    }
+    /**
+     * @return string[]
+     */
+    public function optionsToArray()
+    {
+        $options = self::getAllowedOptions();
+        $array = array();
+        foreach (array_keys($options) as $name) {
+            $array[$name] = $this->{self::getOptionField($name)};
+        }
+        return $array;
+    }
+    /**
      * @return Wsdl
      */
     public function hydrateWsdl()
     {
         $wsdl = new Wsdl();
-        $wsdl->setName($this->name)->setUpdateDetection($this->updateDetection);
-        if (! empty($this->uri)) {
+        $wsdl->setName($this->name)
+            ->setUpdateDetection($this->updateDetection)
+            ->setOptions($this->optionsToArray());
+        if (!empty($this->uri)) {
             $wsdl->setUri($this->uri);
-        } elseif (! empty($this->content)) {
+        } elseif (!empty($this->content)) {
             $wsdl->setContent($this->content);
-        } elseif (! empty($this->file)) {
+        } elseif (!empty($this->file)) {
             $wsdl->setFile($this->file);
         }
         return $wsdl;

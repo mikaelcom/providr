@@ -6,11 +6,12 @@ use Doctrine\ORM\Mapping as ORM;
 /**
  * @ORM\Entity
  * @ORM\Table(name="wsdlPackage")
+ * @ORM\HasLifecycleCallbacks()
  * @ORM\Entity(repositoryClass="AppBundle\Repository\WsdlPackageRepository")
  */
 class WsdlPackage
 {
-    use Traits\SeoIndexable, Traits\Timestampable;
+    use Traits\SeoIndexable, Traits\Timestampable, Traits\HavingOptions;
     const STATE_WAITING = -1;
     const STATE_GENERATING = 0;
     const STATE_GENERATED = 1;
@@ -25,7 +26,6 @@ class WsdlPackage
     private $id;
     /**
      * @var string $name
-     *
      * @ORM\Column(type="string", length=100)
      */
     private $name;
@@ -35,31 +35,59 @@ class WsdlPackage
      */
     private $number;
     /**
-     * @var string $options
-     *
-     * @ORM\Column(type="json_array")
-     */
-    private $options;
-    /**
      * @var integer $state
-     *
      * @ORM\Column(type="integer", options={"default":-1})
      */
     private $state;
     /**
      * @var string $trace
-     *
      * @ORM\Column(type="text", nullable=true)
      */
     private $trace;
     /**
+     * @var float $generationDuration
+     * @ORM\Column(type="datetime", nullable=true)
+     */
+    private $generatedAt;
+    /**
+     * @var float $generationDuration
+     * @ORM\Column(type="float", nullable=true, options={"default":-1})
+     */
+    private $generationDuration;
+    /**
+     * @var int $generatedFiles
+     * @ORM\Column(type="integer", nullable=true, options={"default":-1})
+     */
+    private $generatedFiles;
+    /**
+     * @var int $generatedFolders
+     * @ORM\Column(type="integer", nullable=true, options={"default":-1})
+     */
+    private $generatedFolders;
+    /**
+     * @var int $generatedFolders
+     * @ORM\Column(type="integer", nullable=true, options={"default":-1})
+     */
+    private $generatedLines;
+    /**
      * @var WsdlVersion $wsdlVersion
-     *
      * @ORM\ManyToOne(inversedBy="packages", targetEntity="\AppBundle\Entity\WsdlVersion")
      * @ORM\JoinColumn(name="wsdlVersionId", referencedColumnName="id", onDelete="cascade")
      */
     private $wsdlVersion;
-
+    /**
+     * @ORM\PrePersist
+     */
+    public function setMeta()
+    {
+        $this->metaTitle = $this->name;
+        $this->metaDescription = $this->name;
+        $this->metaKeywords = $this->name;
+    }
+    public function displayName()
+    {
+        return sprintf('%s #%s', $this->name, $this->number);
+    }
     /**
      * Get id
      *
@@ -69,7 +97,6 @@ class WsdlPackage
     {
         return $this->id;
     }
-
     /**
      * Set name
      *
@@ -80,10 +107,8 @@ class WsdlPackage
     public function setName($name)
     {
         $this->name = $name;
-
         return $this;
     }
-
     /**
      * Get name
      *
@@ -93,31 +118,6 @@ class WsdlPackage
     {
         return $this->name;
     }
-
-    /**
-     * Set options
-     *
-     * @param string $options
-     *
-     * @return WsdlPackage
-     */
-    public function setOptions($options)
-    {
-        $this->options = $options;
-
-        return $this;
-    }
-
-    /**
-     * Get options
-     *
-     * @return string
-     */
-    public function getOptions()
-    {
-        return $this->options;
-    }
-
     /**
      * Set state
      *
@@ -128,10 +128,8 @@ class WsdlPackage
     public function setState($state)
     {
         $this->state = $state;
-
         return $this;
     }
-
     /**
      * Get state
      *
@@ -141,7 +139,6 @@ class WsdlPackage
     {
         return $this->state;
     }
-
     /**
      * Set trace
      *
@@ -152,10 +149,8 @@ class WsdlPackage
     public function setTrace($trace)
     {
         $this->trace = $trace;
-
         return $this;
     }
-
     /**
      * Get trace
      *
@@ -165,7 +160,6 @@ class WsdlPackage
     {
         return $this->trace;
     }
-
     /**
      * Set metaTitle
      *
@@ -176,10 +170,8 @@ class WsdlPackage
     public function setMetaTitle($metaTitle)
     {
         $this->metaTitle = $metaTitle;
-
         return $this;
     }
-
     /**
      * Get metaTitle
      *
@@ -189,7 +181,6 @@ class WsdlPackage
     {
         return $this->metaTitle;
     }
-
     /**
      * Set metaDescription
      *
@@ -200,10 +191,8 @@ class WsdlPackage
     public function setMetaDescription($metaDescription)
     {
         $this->metaDescription = $metaDescription;
-
         return $this;
     }
-
     /**
      * Get metaDescription
      *
@@ -213,7 +202,6 @@ class WsdlPackage
     {
         return $this->metaDescription;
     }
-
     /**
      * Set metaKeywords
      *
@@ -224,10 +212,8 @@ class WsdlPackage
     public function setMetaKeywords($metaKeywords)
     {
         $this->metaKeywords = $metaKeywords;
-
         return $this;
     }
-
     /**
      * Get metaKeywords
      *
@@ -237,7 +223,6 @@ class WsdlPackage
     {
         return $this->metaKeywords;
     }
-
     /**
      * Set createdAt
      *
@@ -248,10 +233,8 @@ class WsdlPackage
     public function setCreatedAt($createdAt)
     {
         $this->createdAt = $createdAt;
-
         return $this;
     }
-
     /**
      * Get createdAt
      *
@@ -261,7 +244,6 @@ class WsdlPackage
     {
         return $this->createdAt;
     }
-
     /**
      * Set updatedAt
      *
@@ -272,10 +254,8 @@ class WsdlPackage
     public function setUpdatedAt($updatedAt)
     {
         $this->updatedAt = $updatedAt;
-
         return $this;
     }
-
     /**
      * Get updatedAt
      *
@@ -285,7 +265,6 @@ class WsdlPackage
     {
         return $this->updatedAt;
     }
-
     /**
      * Set wsdlVersion
      *
@@ -296,10 +275,8 @@ class WsdlPackage
     public function setWsdlVersion(\AppBundle\Entity\WsdlVersion $wsdlVersion = null)
     {
         $this->wsdlVersion = $wsdlVersion;
-
         return $this;
     }
-
     /**
      * Get wsdlVersion
      *
@@ -309,7 +286,6 @@ class WsdlPackage
     {
         return $this->wsdlVersion;
     }
-
     /**
      * Set number
      *
@@ -320,10 +296,8 @@ class WsdlPackage
     public function setNumber($number)
     {
         $this->number = $number;
-
         return $this;
     }
-
     /**
      * Get number
      *
@@ -332,5 +306,110 @@ class WsdlPackage
     public function getNumber()
     {
         return $this->number;
+    }
+    /**
+     * Set generationDuration
+     *
+     * @param float $generationDuration
+     *
+     * @return WsdlPackage
+     */
+    public function setGenerationDuration($generationDuration)
+    {
+        $this->generationDuration = $generationDuration;
+        return $this;
+    }
+    /**
+     * Get generationDuration
+     *
+     * @return float
+     */
+    public function getGenerationDuration()
+    {
+        return $this->generationDuration;
+    }
+    /**
+     * Set generatedFiles
+     *
+     * @param integer $generatedFiles
+     *
+     * @return WsdlPackage
+     */
+    public function setGeneratedFiles($generatedFiles)
+    {
+        $this->generatedFiles = $generatedFiles;
+        return $this;
+    }
+    /**
+     * Get generatedFiles
+     *
+     * @return integer
+     */
+    public function getGeneratedFiles()
+    {
+        return $this->generatedFiles;
+    }
+    /**
+     * Set generatedFolders
+     *
+     * @param integer $generatedFolders
+     *
+     * @return WsdlPackage
+     */
+    public function setGeneratedFolders($generatedFolders)
+    {
+        $this->generatedFolders = $generatedFolders;
+        return $this;
+    }
+    /**
+     * Get generatedFolders
+     *
+     * @return integer
+     */
+    public function getGeneratedFolders()
+    {
+        return $this->generatedFolders;
+    }
+    /**
+     * Set generatedLines
+     *
+     * @param integer $generatedLines
+     *
+     * @return WsdlPackage
+     */
+    public function setGeneratedLines($generatedLines)
+    {
+        $this->generatedLines = $generatedLines;
+        return $this;
+    }
+    /**
+     * Get generatedLines
+     *
+     * @return integer
+     */
+    public function getGeneratedLines()
+    {
+        return $this->generatedLines;
+    }
+    /**
+     * Set generatedAt
+     *
+     * @param \DateTime $generatedAt
+     *
+     * @return WsdlPackage
+     */
+    public function setGeneratedAt($generatedAt)
+    {
+        $this->generatedAt = $generatedAt;
+        return $this;
+    }
+    /**
+     * Get generatedAt
+     *
+     * @return \DateTime
+     */
+    public function getGeneratedAt()
+    {
+        return $this->generatedAt;
     }
 }

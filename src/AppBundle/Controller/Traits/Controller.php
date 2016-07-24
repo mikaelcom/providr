@@ -1,5 +1,4 @@
 <?php
-
 namespace AppBundle\Controller\Traits;
 
 use Symfony\Component\HttpFoundation\Response;

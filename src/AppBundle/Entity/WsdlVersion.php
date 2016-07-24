@@ -16,7 +16,7 @@ use Doctrine\Common\Collections\ArrayCollection;
  */
 class WsdlVersion
 {
-    use Traits\SeoIndexable, Traits\Timestampable;
+    use Traits\SeoIndexable, Traits\Timestampable, Traits\HavingOptions;
     /**
      * @var int $id
      * @ORM\Column(type="integer")
@@ -80,7 +80,19 @@ class WsdlVersion
     }
     public function displayName()
     {
-        return sprintf('Version #%s', $this->number);
+        return sprintf('%s #%s', $this->name, $this->number);
+    }
+    /**
+     * @return WsdlPackage
+     */
+    public function hydrateWsdlPackage()
+    {
+        $wsdlPackage = new WsdlPackage();
+        return $wsdlPackage->setName($this->name)
+            ->setWsdlVersion($this)
+            ->setNumber(1)
+            ->setOptions($this->options)
+            ->setState(WsdlPackage::STATE_WAITING);
     }
     /**
      * Constructor
@@ -359,7 +371,6 @@ class WsdlVersion
     {
         return $this->metaKeywords;
     }
-
     /**
      * Set number
      *
@@ -370,10 +381,8 @@ class WsdlVersion
     public function setNumber($number)
     {
         $this->number = $number;
-
         return $this;
     }
-
     /**
      * Get number
      *

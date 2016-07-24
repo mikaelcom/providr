@@ -12,7 +12,7 @@ use Doctrine\Common\Collections\ArrayCollection;
  */
 class Wsdl
 {
-    use Traits\SeoIndexable, Traits\Timestampable;
+    use Traits\SeoIndexable, Traits\Timestampable, Traits\HavingOptions;
     /**
      * @var int $id
      * @ORM\Column(type="integer")
@@ -80,7 +80,8 @@ class Wsdl
         $wsdlVersion = new WsdlVersion();
         $wsdlVersion->setName($this->name)
             ->setWsdl($this)
-            ->setNumber(1);
+            ->setNumber(1)
+            ->setOptions($this->options);
         if (!empty($this->uri)) {
             $wsdlVersion->setUri($this->uri);
         } elseif (!empty($this->content)) {

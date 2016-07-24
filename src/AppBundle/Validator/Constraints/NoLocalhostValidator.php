@@ -14,7 +14,7 @@ class NoLocalhostValidator extends ConstraintValidator
     );
     public function validate($value, Constraint $constraint)
     {
-        if (empty($value) || ! is_string($value)) {
+        if (empty($value) || !is_string($value)) {
             return;
         }
         foreach ($this->localhosts as $localhost) {

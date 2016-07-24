@@ -1,5 +1,0 @@
-services:
-    sdc.response_handler:
-        class:  AppBundle\EventListener\ResponseListener
-        tags:
-            - { name: kernel.event_listener, event: kernel.response, method: onKernelResponse }

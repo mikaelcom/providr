@@ -20,12 +20,20 @@
                     <div class="ibox-content">
                         <div class="file-manager">
                             <ul class="folder-list" style="padding: 0">
-                                <li><a href=""><i class="fa fa-folder"></i> Files</a></li>
-                                <li><a href=""><i class="fa fa-folder"></i> Pictures</a></li>
-                                <li><a href=""><i class="fa fa-folder"></i> Web pages</a></li>
-                                <li><a href=""><i class="fa fa-folder"></i> Illustrations</a></li>
-                                <li><a href=""><i class="fa fa-folder"></i> Films</a></li>
-                                <li><a href=""><i class="fa fa-file-code-o"></i>composer.json</a></li>
+                                {% for dir in entityPackageFile.getFiles().directories() %}
+                                    <li>
+                                        <a href="">
+                                            <i class="fa fa-folder"></i> {{ dir.getBaseName() }}
+                                        </a>
+                                    </li>
+                                {% endfor %}
+                                {% for file in entityPackageFile.getFiles().files() %}
+                                    <li>
+                                        <a href="">
+                                            <i class="fa fa-file-code-o"></i> {{ file.getBaseName() }}
+                                        </a>
+                                    </li>
+                                {% endfor %}
                             </ul>
                         </div>
                     </div>
@@ -38,26 +46,51 @@
                     <div class="ibox-title">
                         <h5>Package description</h5>
                         <div class="ibox-tools">
-                            <a class="collapse-link">
-                                <i class="fa fa-chevron-up"></i>
+                            <a class="collapse-link"> <i class="fa fa-chevron-up"></i>
                             </a>
                         </div>
                     </div>
                     <div class="ibox-content">
                         {% if entityPackage is not empty %}
-                            <dl class="dl-vertical">
-                                <dt>Name</dt>
-                                <dd>
-                                    <span class="badge badge-primary">{{ entityPackage.displayName() }}</span>
-                                </dd>
-                                <dt>Created at</dt>
-                                <dd>{{ entityPackage.createdAt|date }}</dd>
-                            </dl>
+                        <dl class="dl-vertical">
+                            <dt>Name</dt>
+                            <dd>
+                                <span class="badge badge-primary">{{ entityPackage.displayName() }}</span>
+                            </dd>
+                            <dt>State</dt>
+                            <dd>
+                                <span class="badge badge-primary">{{ entityPackage.state }}</span>
+                            </dd>
+                            <dt>Created at</dt>
+                            <dd>
+                                {{ entityPackage.createdAt|date }}
+                            </dd>
+                            <dt>Generated at</dt>
+                            <dd>
+                                {{ entityPackage.generatedAt is not empty ?  entityPackage.generatedAt|date : 'Not yet generated' }}
+                            </dd>
+                            <dt>Generation duration</dt>
+                            <dd>
+                                {{ entityPackage.generationDuration ? entityPackage.generationDuration~'sec.' : 'Not yet generated' }}
+                            </dd>
+                            <dt>Generated lines</dt>
+                            <dd>
+                                {{ entityPackage.generatedLines ? entityPackage.generatedLines : 'Not yet generated' }}
+                            </dd>
+                            <dt>Generated files</dt>
+                            <dd>
+                                {{ entityPackage.generatedFiles ? entityPackage.generatedFiles : 'Not yet generated' }}
+                            </dd>
+                            <dt>Generated folders</dt>
+                            <dd>
+                                {{ entityPackage.generatedFolders ? entityPackage.generatedFolders : 'Not yet generated' }}
+                            </dd>
+                        </dl>
                         {% else %}
-                            <dl class="dl-vertical">
-                                <dt>State</dt>
-                                <span class="badge badge-danger">{{ 'Not yet generated' }}</span>
-                            </dl>
+                        <dl class="dl-vertical">
+                            <dt>State</dt>
+                            <span class="badge badge-danger">{{ 'Not yet generated' }}</span>
+                        </dl>
                         {% endif %}
                     </div>
                 </div>
@@ -65,34 +98,35 @@
                     <div class="ibox-title">
                         <h5>Version description</h5>
                         <div class="ibox-tools">
-                            <a class="collapse-link">
-                                <i class="fa fa-chevron-up"></i>
+                            <a class="collapse-link"> <i class="fa fa-chevron-up"></i>
                             </a>
                         </div>
                     </div>
                     <div class="ibox-content">
                         {% if entityVersion is not empty %}
-                            <dl class="dl-vertical">
-                                <dt>Name</dt>
-                                <dd>
-                                    <span class="badge badge-primary">{{ entityVersion.displayName() }}</span>
-                                </dd>
-                                <dt>Created at</dt>
-                                <dd>{{ entityVersion.createdAt|date }}</dd>
-                                <dt>Internal ID</dt>
-                                <dd>
-                                    {% if entity.contentMd5 is not empty %}
-                                        <span class="badge badge-primary">{{ entity.contentMd5 }}</span>
-                                    {% else %}
-                                        <span class="badge badge-danger">{{ 'Not set' }}</span>
-                                    {% endif %}
-                                </dd>
-                            </dl>
-                        {% else %}
-                            <dl class="dl-vertical">
-                                <dt>State</dt>
+                        <dl class="dl-vertical">
+                            <dt>Name</dt>
+                            <dd>
+                                <span class="badge badge-primary">{{ entityVersion.displayName() }}</span>
+                            </dd>
+                            <dt>Created at</dt>
+                            <dd>
+                                {{ entityVersion.createdAt|date }}
+                            </dd>
+                            <dt>Internal ID</dt>
+                            <dd>
+                                {% if entity.contentMd5 is not empty %}
+                                <span class="badge badge-primary">{{ entity.contentMd5 }}</span>
+                                {% else %}
                                 <span class="badge badge-danger">{{ 'Not set' }}</span>
-                            </dl>
+                                {% endif %}
+                            </dd>
+                        </dl>
+                        {% else %}
+                        <dl class="dl-vertical">
+                            <dt>State</dt>
+                            <span class="badge badge-danger">{{ 'Not set' }}</span>
+                        </dl>
                         {% endif %}
                     </div>
                 </div>
@@ -100,34 +134,41 @@
                     <div class="ibox-title">
                         <h5>Project description</h5>
                         <div class="ibox-tools">
-                            <a class="collapse-link">
-                                <i class="fa fa-chevron-up"></i>
+                            <a class="collapse-link"> <i class="fa fa-chevron-up"></i>
                             </a>
                         </div>
                     </div>
                     <div class="ibox-content">
                         <dl class="dl-vertical">
                             <dt>Name</dt>
-                            <dd>{{ entity.displayName() }}</dd>
+                            <dd>
+                                {{ entity.displayName() }}
+                            </dd>
                             <dt>Internal ID</dt>
                             <dd>
                                 {% if entity.contentMd5 is not empty %}
-                                    <span class="badge badge-primary">{{ entity.contentMd5 }}</span>
+                                <span class="badge badge-primary">{{ entity.contentMd5 }}</span>
                                 {% else %}
-                                    <span class="badge badge-danger">{{ 'Not set' }}</span>
+                                <span class="badge badge-danger">{{ 'Not set' }}</span>
                                 {% endif %}
                             </dd>
                             <dt>Created at</dt>
-                            <dd>{{ entity.createdAt|date }}</dd>
+                            <dd>
+                                {{ entity.createdAt|date }}
+                            </dd>
                             <dt>Last updated at</dt>
-                            <dd>{{ entity.updatedAt is not empty ? entity.updatedAt|date : 'Never' }}</dd>
+                            <dd>
+                                {{ entity.updatedAt is not empty ? entity.updatedAt|date : 'Never' }}
+                            </dd>
                             <dt>Detect updates on WSDL</dt>
-                            <dd>{{ entity.updateDetection }}</dd>
+                            <dd>
+                                {{ entity.updateDetection }}
+                            </dd>
                             {% if entity.uri is not empty %}
-                                <dt>URL</dt>
-                                <dd>
-                                    <a href="{{ entity.uri }}" title="{{ entity.uri }}" target="_blank">View it online&nbsp;<i class="fa fa-external-link"></i></a>
-                                </dd>
+                            <dt>URL</dt>
+                            <dd>
+                                <a href="{{ entity.uri }}" title="{{ entity.uri }}" target="_blank">View it online&nbsp;<i class="fa fa-external-link"></i></a>
+                            </dd>
                             {% endif %}
                         </dl>
                     </div>

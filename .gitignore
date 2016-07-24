@@ -19,3 +19,5 @@
 .settings
 composer.phar
 web/assets/vendor/*
+/web/wsdls/*
+!/web/wsdls/.htaccess

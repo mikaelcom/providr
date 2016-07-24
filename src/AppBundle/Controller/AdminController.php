@@ -6,6 +6,7 @@ use AppBundle\Entity\Wsdl;
 use AppBundle\Repository\WsdlRepository;
 use AppBundle\Repository\WsdlVersionRepository;
 use AppBundle\Repository\WsdlPackageRepository;
+use AppBundle\File\WsdlPackageContainerAwareFile;
 
 class AdminController extends Controller
 {
@@ -88,5 +89,12 @@ class AdminController extends Controller
     public function getWsdlPackageRepository()
     {
         return $this->getDoctrine()->getRepository('AppBundle:WsdlPackage');
+    }
+    /**
+     * @return WsdlPackageContainerAwareFile
+     */
+    public function getWsdlPackageFile()
+    {
+        return $this->get('providr.wsdl_package_file');
     }
 }

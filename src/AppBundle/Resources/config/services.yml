@@ -1,0 +1,21 @@
+services:
+    # basic services
+    providr.basic_wsdl_file:
+        class: AppBundle\File\WsdlFile
+        arguments: ['%web_directory%','%wsdl_directory%']
+    providr.basic_wsdl_version_file:
+        class: AppBundle\File\WsdlVersionFile
+        arguments: ['%web_directory%','%wsdl_versions_directory%']
+    providr.basic_wsdl_package_file:
+        class: AppBundle\File\WsdlPackageFile
+        arguments: ['%web_directory%','%wsdl_packages_directory%']
+    # advanced services
+    providr.wsdl_file:
+        class: AppBundle\File\WsdlContainerAwareFile
+        arguments: ['@service_container']
+    providr.wsdl_version_file:
+        class: AppBundle\File\WsdlVersionContainerAwareFile
+        arguments: ['@service_container']
+    providr.wsdl_package_file:
+        class: AppBundle\File\WsdlPackageContainerAwareFile
+        arguments: ['@service_container']

@@ -29,7 +29,7 @@ class AdminProjectController extends AdminController
         return $this->render('AppBundle:Admin:Project/projects.html.twig');
     }
     /**
-     * @Route("/{id}/view/", name="admin_view_project", requirements={"id":"\d+"})
+     * @Route("/{id}/", name="admin_view_project", requirements={"id":"\d+"})
      * @Method({"GET"})
      */
     public function viewProjectAction(Request $request)
@@ -37,10 +37,27 @@ class AdminProjectController extends AdminController
         $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
         $version = $this->getWsdlVersionRepository()->findLatestOneByWsdl($wsdl, false);
         $package = $version ? $this->getWsdlPackageRepository()->findLatestOneByVersion($version, false) : null;
+        $packageFile = $package ? $this->getWsdlPackageFile()->setPackage($package) : null;
         return $this->render('AppBundle:Admin:Project/view_project.html.twig', array(
             'entity' => $wsdl,
             'entityVersion' => $version,
-            'entityPackage' => $package
+            'entityPackage' => $package,
+            'entityPackageFile' => $packageFile
+        ));
+    }
+    /**
+     * @Route("/{id}/versions/{versionId}/packages/{packageId}/{dirName}", name="admin_view_project_directory", requirements={"id":"\d+","versionId":"\d+","packageId":"\d+","dirName":"\w+"})
+     * @Method({"GET"})
+     */
+    public function viewProjectDirectoryAction(Request $request)
+    {
+        $package = $this->getWsdlPackageRepository()->findById;
+        $packageFile = $package ? $this->getWsdlPackageFile()->setPackage($package) : null;
+        return $this->render('AppBundle:Admin:Project/view_project.html.twig', array(
+            'entity' => $wsdl,
+            'entityVersion' => $version,
+            'entityPackage' => $package,
+            'entityPackageFile' => $packageFile
         ));
     }
     /**
@@ -66,10 +83,12 @@ class AdminProjectController extends AdminController
                 // Wsdl
                 $em = $this->getDoctrine()->getManager();
                 $em->persist($wsdl);
-                $em->flush();
                 // Wsdl Version
                 $em = $this->getDoctrine()->getManager();
-                $em->persist($wsdl->hydrateWsdlVersion());
+                $em->persist($wsdlVersion = $wsdl->hydrateWsdlVersion());
+                // Wsdl Package
+                $em = $this->getDoctrine()->getManager();
+                $em->persist($wsdlVersion->hydrateWsdlPackage());
                 $em->flush();
             }
             return $this->redirectToRoute('admin_projects');
@@ -159,7 +178,7 @@ class AdminProjectController extends AdminController
      */
     public static function getOptionField($option)
     {
-        return sprintf('option%s', str_replace(' ', '', ucwords(str_replace('_', ' ', $option))));
+        return ProjectCreation::getOptionField($option);
     }
 }
 

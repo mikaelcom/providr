@@ -3,10 +3,11 @@ namespace AppBundle\Repository;
 
 use Doctrine\ORM\EntityRepository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use AppBundle\Entity\Wsdl;
 
 class WsdlVersionRepository extends EntityRepository
 {
-    public function findLatestOneByWsdl($wsdl, $throwNotFoundException = true)
+    public function findLatestOneByWsdl(Wsdl $wsdl, $throwNotFoundException = true)
     {
         $version = $this->createQueryBuilder('v')
             ->where('v.wsdl = :wsdl')

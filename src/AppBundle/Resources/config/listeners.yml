@@ -1,0 +1,11 @@
+services:
+    providr.response_listener:
+        class:  AppBundle\EventListener\ResponseListener
+        tags:
+            - { name: "kernel.event_listener", event: "kernel.response", method: "onKernelResponse" }
+    providr.packages_being_generated_listener:
+        class:  AppBundle\EventListener\WsdlPackagesListener
+        arguments: ['@doctrine']
+        tags:
+            - { name: "kernel.event_listener", event: "packages.being.generated", method: "onPackagesBeingGenerated" }
+            - { name: "kernel.event_listener", event: "package.has.been.generated", method: "onPackageHasBeenGenerated" }

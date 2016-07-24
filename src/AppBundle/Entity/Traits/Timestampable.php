@@ -20,7 +20,6 @@ trait Timestampable
      * @ORM\Column(type="datetime", nullable=true, options={"default":null})
      */
     protected $updatedAt;
-
     /**
      * @ORM\PrePersist
      */
@@ -28,7 +27,6 @@ trait Timestampable
     {
         $this->createdAt = new \DateTime();
     }
-
     /**
      * @ORM\PreUpdate()
      */

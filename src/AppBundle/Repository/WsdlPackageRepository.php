@@ -3,10 +3,16 @@ namespace AppBundle\Repository;
 
 use Doctrine\ORM\EntityRepository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use AppBundle\Entity\WsdlPackage;
+use AppBundle\Entity\WsdlVersion;
 
 class WsdlPackageRepository extends EntityRepository
 {
-    public function findLatestOneByVersion($version, $throwNotFoundException = true)
+    /**
+     * Find latest packages
+     * @return WsdlPackage[]
+     */
+    public function findLatestOneByVersion(WsdlVersion $version, $throwNotFoundException = true)
     {
         $package = $this->createQueryBuilder('p')
             ->where('p.wsdlVersion = :version')
@@ -19,5 +25,51 @@ class WsdlPackageRepository extends EntityRepository
             throw new NotFoundHttpException();
         }
         return $package;
+    }
+    /**
+     * Find waiting packages
+     * @return WsdlPackage[]
+     */
+    public function findWaitingPackages()
+    {
+        $packages = $this->createQueryBuilder('p')
+            ->where('p.state = :state')
+            ->setParameter('state', WsdlPackage::STATE_WAITING)
+            ->orderBy('p.createdAt', 'ASC')
+            ->getQuery()
+            ->getResult();
+        return $packages;
+    }
+    /**
+     * Mark as begin processed
+     * @param WsdlPackage[] $packages
+     * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
+     */
+    public function markPackagesAsBeingGenerated($packages)
+    {
+        return $this->createQueryBuilder('p')
+            ->update()
+            ->set('p.state', WsdlPackage::STATE_GENERATING)
+            ->where('p.id IN (:id)')
+            ->setParameter('id', array_map(function (WsdlPackage $package) {
+            return $package->getId();
+        }, $packages))
+            ->getQuery()
+            ->execute();
+    }
+    /**
+     * Mark as generated
+     * @param WsdlPackage $package
+     * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
+     */
+    public function markPackageAsGenerated(WsdlPackage $package)
+    {
+        return $this->createQueryBuilder('p')
+            ->update()
+            ->set('p.state', WsdlPackage::STATE_GENERATED)
+            ->where('p.id = :id')
+            ->setParameter('id', $package->getId())
+            ->getQuery()
+            ->execute();
     }
 }
