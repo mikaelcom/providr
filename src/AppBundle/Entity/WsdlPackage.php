@@ -75,6 +75,11 @@ class WsdlPackage
      */
     private $generatedLines;
     /**
+     * @var int $generatedSize
+     * @ORM\Column(type="float", nullable=true, options={"default":-1})
+     */
+    private $generatedSize;
+    /**
      * @var WsdlVersion $wsdlVersion
      * @ORM\ManyToOne(inversedBy="packages", targetEntity="\AppBundle\Entity\WsdlVersion")
      * @ORM\JoinColumn(name="wsdlVersionId", referencedColumnName="id", onDelete="cascade")
@@ -443,5 +448,29 @@ class WsdlPackage
     public function getGenerationEndedAt()
     {
         return $this->generationEndedAt;
+    }
+
+    /**
+     * Set generatedSize
+     *
+     * @param float $generatedSize
+     *
+     * @return WsdlPackage
+     */
+    public function setGeneratedSize($generatedSize)
+    {
+        $this->generatedSize = $generatedSize;
+
+        return $this;
+    }
+
+    /**
+     * Get generatedSize
+     *
+     * @return float
+     */
+    public function getGeneratedSize()
+    {
+        return $this->generatedSize;
     }
 }
