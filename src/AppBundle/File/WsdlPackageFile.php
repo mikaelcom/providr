@@ -6,6 +6,9 @@ use AppBundle\Entity\WsdlPackage;
 
 class WsdlPackageFile extends AbstractFile
 {
+    const COUNT_FILES_CMD = "cd %dir% && find %folder% -type f -name *.php | wc -l;";
+    const COUNT_FOLDERS_CMD = "cd %dir% && find %folder% -type d | wc -l;";
+    const COUNT_LINES_CMD = "cd %dir% && find %folder% -type f -name *.php | xargs cat | wc -l;";
     /**
      * @var WsdlPackage
      */
@@ -34,10 +37,10 @@ class WsdlPackageFile extends AbstractFile
     }
     public function getPackageDir()
     {
-        if (!$this->package instanceof WsdlPackage) {
+        if (! $this->package instanceof WsdlPackage) {
             throw new UndefinedPropertyException('The package property must be properly set before any call');
         }
-        if (!$this->wsdlVersionFile instanceof WsdlVersionFile) {
+        if (! $this->wsdlVersionFile instanceof WsdlVersionFile) {
             throw new UndefinedPropertyException('The wsdlVersionFile property must be properly set before any call');
         }
         return sprintf('%s/%s/%d', $this->wsdlVersionFile->getWsdlDir(), $this->directory, $this->package->getId());
