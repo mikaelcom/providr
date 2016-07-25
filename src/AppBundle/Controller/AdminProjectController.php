@@ -79,6 +79,16 @@ class AdminProjectController extends AdminController
         if ($form->isSubmitted() && $form->isValid()) {
             $projectCreation = $form->getData();
             if ($projectCreation instanceof ProjectCreation) {
+                /**
+                 * Upload file
+                 */
+                if (!empty($projectCreation->file)) {
+                    /** @var \Symfony\Component\HttpFoundation\File\UploadedFile $file */
+                    $file = $projectCreation->file;
+                    $fileName = sprintf('%s.%s', md5(uniqid()), $file->getClientOriginalExtension());
+                    $file->move($this->getParameter('upload_directory'), $fileName);
+                    $projectCreation->file = realpath(sprintf('%s/%s', $this->getParameter('upload_directory'), $fileName));
+                }
                 $wsdl = $projectCreation->hydrateWsdl()->setUser($this->getUser());
                 // Wsdl
                 $em = $this->getDoctrine()->getManager();

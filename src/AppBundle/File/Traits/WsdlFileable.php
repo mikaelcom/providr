@@ -48,56 +48,61 @@ trait WsdlFileable {
                 $content = Utils::getContentFromUrl($uri, $basicUserLogin, $basicUserPassword);
                 $wsdlPath = $uri;
             } elseif (!empty($file)) {
-                $message = 'exceptions.wsdl.zip.empty';
-                $zip = new \ZipArchive();
-                if ($zip->open($file)) {
-                    $tmpDir = sprintf('/tmp/providr-wsdl-%s/', uniqid());
-                    $this->fs->mkdir($tmpDir);
-                    if ($zip->extractTo($tmpDir)) {
-                        $dirs = array();
-                        array_push($dirs, $tmpDir);
-                        while (list (, $dir) = each($dirs)) {
-                            $openDir = opendir($dir);
-                            if ($openDir) {
-                                $readDir = readdir($openDir);
-                                if ($readDir) {
-                                    while ($readDir) {
-                                        if ($readDir == '.' || $readDir == '..') {
-                                            $readDir = readdir($openDir);
-                                            continue;
-                                        }
-                                        $currentFile = realpath($dir . $readDir);
-                                        if (strpos($currentFile, $tmpDir) === 0) {
-                                            if (is_file($currentFile)) {
-                                                $pathInfo = pathinfo($currentFile);
-                                                if (is_array($pathInfo) && array_key_exists('extension', $pathInfo) && in_array($pathInfo['extension'], explode('|', 'xsd|wsdl|xml'))) {
-                                                    if ($pathInfo['basename'] === 'xml.wsdl') {
-                                                        $content = file_get_contents($currentFile);
-                                                    } else {
-                                                        array_push($schemaFiles, array(
-                                                            'dir' => str_replace($tmpDir, '', $dir),
-                                                            'name' => $pathInfo['basename'],
-                                                            'content' => file_get_contents($currentFile)
-                                                        ));
-                                                    }
-                                                }
-                                            } elseif (is_dir($currentFile)) {
-                                                array_push($dirs, $currentFile . '/');
+                if (stripos($file, 'wsdl') > 0 || stripos($file, 'xml') > 0) {
+                    $content = file_get_contents($file);
+                    $message = 'exceptions.wsdl.file.empty';
+                } else {
+                    $message = 'exceptions.wsdl.zip.empty';
+                    $zip = new \ZipArchive();
+                    if ($zip->open($file)) {
+                        $tmpDir = sprintf('/tmp/providr-wsdl-%s/', uniqid());
+                        $this->fs->mkdir($tmpDir);
+                        if ($zip->extractTo($tmpDir)) {
+                            $dirs = array();
+                            array_push($dirs, $tmpDir);
+                            while (list (, $dir) = each($dirs)) {
+                                $openDir = opendir($dir);
+                                if ($openDir) {
+                                    $readDir = readdir($openDir);
+                                    if ($readDir) {
+                                        while ($readDir) {
+                                            if ($readDir === '.' || $readDir === '..') {
+                                                $readDir = readdir($openDir);
+                                                continue;
                                             }
+                                            $currentFile = realpath($dir . $readDir);
+                                            if (strpos($currentFile, $tmpDir) === 0) {
+                                                if (is_file($currentFile)) {
+                                                    $pathInfo = pathinfo($currentFile);
+                                                    if (is_array($pathInfo) && array_key_exists('extension', $pathInfo) && in_array($pathInfo['extension'], explode('|', 'xsd|wsdl|xml'))) {
+                                                        if ($pathInfo['basename'] === 'xml.wsdl') {
+                                                            $content = file_get_contents($currentFile);
+                                                        } else {
+                                                            array_push($schemaFiles, array(
+                                                                'dir' => str_replace($tmpDir, '', $dir),
+                                                                'name' => $pathInfo['basename'],
+                                                                'content' => file_get_contents($currentFile)
+                                                            ));
+                                                        }
+                                                    }
+                                                } elseif (is_dir($currentFile)) {
+                                                    array_push($dirs, $currentFile . '/');
+                                                }
+                                            }
+                                            $readDir = readdir($openDir);
                                         }
-                                        $readDir = readdir($openDir);
+                                        closedir($openDir);
                                     }
-                                    closedir($openDir);
                                 }
                             }
+                            $zip->close();
+                            $this->fs->remove($tmpDir);
+                        } else {
+                            throw new UnableToExtractWsdlArchiveException();
                         }
-                        $zip->close();
-                        $this->fs->remove($tmpDir);
                     } else {
                         throw new UnableToExtractWsdlArchiveException();
                     }
-                } else {
-                    throw new UnableToExtractWsdlArchiveException();
                 }
             } else {
                 throw new EmptyWsdlContentException();

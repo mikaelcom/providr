@@ -19,22 +19,34 @@
                 <div class="ibox">
                     <div class="ibox-content">
                         <div class="file-manager">
-                            <ul class="folder-list" style="padding: 0">
-                                {% for dir in entityPackageFile.getFiles().directories() %}
+                            {% if entityPackage is not empty %}
+                                <ul class="folder-list">
+                                {% if entityPackage.isGenerated() %}
+                                    {% for dir in entityPackageFile.getFiles().directories() %}
+                                        <li>
+                                            <a href="">
+                                                <i class="fa fa-folder"></i> {{ dir.getBaseName() }}
+                                            </a>
+                                        </li>
+                                    {% endfor %}
+                                    {% for file in entityPackageFile.getFiles().files() %}
+                                        <li>
+                                            <a href="">
+                                                <i class="fa fa-file-code-o"></i> {{ file.getBaseName() }}
+                                            </a>
+                                        </li>
+                                    {% endfor %}
+                                {% elseif entityPackage.isOnError() %}
                                     <li>
-                                        <a href="">
-                                            <i class="fa fa-folder"></i> {{ dir.getBaseName() }}
-                                        </a>
+                                        <em>On error</em>
                                     </li>
-                                {% endfor %}
-                                {% for file in entityPackageFile.getFiles().files() %}
+                                {% else %}
                                     <li>
-                                        <a href="">
-                                            <i class="fa fa-file-code-o"></i> {{ file.getBaseName() }}
-                                        </a>
+                                        <em>Not yet generated</em>
                                     </li>
-                                {% endfor %}
-                            </ul>
+                                {% endif %}
+                                </ul>
+                            {% endif %}
                         </div>
                     </div>
                 </div>

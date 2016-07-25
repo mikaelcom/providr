@@ -22,7 +22,7 @@ trait HavingOptions {
             if (empty($this->options[GeneratorOptions::ADD_COMMENTS])) {
                 $this->options[GeneratorOptions::ADD_COMMENTS] = array();
             } else {
-                $this->options[GeneratorOptions::ADD_COMMENTS] = explode("\r", $this->options[GeneratorOptions::ADD_COMMENTS]);
+                $this->options[GeneratorOptions::ADD_COMMENTS] = explode("\r\n", $this->options[GeneratorOptions::ADD_COMMENTS]);
             }
         }
     }

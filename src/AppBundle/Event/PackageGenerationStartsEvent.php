@@ -8,11 +8,11 @@ class PackageGenerationStartsEvent extends Event
 {
     const NAME = 'package.generation.starts';
     /**
-     * @var WsdlPackage
+     * @var WsdlPackage $package
      */
     public $package;
     /**
-     * @var \DateTime
+     * @var \DateTime $at
      */
     public $at;
     /**

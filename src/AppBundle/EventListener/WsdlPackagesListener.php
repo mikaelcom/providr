@@ -6,6 +6,8 @@ use Doctrine\Bundle\DoctrineBundle\Registry;
 use AppBundle\Entity\WsdlPackage;
 use AppBundle\Event\PackageGenerationStartsEvent;
 use AppBundle\Event\PackageGenerationEndsEvent;
+use AppBundle\Event\PackageGenerationFailsEvent;
+use AppBundle\Repository\WsdlPackageRepository;
 
 class WsdlPackagesListener
 {
@@ -22,14 +24,25 @@ class WsdlPackagesListener
     }
     public function onPackagesBeingGenerated(PackagesBeingGeneratedEvent $event)
     {
-        $this->registry->getRepository('AppBundle:WsdlPackage')->markPackagesAsBeingGenerated($event->getPackages());
+        $this->getRepository()->markPackagesAsBeingGenerated($event->getPackages());
     }
     public function onPackageGenerationStarts(PackageGenerationStartsEvent $event)
     {
-        $this->registry->getRepository('AppBundle:WsdlPackage')->updatePackageGenerationStartedAt($event->package, $event->at);
+        $this->getRepository()->updatePackageGenerationStartedAt($event->package, $event->at);
     }
     public function onPackageGenerationEnds(PackageGenerationEndsEvent $event)
     {
-        $this->registry->getRepository('AppBundle:WsdlPackage')->updatePackageGenerationEndedAt($event->package, $event->at, $event->duration);
+        $this->getRepository()->updatePackageGenerationEndedAt($event->package, $event->at, $event->duration);
+    }
+    public function onPackageGenerationFails(PackageGenerationFailsEvent $event)
+    {
+        $this->getRepository()->updatePackageGenerationFailed($event->package, $event->at, $event->exception->getTraceAsString());
+    }
+    /**
+     * @return WsdlPackageRepository
+     */
+    protected function getRepository()
+    {
+        return $this->registry->getRepository('AppBundle:WsdlPackage');
     }
 }

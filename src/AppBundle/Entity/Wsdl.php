@@ -85,9 +85,9 @@ class Wsdl
         if (!empty($this->uri)) {
             $wsdlVersion->setUri($this->uri);
         } elseif (!empty($this->content)) {
-            $wsdlVersion->setUri($this->content);
+            $wsdlVersion->setContent($this->content);
         } elseif (!empty($this->file)) {
-            $wsdlVersion->setUri($this->file);
+            $wsdlVersion->setFile($this->file);
         }
         return $wsdlVersion;
     }

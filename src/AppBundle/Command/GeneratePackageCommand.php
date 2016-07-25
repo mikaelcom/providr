@@ -20,6 +20,7 @@ use AppBundle\Exception\UndefinedPropertyException;
 use WsdlToPhp\PackageGenerator\Generator\Generator;
 use AppBundle\Event\PackageGenerationStartsEvent;
 use AppBundle\Event\PackageGenerationEndsEvent;
+use AppBundle\Event\PackageGenerationFailsEvent;
 
 class GeneratePackageCommand extends AbstractCommand
 {
@@ -53,28 +54,44 @@ class GeneratePackageCommand extends AbstractCommand
                  */
                 $startsAt = microtime(true);
                 $this->dispatchEvent(PackageGenerationStartsEvent::NAME, new PackageGenerationStartsEvent($package, new \DateTime()));
-                $this->generatePackage($package);
+                $exception = null;
+                try {
+                    $this->generatePackage($package);
+                } catch (IOException $e) {
+                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
+                    $exception = $e;
+                } catch (EmptyWsdlContentException $e) {
+                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
+                    $exception = $e;
+                } catch (EmptyWsdlFromUriException $e) {
+                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
+                    $exception = $e;
+                } catch (UnableToExtractWsdlArchiveException $e) {
+                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
+                    $exception = $e;
+                } catch (\InvalidArgumentException $e) {
+                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
+                    $exception = $e;
+                } catch (UndefinedPropertyException $e) {
+                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
+                    $exception = $e;
+                } catch (\Exception $e) {
+                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
+                    $exception = $e;
+                }
                 /**
                  * No exception, dispatch event about package that has been generated
                  */
-                $this->dispatchEvent(PackageGenerationEndsEvent::NAME, new PackageGenerationEndsEvent($package, new \DateTime(), microtime(true) - $startsAt));
+                if (empty($exception)) {
+                    $this->dispatchEvent(PackageGenerationEndsEvent::NAME, new PackageGenerationEndsEvent($package, new \DateTime(), microtime(true) - $startsAt));
+                } else {
+                    $this->dispatchEvent(PackageGenerationFailsEvent::NAME, new PackageGenerationFailsEvent($package, new \DateTime(), $exception));
+                }
             }
         } catch (NotAnArrayOfWsdlPackageException $e) {
             $this->writeln('Not an array of WsdlPackages');
         } catch (\Exception $e) {
-            $this->writeln($e->getMessage());
-        } catch (IOException $e) {
-            $this->writeln($e->getMessage());
-        } catch (EmptyWsdlContentException $e) {
-            $this->writeln($e->getMessage());
-        } catch (EmptyWsdlFromUriException $e) {
-            $this->writeln($e->getMessage());
-        } catch (UnableToExtractWsdlArchiveException $e) {
-            $this->writeln($e->getMessage());
-        } catch (\InvalidArgumentException $e) {
-            $this->writeln($e->getMessage());
-        } catch (UndefinedPropertyException $e) {
-            $this->writeln($e->getMessage());
+            $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
         }
     }
     protected function generatePackage(WsdlPackage $package)
@@ -89,15 +106,15 @@ class GeneratePackageCommand extends AbstractCommand
         /**
          * Need to create the WSDL file physically
          */
-        if (! $wsdlFile->wsdlExists()) {
+        if (!$wsdlFile->wsdlExists()) {
             $wsdlFile->createWsdl();
         }
         /**
          * Need to create the WSDL version file physically
          */
-        if (! $wsdlVersionFile->wsdlExists()) {
+        if (!$wsdlVersionFile->wsdlExists()) {
             $wsdlPath = $wsdlVersionFile->createWsdl();
-        } elseif (! empty($wsdlUri)) {
+        } elseif (!empty($wsdlUri)) {
             $wsdlPath = $wsdlUri;
         } else {
             $wsdlPath = $wsdlVersionFile->getWsdlPath();

@@ -27,7 +27,7 @@ class WsdlPackageRepository extends EntityRepository
             ->orderBy('p.createdAt', 'DESC')
             ->getQuery()
             ->getOneOrNullResult();
-        if (! $package && $throwNotFoundException) {
+        if (!$package && $throwNotFoundException) {
             throw new NotFoundHttpException();
         }
         return $package;
@@ -86,5 +86,16 @@ class WsdlPackageRepository extends EntityRepository
         return $this->updatePackage($package->setGenerationEndedAt($endedAt)
             ->setGenerationDuration($duration)
             ->setState(WsdlPackage::STATE_GENERATED));
+    }
+    /**
+     * @param WsdlPackage $package
+     * @param \DateTime $failedAt
+     * @param string $trace
+     */
+    public function updatePackageGenerationFailed(WsdlPackage $package, \DateTime $failedAt, $trace)
+    {
+        return $this->updatePackage($package->setGenerationEndedAt($failedAt)
+            ->setTrace($trace)
+            ->setState(WsdlPackage::STATE_ON_ERROR));
     }
 }

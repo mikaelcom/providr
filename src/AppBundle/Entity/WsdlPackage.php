@@ -99,6 +99,20 @@ class WsdlPackage
         return sprintf('%s #%s', $this->name, $this->number);
     }
     /**
+     * @return boolean
+     */
+    public function isGenerated()
+    {
+        return $this->state === self::STATE_GENERATED;
+    }
+    /**
+     * @return boolean
+     */
+    public function isOnError()
+    {
+        return $this->state === self::STATE_ON_ERROR;
+    }
+    /**
      * Get id
      *
      * @return integer

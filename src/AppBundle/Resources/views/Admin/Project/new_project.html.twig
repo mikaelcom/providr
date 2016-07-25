@@ -17,7 +17,7 @@
                 </div>
                 <div class="ibox-content">
                     {% include 'AppBundle:Parts:form_errors.html.twig' with {form:form} %}
-                    <form method="post" class="form-horizontal wizard steps" action="{{ url('admin_new_project') }}">
+                    <form method="post" class="form-horizontal wizard steps" action="{{ url('admin_new_project') }}" enctype="multipart/form-data">
                         {{ form_widget(form._token) }}
                         <h1>General</h1>
                         <fieldset>
@@ -57,7 +57,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="file">File</label>
-                                    {{ form_widget(form.file, {attr:{class:'form-control newProject requireFromGroup-1-newProject',accept:".wsdl,.zip"}, id:'file'}) }}
+                                    {{ form_widget(form.file, {attr:{class:'form-control newProject requireFromGroup-1-newProject',accept:"application/xml,application/x-zip-compressed,.wsdl"}, id:'file'}) }}
                                     <span class="help-block m-b-none">Use this field if you want to upload a WSDL or a ZIP archive containing your Web service files.</span>
                                 </div>
                             </div>

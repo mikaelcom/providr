@@ -12,6 +12,7 @@ parameters:
 
     #wsdls
     web_directory: '%kernel.root_dir%/../web'
+    upload_directory: '%web_directory%/../web/uploads'
     wsdl_directory: 'wsdls'
     wsdl_versions_directory: 'versions'
     wsdl_packages_directory: 'packages'

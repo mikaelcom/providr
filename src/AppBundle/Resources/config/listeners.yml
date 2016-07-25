@@ -10,3 +10,4 @@ services:
             - { name: "kernel.event_listener", event: "packages.being.generated", method: "onPackagesBeingGenerated" }
             - { name: "kernel.event_listener", event: "package.generation.starts", method: "onPackageGenerationStarts" }
             - { name: "kernel.event_listener", event: "package.generation.ends", method: "onPackageGenerationEnds" }
+            - { name: "kernel.event_listener", event: "package.generation.fails", method: "onPackageGenerationFails" }
