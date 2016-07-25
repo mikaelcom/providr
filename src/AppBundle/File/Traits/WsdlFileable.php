@@ -7,6 +7,7 @@ use AppBundle\Exception\UnableToExtractWsdlArchiveException;
 use AppBundle\Exception\EmptyWsdlContentException;
 use AppBundle\Exception\EmptyWsdlFromUriException;
 use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
+use Symfony\Component\Finder\Finder;
 
 trait WsdlFileable {
     protected $wsdl;
@@ -35,7 +36,7 @@ trait WsdlFileable {
     public function createWsdl()
     {
         $content = $this->wsdl->getContent();
-        $schemaFiles = array();
+        $schemas = array();
         $message = 'exceptions.wsdl.content.empty';
         $wsdlPath = $this->getWsdlPath();
         if (empty($content)) {
@@ -58,40 +59,33 @@ trait WsdlFileable {
                         $tmpDir = sprintf('/tmp/providr-wsdl-%s/', uniqid());
                         $this->fs->mkdir($tmpDir);
                         if ($zip->extractTo($tmpDir)) {
-                            $dirs = array();
-                            array_push($dirs, $tmpDir);
-                            while (list (, $dir) = each($dirs)) {
-                                $openDir = opendir($dir);
-                                if ($openDir) {
-                                    $readDir = readdir($openDir);
-                                    if ($readDir) {
-                                        while ($readDir) {
-                                            if ($readDir === '.' || $readDir === '..') {
-                                                $readDir = readdir($openDir);
-                                                continue;
-                                            }
-                                            $currentFile = realpath($dir . $readDir);
-                                            if (strpos($currentFile, $tmpDir) === 0) {
-                                                if (is_file($currentFile)) {
-                                                    $pathInfo = pathinfo($currentFile);
-                                                    if (is_array($pathInfo) && array_key_exists('extension', $pathInfo) && in_array($pathInfo['extension'], explode('|', 'xsd|wsdl|xml'))) {
-                                                        if ($pathInfo['basename'] === 'xml.wsdl') {
-                                                            $content = file_get_contents($currentFile);
-                                                        } else {
-                                                            array_push($schemaFiles, array(
-                                                                'dir' => str_replace($tmpDir, '', $dir),
-                                                                'name' => $pathInfo['basename'],
-                                                                'content' => file_get_contents($currentFile)
-                                                            ));
-                                                        }
-                                                    }
-                                                } elseif (is_dir($currentFile)) {
-                                                    array_push($dirs, $currentFile . '/');
-                                                }
-                                            }
-                                            $readDir = readdir($openDir);
-                                        }
-                                        closedir($openDir);
+                            /**
+                             * Get Wsdl
+                             */
+                            $wsdlFinder = new Finder();
+                            $wsdlFiles = $wsdlFinder->in($tmpDir)
+                                ->name('xml.wsdl')
+                                ->files();
+                            if ($wsdlFiles->count() === 1) {
+                                foreach ($wsdlFiles as $wsdlFile) {
+                                    $content = $wsdlFile->getContents();
+                                }
+                                /**
+                                 * Get schemas
+                                 */
+                                $schemaFinder = new Finder();
+                                $schemaFiles = $schemaFinder->in($tmpDir)
+                                    ->name('*.xsd')
+                                    ->name('*.xml')
+                                    ->name('*.wsdl')
+                                    ->files();
+                                foreach ($schemaFiles as $schemaFile) {
+                                    if ($schemaFile->getBasename() !== 'xml.wsdl') {
+                                        $schemas[] = array(
+                                            'name' => $schemaFile->getBasename(),
+                                            'content' => $schemaFile->getContents(),
+                                            'dir' => $schemaFile->getRelativePath()
+                                        );
                                     }
                                 }
                             }
@@ -118,12 +112,12 @@ trait WsdlFileable {
         /**
          * Dump schema files
          */
-        foreach ($schemaFiles as $schemaFile) {
+        foreach ($schemas as $schemaFile) {
             if (is_array($schemaFile) && array_key_exists('name', $schemaFile) && array_key_exists('content', $schemaFile)) {
-                $schemaDir = sprintf('%s/%s', $this->directory, $schemaFile['dir']);
+                $schemaDir = sprintf('%s/%s', $this->getWsdlDir(), $schemaFile['dir']);
                 $schemaPath = sprintf('%s/%s', $schemaDir, $schemaFile['name']);
                 $this->fs->mkdir($schemaDir);
-                $this->fs->dumpFile($schemaPath, $content);
+                $this->fs->dumpFile($schemaPath, $schemaFile['content']);
             }
         }
         return $wsdlPath;

@@ -415,7 +415,6 @@ class WsdlPackage
     {
         return $this->generatedLines;
     }
-
     /**
      * Set generationStartedAt
      *
@@ -426,10 +425,8 @@ class WsdlPackage
     public function setGenerationStartedAt($generationStartedAt)
     {
         $this->generationStartedAt = $generationStartedAt;
-
         return $this;
     }
-
     /**
      * Get generationStartedAt
      *
@@ -439,7 +436,6 @@ class WsdlPackage
     {
         return $this->generationStartedAt;
     }
-
     /**
      * Set generationEndedAt
      *
@@ -450,10 +446,8 @@ class WsdlPackage
     public function setGenerationEndedAt($generationEndedAt)
     {
         $this->generationEndedAt = $generationEndedAt;
-
         return $this;
     }
-
     /**
      * Get generationEndedAt
      *
@@ -463,7 +457,6 @@ class WsdlPackage
     {
         return $this->generationEndedAt;
     }
-
     /**
      * Set generatedSize
      *
@@ -474,10 +467,8 @@ class WsdlPackage
     public function setGeneratedSize($generatedSize)
     {
         $this->generatedSize = $generatedSize;
-
         return $this;
     }
-
     /**
      * Get generatedSize
      *

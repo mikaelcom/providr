@@ -32,11 +32,11 @@ class WsdlPackagesListener
     }
     public function onPackageGenerationEnds(PackageGenerationEndsEvent $event)
     {
-        $this->getRepository()->updatePackageGenerationEndedAt($event->package, $event->at, $event->duration);
+        $this->getRepository()->updatePackageGenerationEndedAt($event->package, $event->packageFile->getPackageFilesCount(), $event->packageFile->getPackageLinesCount(), $event->packageFile->getPackageFoldersCount(), $event->packageFile->getPackageSize(), $event->at, $event->duration);
     }
     public function onPackageGenerationFails(PackageGenerationFailsEvent $event)
     {
-        $this->getRepository()->updatePackageGenerationFailed($event->package, $event->at, $event->exception->getTraceAsString());
+        $this->getRepository()->updatePackageGenerationFailed($event->package, $event->at, $event->exception->getMessage());
     }
     /**
      * @return WsdlPackageRepository

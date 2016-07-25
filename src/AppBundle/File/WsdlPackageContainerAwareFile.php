@@ -7,6 +7,10 @@ use Symfony\Component\Finder\Finder;
 class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
 {
     /**
+     * @var WsdlPackageFile
+     */
+    protected $packageFile;
+    /**
      * @param WsdlVersion $version
      * @return WsdlVersionContainerAwareFile
      */
@@ -15,17 +19,23 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
         $this->entity = $package;
         return $this;
     }
+    public function getPackageFile(WsdlPackage $package = null)
+    {
+        if (!isset($this->packageFile) || $package instanceof WsdlPackage) {
+            $package = empty($package) ? $this->entity : $package;
+            $this->packageFile = $this->getWsdlPackageFile()
+                ->setPackage($package)
+                ->setWsdlVersionFile($this->getWsdlVersionFile()
+                ->setWsdl($package->getWsdlVersion())
+                ->setWsdlFile($this->getWsdlFile()
+                ->setWsdl($package->getWsdlVersion()
+                ->getWsdl())));
+        }
+        return $this->packageFile;
+    }
     public function getDir(WsdlPackage $package = null)
     {
-        $package = empty($package) ? $this->entity : $package;
-        return $this->getWsdlPackageFile()
-            ->setPackage($package)
-            ->setWsdlVersionFile($this->getWsdlVersionFile()
-            ->setWsdl($package->getWsdlVersion())
-            ->setWsdlFile($this->getWsdlFile()
-            ->setWsdl($package->getWsdlVersion()
-            ->getWsdl())))
-            ->getPackageDir();
+        return $this->getPackageFile($package)->getPackageDir();
     }
     /**
      * @param string $from
@@ -36,5 +46,37 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
     {
         return (new Finder())->in(sprintf('%s/%s', $this->getDir($package), $from))
             ->depth(0);
+    }
+    /**
+     * @param WsdlPackage $package
+     * @return int
+     */
+    public function getPackageFilesCount(WsdlPackage $package = null)
+    {
+        return $this->getPackageFile($package)->countFiles($this->getPackageDir(), 'src');
+    }
+    /**
+     * @param WsdlPackage $package
+     * @return int
+     */
+    public function getPackageLinesCount(WsdlPackage $package = null)
+    {
+        return $this->getPackageFile($package)->countLines($this->getPackageDir(), 'src');
+    }
+    /**
+     * @param WsdlPackage $package
+     * @return int
+     */
+    public function getPackageFoldersCount(WsdlPackage $package = null)
+    {
+        return $this->getPackageFile($package)->getPackageFoldersCount($this->getPackageDir(), 'src');
+    }
+    /**
+     * @param WsdlPackage $package
+     * @return int
+     */
+    public function getPackageSize(WsdlPackage $package = null)
+    {
+        return $this->getPackageFile($package)->getSize($this->getPackageDir(), 'src');
     }
 }

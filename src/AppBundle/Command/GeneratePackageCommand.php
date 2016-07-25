@@ -3,24 +3,24 @@ namespace AppBundle\Command;
 
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\InputInterface;
-use AppBundle\Event\PackagesBeingGeneratedEvent;
-use AppBundle\Exception\NotAnArrayOfWsdlPackageException;
-use AppBundle\Entity\WsdlPackage;
-use AppBundle\File\WsdlFile;
-use AppBundle\Entity\Wsdl;
 use Symfony\Component\Filesystem\Exception\IOException;
-use AppBundle\Exception\EmptyWsdlContentException;
-use AppBundle\Exception\EmptyWsdlFromUriException;
-use AppBundle\Exception\UnableToExtractWsdlArchiveException;
-use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
-use AppBundle\File\WsdlPackageFile;
-use AppBundle\Entity\WsdlVersion;
-use AppBundle\File\WsdlVersionFile;
-use AppBundle\Exception\UndefinedPropertyException;
-use WsdlToPhp\PackageGenerator\Generator\Generator;
+use AppBundle\Event\PackagesBeingGeneratedEvent;
 use AppBundle\Event\PackageGenerationStartsEvent;
 use AppBundle\Event\PackageGenerationEndsEvent;
 use AppBundle\Event\PackageGenerationFailsEvent;
+use AppBundle\Exception\NotAnArrayOfWsdlPackageException;
+use AppBundle\Exception\EmptyWsdlContentException;
+use AppBundle\Exception\EmptyWsdlFromUriException;
+use AppBundle\Exception\UnableToExtractWsdlArchiveException;
+use AppBundle\Exception\UndefinedPropertyException;
+use AppBundle\Entity\WsdlPackage;
+use AppBundle\File\WsdlFile;
+use AppBundle\File\WsdlPackageFile;
+use AppBundle\File\WsdlVersionFile;
+use AppBundle\Entity\Wsdl;
+use AppBundle\Entity\WsdlVersion;
+use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
+use WsdlToPhp\PackageGenerator\Generator\Generator;
 
 class GeneratePackageCommand extends AbstractCommand
 {
@@ -56,7 +56,7 @@ class GeneratePackageCommand extends AbstractCommand
                 $this->dispatchEvent(PackageGenerationStartsEvent::NAME, new PackageGenerationStartsEvent($package, new \DateTime()));
                 $exception = null;
                 try {
-                    $this->generatePackage($package);
+                    $packageFile = $this->generatePackage($package);
                 } catch (IOException $e) {
                     $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
                     $exception = $e;
@@ -83,7 +83,7 @@ class GeneratePackageCommand extends AbstractCommand
                  * No exception, dispatch event about package that has been generated
                  */
                 if (empty($exception)) {
-                    $this->dispatchEvent(PackageGenerationEndsEvent::NAME, new PackageGenerationEndsEvent($package, new \DateTime(), microtime(true) - $startsAt));
+                    $this->dispatchEvent(PackageGenerationEndsEvent::NAME, new PackageGenerationEndsEvent($package, $packageFile, new \DateTime(), microtime(true) - $startsAt));
                 } else {
                     $this->dispatchEvent(PackageGenerationFailsEvent::NAME, new PackageGenerationFailsEvent($package, new \DateTime(), $exception));
                 }
@@ -94,6 +94,10 @@ class GeneratePackageCommand extends AbstractCommand
             $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
         }
     }
+    /**
+     * @param WsdlPackage $package
+     * @return WsdlPackageFile
+     */
     protected function generatePackage(WsdlPackage $package)
     {
         $this->writeln(sprintf("\tAbout to generate package #%d named %s", $package->getId(), $package->getName()));
@@ -136,6 +140,7 @@ class GeneratePackageCommand extends AbstractCommand
         $generator = new Generator($options);
         $generator->generatePackage();
         $this->writeln(sprintf("\tFinished to generate package #%d named %s", $package->getId(), $package->getName()));
+        return $wsdlPackageFile;
     }
     /**
      * @return WsdlFile

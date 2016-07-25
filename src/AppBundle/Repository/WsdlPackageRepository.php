@@ -38,13 +38,12 @@ class WsdlPackageRepository extends EntityRepository
      */
     public function findWaitingPackages()
     {
-        $packages = $this->createQueryBuilder('p')
+        return $this->createQueryBuilder('p')
             ->where('p.state = :state')
             ->setParameter('state', WsdlPackage::STATE_WAITING)
             ->orderBy('p.createdAt', 'ASC')
             ->getQuery()
             ->getResult();
-        return $packages;
     }
     /**
      * Mark as begin processed
@@ -53,7 +52,6 @@ class WsdlPackageRepository extends EntityRepository
      */
     public function markPackagesAsBeingGenerated($packages)
     {
-        return true;
         return $this->createQueryBuilder('p')
             ->update()
             ->set('p.state', WsdlPackage::STATE_GENERATING)
@@ -81,10 +79,14 @@ class WsdlPackageRepository extends EntityRepository
      * @param float $duration
      * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
      */
-    public function updatePackageGenerationEndedAt(WsdlPackage $package, \DateTime $endedAt, $duration)
+    public function updatePackageGenerationEndedAt(WsdlPackage $package, $filesCount, $linesCount, $foldersCount, $size, \DateTime $endedAt, $duration)
     {
         return $this->updatePackage($package->setGenerationEndedAt($endedAt)
             ->setGenerationDuration($duration)
+            ->setGeneratedFiles($filesCount)
+            ->setGeneratedLines($linesCount)
+            ->setGeneratedFolders($foldersCount)
+            ->setGeneratedSize($size)
             ->setState(WsdlPackage::STATE_GENERATED));
     }
     /**

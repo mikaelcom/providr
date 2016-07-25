@@ -3,6 +3,7 @@ namespace AppBundle\Event;
 
 use Symfony\Component\EventDispatcher\Event;
 use AppBundle\Entity\WsdlPackage;
+use AppBundle\File\WsdlPackageFile;
 
 class PackageGenerationEndsEvent extends Event
 {
@@ -11,6 +12,10 @@ class PackageGenerationEndsEvent extends Event
      * @var WsdlPackage $package
      */
     public $package;
+    /**
+     * @var WsdlPackageFile $packageFile
+     */
+    public $packageFile;
     /**
      * @var \DateTime $at
      */
@@ -21,12 +26,14 @@ class PackageGenerationEndsEvent extends Event
     public $duration;
     /**
      * @param WsdlPackage $package
+     * @param WsdlPackageFile $packageFile
      * @param \DateTime $at
      * @param float $duration
      */
-    public function __construct(WsdlPackage $package, \DateTime $at, $duration)
+    public function __construct(WsdlPackage $package, WsdlPackageFile $packageFile, \DateTime $at, $duration)
     {
         $this->package = $package;
+        $this->packageFile = $packageFile;
         $this->at = $at;
         $this->duration = $duration;
     }

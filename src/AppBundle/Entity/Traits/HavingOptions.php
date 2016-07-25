@@ -16,7 +16,7 @@ trait HavingOptions {
     /**
      * @ORM\PrePersist
      */
-    public function updateOptions()
+    public function prePersistUpdateOptions()
     {
         if (!is_array($this->options[GeneratorOptions::ADD_COMMENTS])) {
             if (empty($this->options[GeneratorOptions::ADD_COMMENTS])) {
@@ -24,6 +24,24 @@ trait HavingOptions {
             } else {
                 $this->options[GeneratorOptions::ADD_COMMENTS] = explode("\r\n", $this->options[GeneratorOptions::ADD_COMMENTS]);
             }
+        }
+    }
+    /**
+     * @ORM\PostLoad
+     */
+    public function postLoadUpdateOptions()
+    {
+        if (is_array($this->options[GeneratorOptions::ADD_COMMENTS]) && count($this->options[GeneratorOptions::ADD_COMMENTS]) > 0) {
+            $comments = array();
+            foreach ($this->options[GeneratorOptions::ADD_COMMENTS] as $index => $value) {
+                if (is_numeric($index) && strpos($value, ':') > 0) {
+                    list ($tag, $val) = explode(':', $value);
+                    $comments[$tag] = $val;
+                } else {
+                    $comments[$index] = $value;
+                }
+            }
+            $this->options[GeneratorOptions::ADD_COMMENTS] = $comments;
         }
     }
     /**
