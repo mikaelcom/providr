@@ -9,6 +9,7 @@ class WsdlPackageFile extends AbstractFile
     const COUNT_FILES_CMD = "cd %dir% && find %folder% -type f -name *.php | wc -l;";
     const COUNT_FOLDERS_CMD = "cd %dir% && find %folder% -type d | wc -l;";
     const COUNT_LINES_CMD = "cd %dir% && find %folder% -type f -name *.php | xargs cat | wc -l;";
+    const COUNT_SIZE_CMD = "cd %dir% && du -hs %folder% | wc -l;";
     /**
      * @var WsdlPackage
      */
