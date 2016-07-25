@@ -65,9 +65,13 @@
                             <dd>
                                 {{ entityPackage.createdAt|date }}
                             </dd>
-                            <dt>Generated at</dt>
+                            <dt>Generation started at</dt>
                             <dd>
-                                {{ entityPackage.generatedAt is not empty ?  entityPackage.generatedAt|date : 'Not yet generated' }}
+                                {{ entityPackage.generationStartedAt is not empty ?  entityPackage.generationStartedAt|date : 'Generation did not start yet' }}
+                            </dd>
+                            <dt>Generation ended at</dt>
+                            <dd>
+                                {{ entityPackage.generationEndedAt is not empty ?  entityPackage.generationEndedAt|date : 'Generation did not end yet' }}
                             </dd>
                             <dt>Generation duration</dt>
                             <dd>

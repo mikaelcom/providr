@@ -4,7 +4,8 @@ namespace AppBundle\EventListener;
 use AppBundle\Event\PackagesBeingGeneratedEvent;
 use Doctrine\Bundle\DoctrineBundle\Registry;
 use AppBundle\Entity\WsdlPackage;
-use AppBundle\Event\PackageHasBeenGeneratedEvent;
+use AppBundle\Event\PackageGenerationStartsEvent;
+use AppBundle\Event\PackageGenerationEndsEvent;
 
 class WsdlPackagesListener
 {
@@ -23,8 +24,12 @@ class WsdlPackagesListener
     {
         $this->registry->getRepository('AppBundle:WsdlPackage')->markPackagesAsBeingGenerated($event->getPackages());
     }
-    public function onPackageHasBeenGenerated(PackageHasBeenGeneratedEvent $event)
+    public function onPackageGenerationStarts(PackageGenerationStartsEvent $event)
     {
-        $this->registry->getRepository('AppBundle:WsdlPackage')->markPackageAsGenerated($event->getPackage());
+        $this->registry->getRepository('AppBundle:WsdlPackage')->updatePackageGenerationStartedAt($event->package, $event->at);
+    }
+    public function onPackageGenerationEnds(PackageGenerationEndsEvent $event)
+    {
+        $this->registry->getRepository('AppBundle:WsdlPackage')->updatePackageGenerationEndedAt($event->package, $event->at, $event->duration);
     }
 }

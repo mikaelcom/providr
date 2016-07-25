@@ -8,6 +8,12 @@ use AppBundle\Entity\WsdlVersion;
 
 class WsdlPackageRepository extends EntityRepository
 {
+    const MYSQL_FORMAT = 'Y-m-d H:i:s';
+    public function updatePackage(WsdlPackage $package)
+    {
+        $this->getEntityManager()->persist($package);
+        return $this->getEntityManager()->flush($package);
+    }
     /**
      * Find latest packages
      * @return WsdlPackage[]
@@ -21,7 +27,7 @@ class WsdlPackageRepository extends EntityRepository
             ->orderBy('p.createdAt', 'DESC')
             ->getQuery()
             ->getOneOrNullResult();
-        if (!$package && $throwNotFoundException) {
+        if (! $package && $throwNotFoundException) {
             throw new NotFoundHttpException();
         }
         return $package;
@@ -47,6 +53,7 @@ class WsdlPackageRepository extends EntityRepository
      */
     public function markPackagesAsBeingGenerated($packages)
     {
+        return true;
         return $this->createQueryBuilder('p')
             ->update()
             ->set('p.state', WsdlPackage::STATE_GENERATING)
@@ -58,18 +65,26 @@ class WsdlPackageRepository extends EntityRepository
             ->execute();
     }
     /**
-     * Mark as generated
+     * Update generation started at
      * @param WsdlPackage $package
+     * @param \DateTime $startedAt
      * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
      */
-    public function markPackageAsGenerated(WsdlPackage $package)
+    public function updatePackageGenerationStartedAt(WsdlPackage $package, \DateTime $startedAt)
     {
-        return $this->createQueryBuilder('p')
-            ->update()
-            ->set('p.state', WsdlPackage::STATE_GENERATED)
-            ->where('p.id = :id')
-            ->setParameter('id', $package->getId())
-            ->getQuery()
-            ->execute();
+        return $this->updatePackage($package->setGenerationStartedAt($startedAt));
+    }
+    /**
+     * Update generation started at
+     * @param WsdlPackage $package
+     * @param \DateTime $endedAt
+     * @param float $duration
+     * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
+     */
+    public function updatePackageGenerationEndedAt(WsdlPackage $package, \DateTime $endedAt, $duration)
+    {
+        return $this->updatePackage($package->setGenerationEndedAt($endedAt)
+            ->setGenerationDuration($duration)
+            ->setState(WsdlPackage::STATE_GENERATED));
     }
 }

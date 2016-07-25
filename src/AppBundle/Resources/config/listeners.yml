@@ -8,4 +8,5 @@ services:
         arguments: ['@doctrine']
         tags:
             - { name: "kernel.event_listener", event: "packages.being.generated", method: "onPackagesBeingGenerated" }
-            - { name: "kernel.event_listener", event: "package.has.been.generated", method: "onPackageHasBeenGenerated" }
+            - { name: "kernel.event_listener", event: "package.generation.starts", method: "onPackageGenerationStarts" }
+            - { name: "kernel.event_listener", event: "package.generation.ends", method: "onPackageGenerationEnds" }

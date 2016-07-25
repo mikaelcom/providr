@@ -45,10 +45,15 @@ class WsdlPackage
      */
     private $trace;
     /**
-     * @var float $generationDuration
+     * @var float $generationStartedAt
      * @ORM\Column(type="datetime", nullable=true)
      */
-    private $generatedAt;
+    private $generationStartedAt;
+    /**
+     * @var float $generationEndedAt
+     * @ORM\Column(type="datetime", nullable=true)
+     */
+    private $generationEndedAt;
     /**
      * @var float $generationDuration
      * @ORM\Column(type="float", nullable=true, options={"default":-1})
@@ -391,25 +396,52 @@ class WsdlPackage
     {
         return $this->generatedLines;
     }
+
     /**
-     * Set generatedAt
+     * Set generationStartedAt
      *
-     * @param \DateTime $generatedAt
+     * @param \DateTime $generationStartedAt
      *
      * @return WsdlPackage
      */
-    public function setGeneratedAt($generatedAt)
+    public function setGenerationStartedAt($generationStartedAt)
     {
-        $this->generatedAt = $generatedAt;
+        $this->generationStartedAt = $generationStartedAt;
+
         return $this;
     }
+
     /**
-     * Get generatedAt
+     * Get generationStartedAt
      *
      * @return \DateTime
      */
-    public function getGeneratedAt()
+    public function getGenerationStartedAt()
     {
-        return $this->generatedAt;
+        return $this->generationStartedAt;
+    }
+
+    /**
+     * Set generationEndedAt
+     *
+     * @param \DateTime $generationEndedAt
+     *
+     * @return WsdlPackage
+     */
+    public function setGenerationEndedAt($generationEndedAt)
+    {
+        $this->generationEndedAt = $generationEndedAt;
+
+        return $this;
+    }
+
+    /**
+     * Get generationEndedAt
+     *
+     * @return \DateTime
+     */
+    public function getGenerationEndedAt()
+    {
+        return $this->generationEndedAt;
     }
 }

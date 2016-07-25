@@ -18,7 +18,8 @@ use AppBundle\Entity\WsdlVersion;
 use AppBundle\File\WsdlVersionFile;
 use AppBundle\Exception\UndefinedPropertyException;
 use WsdlToPhp\PackageGenerator\Generator\Generator;
-use AppBundle\Event\PackageHasBeenGeneratedEvent;
+use AppBundle\Event\PackageGenerationStartsEvent;
+use AppBundle\Event\PackageGenerationEndsEvent;
 
 class GeneratePackageCommand extends AbstractCommand
 {
@@ -46,13 +47,17 @@ class GeneratePackageCommand extends AbstractCommand
              * Generate the package
              */
             foreach ($packages as $package) {
-                $this->generatePackage($package);
                 /**
-                 * No exception
                  * Dispatch event about packages being generated,
                  * this will mark them as being generated so no other process will process them
                  */
-                $this->dispatchEvent(PackageHasBeenGeneratedEvent::NAME, new PackageHasBeenGeneratedEvent($package));
+                $startsAt = microtime(true);
+                $this->dispatchEvent(PackageGenerationStartsEvent::NAME, new PackageGenerationStartsEvent($package, new \DateTime()));
+                $this->generatePackage($package);
+                /**
+                 * No exception, dispatch event about package that has been generated
+                 */
+                $this->dispatchEvent(PackageGenerationEndsEvent::NAME, new PackageGenerationEndsEvent($package, new \DateTime(), microtime(true) - $startsAt));
             }
         } catch (NotAnArrayOfWsdlPackageException $e) {
             $this->writeln('Not an array of WsdlPackages');
@@ -84,15 +89,15 @@ class GeneratePackageCommand extends AbstractCommand
         /**
          * Need to create the WSDL file physically
          */
-        if (!$wsdlFile->wsdlExists()) {
+        if (! $wsdlFile->wsdlExists()) {
             $wsdlFile->createWsdl();
         }
         /**
          * Need to create the WSDL version file physically
          */
-        if (!$wsdlVersionFile->wsdlExists()) {
+        if (! $wsdlVersionFile->wsdlExists()) {
             $wsdlPath = $wsdlVersionFile->createWsdl();
-        } elseif (!empty($wsdlUri)) {
+        } elseif (! empty($wsdlUri)) {
             $wsdlPath = $wsdlUri;
         } else {
             $wsdlPath = $wsdlVersionFile->getWsdlPath();
