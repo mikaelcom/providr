@@ -69,6 +69,23 @@
                 <source>form.uri.placeholder</source>
                 <target>http://developer.ebay.com/webservices/latest/ebaysvc.wsdl</target>
             </trans-unit>
+            <!-- project view -->
+            <trans-unit id="package.state.generated">
+                <source>package.state.generated</source>
+                <target>Generated</target>
+            </trans-unit>
+            <trans-unit id="package.state.generating">
+                <source>package.state.generating</source>
+                <target>Generation is running</target>
+            </trans-unit>
+            <trans-unit id="package.state.on_error">
+                <source>package.state.on_error</source>
+                <target>On error</target>
+            </trans-unit>
+            <trans-unit id="package.state.waiting">
+                <source>package.state.waiting</source>
+                <target>Waiting</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

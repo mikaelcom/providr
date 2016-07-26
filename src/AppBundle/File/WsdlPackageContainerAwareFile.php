@@ -48,6 +48,15 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
             ->depth(0);
     }
     /**
+     * @param string $from
+     * @param WsdlPackage $package
+     * @return \Symfony\Component\Finder\Finder|\Symfony\Component\Finder\SplFileInfo[]
+     */
+    public function getParentDir($from = '', WsdlPackage $package = null)
+    {
+        return implode('/', array_slice(explode('/', $from), 0, -1));
+    }
+    /**
      * @param WsdlPackage $package
      * @return int
      */

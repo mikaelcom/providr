@@ -5,6 +5,7 @@ use Doctrine\ORM\EntityRepository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use AppBundle\Entity\WsdlPackage;
 use AppBundle\Entity\WsdlVersion;
+use AppBundle\Entity\User;
 
 class WsdlPackageRepository extends EntityRepository
 {
@@ -13,6 +14,37 @@ class WsdlPackageRepository extends EntityRepository
     {
         $this->getEntityManager()->persist($package);
         return $this->getEntityManager()->flush($package);
+    }
+    /**
+     * @param int $wsdlId
+     * @param int $versionId
+     * @param int $packageId
+     * @param int $userId
+     * @param string $throwNotFoundException
+     * @throws NotFoundHttpException
+     * @return WsdlPackage
+     */
+    public function findByIdsAndUser($wsdlId, $versionId, $packageId, User $user, $throwNotFoundException = true)
+    {
+        $package = $this->createQueryBuilder('p')
+            ->join('p.wsdlVersion', 'v')
+            ->join('v.wsdl', 'w')
+            ->select('p,v,w')
+            ->where('w.user = :user')
+            ->andwhere('w.id = :wsdlId')
+            ->andWhere('v.id = :versionId')
+            ->andWhere('p.id = :id')
+            ->setParameter('user', $user)
+            ->setParameter('wsdlId', $wsdlId)
+            ->setParameter('versionId', $versionId)
+            ->setParameter('id', $packageId)
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+        if (!$package && $throwNotFoundException) {
+            throw new NotFoundHttpException();
+        }
+        return $package;
     }
     /**
      * Find latest packages

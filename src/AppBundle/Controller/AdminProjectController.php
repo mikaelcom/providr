@@ -14,6 +14,8 @@ use Symfony\Component\Validator\Constraints\NotBlank;
 use AppBundle\Generator\Options;
 use AppBundle\Entity\ProjectCreation;
 use AppBundle\Entity\Wsdl;
+use AppBundle\Entity\WsdlVersion;
+use AppBundle\Entity\WsdlPackage;
 
 /**
  * @Route("/admin/projects")
@@ -36,28 +38,44 @@ class AdminProjectController extends AdminController
     {
         $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
         $version = $this->getWsdlVersionRepository()->findLatestOneByWsdl($wsdl, false);
-        $package = $version ? $this->getWsdlPackageRepository()->findLatestOneByVersion($version, false) : null;
-        $packageFile = $package ? $this->getWsdlPackageFile()->setPackage($package) : null;
-        return $this->render('AppBundle:Admin:Project/view_project.html.twig', array(
-            'entity' => $wsdl,
-            'entityVersion' => $version,
-            'entityPackage' => $package,
-            'entityPackageFile' => $packageFile
-        ));
+        $package = $this->getWsdlPackageRepository()->findLatestOneByVersion($version, false);
+        return $this->renderProject($wsdl, $version, $package);
     }
     /**
-     * @Route("/{id}/versions/{versionId}/packages/{packageId}/{dirName}", name="admin_view_project_directory", requirements={"id":"\d+","versionId":"\d+","packageId":"\d+","dirName":"\w+"})
+     * @Route("/{id}/versions/{versionId}/packages/{packageId}/dir/{dirName}", name="admin_view_project_package_directory", requirements={"id":"\d+","versionId":"\d+","packageId":"\d+","dirName":".*"})
      * @Method({"GET"})
      */
     public function viewProjectDirectoryAction(Request $request)
     {
-        $package = $this->getWsdlPackageRepository()->findById;
-        $packageFile = $package ? $this->getWsdlPackageFile()->setPackage($package) : null;
+        $package = $this->getWsdlPackageRepository()->findByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
+        return $this->renderProject($package->getWsdlVersion()
+            ->getWsdl(), $package->getWsdlVersion(), $package, $request->attributes->get('dirName'));
+    }
+    /**
+     * @Route("/{id}/versions/{versionId}/packages/{packageId}/file/{fileName}", name="admin_view_project_package_file", requirements={"id":"\d+","versionId":"\d+","packageId":"\d+","fileName":".*"})
+     * @Method({"GET"})
+     */
+    public function viewProjectFileAction(Request $request)
+    {
+        $package = $this->getWsdlPackageRepository()->findByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
+        return $this->renderProject($package->getWsdlVersion()
+            ->getWsdl(), $package->getWsdlVersion(), $package, $request->attributes->get('dirName'));
+    }
+    /**
+     * @param Wsdl $wsdl
+     * @param WsdlVersion $version
+     * @param WsdlPackage $package
+     * @param string $dirname
+     */
+    protected function renderProject(Wsdl $wsdl, WsdlVersion $version, WsdlPackage $package, $dirname = '')
+    {
         return $this->render('AppBundle:Admin:Project/view_project.html.twig', array(
             'entity' => $wsdl,
             'entityVersion' => $version,
             'entityPackage' => $package,
-            'entityPackageFile' => $packageFile
+            'entityPackageFile' => $this->getWsdlPackageFile()
+                ->setPackage($package),
+            'dirname' => $dirname
         ));
     }
     /**

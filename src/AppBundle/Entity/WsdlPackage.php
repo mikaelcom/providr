@@ -76,7 +76,7 @@ class WsdlPackage
     private $generatedLines;
     /**
      * @var int $generatedSize
-     * @ORM\Column(type="float", nullable=true, options={"default":-1})
+     * @ORM\Column(type="string", length=10, nullable=true, options={"default":""})
      */
     private $generatedSize;
     /**
@@ -111,6 +111,47 @@ class WsdlPackage
     public function isOnError()
     {
         return $this->state === self::STATE_ON_ERROR;
+    }
+    /**
+     * @return string
+     */
+    public function getStateBadgeClass()
+    {
+        $class = '';
+        switch ($this->state) {
+            case self::STATE_GENERATED:
+                $class = 'success';
+                break;
+            case self::STATE_GENERATING:
+                $class = 'info';
+                break;
+            case self::STATE_ON_ERROR:
+                $class = 'danger';
+                break;
+            case self::STATE_WAITING:
+                $class = 'warning';
+                break;
+        }
+        return $class;
+    }
+    public function getStateTranslation()
+    {
+        $translation = '';
+        switch ($this->state) {
+            case self::STATE_GENERATED:
+                $translation = 'package.state.generated';
+                break;
+            case self::STATE_GENERATING:
+                $translation = 'package.state.generating';
+                break;
+            case self::STATE_ON_ERROR:
+                $translation = 'package.state.on_error';
+                break;
+            case self::STATE_WAITING:
+                $translation = 'package.state.waiting';
+                break;
+        }
+        return $translation;
     }
     /**
      * Get id

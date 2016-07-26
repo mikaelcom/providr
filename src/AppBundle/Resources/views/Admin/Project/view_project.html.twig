@@ -7,8 +7,23 @@
             {{ entity.displayName() }}
         </h2>
         <ol class="breadcrumb">
-            <li><a href="{{ url('admin_projects') }}">Projects</a></li>
-            <li class="active"><strong>Project detail</strong></li>
+            <li>
+                <a href="{{ url('admin_projects') }}">Projects</a>
+            </li>
+            <li>
+                {% if dirname is not empty %}<a href="{{ url('admin_view_project', {id:entity.id}) }}">{% endif %}
+                <strong>{{ entity.displayName() }}</strong>
+                {% if dirname is not empty %}</a>{% endif %}
+            </li>
+            {% if dirname is not empty and entityPackage is not empty and entityPackage.isGenerated() %}
+                {% set parentDir = entityPackageFile.getParentDir(dirname) %}
+                {% set dirs = dirname|split('/') %}
+                {% for index,dir in dirs %}
+                    <li>
+                        <a href="{{ url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:dirs|slice(0,index+1)|join('/')}) }}">{{ dir }}</a>
+                    </li>
+                {% endfor %}
+            {% endif %}
         </ol>
     </div>
 </div>
@@ -22,17 +37,34 @@
                             {% if entityPackage is not empty %}
                                 <ul class="folder-list">
                                 {% if entityPackage.isGenerated() %}
-                                    {% for dir in entityPackageFile.getFiles().directories() %}
+                                    {% if dirname is not empty %}
                                         <li>
-                                            <a href="">
-                                                <i class="fa fa-folder"></i> {{ dir.getBaseName() }}
+                                            <a href="{{ url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:entityPackageFile.getParentDir(dirname)}) }}">
+                                                <i class="fa fa-level-up"></i>&nbsp;...
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                    {% for dir in entityPackageFile.getFiles(dirname).directories() %}
+                                        {% if dirname is empty %}
+                                            {% set dirs = [dir.getBasename()] %}
+                                        {% else %}
+                                            {% set dirs = [dirname,dir.getBasename()] %}
+                                        {% endif %}
+                                        <li>
+                                            <a href="{{ url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:dirs|join('/')}) }}">
+                                                <i class="fa fa-folder"></i>&nbsp;{{ dir.getBasename() }}
                                             </a>
                                         </li>
                                     {% endfor %}
-                                    {% for file in entityPackageFile.getFiles().files() %}
+                                    {% for file in entityPackageFile.getFiles(dirname).files() %}
+                                        {% if dirname is empty %}
+                                            {% set dirs = [file.getBasename()] %}
+                                        {% else %}
+                                            {% set dirs = [dirname,file.getBasename()] %}
+                                        {% endif %}
                                         <li>
-                                            <a href="">
-                                                <i class="fa fa-file-code-o"></i> {{ file.getBaseName() }}
+                                            <a href="{{ url('admin_view_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:dirs|join('/')}) }}">
+                                                <i class="fa fa-file-code-o"></i>&nbsp;{{ file.getBaseName() }}
                                             </a>
                                         </li>
                                     {% endfor %}
@@ -71,7 +103,7 @@
                             </dd>
                             <dt>State</dt>
                             <dd>
-                                <span class="badge badge-primary">{{ entityPackage.state }}</span>
+                                <span class="badge badge-{{ entityPackage.getStateBadgeClass() }}">{{ entityPackage.getStateTranslation()|trans }}</span>
                             </dd>
                             <dt>Created at</dt>
                             <dd>
@@ -87,7 +119,7 @@
                             </dd>
                             <dt>Generation duration</dt>
                             <dd>
-                                {{ entityPackage.generationDuration ? entityPackage.generationDuration~' sec.' : 'Not yet generated' }}
+                                {{ entityPackage.generationDuration ? entityPackage.generationDuration|round(3)~' sec.' : 'Not yet generated' }}
                             </dd>
                             <dt>Generated lines</dt>
                             <dd>
@@ -100,6 +132,10 @@
                             <dt>Generated folders</dt>
                             <dd>
                                 {{ entityPackage.generatedFolders ? entityPackage.generatedFolders : 'Not yet generated' }}
+                            </dd>
+                            <dt>Size</dt>
+                            <dd>
+                                {{ entityPackage.generatedSize ? entityPackage.generatedSize : 'Not yet generated' }}
                             </dd>
                         </dl>
                         {% else %}
@@ -131,11 +167,7 @@
                             </dd>
                             <dt>Internal ID</dt>
                             <dd>
-                                {% if entity.contentMd5 is not empty %}
-                                <span class="badge badge-primary">{{ entity.contentMd5 }}</span>
-                                {% else %}
-                                <span class="badge badge-danger">{{ 'Not set' }}</span>
-                                {% endif %}
+                                <span class="badge badge-primary">{{ entity.id }}</span>
                             </dd>
                         </dl>
                         {% else %}
@@ -162,11 +194,7 @@
                             </dd>
                             <dt>Internal ID</dt>
                             <dd>
-                                {% if entity.contentMd5 is not empty %}
-                                <span class="badge badge-primary">{{ entity.contentMd5 }}</span>
-                                {% else %}
-                                <span class="badge badge-danger">{{ 'Not set' }}</span>
-                                {% endif %}
+                                <span class="badge badge-primary">{{ entity.id }}</span>
                             </dd>
                             <dt>Created at</dt>
                             <dd>
