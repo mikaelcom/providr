@@ -37,9 +37,30 @@ class AdminProjectController extends AdminController
     public function viewProjectAction(Request $request)
     {
         $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
-        $version = $this->getWsdlVersionRepository()->findLatestOneByWsdl($wsdl, false);
-        $package = $this->getWsdlPackageRepository()->findLatestOneByVersion($version, false);
+        $version = $wsdl->getLastVersion();
+        $package = $version->getLastPackage();
         return $this->renderProject($wsdl, $version, $package);
+    }
+    /**
+     * @Route("/{id}/versions/{versionId}/", name="admin_view_project_version", requirements={"id":"\d+","versionId":"\d+"})
+     * @Method({"GET"})
+     */
+    public function viewProjectVersionAction(Request $request)
+    {
+        $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $this->getUser());
+        $wsdl = $version->getWsdl();
+        $package = $version->getLastPackage();
+        return $this->renderProject($wsdl, $version, $package);
+    }
+    /**
+     * @Route("/{id}/versions/{versionId}/packages/{packageId}/", name="admin_view_project_package", requirements={"id":"\d+","versionId":"\d+","packageId":"\d+"})
+     * @Method({"GET"})
+     */
+    public function viewProjectPackageAction(Request $request)
+    {
+        $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
+        return $this->renderProject($package->getWsdlVersion()
+            ->getWsdl(), $package->getWsdlVersion(), $package);
     }
     /**
      * @Route("/{id}/versions/{versionId}/packages/{packageId}/dir/{dirName}", name="admin_view_project_package_directory", requirements={"id":"\d+","versionId":"\d+","packageId":"\d+","dirName":".*"})
@@ -47,7 +68,7 @@ class AdminProjectController extends AdminController
      */
     public function viewProjectDirectoryAction(Request $request)
     {
-        $package = $this->getWsdlPackageRepository()->findByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
+        $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
         return $this->renderProject($package->getWsdlVersion()
             ->getWsdl(), $package->getWsdlVersion(), $package, $request->attributes->get('dirName'));
     }
@@ -57,17 +78,18 @@ class AdminProjectController extends AdminController
      */
     public function viewProjectFileAction(Request $request)
     {
-        $package = $this->getWsdlPackageRepository()->findByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
+        $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
         return $this->renderProject($package->getWsdlVersion()
-            ->getWsdl(), $package->getWsdlVersion(), $package, $request->attributes->get('dirName'));
+            ->getWsdl(), $package->getWsdlVersion(), $package, null, $request->attributes->get('fileName'));
     }
     /**
      * @param Wsdl $wsdl
      * @param WsdlVersion $version
      * @param WsdlPackage $package
      * @param string $dirname
+     * @param string $filename
      */
-    protected function renderProject(Wsdl $wsdl, WsdlVersion $version, WsdlPackage $package, $dirname = '')
+    protected function renderProject(Wsdl $wsdl, WsdlVersion $version, WsdlPackage $package, $dirname = '', $filename = '')
     {
         return $this->render('AppBundle:Admin:Project/view_project.html.twig', array(
             'entity' => $wsdl,
@@ -75,7 +97,8 @@ class AdminProjectController extends AdminController
             'entityPackage' => $package,
             'entityPackageFile' => $this->getWsdlPackageFile()
                 ->setPackage($package),
-            'dirname' => $dirname
+            'dirname' => $dirname,
+            'filename' => $filename
         ));
     }
     /**

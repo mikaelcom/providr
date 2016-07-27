@@ -45,7 +45,32 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
     public function getFiles($from = '', WsdlPackage $package = null)
     {
         return (new Finder())->in(sprintf('%s/%s', $this->getDir($package), $from))
-            ->depth(0);
+            ->depth(0)
+            ->sortByName();
+    }
+    /**
+     * @param string $path
+     * @param WsdlPackage $package
+     * @return \Symfony\Component\Finder\Finder|\Symfony\Component\Finder\SplFileInfo[]
+     */
+    public function getFilePath($path, WsdlPackage $package = null)
+    {
+        return realpath(sprintf('%s/%s', $this->getDir($package), $path));
+    }
+    public function getFileContent($path, $highlight = false, WsdlPackage $package = null)
+    {
+        $filePath = $this->getFilePath($path, $package);
+        if (empty($filePath)) {
+            return null;
+        }
+        $content = file_get_contents($filePath);
+        if ($highlight) {
+            $content = str_replace(array(
+                '<code>',
+                '</code>'
+            ), '', highlight_string($content, true));
+        }
+        return $content;
     }
     /**
      * @param string $from

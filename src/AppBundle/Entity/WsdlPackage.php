@@ -94,9 +94,9 @@ class WsdlPackage
         $this->metaDescription = $this->name;
         $this->metaKeywords = $this->name;
     }
-    public function displayName()
+    public function displayName($packageName, $index)
     {
-        return sprintf('%s #%s', $this->name, $this->number);
+        return sprintf('%s #%s', $packageName, $index);
     }
     /**
      * @return boolean

@@ -16,7 +16,7 @@ use Doctrine\Common\Collections\ArrayCollection;
  */
 class WsdlVersion
 {
-    use Traits\SeoIndexable, Traits\Timestampable, Traits\HavingOptions;
+    use Traits\SeoIndexable, Traits\Timestampable, Traits\HavingOptions, Traits\ArrayUtility;
     /**
      * @var int $id
      * @ORM\Column(type="integer")
@@ -67,6 +67,7 @@ class WsdlVersion
      * @var ArrayCollection $packages
      *
      * @ORM\OneToMany(targetEntity="\AppBundle\Entity\WsdlPackage", mappedBy="wsdlVersion")
+     * @ORM\OrderBy({"createdAt" = "DESC"})
      */
     private $packages;
     /**
@@ -78,9 +79,9 @@ class WsdlVersion
         $this->metaDescription = $this->name;
         $this->metaKeywords = $this->name;
     }
-    public function displayName()
+    public function displayName($packageName, $index)
     {
-        return sprintf('%s #%s', $this->name, $this->number);
+        return sprintf('%s #%s', $packageName, $index);
     }
     /**
      * @return WsdlPackage
@@ -93,6 +94,20 @@ class WsdlVersion
             ->setNumber(1)
             ->setOptions($this->options)
             ->setState(WsdlPackage::STATE_WAITING);
+    }
+    /**
+     * @return NULL|WsdlPackage
+     */
+    public function getFirstPackage()
+    {
+        return $this->getLast($this->packages);
+    }
+    /**
+     * @return NULL|WsdlPackage
+     */
+    public function getLastPackage()
+    {
+        return $this->getFirst($this->packages);
     }
     /**
      * Constructor

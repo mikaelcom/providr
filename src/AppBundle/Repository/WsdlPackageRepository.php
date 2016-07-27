@@ -1,7 +1,6 @@
 <?php
 namespace AppBundle\Repository;
 
-use Doctrine\ORM\EntityRepository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use AppBundle\Entity\WsdlPackage;
 use AppBundle\Entity\WsdlVersion;
@@ -10,10 +9,36 @@ use AppBundle\Entity\User;
 class WsdlPackageRepository extends EntityRepository
 {
     const MYSQL_FORMAT = 'Y-m-d H:i:s';
-    public function updatePackage(WsdlPackage $package)
+    /**
+     * @param WsdlVersion $version
+     * @return number
+     */
+    public function countPackagesByVersion(WsdlVersion $version)
     {
-        $this->getEntityManager()->persist($package);
-        return $this->getEntityManager()->flush($package);
+        return $this->getCountResult($this->createQueryBuilder('p')
+            ->select('COUNT(p.id) as packages_count')
+            ->where('p.wsdlVersion = :version')
+            ->setParameter('version', $version)
+            ->getQuery()
+            ->getSingleResult(), 'packages_count');
+    }
+    /**
+     * Find latest packages
+     * @return WsdlPackage[]
+     */
+    public function findLatestOneByVersion(WsdlVersion $version, $throwNotFoundException = true)
+    {
+        $package = $this->createQueryBuilder('p')
+            ->where('p.wsdlVersion = :version')
+            ->setParameter('version', $version)
+            ->setMaxResults(1)
+            ->orderBy('p.createdAt', 'DESC')
+            ->getQuery()
+            ->getOneOrNullResult();
+        if (!$package && $throwNotFoundException) {
+            throw new NotFoundHttpException();
+        }
+        return $package;
     }
     /**
      * @param int $wsdlId
@@ -24,7 +49,7 @@ class WsdlPackageRepository extends EntityRepository
      * @throws NotFoundHttpException
      * @return WsdlPackage
      */
-    public function findByIdsAndUser($wsdlId, $versionId, $packageId, User $user, $throwNotFoundException = true)
+    public function findOneByIdsAndUser($wsdlId, $versionId, $packageId, User $user, $throwNotFoundException = true)
     {
         $package = $this->createQueryBuilder('p')
             ->join('p.wsdlVersion', 'v')
@@ -46,24 +71,8 @@ class WsdlPackageRepository extends EntityRepository
         }
         return $package;
     }
-    /**
-     * Find latest packages
-     * @return WsdlPackage[]
-     */
-    public function findLatestOneByVersion(WsdlVersion $version, $throwNotFoundException = true)
-    {
-        $package = $this->createQueryBuilder('p')
-            ->where('p.wsdlVersion = :version')
-            ->setParameter('version', $version)
-            ->setMaxResults(1)
-            ->orderBy('p.createdAt', 'DESC')
-            ->getQuery()
-            ->getOneOrNullResult();
-        if (!$package && $throwNotFoundException) {
-            throw new NotFoundHttpException();
-        }
-        return $package;
-    }
+    public function findVersionsByVersion(WsdlVersion $version)
+    {}
     /**
      * Find waiting packages
      * @return WsdlPackage[]
@@ -93,6 +102,11 @@ class WsdlPackageRepository extends EntityRepository
         }, $packages))
             ->getQuery()
             ->execute();
+    }
+    public function updatePackage(WsdlPackage $package)
+    {
+        $this->getEntityManager()->persist($package);
+        return $this->getEntityManager()->flush($package);
     }
     /**
      * Update generation started at

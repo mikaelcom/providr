@@ -5,3 +5,7 @@
     margin: 0;
     position: absolute;
 }
+
+.file-manager.content-file {
+    overflow-x: scroll;
+}

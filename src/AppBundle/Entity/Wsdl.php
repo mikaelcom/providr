@@ -12,7 +12,7 @@ use Doctrine\Common\Collections\ArrayCollection;
  */
 class Wsdl
 {
-    use Traits\SeoIndexable, Traits\Timestampable, Traits\HavingOptions;
+    use Traits\SeoIndexable, Traits\Timestampable, Traits\HavingOptions, Traits\ArrayUtility;
     /**
      * @var int $id
      * @ORM\Column(type="integer")
@@ -61,6 +61,7 @@ class Wsdl
     /**
      * @var ArrayCollection $versions
      * @ORM\OneToMany(targetEntity="\AppBundle\Entity\WsdlVersion", mappedBy="wsdl")
+     * @ORM\OrderBy({"createdAt" = "DESC"})
      */
     private $versions;
     /**
@@ -94,6 +95,20 @@ class Wsdl
     public function displayName()
     {
         return $this->name;
+    }
+    /**
+     * @return NULL|WsdlVersion
+     */
+    public function getFirstVersion()
+    {
+        return $this->getLast(versions);
+    }
+    /**
+     * @return NULL|WsdlVersion
+     */
+    public function getLastVersion()
+    {
+        return $this->getFirst($this->versions);
     }
     /**
      * Constructor

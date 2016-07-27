@@ -1,5 +1,7 @@
 {% extends 'AppBundle:Layouts:admin.base.html.twig' %}
 
+{% set isFile = filename is not empty %}
+{% set isDir = not(isFile) %}
 {% block admin_content %}
 <div class="row  border-bottom white-bg dashboard-header">
     <div class="col-lg-10">
@@ -11,13 +13,13 @@
                 <a href="{{ url('admin_projects') }}">Projects</a>
             </li>
             <li>
-                {% if dirname is not empty %}<a href="{{ url('admin_view_project', {id:entity.id}) }}">{% endif %}
+                {% if (dirname is not empty or filename is not empty) %}<a href="{{ url('admin_view_project', {id:entity.id}) }}">{% endif %}
                 <strong>{{ entity.displayName() }}</strong>
-                {% if dirname is not empty %}</a>{% endif %}
+                {% if (dirname is not empty or filename is not empty) %}</a>{% endif %}
             </li>
-            {% if dirname is not empty and entityPackage is not empty and entityPackage.isGenerated() %}
-                {% set parentDir = entityPackageFile.getParentDir(dirname) %}
-                {% set dirs = dirname|split('/') %}
+            {% if (dirname is not empty or filename is not empty) and entityPackage is not empty and entityPackage.isGenerated() %}
+                {% set parentDir = entityPackageFile.getParentDir(dirname ? dirname:filename) %}
+                {% set dirs = (dirname ? dirname:filename)|split('/') %}
                 {% for index,dir in dirs %}
                     <li>
                         <a href="{{ url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:dirs|slice(0,index+1)|join('/')}) }}">{{ dir }}</a>
@@ -29,68 +31,86 @@
 </div>
 <div class="wrapper wrapper-content animated fadeIn">
     <div class="row">
-        <div class="col-lg-9">
+        <div class="col-lg-{{ isFile ? '12':'9' }}">
             <div class="wrapper wrapper-content project-manager">
                 <div class="ibox">
                     <div class="ibox-content">
-                        <div class="file-manager">
+                        <div class="file-manager content-{{ isFile ? 'file':'dir' }}">
                             {% if entityPackage is not empty %}
-                                <ul class="folder-list">
                                 {% if entityPackage.isGenerated() %}
-                                    {% if dirname is not empty %}
-                                        <li>
-                                            <a href="{{ url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:entityPackageFile.getParentDir(dirname)}) }}">
-                                                <i class="fa fa-level-up"></i>&nbsp;...
-                                            </a>
-                                        </li>
+                                    {% if isDir %}
+                                        <ul class="folder-list">
+                                            <li>
+                                                <a href="{{ url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:entityPackageFile.getParentDir(dirname)}) }}">
+                                                    <i class="fa fa-level-up"></i>&nbsp;...
+                                                </a>
+                                            </li>
+                                            {% for dir in entityPackageFile.getFiles(dirname).directories() %}
+                                                {% if dirname is empty %}
+                                                    {% set dirs = [dir.getBasename()] %}
+                                                {% else %}
+                                                    {% set dirs = [dirname,dir.getBasename()] %}
+                                                {% endif %}
+                                                <li>
+                                                    <a href="{{ url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:dirs|join('/')}) }}">
+                                                        <i class="fa fa-folder"></i>&nbsp;{{ dir.getBasename() }}
+                                                    </a>
+                                                </li>
+                                            {% endfor %}
+                                            {% for file in entityPackageFile.getFiles(dirname).files() %}
+                                                {% if dirname is empty %}
+                                                    {% set dirs = [file.getBasename()] %}
+                                                {% else %}
+                                                    {% set dirs = [dirname,file.getBasename()] %}
+                                                {% endif %}
+                                                <li>
+                                                    <a href="{{ url('admin_view_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:dirs|join('/')}) }}">
+                                                        <i class="fa fa-file-code-o"></i>&nbsp;{{ file.getBaseName() }}
+                                                    </a>
+                                                </li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% elseif filename is not empty %}
+                                        {% set fileContent = entityPackageFile.getFileContent(filename, true) %}
+                                        {{ fileContent|raw }}
                                     {% endif %}
-                                    {% for dir in entityPackageFile.getFiles(dirname).directories() %}
-                                        {% if dirname is empty %}
-                                            {% set dirs = [dir.getBasename()] %}
-                                        {% else %}
-                                            {% set dirs = [dirname,dir.getBasename()] %}
-                                        {% endif %}
-                                        <li>
-                                            <a href="{{ url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:dirs|join('/')}) }}">
-                                                <i class="fa fa-folder"></i>&nbsp;{{ dir.getBasename() }}
-                                            </a>
-                                        </li>
-                                    {% endfor %}
-                                    {% for file in entityPackageFile.getFiles(dirname).files() %}
-                                        {% if dirname is empty %}
-                                            {% set dirs = [file.getBasename()] %}
-                                        {% else %}
-                                            {% set dirs = [dirname,file.getBasename()] %}
-                                        {% endif %}
-                                        <li>
-                                            <a href="{{ url('admin_view_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:dirs|join('/')}) }}">
-                                                <i class="fa fa-file-code-o"></i>&nbsp;{{ file.getBaseName() }}
-                                            </a>
-                                        </li>
-                                    {% endfor %}
                                 {% elseif entityPackage.isOnError() %}
-                                    <li>
-                                        <em>On error</em>
-                                    </li>
+                                    <ul class="folder-list">
+                                        <li>
+                                            <em>On error</em>
+                                        </li>
+                                    </ul>
                                 {% else %}
-                                    <li>
-                                        <em>Not yet generated</em>
-                                    </li>
+                                    <ul class="folder-list">
+                                        <li>
+                                            <em>Not yet generated</em>
+                                        </li>
+                                    </ul>
                                 {% endif %}
-                                </ul>
                             {% endif %}
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+        {% if isDir %}
         <div class="col-lg-3">
             <div class="wrapper wrapper-content project-manager">
                 <div class="ibox">
                     <div class="ibox-title">
                         <h5>Package description</h5>
                         <div class="ibox-tools">
-                            <a class="collapse-link"> <i class="fa fa-chevron-up"></i>
+                            <select onchange="window.location=this.options[this.selectedIndex].value">
+                                {% set number = 0 %}
+                                {% for index,package in entityVersion.packages %}
+                                    <option value="{{ url('admin_view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:package.id}) }}"{{ package.id==entityPackage.id ? ' selected':'' }}>{{ package.displayName(entity.displayName(), entityVersion.packages.count-index) }}</option>
+                                    {% if package.id==entityPackage.id %}
+                                        {% set number = entityVersion.packages.count-index %}
+                                    {% endif %}
+                                {% endfor %}
+                            </select>
+                            <a class="collapse-link">
+                                <i class="fa fa-chevron-up"></i>
                             </a>
                         </div>
                     </div>
@@ -99,7 +119,7 @@
                         <dl class="dl-vertical">
                             <dt>Name</dt>
                             <dd>
-                                <span class="badge badge-primary">{{ entityPackage.displayName() }}</span>
+                                <span class="badge badge-primary">{{ entityPackage.displayName(entity.displayName(), number) }}</span>
                             </dd>
                             <dt>State</dt>
                             <dd>
@@ -150,7 +170,17 @@
                     <div class="ibox-title">
                         <h5>Version description</h5>
                         <div class="ibox-tools">
-                            <a class="collapse-link"> <i class="fa fa-chevron-up"></i>
+                            <select onchange="window.location=this.options[this.selectedIndex].value">
+                                {% set number = 0 %}
+                                {% for index,version in entity.versions %}
+                                    <option value="{{ url('admin_view_project_version', {id:entity.id,versionId:version.id}) }}"{{ version.id==entityVersion.id ? ' selected':'' }}>{{ version.displayName(entity.displayName(), entity.versions.count-index) }}</option>
+                                    {% if version.id==entityVersion.id %}
+                                        {% set number = entity.versions.count-index %}
+                                    {% endif %}
+                                {% endfor %}
+                            </select>
+                            <a class="collapse-link">
+                                <i class="fa fa-chevron-up"></i>
                             </a>
                         </div>
                     </div>
@@ -159,7 +189,7 @@
                         <dl class="dl-vertical">
                             <dt>Name</dt>
                             <dd>
-                                <span class="badge badge-primary">{{ entityVersion.displayName() }}</span>
+                                <span class="badge badge-primary">{{ entityVersion.displayName(entity.displayName(), number) }}</span>
                             </dd>
                             <dt>Created at</dt>
                             <dd>
@@ -219,6 +249,7 @@
                 </div>
             </div>
         </div>
+        {% endif %}
     </div>
 </div>
 {% endblock admin_content %}

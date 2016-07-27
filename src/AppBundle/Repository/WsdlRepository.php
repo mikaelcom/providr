@@ -1,7 +1,6 @@
 <?php
 namespace AppBundle\Repository;
 
-use Doctrine\ORM\EntityRepository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use AppBundle\Entity\User;
 use AppBundle\Entity\Wsdl;
