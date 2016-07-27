@@ -23,7 +23,7 @@
                 <div class="logo-element">{{ _ctrl.getUserShortName() }}</div>
             </li>
             {% if _ctrl.displayLeftMenu() %}
-                <li class="{{ _route == 'admin_projects' or _route ends with '_project' ? 'active' : '' }}">
+                <li class="{{ _route == 'admin_projects' or _route|split('_project')|length >= 2 ? 'active' : '' }}">
                     <a href="{{ url('admin_projects') }}">
                         <i class="fa fa-archive"></i>
                         <span class="nav-label">Projects</span>
