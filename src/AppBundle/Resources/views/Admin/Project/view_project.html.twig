@@ -66,6 +66,7 @@
                                                 <li>
                                                     <a href="{{ url('admin_view_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:dirs|join('/')}) }}">
                                                         <i class="fa fa-file-code-o"></i>&nbsp;{{ file.getBaseName() }}
+                                                        <span class="pull-right">{{ file.getSize() }}&nbsp;octects</span>
                                                     </a>
                                                 </li>
                                             {% endfor %}
