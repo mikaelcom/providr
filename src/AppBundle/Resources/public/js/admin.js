@@ -276,7 +276,8 @@ $(document).ready(function() {
             indentWithTabs: false,
             readOnly: true,
             value: $(this).text(),
-            matchBrackets: true
+            matchBrackets: true,
+            json: true
         });
     });
 });
