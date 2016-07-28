@@ -103,4 +103,22 @@ abstract class AbstractFile
     {
         return exec($cmd);
     }
+    public static function getMimeType($filename)
+    {
+        switch (implode('', array_slice(explode('.', basename($filename)), -1, 1))) {
+            case 'php':
+                return 'application/x-httpd-php';
+                break;
+            case 'md':
+                return 'text/x-markdown';
+                break;
+            case 'dist':
+                return self::getMimeType(implode('.', array_slice(explode('.', basename($filename)), 0, -1)));
+                break;
+            case 'wsdl':
+            case 'xml':
+                return 'application/xml';
+                break;
+        }
+    }
 }
