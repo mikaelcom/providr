@@ -264,6 +264,19 @@ $(document).ready(function() {
             mode: $(this).data('mode'),
             lineNumbers: true,
             indentUnit: 4,
+            indentWithTabs: false
+        });
+    });
+    $('.viewer.codemirror').each(function() {
+        var div = this;
+        this.codeMirror = CodeMirror.fromTextArea(this, {
+            mode: 'text/x-php',
+            lineNumbers: true,
+            indentUnit: 4,
+            indentWithTabs: false,
+            readOnly: true,
+            value: $(this).text(),
+            matchBrackets: true,
         });
     });
 });

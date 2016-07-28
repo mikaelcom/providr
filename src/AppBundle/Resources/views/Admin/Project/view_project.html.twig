@@ -40,11 +40,13 @@
                                 {% if entityPackage.isGenerated() %}
                                     {% if isDir %}
                                         <ul class="folder-list">
+                                            {% if dirname is not empty %}
                                             <li>
                                                 <a href="{{ url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:entityPackageFile.getParentDir(dirname)}) }}">
                                                     <i class="fa fa-level-up"></i>&nbsp;...
                                                 </a>
                                             </li>
+                                            {% endif %}
                                             {% for dir in entityPackageFile.getFiles(dirname).directories() %}
                                                 {% if dirname is empty %}
                                                     {% set dirs = [dir.getBasename()] %}
@@ -72,8 +74,7 @@
                                             {% endfor %}
                                         </ul>
                                     {% elseif filename is not empty %}
-                                        {% set fileContent = entityPackageFile.getFileContent(filename, true) %}
-                                        {{ fileContent|raw }}
+                                        <textarea class="viewer codemirror" data-mode="application/x-httpd-php">{{ entityPackageFile.getFileContent(filename)|raw }}</textarea>
                                     {% endif %}
                                 {% elseif entityPackage.isOnError() %}
                                     <ul class="folder-list">
