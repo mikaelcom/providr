@@ -6,6 +6,40 @@ use AppBundle\Entity\WsdlVersion;
 class WsdlVersionContainerAwareFile extends AbstractContainerAwareFile
 {
     /**
+     * @var WsdlVersionFile
+     */
+    protected $versionFile;
+    /**
+     * @param WsdlPackage $package
+     */
+    public function deleteVersion(WsdlVersion $version = null)
+    {
+        return $this->getVersionFile($version)->deleteVersion();
+    }
+    /**
+     * {@inheritDoc}
+     * @see \AppBundle\File\AbstractFile::getDir()
+     */
+    public function getDir(WsdlVersion $version = null)
+    {
+        return $this->getVersionFile($version)->getWsdlDir();
+    }
+    /**
+     * @param WsdlVersion $version
+     * @return WsdlVersionFile
+     */
+    public function getVersionFile(WsdlVersion $version = null)
+    {
+        if (!isset($this->packageFile) || $version instanceof WsdlVersion) {
+            $version = empty($version) ? $this->entity : $version;
+            $this->versionFile = $this->getWsdlVersionFile()
+                ->setWsdl($version)
+                ->setWsdlFile($this->getWsdlFile()
+                ->setWsdl($version->getWsdl()));
+        }
+        return $this->versionFile;
+    }
+    /**
      * @param WsdlVersion $version
      * @return WsdlVersionContainerAwareFile
      */
@@ -13,14 +47,5 @@ class WsdlVersionContainerAwareFile extends AbstractContainerAwareFile
     {
         $this->entity = $version;
         return $this;
-    }
-    public function getDir(WsdlVersion $version = null)
-    {
-        $version = empty($version) ? $this->entity : $version;
-        return $this->getWsdlVersionFile()
-            ->setWsdl($version)
-            ->setWsdlFile($this->getWsdlFile()
-            ->setWsdl($version->getWsdl()))
-            ->getWsdlDir();
     }
 }

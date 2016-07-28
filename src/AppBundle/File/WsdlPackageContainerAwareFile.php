@@ -3,6 +3,7 @@ namespace AppBundle\File;
 
 use AppBundle\Entity\WsdlPackage;
 use Symfony\Component\Finder\Finder;
+use Symfony\Component\Finder\SplFileInfo;
 
 class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
 {
@@ -11,13 +12,11 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
      */
     protected $packageFile;
     /**
-     * @param WsdlVersion $version
-     * @return WsdlPackageContainerAwareFile
+     * @param WsdlPackage $package
      */
-    public function setPackage(WsdlPackage $package)
+    public function deletePackage(WsdlPackage $package = null)
     {
-        $this->entity = $package;
-        return $this;
+        return $this->getPackageFile($package)->deletePackage();
     }
     /**
      * @param WsdlPackage $package
@@ -48,13 +47,11 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
     /**
      * @param string $from
      * @param WsdlPackage $package
-     * @return \Symfony\Component\Finder\Finder|\Symfony\Component\Finder\SplFileInfo[]
+     * @return Finder|SplFileInfo[]
      */
     public function getFiles($from = '', WsdlPackage $package = null)
     {
-        return (new Finder())->in(sprintf('%s/%s', $this->getDir($package), $from))
-            ->depth(0)
-            ->sortByName();
+        return $this->getPackageFile($package)->getFiles($from);
     }
     /**
      * @param string $path
@@ -63,7 +60,7 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
      */
     public function getFilePath($path, WsdlPackage $package = null)
     {
-        return realpath(sprintf('%s/%s', $this->getDir($package), $path));
+        return $this->getPackageFile($package)->getFilePath($path);
     }
     /**
      * @param string $path
@@ -73,28 +70,7 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
      */
     public function getFileContent($path, $highlight = false, WsdlPackage $package = null)
     {
-        $filePath = $this->getFilePath($path, $package);
-        if (empty($filePath)) {
-            return null;
-        }
-        $content = file_get_contents($filePath);
-        if ($highlight) {
-            $content = str_replace(array(
-                '<code>',
-                '</code>'
-            ), '', highlight_string($content, true));
-        }
-        return $content;
-    }
-    /**
-     * @param string $from
-     * @param WsdlPackage $package
-     * @return \Symfony\Component\Finder\Finder|\Symfony\Component\Finder\SplFileInfo[]
-     */
-    public function getParentDir($from = '', WsdlPackage $package = null)
-    {
-        $dirs = array_slice(explode('/', $from), 0, -1);
-        return empty($dirs) ? '' : implode('/', $dirs);
+        return $this->getPackageFile($package)->getFileContent($path, $highlight);
     }
     /**
      * @param WsdlPackage $package
@@ -127,5 +103,27 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
     public function getPackageSize(WsdlPackage $package = null)
     {
         return $this->getPackageFile($package)->getSize($this->getPackageDir(), 'src');
+    }
+    /**
+     * Takes care of creating the package ZIP archive on the fly if it does exist already
+     * @param WsdlPackage $package
+     * @return string
+     */
+    public function getZipPath(WsdlPackage $package = null)
+    {
+        $packageFile = $this->getPackageFile($package);
+        if (!$packageFile->isZipFileCreated()) {
+            return $packageFile->createZipFile();
+        }
+        return $packageFile->getZipPath();
+    }
+    /**
+     * @param WsdlVersion $version
+     * @return WsdlPackageContainerAwareFile
+     */
+    public function setPackage(WsdlPackage $package)
+    {
+        $this->entity = $package;
+        return $this;
     }
 }

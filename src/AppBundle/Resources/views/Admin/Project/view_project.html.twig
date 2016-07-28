@@ -3,7 +3,7 @@
 {% set isFile = filename is not empty %}
 {% set isDir = not(isFile) %}
 {% block admin_content %}
-<div class="row  border-bottom white-bg dashboard-header">
+<div class="row border-bottom white-bg dashboard-header">
     <div class="col-lg-10">
         <h2>
             {{ entity.displayName() }}
@@ -97,12 +97,20 @@
                                             <em>On error</em>
                                         </li>
                                     </ul>
-                                {% else %}
+                                {% elseif entityPackage is not empty %}
                                     <ul class="folder-list">
                                         <li>
                                             <em>Not yet generated</em>
                                         </li>
                                     </ul>
+                                {% endif %}
+                            {% elseif entityVersion is not empty %}
+                                <div>You did not create any package yet, go ahead, <a href="{{ url('admin_new_project_package', {id:entity.id,versionId:entityVersion.id}) }}" class="btn btn-xs btn-primary" title="create your first package">create your first package</a></div>
+                            {% elseif entityVersion is empty %}
+                                {% if entity.canCreateNewVersion() %}
+                                    <div>You did not create any version yet, go ahead, <a href="{{ url('admin_new_project_version', {id:entity.id}) }}" class="btn btn-xs btn-primary" title="create your first version">create your first version</a></div>
+                                {% else %}
+                                    <div class="alert alert-warning">Your WSDL is based on an URL and you enabled automatic version creation which is checked one a day at around midnight.<br />As soon as the update has been deteced you'll be notified by email. The first new version and its associated package will then be generated.</div>
                                 {% endif %}
                             {% endif %}
                         </div>
@@ -116,126 +124,140 @@
                 <div class="ibox">
                     <div class="ibox-title">
                         <h5>Package</h5>
-                        <div class="ibox-tools">
-                            <select onchange="window.location=this.options[this.selectedIndex].value">
-                                {% set number = 0 %}
-                                {% for index,package in entityVersion.packages %}
-                                    <option value="{{ url('admin_view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:package.id}) }}"{{ package.id==entityPackage.id ? ' selected':'' }}>{{ package.displayName(entity.displayName(), entityVersion.packages.count-index) }}</option>
-                                    {% if package.id==entityPackage.id %}
-                                        {% set number = entityVersion.packages.count-index %}
-                                    {% endif %}
-                                {% endfor %}
-                            </select>
-                            {% if entityPackage.isGenerated() %}
-                                <a class="dropdown-toggle" data-toggle="dropdown" href="#">
-                                    <i class="fa fa-wrench"></i>
+                        {% if entityPackage is not empty %}
+                            <div class="ibox-tools">
+                                <select onchange="window.location=this.options[this.selectedIndex].value">
+                                    {% set number = 0 %}
+                                    {% for index,package in entityVersion.packages %}
+                                        <option value="{{ url('admin_view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:package.id}) }}"{{ package.id==entityPackage.id ? ' selected':'' }}>{{ package.displayName(entity.displayName(), entityVersion.packages.count-index) }}</option>
+                                        {% if package.id==entityPackage.id %}
+                                            {% set number = entityVersion.packages.count-index %}
+                                        {% endif %}
+                                    {% endfor %}
+                                </select>
+                                {% if entityPackage.isGenerated() %}
+                                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                                        <i class="fa fa-wrench"></i>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-user">
+                                        <li>
+                                            <a href="{{ url('admin_download_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}"><i class="fa fa-download"></i> Download package</a>
+                                        </li>
+                                        <li class="divider"></li>
+                                        <li>
+                                            <a href="{{ url('admin_delete_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}" class="delete" data-confirm="Do you really wish to delete this package permanently?"><i class="fa fa-trash"></i> Delete package</a>
+                                        </li>
+                                    </ul>
+                                {% endif %}
+                                <a class="collapse-link">
+                                    <i class="fa fa-chevron-up"></i>
                                 </a>
-                                <ul class="dropdown-menu dropdown-user">
-                                    <li>
-                                        <a href="#"><i class="fa fa-download"></i> Download package</a>
-                                    </li>
-                                    <li class="divider"></li>
-                                    <li>
-                                        <a href="#" class="delete-package"><i class="fa fa-trash"></i> Delete package</a>
-                                    </li>
-                                </ul>
-                            {% endif %}
-                            <a class="collapse-link">
-                                <i class="fa fa-chevron-up"></i>
-                            </a>
-                        </div>
+                            </div>
+                        {% endif %}
                     </div>
                     <div class="ibox-content">
                         {% if entityPackage is not empty %}
-                        <dl class="dl-vertical">
-                            <dt>Name</dt>
-                            <dd>
-                                <span class="badge badge-primary">{{ entityPackage.displayName(entity.displayName(), number) }}</span>
-                            </dd>
-                            <dt>State</dt>
-                            <dd>
-                                <span class="badge badge-{{ entityPackage.getStateBadgeClass() }}">{{ entityPackage.getStateTranslation()|trans }}</span>
-                            </dd>
-                            <dt>Created at</dt>
-                            <dd>
-                                {{ entityPackage.createdAt|date }}
-                            </dd>
-                            <dt>Generation started at</dt>
-                            <dd>
-                                {{ entityPackage.generationStartedAt is not empty ?  entityPackage.generationStartedAt|date : 'Generation did not start yet' }}
-                            </dd>
-                            <dt>Generation ended at</dt>
-                            <dd>
-                                {{ entityPackage.generationEndedAt is not empty ?  entityPackage.generationEndedAt|date : 'Generation did not end yet' }}
-                            </dd>
-                            <dt>Generation duration</dt>
-                            <dd>
-                                {{ entityPackage.generationDuration ? entityPackage.generationDuration|round(3)~' sec.' : 'Not yet generated' }}
-                            </dd>
-                            <dt>Generated lines</dt>
-                            <dd>
-                                {{ entityPackage.generatedLines ? entityPackage.generatedLines : 'Not yet generated' }}
-                            </dd>
-                            <dt>Generated files</dt>
-                            <dd>
-                                {{ entityPackage.generatedFiles ? entityPackage.generatedFiles : 'Not yet generated' }}
-                            </dd>
-                            <dt>Generated folders</dt>
-                            <dd>
-                                {{ entityPackage.generatedFolders ? entityPackage.generatedFolders : 'Not yet generated' }}
-                            </dd>
-                            <dt>Size</dt>
-                            <dd>
-                                {{ entityPackage.generatedSize ? entityPackage.generatedSize : 'Not yet generated' }}
-                            </dd>
-                        </dl>
+                            <dl class="dl-vertical">
+                                <dt>Name</dt>
+                                <dd>
+                                    <span class="badge badge-primary">{{ entityPackage.displayName(entity.displayName(), number) }}</span>
+                                </dd>
+                                <dt>State</dt>
+                                <dd>
+                                    <span class="badge badge-{{ entityPackage.getStateBadgeClass() }}">{{ entityPackage.getStateTranslation()|trans }}</span>
+                                </dd>
+                                <dt>Created at</dt>
+                                <dd>
+                                    {{ entityPackage.createdAt|date }}
+                                </dd>
+                                <dt>Generation started at</dt>
+                                <dd>
+                                    {{ entityPackage.generationStartedAt is not empty ?  entityPackage.generationStartedAt|date : 'Generation did not start yet' }}
+                                </dd>
+                                <dt>Generation ended at</dt>
+                                <dd>
+                                    {{ entityPackage.generationEndedAt is not empty ?  entityPackage.generationEndedAt|date : 'Generation did not end yet' }}
+                                </dd>
+                                <dt>Generation duration</dt>
+                                <dd>
+                                    {{ entityPackage.generationDuration ? entityPackage.generationDuration|round(3)~' sec.' : 'Not yet generated' }}
+                                </dd>
+                                <dt>Generated lines</dt>
+                                <dd>
+                                    {{ entityPackage.generatedLines ? entityPackage.generatedLines : 'Not yet generated' }}
+                                </dd>
+                                <dt>Generated files</dt>
+                                <dd>
+                                    {{ entityPackage.generatedFiles ? entityPackage.generatedFiles : 'Not yet generated' }}
+                                </dd>
+                                <dt>Generated folders</dt>
+                                <dd>
+                                    {{ entityPackage.generatedFolders ? entityPackage.generatedFolders : 'Not yet generated' }}
+                                </dd>
+                                <dt>Size</dt>
+                                <dd>
+                                    {{ entityPackage.generatedSize ? entityPackage.generatedSize : 'Not yet generated' }}
+                                </dd>
+                            </dl>
                         {% else %}
-                        <dl class="dl-vertical">
-                            <dt>State</dt>
-                            <span class="badge badge-danger">{{ 'Not yet generated' }}</span>
-                        </dl>
+                            <dl class="dl-vertical">
+                                <dt>No package yet</dt>
+                            </dl>
                         {% endif %}
                     </div>
                 </div>
                 <div class="ibox">
                     <div class="ibox-title">
                         <h5>Version</h5>
-                        <div class="ibox-tools">
-                            <select onchange="window.location=this.options[this.selectedIndex].value">
-                                {% set number = 0 %}
-                                {% for index,version in entity.versions %}
-                                    <option value="{{ url('admin_view_project_version', {id:entity.id,versionId:version.id}) }}"{{ version.id==entityVersion.id ? ' selected':'' }}>{{ version.displayName(entity.displayName(), entity.versions.count-index) }}</option>
-                                    {% if version.id==entityVersion.id %}
-                                        {% set number = entity.versions.count-index %}
-                                    {% endif %}
-                                {% endfor %}
-                            </select>
-                            <a class="collapse-link">
-                                <i class="fa fa-chevron-up"></i>
-                            </a>
-                        </div>
+                        {% if entityVersion is not empty %}
+                            <div class="ibox-tools">
+                                <select onchange="window.location=this.options[this.selectedIndex].value">
+                                    {% set number = 0 %}
+                                    {% for index,version in entity.versions %}
+                                        <option value="{{ url('admin_view_project_version', {id:entity.id,versionId:version.id}) }}"{{ version.id==entityVersion.id ? ' selected':'' }}>{{ version.displayName(entity.displayName(), entity.versions.count-index) }}</option>
+                                        {% if version.id==entityVersion.id %}
+                                            {% set number = entity.versions.count-index %}
+                                        {% endif %}
+                                    {% endfor %}
+                                </select>
+                                <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                                    <i class="fa fa-wrench"></i>
+                                </a>
+                                <ul class="dropdown-menu dropdown-user">
+                                    <li>
+                                        <a href="{{ url('admin_new_project_package', {id:entity.id,versionId:entityVersion.id}) }}"><i class="fa fa-download"></i> Create a new package</a>
+                                    </li>
+                                    <li class="divider"></li>
+                                    <li>
+                                        <a href="{{ url('admin_delete_project_version', {id:entity.id,versionId:entityVersion.id}) }}" class="delete" data-confirm="Do you really wish to delete this version and its packages permanently?"><i class="fa fa-trash"></i> Delete version</a>
+                                    </li>
+                                </ul>
+                                <a class="collapse-link">
+                                    <i class="fa fa-chevron-up"></i>
+                                </a>
+                            </div>
+                        {% endif %}
                     </div>
                     <div class="ibox-content">
                         {% if entityVersion is not empty %}
-                        <dl class="dl-vertical">
-                            <dt>Name</dt>
-                            <dd>
-                                <span class="badge badge-primary">{{ entityVersion.displayName(entity.displayName(), number) }}</span>
-                            </dd>
-                            <dt>Created at</dt>
-                            <dd>
-                                {{ entityVersion.createdAt|date }}
-                            </dd>
-                            <dt>Internal ID</dt>
-                            <dd>
-                                <span class="badge badge-primary">{{ entity.id }}</span>
-                            </dd>
-                        </dl>
+                            <dl class="dl-vertical">
+                                <dt>Name</dt>
+                                <dd>
+                                    <span class="badge badge-primary">{{ entityVersion.displayName(entity.displayName(), number) }}</span>
+                                </dd>
+                                <dt>Created at</dt>
+                                <dd>
+                                    {{ entityVersion.createdAt|date }}
+                                </dd>
+                                <dt>Internal ID</dt>
+                                <dd>
+                                    <span class="badge badge-primary">{{ entity.id }}</span>
+                                </dd>
+                            </dl>
                         {% else %}
-                        <dl class="dl-vertical">
-                            <dt>State</dt>
-                            <span class="badge badge-danger">{{ 'Not set' }}</span>
-                        </dl>
+                            <dl class="dl-vertical">
+                                <dt>No version yet</dt>
+                            </dl>
                         {% endif %}
                     </div>
                 </div>

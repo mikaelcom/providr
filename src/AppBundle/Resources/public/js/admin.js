@@ -287,6 +287,11 @@ $(document).ready(function() {
             return $($(trigger).data('clipboard-target')).text();
         }
     }));
+
+    // delete links
+    $('a.delete').click(function() {
+        return confirm($(this).data('confirm'));
+    });
 });
 
 // Minimalize menu when screen is less than 768px

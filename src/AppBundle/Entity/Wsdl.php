@@ -111,6 +111,13 @@ class Wsdl
         return $this->getFirst($this->versions);
     }
     /**
+     * @return bool
+     */
+    public function canCreateNewVersion()
+    {
+        return empty($this->uri) && !$this->updateDetection;
+    }
+    /**
      * Constructor
      */
     public function __construct()

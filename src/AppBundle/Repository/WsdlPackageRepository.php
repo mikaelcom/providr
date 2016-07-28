@@ -23,6 +23,19 @@ class WsdlPackageRepository extends EntityRepository
             ->getSingleResult(), 'packages_count');
     }
     /**
+     * @param string $packageId
+     * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
+     */
+    public function deleteById($packageId)
+    {
+        return $this->createQueryBuilder('p')
+            ->delete()
+            ->where('p.id = :id')
+            ->setParameter('id', $packageId)
+            ->getQuery()
+            ->execute();
+    }
+    /**
      * Find latest packages
      * @return WsdlPackage[]
      */

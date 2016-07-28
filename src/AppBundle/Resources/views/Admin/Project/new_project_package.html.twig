@@ -1,0 +1,42 @@
+{% extends 'AppBundle:Layouts:admin.base.html.twig' %}
+
+{% trans_default_domain 'GeneratorOptions' %}
+
+{% block admin_content %}
+<div class="row  border-bottom white-bg dashboard-header">
+    <div class="col-lg-10">
+        <h2>Project</h2>
+    </div>
+</div>
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Create a new package</h5>
+                </div>
+                <div class="ibox-content">
+                    {% include 'AppBundle:Parts:form_errors.html.twig' with {form:form} %}
+                    <form method="post" class="form-horizontal wizard steps" action="{{ url('admin_new_project_package', {id:entity.id,versionId:entityVersion.id}) }}" enctype="application/x-www-form-urlencoded">
+                        {{ form_widget(form._token) }}
+                        <h1>Options based on selected version</h1>
+                   	    <fieldset>
+                            <h2>Packages configuration&nbsp;-&nbsp;<small class="text-navy">the options can be seen at the generator <a href="https://github.com/WsdlToPhp/PackageGenerator/blob/2.x/README.md" target="_blank">readme</a>.</small></h2>
+                            {% for name,config in options %}
+                                {% set fieldName = _ctrl.getOptionField(name) %}
+                                    <div class="form-group">
+                                        <label class="col-sm-3 control-label" for="options">{{ (name~'.title')|trans }}{{ data.isRequired(name) ? '&nbsp;*' : '' }}</label>
+                                        <div class="col-sm-9">
+                                        {{ form_widget(form[fieldName]) }}
+                                        </div>
+                                    </div>
+                                    <div class="hr-line-dashed"></div>
+                            {% endfor %}
+                        </fieldset>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock admin_content %}

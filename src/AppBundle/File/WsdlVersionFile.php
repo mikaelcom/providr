@@ -12,6 +12,29 @@ class WsdlVersionFile extends AbstractFile
      */
     protected $wsdlFile;
     /**
+     * @throws IOException
+     */
+    public function deleteVersion()
+    {
+        if (is_dir($this->getWsdlDir())) {
+            $this->fs->remove($this->getWsdlDir());
+        }
+    }
+    /**
+     * @throws UndefinedPropertyException
+     * @return string
+     */
+    public function getWsdlDir()
+    {
+        if (!$this->wsdl instanceof WsdlVersion) {
+            throw new UndefinedPropertyException('The wsdl property must be properly set before any call');
+        }
+        if (!$this->wsdlFile instanceof WsdlFile) {
+            throw new UndefinedPropertyException('The wsdlFile property must be properly set before any call');
+        }
+        return sprintf('%s/%s/%d', $this->wsdlFile->getWsdlDir(), $this->directory, $this->wsdl->getId());
+    }
+    /**
      * @param WsdlVersion $version
      * @return WsdlVersionFile
      */
@@ -28,15 +51,5 @@ class WsdlVersionFile extends AbstractFile
     {
         $this->wsdlFile = $file;
         return $this;
-    }
-    public function getWsdlDir()
-    {
-        if (!$this->wsdl instanceof WsdlVersion) {
-            throw new UndefinedPropertyException('The wsdl property must be properly set before any call');
-        }
-        if (!$this->wsdlFile instanceof WsdlFile) {
-            throw new UndefinedPropertyException('The wsdlFile property must be properly set before any call');
-        }
-        return sprintf('%s/%s/%d', $this->wsdlFile->getWsdlDir(), $this->directory, $this->wsdl->getId());
     }
 }

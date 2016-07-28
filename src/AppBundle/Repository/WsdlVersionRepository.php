@@ -9,6 +9,19 @@ use AppBundle\Entity\User;
 class WsdlVersionRepository extends EntityRepository
 {
     /**
+     * @param string $versionId
+     * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
+     */
+    public function deleteById($versionId)
+    {
+        return $this->createQueryBuilder('v')
+            ->delete()
+            ->where('v.id = :id')
+            ->setParameter('id', $versionId)
+            ->getQuery()
+            ->execute();
+    }
+    /**
      * @param Wsdl $wsdl
      * @param string $throwNotFoundException
      * @throws NotFoundHttpException

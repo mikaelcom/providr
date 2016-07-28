@@ -6,6 +6,7 @@ use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\Form\FormBuilder;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
@@ -16,6 +17,8 @@ use AppBundle\Entity\ProjectCreation;
 use AppBundle\Entity\Wsdl;
 use AppBundle\Entity\WsdlVersion;
 use AppBundle\Entity\WsdlPackage;
+use AppBundle\Entity\PackageCreation;
+use AppBundle\Entity\VersionCreation;
 
 /**
  * @Route("/admin/projects")
@@ -38,7 +41,7 @@ class AdminProjectController extends AdminController
     {
         $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
         $version = $wsdl->getLastVersion();
-        $package = $version->getLastPackage();
+        $package = $version ? $version->getLastPackage() : null;
         return $this->renderProject($wsdl, $version, $package);
     }
     /**
@@ -51,6 +54,19 @@ class AdminProjectController extends AdminController
         $wsdl = $version->getWsdl();
         $package = $version->getLastPackage();
         return $this->renderProject($wsdl, $version, $package);
+    }
+    /**
+     * @Route("/{id}/versions/{versionId}/delete", name="admin_delete_project_version", requirements={"id":"\d+","versionId":"\d+"})
+     * @Method({"GET"})
+     */
+    public function deleteProjectVersionAction(Request $request)
+    {
+        $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $this->getUser());
+        $this->getWsdlVersionFile()->deleteVersion($version);
+        $this->getWsdlVersionRepository()->deleteById($version->getId());
+        return $this->redirectToRoute('admin_view_project', array(
+            'id' => $request->attributes->get('id')
+        ));
     }
     /**
      * @Route("/{id}/versions/{versionId}/packages/{packageId}", name="admin_view_project_package", requirements={"id":"\d+","versionId":"\d+","packageId":"\d+"})
@@ -84,6 +100,31 @@ class AdminProjectController extends AdminController
         return $this->sendDownload($packageFile->getFilePath($fileName));
     }
     /**
+     * @Route("/{id}/versions/{versionId}/packages/{packageId}/download", name="admin_download_project_package", requirements={"id":"\d+","versionId":"\d+","packageId":"\d+"})
+     * @Method({"GET"})
+     */
+    public function downloadProjectPackageAction(Request $request)
+    {
+        $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
+        return $this->sendDownload($this->getWsdlPackageFile()
+            ->setPackage($package)
+            ->getZipPath());
+    }
+    /**
+     * @Route("/{id}/versions/{versionId}/packages/{packageId}/delete", name="admin_delete_project_package", requirements={"id":"\d+","versionId":"\d+","packageId":"\d+"})
+     * @Method({"GET"})
+     */
+    public function deleteProjectPackageAction(Request $request)
+    {
+        $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
+        $this->getWsdlPackageFile()->deletePackage($package);
+        $this->getWsdlPackageRepository()->deleteById($package->getId());
+        return $this->redirectToRoute('admin_view_project_version', array(
+            'id' => $request->attributes->get('id'),
+            'versionId' => $request->attributes->get('versionId')
+        ));
+    }
+    /**
      * @Route("/{id}/versions/{versionId}/packages/{packageId}/file/{fileName}/raw", name="admin_view_raw_project_package_file", requirements={"id":"\d+","versionId":"\d+","packageId":"\d+","fileName":".*"})
      * @Method({"GET"})
      */
@@ -111,9 +152,16 @@ class AdminProjectController extends AdminController
      * @param string $dirname
      * @param string $filename
      */
-    protected function renderProject(Wsdl $wsdl, WsdlVersion $version, WsdlPackage $package, $dirname = '', $filename = '')
+    protected function renderProject(Wsdl $wsdl, WsdlVersion $version = null, WsdlPackage $package = null, $dirname = '', $filename = '')
     {
-        $wsdlPackageFile = $this->getWsdlPackageFile()->setPackage($package);
+        $wsdlPackageFile = $this->getWsdlPackageFile();
+        $file = null;
+        if (isset($package)) {
+            $wsdlPackageFile->setPackage($package);
+            if (!empty($filename)) {
+                $file = $wsdlPackageFile->getFile($wsdlPackageFile->getFilePath($filename));
+            }
+        }
         return $this->render('AppBundle:Admin:Project/view_project.html.twig', array(
             'entity' => $wsdl,
             'entityVersion' => $version,
@@ -121,7 +169,7 @@ class AdminProjectController extends AdminController
             'entityPackageFile' => $wsdlPackageFile,
             'dirname' => $dirname,
             'filename' => $filename,
-            'file' => empty($filename) ? null : $wsdlPackageFile->getFile($wsdlPackageFile->getFilePath($filename))
+            'file' => $file
         ));
     }
     /**
@@ -169,17 +217,76 @@ class AdminProjectController extends AdminController
         }
         return $this->render('AppBundle:Admin:Project/new_project.html.twig', array(
             'form' => $form->createView(),
+            'options' => PackageCreation::getAllowedOptions(),
+            'data' => $form->getData()
+        ));
+    }
+    /**
+     * @Route("/{id}/versions/new", name="admin_new_project_version", requirements={"id":"\d+"})
+     * @Method({"GET","POST"})
+     */
+    public function newProjectVersionAction(Request $request)
+    {
+        $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
+        $form = $this->getNewProjectVersionForm($wsdl);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $versionCreation = $form->getData();
+            if ($versionCreation instanceof VersionCreation) {
+                // Wsdl Package
+                $em = $this->getDoctrine()->getManager();
+                $em->persist($versionCreation->hydrateVersion($wsdl));
+                $em->flush();
+            }
+            return $this->redirectToRoute('admin_view_project_version', array(
+                'id' => $request->attributes->get('id'),
+                'versionId' => $request->attributes->get('versionId')
+            ));
+        }
+        return $this->render('AppBundle:Admin:Project/new_project_package.html.twig', array(
+            'entity' => $wsdl,
+            'form' => $form->createView(),
+            'options' => PackageCreation::getAllowedOptions(),
+            'data' => $form->getData()
+        ));
+    }
+    /**
+     * @Route("/{id}/versions/{versionId}/packages/new", name="admin_new_project_package", requirements={"id":"\d+","versionId":"\d+"})
+     * @Method({"GET","POST"})
+     */
+    public function newProjectPackageAction(Request $request)
+    {
+        $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $this->getUser());
+        $form = $this->getNewProjectPackageForm($version);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $packageCreation = $form->getData();
+            if ($packageCreation instanceof PackageCreation) {
+                // Wsdl Package
+                $em = $this->getDoctrine()->getManager();
+                $em->persist($packageCreation->hydrateWsdlPackage($version));
+                $em->flush();
+            }
+            return $this->redirectToRoute('admin_view_project_version', array(
+                'id' => $request->attributes->get('id'),
+                'versionId' => $request->attributes->get('versionId')
+            ));
+        }
+        return $this->render('AppBundle:Admin:Project/new_project_package.html.twig', array(
+            'entity' => $version->getWsdl(),
+            'entityVersion' => $version,
+            'form' => $form->createView(),
             'options' => ProjectCreation::getAllowedOptions(),
             'data' => $form->getData()
         ));
     }
     /**
+     * @param WsdlVersion $version
      * @return FormInterface
      */
-    protected function getNewProjectForm()
+    protected function getNewProjectForm(WsdlVersion $version = null)
     {
-        $project = new ProjectCreation();
-        $form = $this->createFormBuilder($project, array(
+        $form = $this->createFormBuilder(new ProjectCreation(), array(
             'csrf_protection' => true
         ))
             ->add('name', TextType::class, array(
@@ -206,10 +313,44 @@ class AdminProjectController extends AdminController
             'error_bubbling' => true,
             'invalid_message' => 'project.file'
         ));
+        $this->addOptionsToForm($form);
+        return $form->getForm();
+    }
+    /**
+     * @param Wsdl $wsdl
+     * @return FormInterface
+     */
+    protected function getNewProjectVersionForm(Wsdl $wsdl)
+    {
+        $form = $this->createFormBuilder(new VersionCreation(), array(
+            'csrf_protection' => true
+        ));
+        $this->addOptionsToForm($form, null, $wsdl);
+        return $form->getForm();
+    }
+    /**
+     * @param WsdlVersion $version
+     * @return FormInterface
+     */
+    protected function getNewProjectPackageForm(WsdlVersion $version)
+    {
+        $form = $this->createFormBuilder(new PackageCreation(), array(
+            'csrf_protection' => true
+        ));
+        $this->addOptionsToForm($form, $version);
+        return $form->getForm();
+    }
+    /**
+     * @param FormInterface $form
+     * @param WsdlVersion $version
+     * @param Wsdl $wsdl
+     */
+    protected function addOptionsToForm(FormBuilder $form, WsdlVersion $version = null, Wsdl $wsdl = null)
+    {
         /**
          * Dynamic fields
          */
-        foreach (ProjectCreation::getAllowedOptions() as $option => $config) {
+        foreach (PackageCreation::getAllowedOptions() as $option => $config) {
             $type = TextType::class;
             $attributes = array(
                 'error_bubbling' => true,
@@ -242,9 +383,16 @@ class AdminProjectController extends AdminController
             } else {
                 $attributes['attr']['placeholder'] = sprintf('%s.placeholder', $option);
             }
+            /**
+             * set values with defined options from Version
+             */
+            if ($version instanceof WsdlVersion) {
+                $attributes['data'] = $version->getOptionValue($option);
+            } elseif ($wsdl instanceof Wsdl) {
+                $attributes['data'] = $wsdl->getOptionValue($option);
+            }
             $form->add(self::getOptionField($option), $type, $attributes);
         }
-        return $form->getForm();
     }
     /**
      * @param string $option

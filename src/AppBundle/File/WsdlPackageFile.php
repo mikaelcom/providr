@@ -3,6 +3,10 @@ namespace AppBundle\File;
 
 use AppBundle\Exception\UndefinedPropertyException;
 use AppBundle\Entity\WsdlPackage;
+use Symfony\Component\Finder\Finder;
+use Symfony\Component\Finder\SplFileInfo;
+use Composer\Package\Archiver\ZipArchiver;
+use Symfony\Component\Filesystem\Exception\IOException;
 
 class WsdlPackageFile extends AbstractFile
 {
@@ -15,23 +19,66 @@ class WsdlPackageFile extends AbstractFile
      */
     protected $wsdlVersionFile;
     /**
-     * @param WsdlPackage $package
-     * @return WsdlPackageFile
+     * @return string
      */
-    public function setPackage(WsdlPackage $package)
+    public function createZipFile()
     {
-        $this->package = $package;
-        return $this;
+        return (new ZipArchiver())->archive($this->getPackageDir(), $this->getZipPath(), 'zip');
     }
     /**
-     * @param WsdlVersionFile $file
-     * @return WsdlPackageFile
+     * @throws IOException
      */
-    public function setWsdlVersionFile(WsdlVersionFile $file)
+    public function deletePackage()
     {
-        $this->wsdlVersionFile = $file;
-        return $this;
+        if (is_dir($this->getPackageDir())) {
+            $this->fs->remove($this->getPackageDir());
+        }
+        if ($this->isZipFileCreated()) {
+            $this->fs->remove($this->getZipPath());
+        }
     }
+    /**
+     * @param string $path
+     * @return \Symfony\Component\Finder\Finder|\Symfony\Component\Finder\SplFileInfo[]
+     */
+    public function getFilePath($path)
+    {
+        return realpath(sprintf('%s/%s', $this->getPackageDir(), $path));
+    }
+    /**
+     * @param string $path
+     * @param string $highlight
+     * @return NULL|string
+     */
+    public function getFileContent($path, $highlight = false)
+    {
+        $filePath = $this->getFilePath($path);
+        if (empty($filePath)) {
+            return null;
+        }
+        $content = file_get_contents($filePath);
+        if ($highlight) {
+            $content = str_replace(array(
+                '<code>',
+                '</code>'
+            ), '', highlight_string($content, true));
+        }
+        return $content;
+    }
+    /**
+     * @param string $from
+     * @return Finder|SplFileInfo[]
+     */
+    public function getFiles($from = '')
+    {
+        return (new Finder())->in(sprintf('%s/%s', $this->getPackageDir(), $from))
+            ->depth(0)
+            ->sortByName();
+    }
+    /**
+     * @throws UndefinedPropertyException
+     * @return string
+     */
     public function getPackageDir()
     {
         if (!$this->package instanceof WsdlPackage) {
@@ -52,13 +99,6 @@ class WsdlPackageFile extends AbstractFile
     /**
      * @return int
      */
-    public function getPackageLinesCount()
-    {
-        return $this->countLines($this->getPackageDir(), 'src');
-    }
-    /**
-     * @return int
-     */
     public function getPackageFoldersCount()
     {
         return $this->countFolders($this->getPackageDir(), 'src');
@@ -66,8 +106,48 @@ class WsdlPackageFile extends AbstractFile
     /**
      * @return int
      */
+    public function getPackageLinesCount()
+    {
+        return $this->countLines($this->getPackageDir(), 'src');
+    }
+    /**
+     * @return int
+     */
     public function getPackageSize()
     {
         return $this->getSize($this->getPackageDir(), 'src');
+    }
+    /**
+     * Zip file path
+     * @return string
+     */
+    public function getZipPath()
+    {
+        return sprintf('%s/../package-%s.zip', $this->getPackageDir(), $this->package->getId());
+    }
+    /**
+     * @return boolean
+     */
+    public function isZipFileCreated()
+    {
+        return realpath($this->getZipPath()) !== false;
+    }
+    /**
+     * @param WsdlPackage $package
+     * @return WsdlPackageFile
+     */
+    public function setPackage(WsdlPackage $package)
+    {
+        $this->package = $package;
+        return $this;
+    }
+    /**
+     * @param WsdlVersionFile $file
+     * @return WsdlPackageFile
+     */
+    public function setWsdlVersionFile(WsdlVersionFile $file)
+    {
+        $this->wsdlVersionFile = $file;
+        return $this;
     }
 }

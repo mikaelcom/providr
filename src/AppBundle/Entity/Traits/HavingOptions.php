@@ -2,7 +2,7 @@
 namespace AppBundle\Entity\Traits;
 
 use Doctrine\ORM\Mapping as ORM;
-use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
+use AppBundle\Generator\Options;
 
 /**
  * @ORM\HasLifecycleCallbacks()
@@ -18,11 +18,11 @@ trait HavingOptions {
      */
     public function prePersistUpdateOptions()
     {
-        if (!is_array($this->options[GeneratorOptions::ADD_COMMENTS])) {
-            if (empty($this->options[GeneratorOptions::ADD_COMMENTS])) {
-                $this->options[GeneratorOptions::ADD_COMMENTS] = array();
+        if (!is_array($this->options[Options::ADD_COMMENTS])) {
+            if (empty($this->options[Options::ADD_COMMENTS])) {
+                $this->options[Options::ADD_COMMENTS] = array();
             } else {
-                $this->options[GeneratorOptions::ADD_COMMENTS] = explode("\r\n", $this->options[GeneratorOptions::ADD_COMMENTS]);
+                $this->options[Options::ADD_COMMENTS] = explode("\r\n", $this->options[Options::ADD_COMMENTS]);
             }
         }
     }
@@ -31,9 +31,9 @@ trait HavingOptions {
      */
     public function postLoadUpdateOptions()
     {
-        if (is_array($this->options[GeneratorOptions::ADD_COMMENTS]) && count($this->options[GeneratorOptions::ADD_COMMENTS]) > 0) {
+        if (is_array($this->options[Options::ADD_COMMENTS]) && count($this->options[Options::ADD_COMMENTS]) > 0) {
             $comments = array();
-            foreach ($this->options[GeneratorOptions::ADD_COMMENTS] as $index => $value) {
+            foreach ($this->options[Options::ADD_COMMENTS] as $index => $value) {
                 if (is_numeric($index) && strpos($value, ':') > 0) {
                     list ($tag, $val) = explode(':', $value);
                     $comments[$tag] = $val;
@@ -41,7 +41,7 @@ trait HavingOptions {
                     $comments[$index] = $value;
                 }
             }
-            $this->options[GeneratorOptions::ADD_COMMENTS] = $comments;
+            $this->options[Options::ADD_COMMENTS] = $comments;
         }
     }
     /**
@@ -51,7 +51,22 @@ trait HavingOptions {
      */
     public function getOptionValue($name, $fallback = null)
     {
-        return is_array($this->options) && array_key_exists($name, $this->options) ? $this->options[$name] : $fallback;
+        if (is_array($this->options) && array_key_exists($name, $this->options)) {
+            $value = $this->options[$name];
+            switch ($name) {
+                case Options::ADD_COMMENTS:
+                    if (is_array($value) && !empty($value)) {
+                        $newValue = array();
+                        foreach ($value as $index => $string) {
+                            $newValue[] = sprintf('%s: %s', $index, trim($string));
+                        }
+                        $value = implode("\n", $newValue);
+                    }
+                    break;
+            }
+            return $value;
+        }
+        return $fallback;
     }
     /**
      * Set options

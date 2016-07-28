@@ -133,7 +133,7 @@ abstract class AbstractFile
                 return 'application/xml';
                 break;
             default:
-                return '';
+                return 'text/plain';
                 break;
         }
     }
@@ -144,5 +144,14 @@ abstract class AbstractFile
     {
         $splInfo = new \SplFileInfo($filepath);
         return new SplFileInfo($filepath, $splInfo->getRealPath(), $splInfo->getRealPath());
+    }
+    /**
+     * @param string $from
+     * @return string
+     */
+    public function getParentDir($from = '')
+    {
+        $dirs = array_slice(explode('/', $from), 0, -1);
+        return empty($dirs) ? '' : implode('/', $dirs);
     }
 }

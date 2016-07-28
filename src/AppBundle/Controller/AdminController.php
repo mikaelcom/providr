@@ -7,6 +7,7 @@ use AppBundle\Repository\WsdlRepository;
 use AppBundle\Repository\WsdlVersionRepository;
 use AppBundle\Repository\WsdlPackageRepository;
 use AppBundle\File\WsdlPackageContainerAwareFile;
+use AppBundle\File\WsdlVersionContainerAwareFile;
 
 class AdminController extends Controller
 {
@@ -67,7 +68,7 @@ class AdminController extends Controller
     }
     public function displaySearch()
     {
-        return true;
+        return false;
     }
     /**
      * @return WsdlRepository
@@ -96,5 +97,12 @@ class AdminController extends Controller
     public function getWsdlPackageFile()
     {
         return $this->get('providr.wsdl_package_file');
+    }
+    /**
+     * @return WsdlVersionContainerAwareFile
+     */
+    public function getWsdlVersionFile()
+    {
+        return $this->get('providr.wsdl_version_file');
     }
 }
