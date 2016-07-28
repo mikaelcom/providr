@@ -21,20 +21,35 @@
                 {% set parentDir = entityPackageFile.getParentDir(dirname ? dirname:filename) %}
                 {% set dirs = (dirname ? dirname:filename)|split('/') %}
                 {% for index,dir in dirs %}
+                    {% if index==dirs|length-1 and filename is not empty %}
+                        {% set href = url('admin_view_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:dirs|slice(0,index+1)|join('/')}) %}
+                    {% else %}
+                        {% set href = url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:dirs|slice(0,index+1)|join('/')}) %}
+                    {% endif %}
                     <li>
-                        <a href="{{ url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:dirs|slice(0,index+1)|join('/')}) }}">{{ dir }}</a>
+                        <a href="{{ href }}">{{ dir }}</a>
                     </li>
                 {% endfor %}
             {% endif %}
         </ol>
     </div>
 </div>
-<div class="wrapper wrapper-content animated fadeIn">
+<div class="wrapper wrapper-content">
     <div class="row">
         <div class="col-lg-{{ isFile ? '12':'9' }}">
             <div class="wrapper wrapper-content project-manager">
                 <div class="ibox">
-                    <div class="ibox-content">
+                    {% if isFile %}
+                        <div class="ibox-title">
+                            <h5>{{ file.basename }} | {{ file.size }} octects | {{ file.lines }} lines | Created {{ file.getMTime|date }}</h5>
+                            <div class="ibox-tools">
+                                <a href="{{ url('admin_download_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:filename}) }}" class="btn btn-primary btn-xs"><i class="fa fa-download"></i> Download file</a>
+                                <a href="{{ url('admin_view_raw_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:filename}) }}" class="btn btn-primary btn-xs" target="_blank"><i class="fa fa-eye"></i> Raw</a>
+                                <a href="#" class="btn btn-primary btn-xs clipboard" data-clipboard-action="copy" data-clipboard-target="#file-content"><i class="fa fa-copy"></i> Copy</a>
+                            </div>
+                        </div>
+                    {% endif %}
+                    <div class="ibox-content{{ isFile ? '-file':'' }}">
                         <div class="file-manager content-{{ isFile ? 'file':'dir' }}">
                             {% if entityPackage is not empty %}
                                 {% if entityPackage.isGenerated() %}
@@ -43,7 +58,7 @@
                                             {% if dirname is not empty %}
                                             <li>
                                                 <a href="{{ url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:entityPackageFile.getParentDir(dirname)}) }}">
-                                                    <i class="fa fa-level-up"></i>&nbsp;...
+                                                    <i class="fa fa-level-up"></i> ...
                                                 </a>
                                             </li>
                                             {% endif %}
@@ -55,7 +70,7 @@
                                                 {% endif %}
                                                 <li>
                                                     <a href="{{ url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:dirs|join('/')}) }}">
-                                                        <i class="fa fa-folder"></i>&nbsp;{{ dir.getBasename() }}
+                                                        <i class="fa fa-folder"></i> {{ dir.getBasename() }}
                                                     </a>
                                                 </li>
                                             {% endfor %}
@@ -67,14 +82,14 @@
                                                 {% endif %}
                                                 <li>
                                                     <a href="{{ url('admin_view_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:dirs|join('/')}) }}">
-                                                        <i class="fa fa-file-code-o"></i>&nbsp;{{ file.getBaseName() }}
-                                                        <span class="pull-right">{{ file.getSize() }}&nbsp;octects</span>
+                                                        <i class="fa fa-file-code-o"></i> {{ file.getBaseName() }}
+                                                        <span class="pull-right">{{ file.getSize() }} octects</span>
                                                     </a>
                                                 </li>
                                             {% endfor %}
                                         </ul>
                                     {% elseif filename is not empty %}
-                                        <textarea class="viewer codemirror" data-mode="{{ entityPackageFile.getMimeType(filename) }}">{{ entityPackageFile.getFileContent(filename)|raw }}</textarea>
+                                        <textarea id="file-content" class="viewer codemirror" data-mode="{{ entityPackageFile.getMimeType(filename) }}">{{ entityPackageFile.getFileContent(filename)|raw }}</textarea>
                                     {% endif %}
                                 {% elseif entityPackage.isOnError() %}
                                     <ul class="folder-list">
@@ -100,7 +115,7 @@
             <div class="wrapper wrapper-content project-manager">
                 <div class="ibox">
                     <div class="ibox-title">
-                        <h5>Package description</h5>
+                        <h5>Package</h5>
                         <div class="ibox-tools">
                             <select onchange="window.location=this.options[this.selectedIndex].value">
                                 {% set number = 0 %}
@@ -111,6 +126,20 @@
                                     {% endif %}
                                 {% endfor %}
                             </select>
+                            {% if entityPackage.isGenerated() %}
+                                <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                                    <i class="fa fa-wrench"></i>
+                                </a>
+                                <ul class="dropdown-menu dropdown-user">
+                                    <li>
+                                        <a href="#"><i class="fa fa-download"></i> Download package</a>
+                                    </li>
+                                    <li class="divider"></li>
+                                    <li>
+                                        <a href="#" class="delete-package"><i class="fa fa-trash"></i> Delete package</a>
+                                    </li>
+                                </ul>
+                            {% endif %}
                             <a class="collapse-link">
                                 <i class="fa fa-chevron-up"></i>
                             </a>
@@ -170,7 +199,7 @@
                 </div>
                 <div class="ibox">
                     <div class="ibox-title">
-                        <h5>Version description</h5>
+                        <h5>Version</h5>
                         <div class="ibox-tools">
                             <select onchange="window.location=this.options[this.selectedIndex].value">
                                 {% set number = 0 %}
@@ -212,7 +241,7 @@
                 </div>
                 <div class="ibox">
                     <div class="ibox-title">
-                        <h5>Project description</h5>
+                        <h5>Project</h5>
                         <div class="ibox-tools">
                             <a class="collapse-link"> <i class="fa fa-chevron-up"></i>
                             </a>
@@ -238,12 +267,12 @@
                             </dd>
                             <dt>Detect updates on WSDL</dt>
                             <dd>
-                                {{ entity.updateDetection }}
+                                {{ entity.updateDetection ? 'Yes' : 'No' }}
                             </dd>
                             {% if entity.uri is not empty %}
                             <dt>URL</dt>
                             <dd>
-                                <a href="{{ entity.uri }}" title="{{ entity.uri }}" target="_blank">View it online&nbsp;<i class="fa fa-external-link"></i></a>
+                                <a href="{{ entity.uri }}" title="{{ entity.uri }}" target="_blank">View it online <i class="fa fa-external-link"></i></a>
                             </dd>
                             {% endif %}
                         </dl>

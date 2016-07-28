@@ -23,6 +23,10 @@ abstract class AbstractFile
      * @var Filesystem
      */
     protected $fs;
+    /**
+     * @param string $webDirectory
+     * @param string $targetDirectory
+     */
     public function __construct($webDirectory, $targetDirectory)
     {
         if (empty($this->webDirectory = realpath($webDirectory))) {
@@ -103,11 +107,16 @@ abstract class AbstractFile
     {
         return exec($cmd);
     }
+    /**
+     * Return applicable mime type for code mirror
+     * @param string $filename
+     * @return string
+     */
     public static function getMimeType($filename)
     {
         switch (implode('', array_slice(explode('.', basename($filename)), -1, 1))) {
             case 'dist':
-                return self::getMimeType(implode('.', array_slice(explode('.', basename($filename)), 0, -1)));
+                return self::getMimeType(implode('.', array_slice(explode('.', $filename), 0, -1)));
                 break;
             case 'json':
             case 'lock':
@@ -127,5 +136,13 @@ abstract class AbstractFile
                 return '';
                 break;
         }
+    }
+    /**
+     * @return SplFileInfo
+     */
+    public function getFile($filepath)
+    {
+        $splInfo = new \SplFileInfo($filepath);
+        return new SplFileInfo($filepath, $splInfo->getRealPath(), $splInfo->getRealPath());
     }
 }

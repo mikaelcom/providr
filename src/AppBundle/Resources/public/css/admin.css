@@ -6,6 +6,6 @@
     position: absolute;
 }
 
-.file-manager.content-file {
-    overflow-x: scroll;
+textarea.codemirror {
+    display: none;
 }

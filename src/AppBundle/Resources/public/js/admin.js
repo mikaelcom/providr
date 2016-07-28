@@ -258,7 +258,7 @@ $(document).ready(function() {
         }
     });
 
-    // yaml textarea
+    // http://codemirror.net/mode/index.html
     $('.editor.codemirror').each(function() {
         this.codeMirror = CodeMirror.fromTextArea(this, {
             mode: $(this).data('mode'),
@@ -280,6 +280,13 @@ $(document).ready(function() {
             json: true
         });
     });
+
+    // copy to clipboard
+    (new Clipboard('.clipboard', {
+        text: function(trigger) {
+            return $($(trigger).data('clipboard-target')).text();
+        }
+    }));
 });
 
 // Minimalize menu when screen is less than 768px

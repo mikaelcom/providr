@@ -12,13 +12,17 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
     protected $packageFile;
     /**
      * @param WsdlVersion $version
-     * @return WsdlVersionContainerAwareFile
+     * @return WsdlPackageContainerAwareFile
      */
     public function setPackage(WsdlPackage $package)
     {
         $this->entity = $package;
         return $this;
     }
+    /**
+     * @param WsdlPackage $package
+     * @return WsdlPackageFile
+     */
     public function getPackageFile(WsdlPackage $package = null)
     {
         if (!isset($this->packageFile) || $package instanceof WsdlPackage) {
@@ -33,6 +37,10 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
         }
         return $this->packageFile;
     }
+    /**
+     * {@inheritDoc}
+     * @see \AppBundle\File\AbstractFile::getDir()
+     */
     public function getDir(WsdlPackage $package = null)
     {
         return $this->getPackageFile($package)->getPackageDir();
@@ -57,6 +65,12 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
     {
         return realpath(sprintf('%s/%s', $this->getDir($package), $path));
     }
+    /**
+     * @param string $path
+     * @param string $highlight
+     * @param WsdlPackage $package
+     * @return NULL|string
+     */
     public function getFileContent($path, $highlight = false, WsdlPackage $package = null)
     {
         $filePath = $this->getFilePath($path, $package);
@@ -79,7 +93,8 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
      */
     public function getParentDir($from = '', WsdlPackage $package = null)
     {
-        return implode('/', array_slice(explode('/', $from), 0, -1));
+        $dirs = array_slice(explode('/', $from), 0, -1);
+        return empty($dirs) ? '' : implode('/', $dirs);
     }
     /**
      * @param WsdlPackage $package

@@ -84,7 +84,7 @@
             </trans-unit>
             <trans-unit id="package.state.waiting">
                 <source>package.state.waiting</source>
-                <target>Waiting</target>
+                <target>Waiting for generation</target>
             </trans-unit>
         </body>
     </file>
