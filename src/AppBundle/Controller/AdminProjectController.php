@@ -19,6 +19,7 @@ use AppBundle\Entity\WsdlVersion;
 use AppBundle\Entity\WsdlPackage;
 use AppBundle\Entity\PackageCreation;
 use AppBundle\Entity\VersionCreation;
+use AppBundle\File\WsdlPackageContainerAwareFile;
 
 /**
  * @Route("/admin/projects")
@@ -43,6 +44,17 @@ class AdminProjectController extends AdminController
         $version = $wsdl->getLastVersion();
         $package = $version ? $version->getLastPackage() : null;
         return $this->renderProject($wsdl, $version, $package);
+    }
+    /**
+     * @Route("/{id}/delete", name="admin_delete_project", requirements={"id":"\d+"})
+     * @Method({"GET"})
+     */
+    public function deleteProjectAction(Request $request)
+    {
+        $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
+        $this->getWsdlFile()->deleteWsdl($wsdl);
+        $this->getWsdlRepository()->deleteById($wsdl->getId());
+        return $this->redirectToRoute('admin_projects');
     }
     /**
      * @Route("/{id}/versions/{versionId}", name="admin_view_project_version", requirements={"id":"\d+","versionId":"\d+"})
@@ -233,17 +245,29 @@ class AdminProjectController extends AdminController
         if ($form->isSubmitted() && $form->isValid()) {
             $versionCreation = $form->getData();
             if ($versionCreation instanceof VersionCreation) {
+                /**
+                 * Upload file
+                 */
+                if (!empty($versionCreation->file)) {
+                    /** @var \Symfony\Component\HttpFoundation\File\UploadedFile $file */
+                    $file = $versionCreation->file;
+                    $fileName = sprintf('%s.%s', md5(uniqid()), $file->getClientOriginalExtension());
+                    $file->move($this->getParameter('upload_directory'), $fileName);
+                    $versionCreation->file = realpath(sprintf('%s/%s', $this->getParameter('upload_directory'), $fileName));
+                }
+                // Wsdl Version
+                $em = $this->getDoctrine()->getManager();
+                $em->persist($wsdlVersion = $versionCreation->hydrateVersion($wsdl));
                 // Wsdl Package
                 $em = $this->getDoctrine()->getManager();
-                $em->persist($versionCreation->hydrateVersion($wsdl));
+                $em->persist($wsdlVersion->hydrateWsdlPackage());
                 $em->flush();
             }
-            return $this->redirectToRoute('admin_view_project_version', array(
-                'id' => $request->attributes->get('id'),
-                'versionId' => $request->attributes->get('versionId')
+            return $this->redirectToRoute('admin_view_project', array(
+                'id' => $request->attributes->get('id')
             ));
         }
-        return $this->render('AppBundle:Admin:Project/new_project_package.html.twig', array(
+        return $this->render('AppBundle:Admin:Project/new_project_version.html.twig', array(
             'entity' => $wsdl,
             'form' => $form->createView(),
             'options' => PackageCreation::getAllowedOptions(),
@@ -324,6 +348,16 @@ class AdminProjectController extends AdminController
     {
         $form = $this->createFormBuilder(new VersionCreation(), array(
             'csrf_protection' => true
+        ))
+            ->add('content', TextareaType::class, array(
+            'required' => false,
+            'error_bubbling' => true,
+            'invalid_message' => 'project.content'
+        ))
+            ->add('file', FileType::class, array(
+            'required' => false,
+            'error_bubbling' => true,
+            'invalid_message' => 'project.file'
         ));
         $this->addOptionsToForm($form, null, $wsdl);
         return $form->getForm();
@@ -401,6 +435,16 @@ class AdminProjectController extends AdminController
     public static function getOptionField($option)
     {
         return ProjectCreation::getOptionField($option);
+    }
+    /**
+     * @param WsdlPackageContainerAwareFile $packageFile
+     * @param string $message
+     * @return string
+     */
+    public function cleanExceptionMessage(WsdlPackageContainerAwareFile $packageFile, $message)
+    {
+        $message = str_replace($packageFile->getParentDir($packageFile->getParentDir($packageFile->getDir())) . '/', '', $message);
+        return $message;
     }
 }
 

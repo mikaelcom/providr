@@ -6,11 +6,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 
 /**
  * @ORM\Entity
- * @ORM\Table(
- *  name="wsdlVersion",
- *  uniqueConstraints={
- *      @ORM\UniqueConstraint(name="unique_version_per_wsdl", columns={"name", "wsdlId"})
- * })
+ * @ORM\Table(name="wsdlVersion")
  * @ORM\HasLifecycleCallbacks()
  * @ORM\Entity(repositoryClass="AppBundle\Repository\WsdlVersionRepository")
  */

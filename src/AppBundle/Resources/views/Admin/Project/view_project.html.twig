@@ -5,18 +5,24 @@
 {% block admin_content %}
 <div class="row border-bottom white-bg dashboard-header">
     <div class="col-lg-10">
-        <h2>
-            {{ entity.displayName() }}
-        </h2>
+        <h2>{{ entity.displayName() }}</h2>
         <ol class="breadcrumb">
             <li>
                 <a href="{{ url('admin_projects') }}">Projects</a>
             </li>
             <li>
-                {% if (dirname is not empty or filename is not empty) %}<a href="{{ url('admin_view_project', {id:entity.id}) }}">{% endif %}
-                <strong>{{ entity.displayName() }}</strong>
-                {% if (dirname is not empty or filename is not empty) %}</a>{% endif %}
+                <a href="{{ url('admin_view_project', {id:entity.id}) }}">{{ entity.displayName() }}</a>
             </li>
+            {% if entityVersion is not empty %}
+                <li>
+                    <a href="{{ url('admin_view_project_version', {id:entity.id, versionId:entityVersion.id}) }}">Version ({{ entityVersion.displayName(entity.displayName(), entityVersion.number) }})</a>
+                </li>
+            {% endif %}
+            {% if entityPackage is not empty %}
+                <li>
+                    <a href="{{ url('admin_view_project_package', {id:entity.id, versionId:entityVersion.id, packageId:entityPackage.id}) }}">Package ({{ entityPackage.displayName(entity.displayName(), entityPackage.number) }})</a>
+                </li>
+            {% endif %}
             {% if (dirname is not empty or filename is not empty) and entityPackage is not empty and entityPackage.isGenerated() %}
                 {% set parentDir = entityPackageFile.getParentDir(dirname ? dirname:filename) %}
                 {% set dirs = (dirname ? dirname:filename)|split('/') %}
@@ -92,11 +98,10 @@
                                         <textarea id="file-content" class="viewer codemirror" data-mode="{{ entityPackageFile.getMimeType(filename) }}">{{ entityPackageFile.getFileContent(filename)|raw }}</textarea>
                                     {% endif %}
                                 {% elseif entityPackage.isOnError() %}
-                                    <ul class="folder-list">
-                                        <li>
-                                            <em>On error</em>
-                                        </li>
-                                    </ul>
+                                    <div class="alert alert-danger">
+                                        <h5>On error</h5>
+                                        <p>{{ _ctrl.cleanExceptionMessage(entityPackageFile, entityPackage.trace) }}</p>
+                                    </div>
                                 {% elseif entityPackage is not empty %}
                                     <ul class="folder-list">
                                         <li>
@@ -139,7 +144,7 @@
                                     <a class="dropdown-toggle" data-toggle="dropdown" href="#">
                                         <i class="fa fa-wrench"></i>
                                     </a>
-                                    <ul class="dropdown-menu dropdown-user">
+                                    <ul class="dropdown-menu">
                                         <li>
                                             <a href="{{ url('admin_download_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}"><i class="fa fa-download"></i> Download package</a>
                                         </li>
@@ -198,6 +203,10 @@
                                 <dd>
                                     {{ entityPackage.generatedSize ? entityPackage.generatedSize : 'Not yet generated' }}
                                 </dd>
+                                <dt>Internal ID</dt>
+                                <dd>
+                                    <span class="badge">{{ entityPackage.id }}</span>
+                                </dd>
                             </dl>
                         {% else %}
                             <dl class="dl-vertical">
@@ -223,9 +232,9 @@
                                 <a class="dropdown-toggle" data-toggle="dropdown" href="#">
                                     <i class="fa fa-wrench"></i>
                                 </a>
-                                <ul class="dropdown-menu dropdown-user">
+                                <ul class="dropdown-menu">
                                     <li>
-                                        <a href="{{ url('admin_new_project_package', {id:entity.id,versionId:entityVersion.id}) }}"><i class="fa fa-download"></i> Create a new package</a>
+                                        <a href="{{ url('admin_new_project_package', {id:entity.id,versionId:entityVersion.id}) }}"><i class="fa fa-plus"></i> Create a new package</a>
                                     </li>
                                     <li class="divider"></li>
                                     <li>
@@ -251,7 +260,7 @@
                                 </dd>
                                 <dt>Internal ID</dt>
                                 <dd>
-                                    <span class="badge badge-primary">{{ entity.id }}</span>
+                                    <span class="badge">{{ entity.id }}</span>
                                 </dd>
                             </dl>
                         {% else %}
@@ -265,7 +274,20 @@
                     <div class="ibox-title">
                         <h5>Project</h5>
                         <div class="ibox-tools">
-                            <a class="collapse-link"> <i class="fa fa-chevron-up"></i>
+                                <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                                    <i class="fa fa-wrench"></i>
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a href="{{ url('admin_new_project_version', {id:entity.id}) }}"><i class="fa fa-plus"></i> Create a new Version</a>
+                                    </li>
+                                    <li class="divider"></li>
+                                    <li>
+                                        <a href="{{ url('admin_delete_project', {id:entity.id}) }}" class="delete" data-confirm="Do you really wish to delete this project, its versions and packages permanently?"><i class="fa fa-trash"></i> Delete projet</a>
+                                    </li>
+                                </ul>
+                            <a class="collapse-link">
+                                <i class="fa fa-chevron-up"></i>
                             </a>
                         </div>
                     </div>
@@ -274,10 +296,6 @@
                             <dt>Name</dt>
                             <dd>
                                 {{ entity.displayName() }}
-                            </dd>
-                            <dt>Internal ID</dt>
-                            <dd>
-                                <span class="badge badge-primary">{{ entity.id }}</span>
                             </dd>
                             <dt>Created at</dt>
                             <dd>
@@ -297,6 +315,10 @@
                                 <a href="{{ entity.uri }}" title="{{ entity.uri }}" target="_blank">View it online <i class="fa fa-external-link"></i></a>
                             </dd>
                             {% endif %}
+                            <dt>Internal ID</dt>
+                            <dd>
+                                <span class="badge">{{ entity.id }}</span>
+                            </dd>
                         </dl>
                     </div>
                 </div>

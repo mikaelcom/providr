@@ -8,6 +8,19 @@ use AppBundle\Entity\Wsdl;
 class WsdlRepository extends EntityRepository
 {
     /**
+     * @param int $wsdlId
+     * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
+     */
+    public function deleteById($wsdlId)
+    {
+        return $this->createQueryBuilder('w')
+            ->delete()
+            ->where('w.id = :id')
+            ->setParameter('id', $wsdlId)
+            ->getQuery()
+            ->execute();
+    }
+    /**
      * Find package by id and user id
      * @param int $id
      * @param User $user

@@ -8,13 +8,13 @@ class WsdlFile extends AbstractFile implements WsdlFileInterface
 {
     use Traits\WsdlFileable;
     /**
-     * @param Wsdl $wsdl
-     * @return WsdlFile
+     * @throws IOException
      */
-    public function setWsdl(Wsdl $wsdl)
+    public function deleteWsdl()
     {
-        $this->wsdl = $wsdl;
-        return $this;
+        if (is_dir($this->getWsdlDir())) {
+            $this->fs->remove($this->getWsdlDir());
+        }
     }
     /**
      * @throws UndefinedPropertyException
@@ -29,5 +29,14 @@ class WsdlFile extends AbstractFile implements WsdlFileInterface
             $this->directory,
             $this->wsdl->getId()
         ));
+    }
+    /**
+     * @param Wsdl $wsdl
+     * @return WsdlFile
+     */
+    public function setWsdl(Wsdl $wsdl)
+    {
+        $this->wsdl = $wsdl;
+        return $this;
     }
 }

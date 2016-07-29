@@ -10,7 +10,7 @@ class WsdlVersionContainerAwareFile extends AbstractContainerAwareFile
      */
     protected $versionFile;
     /**
-     * @param WsdlPackage $package
+     * @param WsdlVersion $version
      */
     public function deleteVersion(WsdlVersion $version = null)
     {

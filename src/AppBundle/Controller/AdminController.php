@@ -8,6 +8,7 @@ use AppBundle\Repository\WsdlVersionRepository;
 use AppBundle\Repository\WsdlPackageRepository;
 use AppBundle\File\WsdlPackageContainerAwareFile;
 use AppBundle\File\WsdlVersionContainerAwareFile;
+use AppBundle\File\WsdlContainerAwareFile;
 
 class AdminController extends Controller
 {
@@ -104,5 +105,12 @@ class AdminController extends Controller
     public function getWsdlVersionFile()
     {
         return $this->get('providr.wsdl_version_file');
+    }
+    /**
+     * @return WsdlContainerAwareFile
+     */
+    public function getWsdlFile()
+    {
+        return $this->get('providr.wsdl_file');
     }
 }

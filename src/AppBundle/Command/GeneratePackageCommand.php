@@ -13,12 +13,12 @@ use AppBundle\Exception\EmptyWsdlContentException;
 use AppBundle\Exception\EmptyWsdlFromUriException;
 use AppBundle\Exception\UnableToExtractWsdlArchiveException;
 use AppBundle\Exception\UndefinedPropertyException;
-use AppBundle\Entity\WsdlPackage;
 use AppBundle\File\WsdlFile;
 use AppBundle\File\WsdlPackageFile;
 use AppBundle\File\WsdlVersionFile;
 use AppBundle\Entity\Wsdl;
 use AppBundle\Entity\WsdlVersion;
+use AppBundle\Entity\WsdlPackage;
 use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
 use WsdlToPhp\PackageGenerator\Generator\Generator;
 
@@ -58,25 +58,30 @@ class GeneratePackageCommand extends AbstractCommand
                 try {
                     $packageFile = $this->generatePackage($package);
                 } catch (IOException $e) {
-                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
+                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
                     $exception = $e;
                 } catch (EmptyWsdlContentException $e) {
-                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
+                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
                     $exception = $e;
                 } catch (EmptyWsdlFromUriException $e) {
-                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
+                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
                     $exception = $e;
                 } catch (UnableToExtractWsdlArchiveException $e) {
-                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
-                    $exception = $e;
-                } catch (\InvalidArgumentException $e) {
-                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
+                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
                     $exception = $e;
                 } catch (UndefinedPropertyException $e) {
-                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
+                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
+                    $exception = $e;
+                } catch (\InvalidArgumentException $e) {
+                    if ($e->getPrevious() instanceof \Exception) {
+                        if (stripos($e->getPrevious()->getMessage(), 'SOAP-ERROR') !== false) {
+                            $e = $e->getPrevious();
+                        }
+                    }
+                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
                     $exception = $e;
                 } catch (\Exception $e) {
-                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
+                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
                     $exception = $e;
                 }
                 /**
@@ -91,7 +96,7 @@ class GeneratePackageCommand extends AbstractCommand
         } catch (NotAnArrayOfWsdlPackageException $e) {
             $this->writeln('Not an array of WsdlPackages');
         } catch (\Exception $e) {
-            $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': ' . $e->getMessage());
+            $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
         }
     }
     /**

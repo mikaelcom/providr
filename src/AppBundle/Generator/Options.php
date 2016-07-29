@@ -5,10 +5,16 @@ use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
 
 class Options extends GeneratorOptions
 {
+    /**
+     * @return array
+     */
     public function toFullArray()
     {
         return $this->options;
     }
+    /**
+     * @return string[]
+     */
     public function displayableOptionsToArray()
     {
         $options = array();
@@ -19,10 +25,18 @@ class Options extends GeneratorOptions
         }
         return $options;
     }
+    /**
+     * @param string $option
+     * @return boolean
+     */
     public function isArray($option)
     {
         return array_key_exists($option, $this->options) && is_array($this->options[$option]['values']);
     }
+    /**
+     * @param string $name
+     * @return boolean
+     */
     public function isDisplayable($name)
     {
         return in_array($name, array(

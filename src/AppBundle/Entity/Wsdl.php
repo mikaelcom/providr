@@ -118,6 +118,19 @@ class Wsdl
         return empty($this->uri) && !$this->updateDetection;
     }
     /**
+     * @return \Doctrine\Common\Collections\ArrayCollection
+     */
+    public function getPackages()
+    {
+        $packages = new ArrayCollection();
+        foreach($this->versions as $version) {
+            foreach($version->getPackages() as $package) {
+                $packages->add($package);
+            }
+        }
+        return $packages;
+    }
+    /**
      * Constructor
      */
     public function __construct()

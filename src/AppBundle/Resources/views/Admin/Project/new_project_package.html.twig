@@ -5,7 +5,22 @@
 {% block admin_content %}
 <div class="row  border-bottom white-bg dashboard-header">
     <div class="col-lg-10">
-        <h2>Project</h2>
+        <h2>{{ entityVersion.displayName(entity.displayName(), entityVersion.number) }} - Create a new package</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="{{ url('admin_projects') }}">Projects</a>
+            </li>
+            <li>
+                <a href="{{ url('admin_view_project', {id:entity.id}) }}">
+                    <strong>{{ entity.displayName() }}</strong>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url('admin_view_project_version', {id:entity.id,versionId:entityVersion.id}) }}">
+                    <strong>{{ entityVersion.displayName(entity.displayName(), entityVersion.number) }}</strong>
+                </a>
+            </li>
+        </ol>
     </div>
 </div>
 <div class="wrapper wrapper-content">

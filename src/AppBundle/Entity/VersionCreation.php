@@ -27,7 +27,10 @@ class VersionCreation extends PackageCreation
     {
         $version = new WsdlVersion();
         $version->setName($wsdl->getName())
-            ->setOptions($this->optionsToArray());
+            ->setOptions($this->optionsToArray())
+            ->setNumber($wsdl->getVersions()
+            ->count() + 1)
+            ->setWsdl($wsdl);
         if (!empty($this->content)) {
             $version->setContent($this->content);
         } elseif (!empty($this->file)) {
