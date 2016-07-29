@@ -38,6 +38,14 @@ class WsdlPackageFile extends AbstractFile
         }
     }
     /**
+     * composer.json file path
+     * @return string
+     */
+    public function getComposerPath()
+    {
+        return sprintf('%s/composer.json', $this->getPackageDir());
+    }
+    /**
      * @param string $path
      * @return \Symfony\Component\Finder\Finder|\Symfony\Component\Finder\SplFileInfo[]
      */
@@ -84,10 +92,7 @@ class WsdlPackageFile extends AbstractFile
         if (!$this->package instanceof WsdlPackage) {
             throw new UndefinedPropertyException('The package property must be properly set before any call');
         }
-        if (!$this->wsdlVersionFile instanceof WsdlVersionFile) {
-            throw new UndefinedPropertyException('The wsdlVersionFile property must be properly set before any call');
-        }
-        return sprintf('%s/%s/%d', $this->wsdlVersionFile->getWsdlDir(), $this->directory, $this->package->getId());
+        return sprintf('%s/%s/%d', $this->getVersionDir(), $this->directory, $this->package->getId());
     }
     /**
      * @return int
@@ -118,12 +123,30 @@ class WsdlPackageFile extends AbstractFile
         return $this->getSize($this->getPackageDir(), 'src');
     }
     /**
+     * @throws UndefinedPropertyException
+     * @return string
+     */
+    public function getVersionDir()
+    {
+        if (!$this->wsdlVersionFile instanceof WsdlVersionFile) {
+            throw new UndefinedPropertyException('The wsdlVersionFile property must be properly set before any call');
+        }
+        return $this->wsdlVersionFile->getWsdlDir();
+    }
+    /**
      * Zip file path
      * @return string
      */
     public function getZipPath()
     {
         return sprintf('%s/../package-%s.zip', $this->getPackageDir(), $this->package->getId());
+    }
+    /**
+     * @return boolean
+     */
+    public function isComposerFileCreated()
+    {
+        return realpath($this->getComposerPath()) !== false;
     }
     /**
      * @return boolean

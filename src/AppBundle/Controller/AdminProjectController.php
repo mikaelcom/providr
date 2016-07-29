@@ -443,7 +443,7 @@ class AdminProjectController extends AdminController
      */
     public function cleanExceptionMessage(WsdlPackageContainerAwareFile $packageFile, $message)
     {
-        $message = str_replace($packageFile->getParentDir($packageFile->getParentDir($packageFile->getDir())) . '/', '', $message);
+        $message = str_replace($packageFile->getVersionDir($packageFile->getDir()) . '/', '', $message);
         return $message;
     }
 }
