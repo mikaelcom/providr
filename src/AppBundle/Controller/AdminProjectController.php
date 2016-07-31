@@ -52,8 +52,7 @@ class AdminProjectController extends AdminController
     public function deleteProjectAction(Request $request)
     {
         $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
-        $this->getWsdlFile()->deleteWsdl($wsdl);
-        $this->getWsdlRepository()->deleteById($wsdl->getId());
+        $this->getWsdlRepository()->markAsToBeDeleted($wsdl->getId());
         return $this->redirectToRoute('admin_projects');
     }
     /**
@@ -74,8 +73,7 @@ class AdminProjectController extends AdminController
     public function deleteProjectVersionAction(Request $request)
     {
         $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $this->getUser());
-        $this->getWsdlVersionFile()->deleteVersion($version);
-        $this->getWsdlVersionRepository()->deleteById($version->getId());
+        $this->getWsdlVersionRepository()->markAsToBeDeleted($version->getId());
         return $this->redirectToRoute('admin_view_project', array(
             'id' => $request->attributes->get('id')
         ));
@@ -129,8 +127,7 @@ class AdminProjectController extends AdminController
     public function deleteProjectPackageAction(Request $request)
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
-        $this->getWsdlPackageFile()->deletePackage($package);
-        $this->getWsdlPackageRepository()->deleteById($package->getId());
+        $this->getWsdlPackageRepository()->markAsToBeDeleted($package->getId());
         return $this->redirectToRoute('admin_view_project_version', array(
             'id' => $request->attributes->get('id'),
             'versionId' => $request->attributes->get('versionId')

@@ -3,10 +3,10 @@
 {% block admin_content %}
 <div class="row  border-bottom white-bg dashboard-header">
     <div class="col-lg-10">
-        <h2>Your projects</h2>
+        <h2>Projects</h2>
         <ol class="breadcrumb">
             <li class="active"><a href="{{ url('admin_dashboard') }}">Dashboard</a></li>
-            <li class="active"><strong>Your projects</strong></li>
+            <li class="active"><strong>Projects</strong></li>
         </ol>
     </div>
 </div>
@@ -17,7 +17,10 @@
                 <div class="ibox-title">
                     <h5>All the projects</h5>
                     <div class="ibox-tools">
-                        <a href="{{ url('admin_new_project') }}" class="btn btn-primary btn-xs">Create new project</a>
+                        <a href="{{ url('admin_new_project') }}" class="btn btn-primary btn-xs">
+                            <i class="fa fa-plus"></i>
+                            <span>Create a new project</span>
+                        </a>
                     </div>
                 </div>
                 <div class="ibox-content">

@@ -5,36 +5,10 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use AppBundle\Entity\WsdlPackage;
 use AppBundle\Entity\WsdlVersion;
 use AppBundle\Entity\User;
+use AppBundle\Entity\Wsdl;
 
 class WsdlPackageRepository extends EntityRepository
 {
-    const MYSQL_FORMAT = 'Y-m-d H:i:s';
-    /**
-     * @param WsdlVersion $version
-     * @return number
-     */
-    public function countPackagesByVersion(WsdlVersion $version)
-    {
-        return $this->getCountResult($this->createQueryBuilder('p')
-            ->select('COUNT(p.id) as packages_count')
-            ->where('p.wsdlVersion = :version')
-            ->setParameter('version', $version)
-            ->getQuery()
-            ->getSingleResult(), 'packages_count');
-    }
-    /**
-     * @param string $packageId
-     * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
-     */
-    public function deleteById($packageId)
-    {
-        return $this->createQueryBuilder('p')
-            ->delete()
-            ->where('p.id = :id')
-            ->setParameter('id', $packageId)
-            ->getQuery()
-            ->execute();
-    }
     /**
      * Find latest packages
      * @return WsdlPackage[]
@@ -43,7 +17,9 @@ class WsdlPackageRepository extends EntityRepository
     {
         $package = $this->createQueryBuilder('p')
             ->where('p.wsdlVersion = :version')
+            ->andWhere(sprintf('p.%s != :delete', WsdlPackage::$deleteFieldName))
             ->setParameter('version', $version)
+            ->setParameter(WsdlPackage::$deleteFieldName, WsdlPackage::$toBeDeleted)
             ->setMaxResults(1)
             ->orderBy('p.createdAt', 'DESC')
             ->getQuery()
@@ -70,12 +46,16 @@ class WsdlPackageRepository extends EntityRepository
             ->select('p,v,w')
             ->where('w.user = :user')
             ->andwhere('w.id = :wsdlId')
+            ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
             ->andWhere('v.id = :versionId')
+            ->andWhere(sprintf('v.%s != :delete', WsdlVersion::$deleteFieldName))
             ->andWhere('p.id = :id')
+            ->andWhere(sprintf('p.%s != :delete', WsdlPackage::$deleteFieldName))
             ->setParameter('user', $user)
             ->setParameter('wsdlId', $wsdlId)
             ->setParameter('versionId', $versionId)
             ->setParameter('id', $packageId)
+            ->setParameter('delete', WsdlPackage::$toBeDeleted)
             ->setMaxResults(1)
             ->getQuery()
             ->getOneOrNullResult();
@@ -84,8 +64,13 @@ class WsdlPackageRepository extends EntityRepository
         }
         return $package;
     }
-    public function findVersionsByVersion(WsdlVersion $version)
-    {}
+    /**
+     * @return WsdlPackage[]
+     */
+    public function findPackagesToDelete()
+    {
+        return $this->findEntitiesToDelete();
+    }
     /**
      * Find waiting packages
      * @return WsdlPackage[]
@@ -94,7 +79,9 @@ class WsdlPackageRepository extends EntityRepository
     {
         return $this->createQueryBuilder('p')
             ->where('p.state = :state')
+            ->andWhere(sprintf('p.%s != :delete', WsdlPackage::$deleteFieldName))
             ->setParameter('state', WsdlPackage::STATE_WAITING)
+            ->setParameter('delete', WsdlPackage::$toBeDeleted)
             ->orderBy('p.createdAt', 'ASC')
             ->getQuery()
             ->getResult();

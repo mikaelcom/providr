@@ -14,7 +14,6 @@
                         </span>
                     </a>
                     <ul class="dropdown-menu m-t-xs">
-                        <li><a href="{{ url('admin_dashboard') }}">Dashboard</a></li>
                         <li><a href="{{ url('admin_user_profile') }}">Edit your profile</a></li>
                         <li class="divider"></li>
                         <li><a href="{{ url('fos_user_security_logout') }}">Logout</a></li>
@@ -22,14 +21,18 @@
                 </div>
                 <div class="logo-element">{{ _ctrl.getUserShortName() }}</div>
             </li>
-            {% if _ctrl.displayLeftMenu() %}
-                <li class="{{ _route == 'admin_projects' or _route|split('_project')|length >= 2 ? 'active' : '' }}">
-                    <a href="{{ url('admin_projects') }}">
-                        <i class="fa fa-archive"></i>
-                        <span class="nav-label">Projects</span>
-                    </a>
-                </li>
-            {% endif %}
+            <li class="{{ _route == 'admin_dashboard' ? 'active' : '' }}">
+                <a href="{{ url('admin_dashboard') }}">
+                    <i class="fa fa-th-large"></i>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+            </li>
+            <li class="{{ _route == 'admin_projects' or _route|split('_project')|length >= 2 ? 'active' : '' }}">
+                <a href="{{ url('admin_projects') }}">
+                    <i class="fa fa-archive"></i>
+                    <span class="nav-label">Projects</span>
+                </a>
+            </li>
         </ul>
     </div>
 </nav>

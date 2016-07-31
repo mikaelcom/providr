@@ -3,6 +3,7 @@ namespace AppBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Criteria;
 
 /**
  * @ORM\Entity
@@ -12,7 +13,17 @@ use Doctrine\Common\Collections\ArrayCollection;
  */
 class Wsdl
 {
-    use Traits\SeoIndexable, Traits\Timestampable, Traits\HavingOptions, Traits\ArrayUtility;
+    use Traits\SeoIndexable, Traits\Timestampable, Traits\HavingOptions, Traits\ArrayUtility, Traits\Deleteable;
+    /**
+     * Project is public
+     * @var integer
+     */
+    const MODE_PUBLIC = 0;
+    /**
+     * Project is private
+     * @var integer
+     */
+    const MODE_PRIVATE = 1;
     /**
      * @var int $id
      * @ORM\Column(type="integer")
@@ -41,12 +52,10 @@ class Wsdl
      */
     private $file;
     /**
-     * Used in order to ensure unicity
-     *
-     * @var string $contentMd5
-     * @ORM\Column(type="string", length=255, nullable=true)
+     * @var int $mode
+     * @ORM\Column(type="integer", options={"default":0})
      */
-    private $contentMd5;
+    private $mode = self::MODE_PUBLIC;
     /**
      * @var bool $updateDetection
      * @ORM\Column(type="boolean")
@@ -101,14 +110,14 @@ class Wsdl
      */
     public function getFirstVersion()
     {
-        return $this->getLast(versions);
+        return $this->getLast($this->getVersions());
     }
     /**
      * @return NULL|WsdlVersion
      */
     public function getLastVersion()
     {
-        return $this->getFirst($this->versions);
+        return $this->getFirst($this->getVersions());
     }
     /**
      * @return bool
@@ -123,8 +132,8 @@ class Wsdl
     public function getPackages()
     {
         $packages = new ArrayCollection();
-        foreach($this->versions as $version) {
-            foreach($version->getPackages() as $package) {
+        foreach ($this->getVersions() as $version) {
+            foreach ($version->getPackages() as $package) {
                 $packages->add($package);
             }
         }
@@ -208,27 +217,6 @@ class Wsdl
     public function getContent()
     {
         return $this->content;
-    }
-    /**
-     * Set contentMd5
-     *
-     * @param string $contentMd5
-     *
-     * @return Wsdl
-     */
-    public function setContentMd5($contentMd5)
-    {
-        $this->contentMd5 = $contentMd5;
-        return $this;
-    }
-    /**
-     * Get contentMd5
-     *
-     * @return string
-     */
-    public function getContentMd5()
-    {
-        return $this->contentMd5;
     }
     /**
      * Set metaTitle
@@ -380,11 +368,11 @@ class Wsdl
     /**
      * Get versions
      *
-     * @return \Doctrine\Common\Collections\Collection
+     * @return WsdlVersion[]
      */
     public function getVersions()
     {
-        return $this->versions;
+        return $this->versions->matching(Criteria::create()->where(Criteria::expr()->neq(WsdlVersion::$deleteFieldName, WsdlVersion::$toBeDeleted)));
     }
     /**
      * Set updateDetection
@@ -427,5 +415,47 @@ class Wsdl
     public function getFile()
     {
         return $this->file;
+    }
+    /**
+     * Set mode
+     *
+     * @param integer $mode
+     *
+     * @return Wsdl
+     */
+    public function setMode($mode)
+    {
+        $this->mode = $mode;
+        return $this;
+    }
+    /**
+     * Get mode
+     *
+     * @return integer
+     */
+    public function getMode()
+    {
+        return $this->mode;
+    }
+    /**
+     * Set toDelete
+     *
+     * @param boolean $toDelete
+     *
+     * @return Wsdl
+     */
+    public function setToDelete($toDelete)
+    {
+        $this->toDelete = $toDelete;
+        return $this;
+    }
+    /**
+     * Get toDelete
+     *
+     * @return boolean
+     */
+    public function getToDelete()
+    {
+        return $this->toDelete;
     }
 }

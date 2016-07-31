@@ -9,19 +9,6 @@ use AppBundle\Entity\User;
 class WsdlVersionRepository extends EntityRepository
 {
     /**
-     * @param string $versionId
-     * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
-     */
-    public function deleteById($versionId)
-    {
-        return $this->createQueryBuilder('v')
-            ->delete()
-            ->where('v.id = :id')
-            ->setParameter('id', $versionId)
-            ->getQuery()
-            ->execute();
-    }
-    /**
      * @param Wsdl $wsdl
      * @param string $throwNotFoundException
      * @throws NotFoundHttpException
@@ -31,7 +18,9 @@ class WsdlVersionRepository extends EntityRepository
     {
         $version = $this->createQueryBuilder('v')
             ->where('v.wsdl = :wsdl')
+            ->andWhere(sprintf('v.%s != :delete', WsdlVersion::$deleteFieldName))
             ->setParameter('wsdl', $wsdl)
+            ->setParameter('delete', WsdlVersion::$toBeDeleted)
             ->setMaxResults(1)
             ->orderBy('v.createdAt', 'DESC')
             ->getQuery()
@@ -57,9 +46,11 @@ class WsdlVersionRepository extends EntityRepository
             ->where('w.user = :user')
             ->andwhere('w.id = :wsdlId')
             ->andWhere('v.id = :id')
+            ->andWhere(sprintf('v.%s != :delete', WsdlVersion::$deleteFieldName))
             ->setParameter('user', $user)
             ->setParameter('wsdlId', $wsdlId)
             ->setParameter('id', $versionId)
+            ->setParameter('delete', WsdlVersion::$toBeDeleted)
             ->setMaxResults(1)
             ->getQuery()
             ->getOneOrNullResult();
@@ -67,5 +58,12 @@ class WsdlVersionRepository extends EntityRepository
             throw new NotFoundHttpException();
         }
         return $version;
+    }
+    /**
+     * @return WsdlVersion[]
+     */
+    public function findVersionsToDelete()
+    {
+        return $this->findEntitiesToDelete();
     }
 }

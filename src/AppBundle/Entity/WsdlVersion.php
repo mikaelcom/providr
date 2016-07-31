@@ -3,6 +3,7 @@ namespace AppBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Criteria;
 
 /**
  * @ORM\Entity
@@ -12,7 +13,7 @@ use Doctrine\Common\Collections\ArrayCollection;
  */
 class WsdlVersion
 {
-    use Traits\SeoIndexable, Traits\Timestampable, Traits\HavingOptions, Traits\ArrayUtility;
+    use Traits\SeoIndexable, Traits\Timestampable, Traits\HavingOptions, Traits\ArrayUtility, Traits\Deleteable;
     /**
      * @var int $id
      * @ORM\Column(type="integer")
@@ -96,14 +97,14 @@ class WsdlVersion
      */
     public function getFirstPackage()
     {
-        return $this->getLast($this->packages);
+        return $this->getLast($this->getPackages());
     }
     /**
      * @return NULL|WsdlPackage
      */
     public function getLastPackage()
     {
-        return $this->getFirst($this->packages);
+        return $this->getFirst($this->getPackages());
     }
     /**
      * Constructor
@@ -292,11 +293,11 @@ class WsdlVersion
     /**
      * Get packages
      *
-     * @return \Doctrine\Common\Collections\Collection
+     * @return WsdlPackage[]
      */
     public function getPackages()
     {
-        return $this->packages;
+        return $this->packages->matching(Criteria::create()->where(Criteria::expr()->neq(WsdlPackage::$deleteFieldName, WsdlPackage::$toBeDeleted)));
     }
     /**
      * Set file
@@ -402,5 +403,26 @@ class WsdlVersion
     public function getNumber()
     {
         return $this->number;
+    }
+    /**
+     * Set toDelete
+     *
+     * @param boolean $toDelete
+     *
+     * @return WsdlVersion
+     */
+    public function setToDelete($toDelete)
+    {
+        $this->toDelete = $toDelete;
+        return $this;
+    }
+    /**
+     * Get toDelete
+     *
+     * @return boolean
+     */
+    public function getToDelete()
+    {
+        return $this->toDelete;
     }
 }

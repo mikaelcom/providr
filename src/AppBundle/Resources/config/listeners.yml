@@ -17,3 +17,21 @@ services:
         tags:
             - { name: "kernel.event_listener", event: "console.exception", method: "onConsoleException" }
             - { name: "kernel.event_listener", event: "console.terminate", method: "onConsoleTerminate" }
+    # delete package listener
+    providr.delete_package_listener:
+        class: AppBundle\EventListener\WsdlPackageListener
+        arguments: ['@doctrine','@providr.wsdl_package_file']
+        tags:
+            - { name: "kernel.event_listener", event: "delete.package", method: "onDeletePackage" }
+    # delete version listener
+    providr.delete_version_listener:
+        class: AppBundle\EventListener\WsdlVersionListener
+        arguments: ['@doctrine','@providr.wsdl_version_file']
+        tags:
+            - { name: "kernel.event_listener", event: "delete.version", method: "onDeleteVersion" }
+    # delete wsdl listener
+    providr.delete_wsdl_listener:
+        class: AppBundle\EventListener\WsdlListener
+        arguments: ['@doctrine','@providr.wsdl_file']
+        tags:
+            - { name: "kernel.event_listener", event: "delete.wsdl", method: "onDeleteWsdl" }

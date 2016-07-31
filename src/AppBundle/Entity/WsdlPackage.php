@@ -11,7 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
  */
 class WsdlPackage
 {
-    use Traits\SeoIndexable, Traits\Timestampable, Traits\HavingOptions;
+    use Traits\SeoIndexable, Traits\Timestampable, Traits\HavingOptions, Traits\Deleteable;
     const STATE_WAITING = -1;
     const STATE_GENERATING = 0;
     const STATE_GENERATED = 1;
@@ -38,7 +38,7 @@ class WsdlPackage
      * @var integer $state
      * @ORM\Column(type="integer", options={"default":-1})
      */
-    private $state;
+    private $state = self::STATE_WAITING;
     /**
      * @var string $trace
      * @ORM\Column(type="text", nullable=true)
@@ -518,5 +518,26 @@ class WsdlPackage
     public function getGeneratedSize()
     {
         return $this->generatedSize;
+    }
+    /**
+     * Set toDelete
+     *
+     * @param boolean $toDelete
+     *
+     * @return WsdlPackage
+     */
+    public function setToDelete($toDelete)
+    {
+        $this->toDelete = $toDelete;
+        return $this;
+    }
+    /**
+     * Get toDelete
+     *
+     * @return boolean
+     */
+    public function getToDelete()
+    {
+        return $this->toDelete;
     }
 }

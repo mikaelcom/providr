@@ -8,19 +8,6 @@ use AppBundle\Entity\Wsdl;
 class WsdlRepository extends EntityRepository
 {
     /**
-     * @param int $wsdlId
-     * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
-     */
-    public function deleteById($wsdlId)
-    {
-        return $this->createQueryBuilder('w')
-            ->delete()
-            ->where('w.id = :id')
-            ->setParameter('id', $wsdlId)
-            ->getQuery()
-            ->execute();
-    }
-    /**
      * Find package by id and user id
      * @param int $id
      * @param User $user
@@ -33,8 +20,10 @@ class WsdlRepository extends EntityRepository
         $wsdl = $this->createQueryBuilder('w')
             ->where('w.id = :id')
             ->andWhere('w.user = :user')
+            ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
             ->setParameter('id', $id)
             ->setParameter('user', $user)
+            ->setParameter('delete', Wsdl::$toBeDeleted)
             ->setMaxResults(1)
             ->getQuery()
             ->getOneOrNullResult();
@@ -42,5 +31,12 @@ class WsdlRepository extends EntityRepository
             throw new NotFoundHttpException();
         }
         return $wsdl;
+    }
+    /**
+     * @return Wsdl[]
+     */
+    public function findWsdlsToDelete()
+    {
+        return $this->findEntitiesToDelete();
     }
 }

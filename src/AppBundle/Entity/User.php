@@ -5,6 +5,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\ArrayCollection;
 use FOS\UserBundle\Model\User as FOSUSer;
 use EmailChecker\Constraints as EmailCheckerAssert;
+use Doctrine\Common\Collections\Criteria;
 
 /**
  * @ORM\Entity
@@ -204,7 +205,7 @@ class User extends FOSUSer
      */
     public function getWsdls()
     {
-        return $this->wsdls;
+        return $this->wsdls->matching(Criteria::create()->where(Criteria::expr()->neq(Wsdl::$deleteFieldName, Wsdl::$toBeDeleted)));
     }
     /**
      * Set optin
