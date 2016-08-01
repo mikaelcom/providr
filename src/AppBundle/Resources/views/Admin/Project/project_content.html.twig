@@ -1,6 +1,6 @@
 <div class="row">
     <div class="col-lg-{{ isFile ? '12':'9' }}">
-        <div class="wrapper wrapper-content project-content">
+        <div class="wrapper wrapper-content project-content tab-{{ tab }}">
             {% if not(isFile) %}
                 <div class="tabs-container">
                     <ul class="nav nav-tabs">
@@ -10,8 +10,11 @@
                         <li class="{{ tab == 'execution' ? 'active':'' }}">
                             <a href="{{ url('admin_view_project_package_execution', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Execution</a>
                         </li>
+                        <li class="{{ tab == 'documentation' ? 'active':'' }}">
+                            <a href="{{ url('admin_view_project_package_documentation', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Documentation</a>
+                        </li>
                         <li class="{{ tab == 'options' ? 'active':'' }}">
-                            <a href="">Options</a>
+                            <a href="{{ url('admin_view_project_package_options', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Options</a>
                         </li>
                     </ul>
                 </div>

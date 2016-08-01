@@ -106,7 +106,19 @@ class AdminProjectPackageController extends AdminController
             ->getWsdl(), $package->getWsdlVersion(), $package, $request->attributes->get('dirName'));
     }
     /**
-     * @Route("/{packageId}/exec", name="admin_view_project_package_execution", requirements={"packageId":"\d+"})
+     * @Route("/{packageId}/documentation", name="admin_view_project_package_documentation", requirements={"packageId":"\d+"})
+     * @Method({"GET"})
+     */
+    public function viewDocumentationAction(Request $request)
+    {
+        $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
+        return $this->renderProject($package->getWsdlVersion()
+            ->getWsdl(), $package->getWsdlVersion(), $package, '', '', array(
+            'tab' => 'documentation'
+        ));
+    }
+    /**
+     * @Route("/{packageId}/execution", name="admin_view_project_package_execution", requirements={"packageId":"\d+"})
      * @Method({"GET"})
      */
     public function viewExecutionAction(Request $request)
@@ -126,6 +138,18 @@ class AdminProjectPackageController extends AdminController
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
         return $this->renderProject($package->getWsdlVersion()
             ->getWsdl(), $package->getWsdlVersion(), $package, null, $request->attributes->get('fileName'));
+    }
+    /**
+     * @Route("/{packageId}/options", name="admin_view_project_package_options", requirements={"packageId":"\d+"})
+     * @Method({"GET"})
+     */
+    public function viewOptionsAction(Request $request)
+    {
+        $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
+        return $this->renderProject($package->getWsdlVersion()
+            ->getWsdl(), $package->getWsdlVersion(), $package, '', '', array(
+            'tab' => 'options'
+        ));
     }
     /**
      * @Route("/{packageId}", name="admin_view_project_package", requirements={"packageId":"\d+"})

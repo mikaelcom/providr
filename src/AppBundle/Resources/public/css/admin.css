@@ -23,3 +23,7 @@ body[class*="_view_project"] .project-content .ibox-content.file-content {
     padding: 0;
     border: none;
 }
+
+body[class*="view_project_package_options"] .project-content.tab-options dd:not(:last-child) {
+    margin-bottom: 15px;
+}
