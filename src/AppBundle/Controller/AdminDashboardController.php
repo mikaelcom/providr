@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 class AdminDashboardController extends AdminController
 {
     /**
-     * @Route("/", name="admin_dashboard")
+     * @Route("", name="admin_dashboard")
      * @Method({"GET"})
      */
     public function dashboardAction(Request $request)

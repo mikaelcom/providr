@@ -26,11 +26,7 @@ class VersionCreation extends PackageCreation
     public function hydrateVersion(Wsdl $wsdl)
     {
         $version = new WsdlVersion();
-        $version->setName($wsdl->getName())
-            ->setOptions($this->optionsToArray())
-            ->setNumber($wsdl->getVersions()
-            ->count() + 1)
-            ->setWsdl($wsdl);
+        $version->setName($this->name)->setOptions($this->optionsToArray());
         if (!empty($this->content)) {
             $version->setContent($this->content);
         } elseif (!empty($this->file)) {

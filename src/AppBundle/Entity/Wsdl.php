@@ -90,7 +90,6 @@ class Wsdl
         $wsdlVersion = new WsdlVersion();
         $wsdlVersion->setName($this->name)
             ->setWsdl($this)
-            ->setNumber(1)
             ->setOptions($this->options);
         if (!empty($this->uri)) {
             $wsdlVersion->setUri($this->uri);
@@ -372,7 +371,10 @@ class Wsdl
      */
     public function getVersions()
     {
-        return $this->versions->matching(Criteria::create()->where(Criteria::expr()->neq(WsdlVersion::$deleteFieldName, WsdlVersion::$toBeDeleted)));
+        return $this->versions->matching(Criteria::create()->where(Criteria::expr()->neq(WsdlVersion::$deleteFieldName, WsdlVersion::$toBeDeleted))
+            ->orderBy(array(
+            'createdAt' => 'DESC'
+        )));
     }
     /**
      * Set updateDetection

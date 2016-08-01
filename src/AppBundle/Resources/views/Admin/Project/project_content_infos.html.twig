@@ -1,0 +1,194 @@
+<div class="col-lg-3">
+    <div class="wrapper wrapper-content project-infos">
+        <div class="ibox">
+            <div class="ibox-title">
+                <h5>Package</h5>
+                {% if entityPackage is not empty %}
+                    <div class="ibox-tools">
+                        <select onchange="window.location=this.options[this.selectedIndex].value">
+                            {% for index,package in entityVersion.packages %}
+                                <option value="{{ url('admin_view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:package.id}) }}"{{ package.id==entityPackage.id ? ' selected':'' }}>{{ package.displayName() }}</option>
+                            {% endfor %}
+                        </select>
+                        {% if entityPackage.isGenerated() %}
+                            <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                                <i class="fa fa-wrench"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="{{ url('admin_download_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}"><i class="fa fa-download"></i> Download package</a>
+                                </li>
+                                <li class="divider"></li>
+                                <li>
+                                    <a href="{{ url('admin_delete_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}" class="delete" data-confirm="Do you really wish to delete this package permanently?"><i class="fa fa-trash"></i> Delete package</a>
+                                </li>
+                            </ul>
+                        {% endif %}
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="ibox-content">
+                {% if entityPackage is not empty %}
+                    <dl class="dl-vertical">
+                        <dt>Name</dt>
+                        <dd>
+                            <span class="badge badge-primary">{{ entityPackage.displayName() }}</span>
+                        </dd>
+                        <dt>State</dt>
+                        <dd>
+                            <span class="badge badge-{{ entityPackage.getStateBadgeClass() }}">{{ entityPackage.getStateTranslation()|trans }}</span>
+                        </dd>
+                        <dt>Created at</dt>
+                        <dd>
+                            {{ entityPackage.createdAt|date }}
+                        </dd>
+                        {% if entityPackage.isOnError() or entityPackage.isGenerated() %}
+                            <dt>Generation started at</dt>
+                            <dd>
+                                {{ entityPackage.generationStartedAt is not empty ?  entityPackage.generationStartedAt|date : 'Generation did not start yet' }}
+                            </dd>
+                            <dt>Generation ended at</dt>
+                            <dd>
+                                {{ entityPackage.generationEndedAt is not empty ?  entityPackage.generationEndedAt|date : 'Generation did not end yet' }}
+                            </dd>
+                            <dt>Generation duration</dt>
+                            <dd>
+                                {{ entityPackage.generationDuration ? entityPackage.generationDuration|round(3)~' sec.' : 'Not yet generated' }}
+                            </dd>
+                            <dt>Generated lines</dt>
+                            <dd>
+                                {{ entityPackage.generatedLines ? entityPackage.generatedLines : 'Not yet generated' }}
+                            </dd>
+                            <dt>Generated files</dt>
+                            <dd>
+                                {{ entityPackage.generatedFiles ? entityPackage.generatedFiles : 'Not yet generated' }}
+                            </dd>
+                            <dt>Generated folders</dt>
+                            <dd>
+                                {{ entityPackage.generatedFolders ? entityPackage.generatedFolders : 'Not yet generated' }}
+                            </dd>
+                            <dt>Size</dt>
+                            <dd>
+                                {{ entityPackage.generatedSize ? entityPackage.generatedSize : 'Not yet generated' }}
+                            </dd>
+                        {% endif %}
+                        <dt>Internal ID</dt>
+                        <dd>
+                            <span class="badge">{{ entityPackage.id }}</span>
+                        </dd>
+                    </dl>
+                {% else %}
+                    <dl class="dl-vertical">
+                        <dt>No package yet</dt>
+                    </dl>
+                {% endif %}
+            </div>
+        </div>
+        <div class="ibox">
+            <div class="ibox-title">
+                <h5>Version</h5>
+                {% if entityVersion is not empty %}
+                    <div class="ibox-tools">
+                        <select onchange="window.location=this.options[this.selectedIndex].value">
+                            {% for index,version in entity.versions %}
+                                <option value="{{ url('admin_view_project_version', {id:entity.id,versionId:version.id}) }}"{{ version.id==entityVersion.id ? ' selected':'' }}>{{ version.displayName(entity.displayName(), entity.versions.count-index) }}</option>
+                            {% endfor %}
+                        </select>
+                        <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                            <i class="fa fa-wrench"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="{{ url('admin_new_project_package', {id:entity.id,versionId:entityVersion.id}) }}"><i class="fa fa-plus"></i> Create a new package</a>
+                            </li>
+                            <li class="divider"></li>
+                            <li>
+                                <a href="{{ url('admin_delete_project_version', {id:entity.id,versionId:entityVersion.id}) }}" class="delete" data-confirm="Do you really wish to delete this version and its packages permanently?"><i class="fa fa-trash"></i> Delete version</a>
+                            </li>
+                        </ul>
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="ibox-content">
+                {% if entityVersion is not empty %}
+                    <dl class="dl-vertical">
+                        <dt>Name</dt>
+                        <dd>
+                            <span class="badge badge-primary">{{ entityVersion.displayName() }}</span>
+                        </dd>
+                        <dt>Created at</dt>
+                        <dd>
+                            {{ entityVersion.createdAt|date }}
+                        </dd>
+                        <dt>Internal ID</dt>
+                        <dd>
+                            <span class="badge">{{ entity.id }}</span>
+                        </dd>
+                    </dl>
+                {% else %}
+                    <dl class="dl-vertical">
+                        <dt>No version yet</dt>
+                    </dl>
+                {% endif %}
+            </div>
+        </div>
+        <div class="ibox">
+            <div class="ibox-title">
+                <h5>Project</h5>
+                <div class="ibox-tools">
+                        <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                            <i class="fa fa-wrench"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="{{ url('admin_new_project_version', {id:entity.id}) }}"><i class="fa fa-plus"></i> Create a new Version</a>
+                            </li>
+                            <li class="divider"></li>
+                            <li>
+                                <a href="{{ url('admin_delete_project', {id:entity.id}) }}" class="delete" data-confirm="Do you really wish to delete this project, its versions and packages permanently?"><i class="fa fa-trash"></i> Delete projet</a>
+                            </li>
+                        </ul>
+                    <a class="collapse-link">
+                        <i class="fa fa-chevron-up"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="ibox-content">
+                <dl class="dl-vertical">
+                    <dt>Name</dt>
+                    <dd>
+                        {{ entity.displayName() }}
+                    </dd>
+                    <dt>Created at</dt>
+                    <dd>
+                        {{ entity.createdAt|date }}
+                    </dd>
+                    <dt>Last updated at</dt>
+                    <dd>
+                        {{ entity.updatedAt is not empty ? entity.updatedAt|date : 'Never' }}
+                    </dd>
+                    <dt>Detect updates on WSDL</dt>
+                    <dd>
+                        {{ entity.updateDetection ? 'Yes' : 'No' }}
+                    </dd>
+                    {% if entity.uri is not empty %}
+                    <dt>URL</dt>
+                    <dd>
+                        <a href="{{ entity.uri }}" title="{{ entity.uri }}" target="_blank">View it online <i class="fa fa-external-link"></i></a>
+                    </dd>
+                    {% endif %}
+                    <dt>Internal ID</dt>
+                    <dd>
+                        <span class="badge">{{ entity.id }}</span>
+                    </dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>

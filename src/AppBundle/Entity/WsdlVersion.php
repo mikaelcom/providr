@@ -27,11 +27,6 @@ class WsdlVersion
      */
     private $name;
     /**
-     * @var int $number
-     * @ORM\Column(type="integer")
-     */
-    private $number;
-    /**
      * @var string $uri
      * @ORM\Column(type="string", length=1024, nullable=true)
      */
@@ -76,9 +71,9 @@ class WsdlVersion
         $this->metaDescription = $this->name;
         $this->metaKeywords = $this->name;
     }
-    public function displayName($packageName, $index)
+    public function displayName()
     {
-        return sprintf('%s #%s', $packageName, $index);
+        return $this->name;
     }
     /**
      * @return WsdlPackage
@@ -88,7 +83,6 @@ class WsdlVersion
         $wsdlPackage = new WsdlPackage();
         return $wsdlPackage->setName($this->name)
             ->setWsdlVersion($this)
-            ->setNumber(1)
             ->setOptions($this->options)
             ->setState(WsdlPackage::STATE_WAITING);
     }
@@ -297,7 +291,10 @@ class WsdlVersion
      */
     public function getPackages()
     {
-        return $this->packages->matching(Criteria::create()->where(Criteria::expr()->neq(WsdlPackage::$deleteFieldName, WsdlPackage::$toBeDeleted)));
+        return $this->packages->matching(Criteria::create()->where(Criteria::expr()->neq(WsdlPackage::$deleteFieldName, WsdlPackage::$toBeDeleted))
+            ->orderBy(array(
+            'createdAt' => 'DESC'
+        )));
     }
     /**
      * Set file
@@ -382,27 +379,6 @@ class WsdlVersion
     public function getMetaKeywords()
     {
         return $this->metaKeywords;
-    }
-    /**
-     * Set number
-     *
-     * @param integer $number
-     *
-     * @return WsdlVersion
-     */
-    public function setNumber($number)
-    {
-        $this->number = $number;
-        return $this;
-    }
-    /**
-     * Get number
-     *
-     * @return integer
-     */
-    public function getNumber()
-    {
-        return $this->number;
     }
     /**
      * Set toDelete

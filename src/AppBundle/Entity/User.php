@@ -49,6 +49,7 @@ class User extends FOSUSer
      * @var ArrayCollection $wsdls
      *
      * @ORM\OneToMany(targetEntity="\AppBundle\Entity\Wsdl", mappedBy="user")
+     * @ORM\OrderBy({"name" = "ASC"})
      */
     private $wsdls;
     public function __construct()
@@ -205,7 +206,10 @@ class User extends FOSUSer
      */
     public function getWsdls()
     {
-        return $this->wsdls->matching(Criteria::create()->where(Criteria::expr()->neq(Wsdl::$deleteFieldName, Wsdl::$toBeDeleted)));
+        return $this->wsdls->matching(Criteria::create()->where(Criteria::expr()->neq(Wsdl::$deleteFieldName, Wsdl::$toBeDeleted))
+            ->orderBy(array(
+            'name' => 'ASC'
+        )));
     }
     /**
      * Set optin

@@ -1,0 +1,102 @@
+<div class="row">
+    <div class="col-lg-{{ isFile ? '12':'9' }}">
+        <div class="wrapper wrapper-content project-content">
+            {% if not(isFile) %}
+                <div class="tabs-container">
+                    <ul class="nav nav-tabs">
+                        <li class="active">
+                            <a href="">Sources</a>
+                        </li>
+                        <li class="">
+                            <a href="">Execution</a>
+                        </li>
+                        <li class="">
+                            <a href="">Options</a>
+                        </li>
+                    </ul>
+                </div>
+            {% endif %}
+            <div class="ibox">
+                {% if isFile %}
+                    <div class="ibox-title">
+                        <h5>{{ file.basename }} | {{ file.size }} octects | {{ file.lines }} lines | Created {{ file.getMTime|date }}</h5>
+                        <div class="ibox-tools">
+                            <a href="{{ url('admin_download_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:filename}) }}" class="btn btn-primary btn-xs"><i class="fa fa-download"></i> Download file</a>
+                            <a href="{{ url('admin_view_raw_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:filename}) }}" class="btn btn-primary btn-xs" target="_blank"><i class="fa fa-eye"></i> Raw</a>
+                            <a href="#" class="btn btn-primary btn-xs clipboard" data-clipboard-action="copy" data-clipboard-target="#file-content"><i class="fa fa-copy"></i> Copy</a>
+                            <a class="btn btn-primary btn-xs fullscreen-link"><i class="fa fa-expand"></i> Full screen</a>
+                        </div>
+                    </div>
+                {% endif %}
+                <div class="ibox-content {{ isFile ? ' file-content':'' }}">
+                    <div class="file-manager content-{{ isFile ? 'file':'dir' }}">
+                        {% if entityPackage is not empty %}
+                            {% if entityPackage.isGenerated() %}
+                                {% if isDir %}
+                                    <ul class="folder-list">
+                                        {% if dirname is not empty %}
+                                        <li>
+                                            <a href="{{ url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:entityPackageFile.getParentDir(dirname)}) }}">
+                                                <i class="fa fa-level-up"></i> ...
+                                            </a>
+                                        </li>
+                                        {% endif %}
+                                        {% for dir in entityPackageFile.getFiles(dirname).directories() %}
+                                            {% if dirname is empty %}
+                                                {% set dirs = [dir.getBasename()] %}
+                                            {% else %}
+                                                {% set dirs = [dirname,dir.getBasename()] %}
+                                            {% endif %}
+                                            <li>
+                                                <a href="{{ url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:dirs|join('/')}) }}">
+                                                    <i class="fa fa-folder"></i> {{ dir.getBasename() }}
+                                                </a>
+                                            </li>
+                                        {% endfor %}
+                                        {% for file in entityPackageFile.getFiles(dirname).files() %}
+                                            {% if dirname is empty %}
+                                                {% set dirs = [file.getBasename()] %}
+                                            {% else %}
+                                                {% set dirs = [dirname,file.getBasename()] %}
+                                            {% endif %}
+                                            <li>
+                                                <a href="{{ url('admin_view_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:dirs|join('/')}) }}">
+                                                    <i class="fa fa-file-code-o"></i> {{ file.getBaseName() }}
+                                                    <span class="pull-right">{{ file.getSize() }} octects</span>
+                                                </a>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                {% elseif filename is not empty %}
+                                    <textarea id="file-content" class="viewer codemirror" data-mode="{{ entityPackageFile.getMimeType(filename) }}">{{ entityPackageFile.getFileContent(filename)|raw }}</textarea>
+                                {% endif %}
+                            {% elseif entityPackage.isOnError() %}
+                                <div class="alert alert-danger">
+                                    <h5>On error</h5>
+                                    <p>{{ _ctrl.cleanExceptionMessage(entityPackageFile, entityPackage.trace) }}</p>
+                                </div>
+                            {% elseif entityPackage is not empty %}
+                                <ul class="folder-list">
+                                    <li>
+                                        <em>Not yet generated</em>
+                                    </li>
+                                </ul>
+                            {% endif %}
+                        {% elseif entityVersion is not empty %}
+                            <div>You did not create any package yet, go ahead, <a href="{{ url('admin_new_project_package', {id:entity.id,versionId:entityVersion.id}) }}" class="btn btn-xs btn-primary" title="create your first package">create your first package</a></div>
+                        {% elseif entityVersion is empty %}
+                            {% if entity.canCreateNewVersion() %}
+                                <div>You did not create any version yet, go ahead, <a href="{{ url('admin_new_project_version', {id:entity.id}) }}" class="btn btn-xs btn-primary" title="create your first version">create your first version</a></div>
+                            {% else %}
+                                <div class="alert alert-warning">Your WSDL is based on an URL and you enabled automatic version creation which is checked one a day at around midnight.<br />As soon as the update has been deteced you'll be notified by email. The first new version and its associated package will then be generated.</div>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% if isDir %}
+        {% include 'AppBundle:Admin:Project/project_content_infos.html.twig' %}
+    {% endif %}
+</div>

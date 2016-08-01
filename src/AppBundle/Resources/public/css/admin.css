@@ -9,3 +9,17 @@
 textarea.codemirror {
     display: none;
 }
+
+body[class*="_view_project"] .project-content .ibox-content {
+    border-width: 0 1px 1px 1px;
+    border-style: solid;
+}
+
+body[class*="_view_project"] .project-content .folder-list {
+    padding-left: 0;
+}
+
+body[class*="_view_project"] .project-content .ibox-content.file-content {
+    padding: 0;
+    border: none;
+}

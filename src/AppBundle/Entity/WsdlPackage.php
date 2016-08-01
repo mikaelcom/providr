@@ -30,11 +30,6 @@ class WsdlPackage
      */
     private $name;
     /**
-     * @var int $number
-     * @ORM\Column(type="integer")
-     */
-    private $number;
-    /**
      * @var integer $state
      * @ORM\Column(type="integer", options={"default":-1})
      */
@@ -94,9 +89,9 @@ class WsdlPackage
         $this->metaDescription = $this->name;
         $this->metaKeywords = $this->name;
     }
-    public function displayName($packageName, $index)
+    public function displayName()
     {
-        return sprintf('%s #%s', $packageName, $index);
+        return $this->name;
     }
     /**
      * @return boolean
@@ -350,27 +345,6 @@ class WsdlPackage
     public function getWsdlVersion()
     {
         return $this->wsdlVersion;
-    }
-    /**
-     * Set number
-     *
-     * @param integer $number
-     *
-     * @return WsdlPackage
-     */
-    public function setNumber($number)
-    {
-        $this->number = $number;
-        return $this;
-    }
-    /**
-     * Get number
-     *
-     * @return integer
-     */
-    public function getNumber()
-    {
-        return $this->number;
     }
     /**
      * Set generationDuration

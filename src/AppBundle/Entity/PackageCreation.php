@@ -10,6 +10,11 @@ use AppBundle\Generator\Options;
  */
 class PackageCreation
 {
+    /**
+     * @Assert\NotBlank(message="project.name")
+     * @var string
+     */
+    public $name;
     public $optionCategory;
     public $optionGatherMethods;
     public $optionGenericConstantsNames;
@@ -110,10 +115,8 @@ class PackageCreation
     public function hydrateWsdlPackage(WsdlVersion $version)
     {
         $wsdlPackage = new WsdlPackage();
-        return $wsdlPackage->setName($version->getName())
+        return $wsdlPackage->setName($this->name)
             ->setWsdlVersion($version)
-            ->setNumber($version->getPackages()
-            ->count() + 1)
             ->setOptions($this->optionsToArray())
             ->setState(WsdlPackage::STATE_WAITING);
     }

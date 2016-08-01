@@ -10,11 +10,6 @@ use AppBundle\Validator\Constraints;
 class ProjectCreation extends VersionCreation
 {
     /**
-     * @Assert\NotBlank(message="project.name")
-     * @var string
-     */
-    public $name;
-    /**
      * @var bool
      */
     public $updateDetection = false;

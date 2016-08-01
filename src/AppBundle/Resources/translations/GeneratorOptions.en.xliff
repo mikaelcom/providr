@@ -25,7 +25,7 @@
             </trans-unit>
             <trans-unit id="category.option.none.tooltip">
                 <source>category.option.none.tooltip</source>
-                <target>No classification</target>
+                <target>No classification, all classes wil be placed under the 'src' folder</target>
             </trans-unit>
             <!-- gather_methods -->
             <trans-unit id="gather_methods.title">
@@ -71,7 +71,7 @@
             </trans-unit>
             <trans-unit id="generic_constants_names.option.1.label">
                 <source>generic_constants_names.option.1.label</source>
-                <target>Yes</target>
+                <target>Use generic names</target>
             </trans-unit>
             <trans-unit id="generic_constants_names.option.1.tooltip">
                 <source>generic_constants_names.option.1.tooltip</source>
@@ -79,7 +79,7 @@
             </trans-unit>
             <trans-unit id="generic_constants_names.option..label">
                 <source>generic_constants_names.option..label</source>
-                <target>No</target>
+                <target>Use (formated) value for constant naming</target>
             </trans-unit>
             <trans-unit id="generic_constants_names.option..tooltip">
                 <source>generic_constants_names.option..tooltip</source>
