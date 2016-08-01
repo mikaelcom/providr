@@ -18,7 +18,7 @@ class AdminProjectPackageController extends AdminController
      * @Route("/{packageId}/delete", name="admin_delete_project_package", requirements={"packageId":"\d+"})
      * @Method({"GET"})
      */
-    public function deleteProjectPackageAction(Request $request)
+    public function deleteAction(Request $request)
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
         $this->getWsdlPackageRepository()->markAsToBeDeleted($package->getId());
@@ -31,7 +31,7 @@ class AdminProjectPackageController extends AdminController
      * @Route("/{packageId}/file/{fileName}/download", name="admin_download_project_package_file", requirements={"packageId":"\d+","fileName":".*"})
      * @Method({"GET"})
      */
-    public function downloadProjectFileAction(Request $request)
+    public function downloadFileAction(Request $request)
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
         $packageFile = $this->getWsdlPackageFile()->setPackage($package);
@@ -42,7 +42,7 @@ class AdminProjectPackageController extends AdminController
      * @Route("/{packageId}/download", name="admin_download_project_package", requirements={"packageId":"\d+"})
      * @Method({"GET"})
      */
-    public function downloadProjectPackageAction(Request $request)
+    public function downloadPackageAction(Request $request)
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
         return $this->sendDownload($this->getWsdlPackageFile()
@@ -69,7 +69,7 @@ class AdminProjectPackageController extends AdminController
      * @Route("/new", name="admin_new_project_package")
      * @Method({"GET","POST"})
      */
-    public function newProjectPackageAction(Request $request)
+    public function newAction(Request $request)
     {
         $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $this->getUser());
         $form = $this->getNewProjectPackageForm($version);
@@ -96,44 +96,56 @@ class AdminProjectPackageController extends AdminController
         ));
     }
     /**
+     * @Route("/{packageId}/dir/{dirName}", name="admin_view_project_package_directory", requirements={"packageId":"\d+","dirName":".*"})
+     * @Method({"GET"})
+     */
+    public function viewDirectoryAction(Request $request)
+    {
+        $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
+        return $this->renderProject($package->getWsdlVersion()
+            ->getWsdl(), $package->getWsdlVersion(), $package, $request->attributes->get('dirName'));
+    }
+    /**
+     * @Route("/{packageId}/exec", name="admin_view_project_package_execution", requirements={"packageId":"\d+"})
+     * @Method({"GET"})
+     */
+    public function viewExecutionAction(Request $request)
+    {
+        $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
+        return $this->renderProject($package->getWsdlVersion()
+            ->getWsdl(), $package->getWsdlVersion(), $package, '', '', array(
+            'tab' => 'execution'
+        ));
+    }
+    /**
      * @Route("/{packageId}/file/{fileName}", name="admin_view_project_package_file", requirements={"packageId":"\d+","fileName":".*"})
      * @Method({"GET"})
      */
-    public function viewProjectFileAction(Request $request)
+    public function viewFileAction(Request $request)
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
         return $this->renderProject($package->getWsdlVersion()
             ->getWsdl(), $package->getWsdlVersion(), $package, null, $request->attributes->get('fileName'));
     }
     /**
-     * @Route("/{packageId}/file/{fileName}/raw", name="admin_view_raw_project_package_file", requirements={"packageId":"\d+","fileName":".*"})
-     * @Method({"GET"})
-     */
-    public function viewRawProjectFileAction(Request $request)
-    {
-        $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
-        $packageFile = $this->getWsdlPackageFile()->setPackage($package);
-        $fileName = $request->attributes->get('fileName');
-        return $this->renderRaw($packageFile->getFilePath($fileName));
-    }
-    /**
      * @Route("/{packageId}", name="admin_view_project_package", requirements={"packageId":"\d+"})
      * @Method({"GET"})
      */
-    public function viewProjectPackageAction(Request $request)
+    public function viewPackageAction(Request $request)
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
         return $this->renderProject($package->getWsdlVersion()
             ->getWsdl(), $package->getWsdlVersion(), $package);
     }
     /**
-     * @Route("/{packageId}/dir/{dirName}", name="admin_view_project_package_directory", requirements={"packageId":"\d+","dirName":".*"})
+     * @Route("/{packageId}/file/{fileName}/raw", name="admin_view_raw_project_package_file", requirements={"packageId":"\d+","fileName":".*"})
      * @Method({"GET"})
      */
-    public function viewProjectDirectoryAction(Request $request)
+    public function viewRawFileAction(Request $request)
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $request->attributes->get('packageId'), $this->getUser());
-        return $this->renderProject($package->getWsdlVersion()
-            ->getWsdl(), $package->getWsdlVersion(), $package, $request->attributes->get('dirName'));
+        $packageFile = $this->getWsdlPackageFile()->setPackage($package);
+        $fileName = $request->attributes->get('fileName');
+        return $this->renderRaw($packageFile->getFilePath($fileName));
     }
 }

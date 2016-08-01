@@ -129,7 +129,7 @@ class AdminController extends Controller
      * @param string $dirname
      * @param string $filename
      */
-    protected function renderProject(Wsdl $wsdl, WsdlVersion $version = null, WsdlPackage $package = null, $dirname = '', $filename = '')
+    protected function renderProject(Wsdl $wsdl, WsdlVersion $version = null, WsdlPackage $package = null, $dirname = '', $filename = '', array $args = array())
     {
         $wsdlPackageFile = $this->getWsdlPackageFile();
         $file = null;
@@ -139,15 +139,16 @@ class AdminController extends Controller
                 $file = $wsdlPackageFile->getFile($wsdlPackageFile->getFilePath($filename));
             }
         }
-        return $this->render('AppBundle:Admin:Project/view_project.html.twig', array(
+        return $this->render('AppBundle:Admin:Project/view_project.html.twig', array_merge(array(
             'entity' => $wsdl,
             'entityVersion' => $version,
             'entityPackage' => $package,
             'entityPackageFile' => $wsdlPackageFile,
             'dirname' => $dirname,
             'filename' => $filename,
-            'file' => $file
-        ));
+            'file' => $file,
+            'tab' => 'sources'
+        ), $args));
     }
     /**
      * @param FormInterface $form

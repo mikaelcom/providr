@@ -20,7 +20,7 @@ class AdminProjectVersionController extends AdminController
      * @Route("/{versionId}/delete", name="admin_delete_project_version", requirements={"versionId":"\d+"})
      * @Method({"GET"})
      */
-    public function deleteProjectVersionAction(Request $request)
+    public function deleteAction(Request $request)
     {
         $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $this->getUser());
         $this->getWsdlVersionRepository()->markAsToBeDeleted($version->getId());
@@ -32,7 +32,7 @@ class AdminProjectVersionController extends AdminController
      * @param Wsdl $wsdl
      * @return FormInterface
      */
-    protected function getNewProjectVersionForm(Wsdl $wsdl)
+    protected function getNewVersionForm(Wsdl $wsdl)
     {
         $form = $this->createFormBuilder(new VersionCreation(), array(
             'csrf_protection' => true
@@ -62,7 +62,7 @@ class AdminProjectVersionController extends AdminController
     public function newProjectVersionAction(Request $request)
     {
         $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
-        $form = $this->getNewProjectVersionForm($wsdl);
+        $form = $this->getNewVersionForm($wsdl);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $versionCreation = $form->getData();
@@ -100,7 +100,7 @@ class AdminProjectVersionController extends AdminController
      * @Route("/{versionId}", name="admin_view_project_version", requirements={"versionId":"\d+"})
      * @Method({"GET"})
      */
-    public function viewProjectVersionAction(Request $request)
+    public function viewAction(Request $request)
     {
         $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $this->getUser());
         $wsdl = $version->getWsdl();

@@ -25,19 +25,11 @@ class AdminProjectController extends AdminController
      * @Route("/{id}/delete", name="admin_delete_project", requirements={"id":"\d+"})
      * @Method({"GET"})
      */
-    public function deleteProjectAction(Request $request)
+    public function deleteAction(Request $request)
     {
         $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
         $this->getWsdlRepository()->markAsToBeDeleted($wsdl->getId());
         return $this->redirectToRoute('admin_projects');
-    }
-    /**
-     * @Route("/{id}/edit/", name="admin_edit_project", requirements={"id":"\d+"})
-     * @Method({"GET","POST"})
-     */
-    public function editProjectAction()
-    {
-        return $this->render('AppBundle:Admin:Project/edit_project.html.twig');
     }
     /**
      * @return FormInterface
@@ -78,7 +70,7 @@ class AdminProjectController extends AdminController
      * @Route("/new/", name="admin_new_project")
      * @Method({"GET","POST"})
      */
-    public function newProjectAction(Request $request)
+    public function newAction(Request $request)
     {
         $form = $this->getNewProjectForm();
         $form->handleRequest($request);
@@ -121,7 +113,7 @@ class AdminProjectController extends AdminController
      * @Route("", name="admin_projects")
      * @Method({"GET"})
      */
-    public function projectsAction()
+    public function viewProjectsAction()
     {
         return $this->render('AppBundle:Admin:Project/projects.html.twig');
     }
@@ -129,7 +121,7 @@ class AdminProjectController extends AdminController
      * @Route("/{id}", name="admin_view_project", requirements={"id":"\d+"})
      * @Method({"GET"})
      */
-    public function viewProjectAction(Request $request)
+    public function viewAction(Request $request)
     {
         $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
         $version = $wsdl->getLastVersion();
