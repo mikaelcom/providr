@@ -12,9 +12,9 @@ use Symfony\Component\HttpFoundation\Request;
 class DefaultController extends Controller
 {
     use Traits\Controller;
-    public static function getBodyClass()
+    public static function getBodyCssClass()
     {
-        return 'home-page';
+        return 'landing-page';
     }
     /**
      * @Route("/", name="homepage")

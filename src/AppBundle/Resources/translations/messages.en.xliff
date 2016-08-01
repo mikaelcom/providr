@@ -6,6 +6,10 @@
                 <source>brand.name</source>
                 <target>Providr.IO</target>
             </trans-unit>
+            <trans-unit id="page.home_title">
+                <source>page.home_title</source>
+                <target>Home</target>
+            </trans-unit>
             <trans-unit id="page_personal_title">
                 <source>page.personal_title</source>
                 <target>Personal</target>
@@ -25,6 +29,14 @@
             <trans-unit id="page_signup_title">
                 <source>page.signup_title</source>
                 <target>Sign Up</target>
+            </trans-unit>
+            <trans-unit id="page.features_title">
+                <source>page.features_title</source>
+                <target>Features</target>
+            </trans-unit>
+            <trans-unit id="page.pricing_title">
+                <source>page.pricing_title</source>
+                <target>Pricing</target>
             </trans-unit>
             <trans-unit id="toggle_navigation">
                 <source>toggle.navigation</source>
