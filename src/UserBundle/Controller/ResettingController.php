@@ -15,8 +15,4 @@ class ResettingController extends BaseController
     {
         return 'upper-wrapper';
     }
-    public static function getDisplayNav()
-    {
-        return false;
-    }
 }

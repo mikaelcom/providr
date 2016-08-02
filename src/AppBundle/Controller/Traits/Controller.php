@@ -20,7 +20,6 @@ trait Controller {
         $parameters['_upperClass'] = static::getUpperCssClass();
         $parameters['_upperID'] = static::getUpperID();
         $parameters['_bodyClass'] = static::getBodyCssClass();
-        $parameters['_displayNav'] = static::getDisplayNav();
         $parameters['_ctrl'] = $this;
         return parent::render($view, $parameters, $response);
     }
@@ -63,14 +62,6 @@ trait Controller {
     public static function getUpperID()
     {
         return 'wrap';
-    }
-    /**
-     * Default nav display
-     * @return bool
-     */
-    public static function getDisplayNav()
-    {
-        return true;
     }
 }
 
