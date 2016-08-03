@@ -142,8 +142,7 @@ abstract class AbstractFile
      */
     public function getFile($filepath)
     {
-        $splInfo = new \SplFileInfo($filepath);
-        return new SplFileInfo($filepath, $splInfo->getRealPath(), $splInfo->getRealPath());
+        return new SplFileInfo($filepath, $filepath, $filepath);
     }
     /**
      * @param string $from

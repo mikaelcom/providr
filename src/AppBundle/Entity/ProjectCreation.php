@@ -1,9 +1,6 @@
 <?php
 namespace AppBundle\Entity;
 
-use Symfony\Component\Validator\Constraints as Assert;
-use AppBundle\Validator\Constraints;
-
 /**
  *
  */
@@ -13,13 +10,6 @@ class ProjectCreation extends VersionCreation
      * @var bool
      */
     public $updateDetection = false;
-    /**
-     * @Assert\Url(message="project.uri.invalid")
-     * @Constraints\NoLocalhost(message="project.uri.localhost")
-     * @Constraints\NoWindows(description="project.uri.windows.description",operation="project.uri.windows.operation")
-     * @var string
-     */
-    public $uri;
     /**
      * @return Wsdl
      */

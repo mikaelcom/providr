@@ -1,10 +1,15 @@
-.admin_new_project textarea#content {
+body[class*="admin_new_project"] textarea#content {
     display: block !important;
     height: 0;
     padding: 0;
     margin: 0;
     position: absolute;
 }
+
+body[class*="admin_new_project"] .wizard > .content > .body .help-block ul {
+    list-style: none!important;
+    padding-left: 15px;
+} 
 
 textarea.codemirror {
     display: none;

@@ -18,15 +18,17 @@ class AdminProjectVersionController extends AdminController
 {
     /**
      * @Route("/{versionId}/delete", name="admin_delete_project_version", requirements={"versionId":"\d+"})
-     * @Method({"GET"})
+     * @Method({"DELETE"})
      */
     public function deleteAction(Request $request)
     {
-        $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $this->getUser());
-        $this->getWsdlVersionRepository()->markAsToBeDeleted($version->getId());
-        return $this->redirectToRoute('admin_view_project', array(
-            'id' => $request->attributes->get('id')
-        ));
+        if ($this->validateDeleteForm($request, $request->attributes->get('versionId'))) {
+            $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $this->getUser());
+            $this->getWsdlVersionRepository()->markAsToBeDeleted($version->getId());
+            return $this->redirectToRoute('admin_view_project', array(
+                'id' => $request->attributes->get('id')
+            ));
+        }
     }
     /**
      * @param Wsdl $wsdl
@@ -36,6 +38,11 @@ class AdminProjectVersionController extends AdminController
     {
         $form = $this->createFormBuilder(new VersionCreation(), array(
             'csrf_protection' => true
+        ))
+            ->add('uri', TextType::class, array(
+            'required' => false,
+            'error_bubbling' => true,
+            'invalid_message' => 'project.uri'
         ))
             ->add('name', TextType::class, array(
             'constraints' => new NotBlank(),
@@ -105,6 +112,6 @@ class AdminProjectVersionController extends AdminController
         $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $this->getUser());
         $wsdl = $version->getWsdl();
         $package = $version->getLastPackage();
-        return $this->renderProject($wsdl, $version, $package);
+        return $this->renderProject($request, $wsdl, $version, $package);
     }
 }

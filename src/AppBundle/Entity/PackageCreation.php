@@ -4,6 +4,7 @@ namespace AppBundle\Entity;
 use Symfony\Component\Validator\Constraints as Assert;
 use WsdlToPhp\PackageGenerator\Generator\Generator;
 use AppBundle\Generator\Options;
+use AppBundle\Validator\Constraints;
 
 /**
  *
@@ -19,6 +20,9 @@ class PackageCreation
     public $optionGatherMethods;
     public $optionGenericConstantsNames;
     public $optionGenerateTutorialFile;
+    /**
+     * @Constraints\AddComments(message="project.option.add_comments")
+     */
     public $optionAddComments;
     public $optionNamespacePrefix;
     public $optionValidation;

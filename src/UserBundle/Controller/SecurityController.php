@@ -10,7 +10,7 @@ class SecurityController extends BaseController
     use \AppBundle\Controller\Traits\Controller;
     public static function getBodyCssClass()
     {
-        return 'gray-bg';
+        return 'gray-bg fos-user-form';
     }
     public static function getUpperCssClass()
     {

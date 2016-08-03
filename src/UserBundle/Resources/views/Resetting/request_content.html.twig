@@ -1,32 +1,28 @@
 {% trans_default_domain 'FOSUserBundle' %}
 
 {% block content %}
-    <!-- ******resetpass Section****** -->
-    <section class="resetpass-section access-section section">
-        <div class="container">
-            <div class="row">
-                <div class="form-box col-md-6 col-sm-8 col-xs-12 col-md-offset-3 col-sm-offset-2 xs-offset-0">
-                    <div class="form-box-inner">
-                        <h2 class="title text-center">{{ 'form.request_new_password_title'|trans }}</h2>
-                        <p class="intro">{{ 'form.request_password_sub_title'|trans }}</p>
-                        <div class="row">
-                            <div class="form-container">
-                                {% if invalid_username is defined %}
-                                    <div class="alert alert-danger">{{ 'resetting.request.invalid_username'|trans({'%username%': invalid_username}) }}</div>
-                                {% endif %}
-                                <form class="resetpass-form" action="{{ path('fos_user_resetting_send_email') }}" method="post">
-                                    <div class="form-group email">
-                                        <label class="sr-only" for="reset-email">{{ 'form.username'|trans }}</label>
-                                        <input id="reset-email" type="text" name="username" class="form-control resetpass-email" placeholder="{{ 'form.username'|trans }}" required>
-                                    </div><!--//form-group-->
-                                    <button type="submit" class="btn btn-block btn-cta-primary">{{ 'form.submit'|trans }}</button>
-                                </form>
-                                <p class="lead text-center">{{ 'default.take_me_back'|trans({}, 'messages') }} <a href="{{ path('fos_user_security_login') }}">{{ 'form.signin_title'|trans }}</a> {{ 'default.page'|trans({}, 'messages') }}</p>
-                            </div><!--//form-container-->
-                        </div><!--//row-->
-                    </div><!--//form-box-inner-->
-                </div><!--//form-box-->
-            </div><!--//row-->
-        </div><!--//container-->
-    </section><!--//resetpass-section-->
+    <div class="text-center">
+        <h2 class="logo-name">
+            <a href="{{ url('homepage') }}" class="color-ihnerit">Providr.IO</a>
+        </h2>
+    </div>
+    <div class="middle-box text-center loginscreen animated fadeInDown">
+        <div>
+            <h1>{{ 'form.request_new_password_title'|trans }}</h1>
+            {% if invalid_username is defined %}
+                <div class="alert alert-danger">{{ 'resetting.request.invalid_username'|trans({'%username%': invalid_username}) }}</div>
+            {% endif %}
+            <form class="m-t" role="form" action="{{ url('fos_user_resetting_send_email') }}" method="post">
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="{{ 'form.username'|trans }}" required name="username" autofocus />
+                </div>
+                <button type="submit" class="btn btn-primary block full-width m-b">{{ 'form.submit'|trans }}</button>
+            </form>
+            <p class="m-t">
+                <a href="{{ url('homepage') }}">
+                    <small class="text-navy">Providr.IO &copy; 2016</small>
+                </a>
+            </p>
+        </div>
+    </div>
 {% endblock content %}

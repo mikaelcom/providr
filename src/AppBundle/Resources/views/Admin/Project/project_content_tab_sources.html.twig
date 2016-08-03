@@ -1,6 +1,6 @@
 {% if isFile %}
     <div class="ibox-title">
-        <h5>{{ file.basename }} | {{ file.size }} octects | {{ file.lines }} lines | Created {{ file.getMTime|date }}</h5>
+        <h5>{{ file.basename }} | {{ file.getSize(true) }} octects | {{ file.lines }} lines | Created {{ file.getMTime|date }}</h5>
         <div class="ibox-tools">
             <a href="{{ url('admin_download_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:filename}) }}" class="btn btn-primary btn-xs"><i class="fa fa-download"></i> Download file</a>
             <a href="{{ url('admin_view_raw_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:filename}) }}" class="btn btn-primary btn-xs" target="_blank"><i class="fa fa-eye"></i> Raw</a>

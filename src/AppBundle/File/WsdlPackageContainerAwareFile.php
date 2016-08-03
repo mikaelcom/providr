@@ -81,6 +81,13 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
         return $this->getPackageFile($package)->getFileContent($path, $highlight);
     }
     /**
+     * @return WsdlPackage
+     */
+    public function getPackage()
+    {
+        return $this->entity;
+    }
+    /**
      * @param WsdlPackage $package
      * @return int
      */

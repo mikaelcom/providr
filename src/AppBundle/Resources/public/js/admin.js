@@ -289,8 +289,12 @@ $(document).ready(function() {
     }));
 
     // delete links
-    $('a.delete').click(function() {
-        return confirm($(this).data('confirm'));
+    $('a.delete').click(function(event) {
+        event.preventDefault();
+        if (confirm($(this).data('confirm'))) {
+            var formId = this.getAttribute('id').replace(/_link/, '');
+            $(this).parent().find('#' + formId).submit();
+        }
     });
 });
 

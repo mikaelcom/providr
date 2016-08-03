@@ -123,7 +123,7 @@ class Wsdl
      */
     public function canCreateNewVersion()
     {
-        return empty($this->uri) && !$this->updateDetection;
+        return empty($this->uri) || !$this->updateDetection;
     }
     /**
      * @return \Doctrine\Common\Collections\ArrayCollection

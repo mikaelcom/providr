@@ -23,13 +23,15 @@ class AdminProjectController extends AdminController
 {
     /**
      * @Route("/{id}/delete", name="admin_delete_project", requirements={"id":"\d+"})
-     * @Method({"GET"})
+     * @Method({"DELETE"})
      */
     public function deleteAction(Request $request)
     {
-        $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
-        $this->getWsdlRepository()->markAsToBeDeleted($wsdl->getId());
-        return $this->redirectToRoute('admin_projects');
+        if ($this->validateDeleteForm($request, $request->attributes->get('id'))) {
+            $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
+            $this->getWsdlRepository()->markAsToBeDeleted($wsdl->getId());
+            return $this->redirectToRoute('admin_projects');
+        }
     }
     /**
      * @return FormInterface
@@ -126,7 +128,7 @@ class AdminProjectController extends AdminController
         $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
         $version = $wsdl->getLastVersion();
         $package = $version ? $version->getLastPackage() : null;
-        return $this->renderProject($wsdl, $version, $package);
+        return $this->renderProject($request, $wsdl, $version, $package);
     }
 }
 

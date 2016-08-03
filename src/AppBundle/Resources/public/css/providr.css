@@ -7,3 +7,7 @@
     padding-left: 0;
     list-style-type: none;
 }
+
+.color-ihnerit, .color-ihnerit:hover, .color-ihnerit:active, .color-ihnerit:focus, .color-ihnerit:visited {
+    color: inherit;
+}

@@ -11,6 +11,7 @@ use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\FormInterface;
 use AppBundle\Entity\User;
 use Symfony\Component\Security\Core\Validator\Constraints\UserPassword;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
 
 /**
  * @Route("/admin/user/profile")
@@ -82,15 +83,20 @@ class AdminUserProfileController extends AdminUserController
      */
     protected function getUpdateProfileForm()
     {
-        $user = $this->getUser();
-        $form = $this->createFormBuilder($user, array(
+        $form = $this->createFormBuilder($this->getUser(), array(
             'csrf_protection' => true
         ))
+            ->add('email', EmailType::class, array(
+            'required' => false,
+            'error_bubbling' => true
+        ))
             ->add('name', TextType::class, array(
-            'required' => false
+            'required' => false,
+            'error_bubbling' => true
         ))
             ->add('optin', CheckboxType::class, array(
-            'required' => false
+            'required' => false,
+            'error_bubbling' => true
         ));
         return $form->getForm();
     }

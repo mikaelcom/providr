@@ -30,18 +30,6 @@
                             </div>
                             <div class="hr-line-dashed"></div>
                             <div class="form-group">
-                                <label class="col-sm-2 control-label">WSDL updates</label>
-                                <div class="col-sm-10">
-                                    <div>
-                                        <label class="checkbox-inline">
-                                            {{ form_widget(form.updateDetection, {attr:{class:''}, id:'updateDetection'}) }} Yes, check WSDL updates, create a new version and notify me by email
-                                            <span class="help-block m-b-none">Your previous WSDL version is kept as its associated packages. You can then generate new packages for both previous and new versions.</span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="hr-line-dashed"></div>
-                            <div class="form-group">
                                 <label class="col-sm-2 control-label">Public / Private</label>
                                 <div class="col-sm-10">
                                     <div>
@@ -61,16 +49,31 @@
                                     <label for="uri">URL</label>
                                     {{ form_widget(form.uri, {attr:{class:'form-control url newProject requireFromGroup-1-newProject',placeholder:'form.uri.placeholder'}, id:'uri'}) }}
                                     <span class="help-block m-b-none">Ensure that the URL is reachable from public network. If you don't have a URL, use the content field below.</span>
+                                    <br />
+                                    {{ form_widget(form.updateDetection, {attr:{class:''}, id:'updateDetection'}) }} Automatically check WSDL updates, create a new version and notify me by email.
+                                    <span class="help-block m-b-none">
+                                        <u>If the WSDL url changes for each version, don't enable the update as we won't get any change.</u><br />
+                                        Your previous WSDL version is kept and so the associated packages are. You can then generate new packages for both previous and new versions.
+                                    </span>
                                 </div>
+                                <div class="hr-line-dashed"></div>
                                 <div class="form-group">
                                     <label for="content">Content</label>
                                     {{ form_widget(form.content, {attr:{class:'form-control editor codemirror newProject requireFromGroup-1-newProject','data-mode':'application/xml'}, id:'content'}) }}
                                     <span class="help-block m-b-none">Use this field if you don't have a URL for your WSDL. Otherwise you can use the following upload field.</span>
                                 </div>
+                                <div class="hr-line-dashed"></div>
                                 <div class="form-group">
                                     <label for="file">File</label>
                                     {{ form_widget(form.file, {attr:{class:'form-control newProject requireFromGroup-1-newProject'}, id:'file'}) }}
-                                    <span class="help-block m-b-none">Use this field if you want to upload a WSDL or a ZIP archive containing your Web service files.</span>
+                                    <span class="help-block m-b-none">Use this field if you want to upload a WSDL or a ZIP archive containing your Web service files. The ZIP archive requirements are:
+                                        <ul>
+                                            <li>The WSDL file MUST be placed at the root directory of the ZIP archive</li>
+                                            <li>The WSDL file MUST be named <strong>xml.wsdl</strong></li>
+                                            <li>The WSDL schemas may be contained by the ZIP archive at any directory level according to the import/include tags defined in the WSDL</li>
+                                            <li>The schemas files extension MUST be ".xsd", ".xml" ".wsdl", any other file will be discarded</li>
+                                        </ul>
+                                    </span>
                                 </div>
                             </div>
                         </fieldset>
@@ -82,7 +85,10 @@
                                     <div class="form-group">
                                         <label class="col-sm-3 control-label" for="options">{{ (name~'.title')|trans }}{{ data.isRequired(name) ? '&nbsp;*' : '' }}</label>
                                         <div class="col-sm-9">
-                                        {{ form_widget(form[fieldName]) }}
+                                            {{ form_widget(form[fieldName]) }}
+                                            {% if form[fieldName].vars.attr is defined and form[fieldName].vars.attr.help is defined %}
+                                                <span class="help-block m-b-none">{{ form[fieldName].vars.attr.help|trans|raw }}</span>
+                                            {% endif %}
                                         </div>
                                     </div>
                                     <div class="hr-line-dashed"></div>

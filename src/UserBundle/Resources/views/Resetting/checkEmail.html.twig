@@ -1,16 +1,22 @@
 {% extends "UserBundle:Layouts:base.html.twig" %}
 
+{% trans_default_domain 'FOSUserBundle' %}
+
 {% block content %}
-    <div class="row">
-        <div class="col-md-4"></div>
-        <div class="col-md-4 col-md-center user_bundle user_check_email">
-            <div>{{ 'form.check_email'|trans({'%email%': email}) }}</div>
-            <p class="text-center">
-                <a href="{{ path("fos_user_security_login") }}">
-                    <em>{{ 'form.go_back'|trans }}</em>
+    <div class="text-center">
+        <h2 class="logo-name">
+            <a href="{{ url('homepage') }}" class="color-ihnerit">Providr.IO</a>
+        </h2>
+    </div>
+    <div class="middle-box text-center loginscreen animated fadeInDown">
+        <div>
+            <h1>{{ 'resetting.check_email'|trans({'%email%': email}) }}</h1>
+            <a class="btn btn-sm btn-white btn-block" href="{{ url("fos_user_security_login") }}">{{ 'form.signin_title'|trans }}</a>
+            <p class="m-t">
+                <a href="{{ url('homepage') }}">
+                    <small class="text-navy">Providr.IO &copy; 2016</small>
                 </a>
             </p>
         </div>
-        <div class="col-md-4"></div>
     </div>
 {% endblock content %}

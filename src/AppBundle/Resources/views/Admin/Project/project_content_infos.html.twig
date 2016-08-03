@@ -10,20 +10,21 @@
                                 <option value="{{ url('admin_view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:package.id}) }}"{{ package.id==entityPackage.id ? ' selected':'' }}>{{ package.displayName() }}</option>
                             {% endfor %}
                         </select>
-                        {% if entityPackage.isGenerated() %}
-                            <a class="dropdown-toggle" data-toggle="dropdown" href="#">
-                                <i class="fa fa-wrench"></i>
-                            </a>
-                            <ul class="dropdown-menu">
+                        <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                            <i class="fa fa-wrench"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            {% if entityPackage.isGenerated() %}
                                 <li>
                                     <a href="{{ url('admin_download_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}"><i class="fa fa-download"></i> Download package</a>
                                 </li>
                                 <li class="divider"></li>
-                                <li>
-                                    <a href="{{ url('admin_delete_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}" class="delete" data-confirm="Do you really wish to delete this package permanently?"><i class="fa fa-trash"></i> Delete package</a>
-                                </li>
-                            </ul>
-                        {% endif %}
+                            {% endif %}
+                            <li>
+                                {{ form(entityPackageDeleteForm) }}
+                                <a href="#" id="delete_entity_link_{{ entityPackage.id }}" class="delete" data-confirm="Do you really wish to delete this package permanently?"><i class="fa fa-trash"></i> Delete package</a>
+                            </li>
+                        </ul>
                         <a class="collapse-link">
                             <i class="fa fa-chevron-up"></i>
                         </a>
@@ -45,7 +46,7 @@
                         <dd>
                             {{ entityPackage.createdAt|date }}
                         </dd>
-                        {% if entityPackage.isOnError() or entityPackage.isGenerated() %}
+                        {% if entityPackage.isGenerated() %}
                             <dt>Generation started at</dt>
                             <dd>
                                 {{ entityPackage.generationStartedAt is not empty ?  entityPackage.generationStartedAt|date : 'Generation did not start yet' }}
@@ -106,7 +107,8 @@
                             </li>
                             <li class="divider"></li>
                             <li>
-                                <a href="{{ url('admin_delete_project_version', {id:entity.id,versionId:entityVersion.id}) }}" class="delete" data-confirm="Do you really wish to delete this version and its packages permanently?"><i class="fa fa-trash"></i> Delete version</a>
+                                {{ form(entityVersionDeleteForm) }}
+                                <a href="#" id="delete_entity_link_{{ entityVersion.id }}" class="delete" data-confirm="Do you really wish to delete this version and its packages permanently?"><i class="fa fa-trash"></i> Delete version</a>
                             </li>
                         </ul>
                         <a class="collapse-link">
@@ -126,6 +128,12 @@
                         <dd>
                             {{ entityVersion.createdAt|date }}
                         </dd>
+                        {% if entityVersion.uri is not empty %}
+                            <dt>WSDL</dt>
+                            <dd>
+                                <a href="{{ entityVersion.uri }}" title="{{ entityVersion.uri }}" target="_blank">View it online <i class="fa fa-external-link"></i></a>
+                            </dd>
+                        {% endif %}
                         <dt>Internal ID</dt>
                         <dd>
                             <span class="badge">{{ entity.id }}</span>
@@ -146,17 +154,20 @@
                             <i class="fa fa-wrench"></i>
                         </a>
                         <ul class="dropdown-menu">
+                            {% if entity.canCreateNewVersion() %}
+                                <li>
+                                    <a href="{{ url('admin_new_project_version', {id:entity.id}) }}"><i class="fa fa-plus"></i> Create a new Version</a>
+                                </li>
+                                <li class="divider"></li>
+                            {% endif %}
                             <li>
-                                <a href="{{ url('admin_new_project_version', {id:entity.id}) }}"><i class="fa fa-plus"></i> Create a new Version</a>
-                            </li>
-                            <li class="divider"></li>
-                            <li>
-                                <a href="{{ url('admin_delete_project', {id:entity.id}) }}" class="delete" data-confirm="Do you really wish to delete this project, its versions and packages permanently?"><i class="fa fa-trash"></i> Delete projet</a>
+                                {{ form(entityDeleteForm) }}
+                                <a href="#" id="delete_entity_link_{{ entity.id }}" class="delete" data-confirm="Do you really wish to delete this project, its versions and packages permanently?"><i class="fa fa-trash"></i> Delete projet</a>
                             </li>
                         </ul>
-                    <a class="collapse-link">
-                        <i class="fa fa-chevron-up"></i>
-                    </a>
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
                 </div>
             </div>
             <div class="ibox-content">
@@ -169,19 +180,15 @@
                     <dd>
                         {{ entity.createdAt|date }}
                     </dd>
-                    <dt>Last updated at</dt>
-                    <dd>
-                        {{ entity.updatedAt is not empty ? entity.updatedAt|date : 'Never' }}
-                    </dd>
                     <dt>Detect updates on WSDL</dt>
                     <dd>
                         {{ entity.updateDetection ? 'Yes' : 'No' }}
                     </dd>
                     {% if entity.uri is not empty %}
-                    <dt>URL</dt>
-                    <dd>
-                        <a href="{{ entity.uri }}" title="{{ entity.uri }}" target="_blank">View it online <i class="fa fa-external-link"></i></a>
-                    </dd>
+                        <dt>WSDL</dt>
+                        <dd>
+                            <a href="{{ entity.uri }}" title="{{ entity.uri }}" target="_blank">View it online <i class="fa fa-external-link"></i></a>
+                        </dd>
                     {% endif %}
                     <dt>Internal ID</dt>
                     <dd>

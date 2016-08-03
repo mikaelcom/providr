@@ -35,6 +35,14 @@
                 <source>project.uri.windows.operation</source>
                 <target>The WSDL URL you submitted seems to be associated to Windows Web service and points to one operation in particular as it contains .asmx?op= or .svc?op=. Try to access to this same URI after replacing what stands after the ? by "WSDL" (ex: .asmx?WSDL or .svc?WSDL) in order to validate that this last URI is the right one then submit this one.</target>
             </trans-unit>
+            <trans-unit id="project.option.add_comments">
+                <source>project.option.add_comments</source>
+                <target>The additional comments must defined with one comment per line with this form "comment_name: comment_value".</target>
+            </trans-unit>
+            <trans-unit id="user.email.already_used">
+                <source>user.email.already_used</source>
+                <target>This email address is already used, please choose another one.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

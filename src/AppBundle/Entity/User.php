@@ -3,14 +3,16 @@ namespace AppBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Criteria;
 use FOS\UserBundle\Model\User as FOSUSer;
 use EmailChecker\Constraints as EmailCheckerAssert;
-use Doctrine\Common\Collections\Criteria;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 /**
  * @ORM\Entity
  * @ORM\Table(name="user")
  * @ORM\HasLifecycleCallbacks()
+ * @UniqueEntity(fields={"email"}, message="user.email.already_used")
  */
 class User extends FOSUSer
 {
@@ -65,6 +67,15 @@ class User extends FOSUSer
         $this->metaTitle = $this->username;
         $this->metaDescription = $this->username;
         $this->metaKeywords = $this->username;
+    }
+    /**
+     * @ORM\PreUpdate()
+     */
+    public function updateMeta()
+    {
+        $this->metaTitle = $this->name ? $this->name : $this->username;
+        $this->metaDescription = $this->name ? $this->name : $this->username;
+        $this->metaKeywords = $this->name ? $this->name : $this->username;
     }
     /**
      * @return string

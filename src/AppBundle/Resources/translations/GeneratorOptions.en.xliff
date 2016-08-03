@@ -115,9 +115,9 @@
                 <source>add_comments.title</source>
                 <target>Add PHP doc comments to every generated files</target>
             </trans-unit>
-            <trans-unit id="add_comments.placeholder">
-                <source>add_comments.placeholder</source>
-                <target>One comment per line. Ex: @version: 3.2, @date: 2016/01/01, Package generated from the production WSDL.</target>
+            <trans-unit id="add_comments.help">
+                <source>add_comments.help</source>
+                <target>One comment per line. Ex: &lt;ul&gt;&lt;li&gt;version: 3.2&lt;/li&gt;&lt;li&gt;date: 2016/01/01&lt;/li&gt;&lt;/ul&gt;</target>
             </trans-unit>
             <!-- namespace_prefix -->
             <trans-unit id="namespace_prefix.title">
