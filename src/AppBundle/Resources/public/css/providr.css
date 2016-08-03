@@ -22,3 +22,7 @@
 .panel h2 {
     margin-top: 0;
 }
+
+.landing-page .container.content .btn-primary {
+    padding: 6px 12px;
+}

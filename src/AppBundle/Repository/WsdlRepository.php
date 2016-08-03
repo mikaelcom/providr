@@ -4,6 +4,7 @@ namespace AppBundle\Repository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use AppBundle\Entity\User;
 use AppBundle\Entity\Wsdl;
+use AppBundle\Entity\ExploreSearchForm;
 
 class WsdlRepository extends EntityRepository
 {
@@ -40,18 +41,22 @@ class WsdlRepository extends EntityRepository
         return $this->findEntitiesToDelete();
     }
     /**
-     * @param number $offset
+     *
      */
-    public function findPublicProjects($offset = 0, $returnQuery = false)
+    public function getPublicProjectsQuery(ExploreSearchForm $searchForm = null)
     {
         $queryBuilder = $this->createQueryBuilder('w')
             ->where('w.mode = :mode')
             ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
             ->setParameter('delete', Wsdl::$toBeDeleted)
             ->setParameter('mode', Wsdl::MODE_PUBLIC)
-            ->setFirstResult($offset)
             ->orderBy('w.createdAt', 'DESC');
-        return $returnQuery ? $queryBuilder : $queryBuilder->getQuery()->getResult();
+        if ($searchForm instanceof ExploreSearchForm) {
+            if (!empty($searchForm->name)) {
+                $queryBuilder->andWhere('w.name LIKE :name')->setParameter('name', sprintf('%%%s%%', $searchForm->name));
+            }
+        }
+        return $queryBuilder;
     }
     /**
      * @param int $id

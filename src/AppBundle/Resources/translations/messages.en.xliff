@@ -111,6 +111,19 @@
                 <source>Next</source>
                 <target></target>
             </trans-unit>
+            <!-- explore -->
+            <trans-unit id="explore.search.name">
+                <source>explore.search.name</source>
+                <target>Ex: eBay</target>
+            </trans-unit>
+            <trans-unit id="explore.search.submit">
+                <source>explore.search.submit</source>
+                <target>Search</target>
+            </trans-unit>
+            <trans-unit id="explore.search.reset">
+                <source>explore.search.reset</source>
+                <target>Cancel</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

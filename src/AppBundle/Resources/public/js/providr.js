@@ -14,6 +14,12 @@ $(document).ready(function() {
         event.preventDefault();
         $("#navbar").collapse('hide');
     });
+
+    // reset button with clear-and-submit class
+    $('button[type="reset"].clear-and-submit').click(function() {
+        $('input[type="text"],input[type="search"]', this.form).val('');
+        this.form.submit();
+    });
 });
 
 var cbpAnimatedHeader = (function() {
