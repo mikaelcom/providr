@@ -11,3 +11,11 @@
 .color-ihnerit, .color-ihnerit:hover, .color-ihnerit:active, .color-ihnerit:focus, .color-ihnerit:visited {
     color: inherit;
 }
+
+.no-header-image .navbar-default .nav li a {
+    color: #676a6c;
+}
+
+.no-header-image .container.content {
+    margin-top: 100px;
+}

@@ -17,19 +17,10 @@ class DefaultController extends Controller
         return 'landing-page';
     }
     /**
-     * @Route("/", name="homepage")
-     * @Method({"GET"})
+     * @Route("", name="homepage")
      */
     public function indexAction(Request $request)
     {
         return $this->render('AppBundle:Pages:default.html.twig');
-    }
-    /**
-     * @Route("/explore", name="explore_homepage")
-     * @Method({"GET"})
-     */
-    public function exploreAction(Request $request)
-    {
-        return $this->render('AppBundle:Pages:explore.html.twig');
     }
 }

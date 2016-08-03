@@ -4,6 +4,12 @@ namespace AppBundle\Controller\Traits;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
+use AppBundle\Repository\WsdlRepository;
+use AppBundle\Repository\WsdlVersionRepository;
+use AppBundle\Repository\WsdlPackageRepository;
+use AppBundle\File\WsdlPackageContainerAwareFile;
+use AppBundle\File\WsdlVersionContainerAwareFile;
+use AppBundle\File\WsdlContainerAwareFile;
 
 trait Controller {
     /**
@@ -62,6 +68,48 @@ trait Controller {
     public static function getUpperID()
     {
         return 'wrap';
+    }
+    /**
+     * @return WsdlRepository
+     */
+    public function getWsdlRepository()
+    {
+        return $this->getDoctrine()->getRepository('AppBundle:Wsdl');
+    }
+    /**
+     * @return WsdlVersionRepository
+     */
+    public function getWsdlVersionRepository()
+    {
+        return $this->getDoctrine()->getRepository('AppBundle:WsdlVersion');
+    }
+    /**
+     * @return WsdlPackageRepository
+     */
+    public function getWsdlPackageRepository()
+    {
+        return $this->getDoctrine()->getRepository('AppBundle:WsdlPackage');
+    }
+    /**
+     * @return WsdlPackageContainerAwareFile
+     */
+    public function getWsdlPackageFile()
+    {
+        return $this->get('providr.wsdl_package_file');
+    }
+    /**
+     * @return WsdlVersionContainerAwareFile
+     */
+    public function getWsdlVersionFile()
+    {
+        return $this->get('providr.wsdl_version_file');
+    }
+    /**
+     * @return WsdlContainerAwareFile
+     */
+    public function getWsdlFile()
+    {
+        return $this->get('providr.wsdl_file');
     }
 }
 

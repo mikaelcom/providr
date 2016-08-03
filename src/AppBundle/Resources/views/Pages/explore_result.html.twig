@@ -1,0 +1,8 @@
+<div class="col-xs-12 project">
+    <h2 class="project-name">
+        <a href="{{ url('public_project', {id:project.id,name:project.name|url_encode}) }}">{{ project.displayName() }}</a>
+    </h2>
+    <h3>Created at {{ project.createdAt|date }}</h3>
+    <h4>Versions: {{ project.versions.count }}</h4>
+    <h5>Packages: {{ project.packages.count }}</h5>
+</div>

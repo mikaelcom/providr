@@ -9,9 +9,10 @@
             </div>
             <div id="navbar" class="navbar-collapse collapse">
                 <ul class="nav navbar-nav navbar-right">
-                    <li><a class="page-scroll" href="#page-top">{{ 'page.home_title'|trans }}</a></li>
-                    <li><a class="page-scroll" href="#features">{{ 'page.features_title'|trans }}</a></li>
-                    <li><a class="page-scroll" href="#contact">{{ 'page.contact_title'|trans }}</a></li>
+                    <li><a class="page-scroll" href="{{ _route != 'homepage' ? url('homepage'):'' }}#page-top">{{ 'page.home_title'|trans }}</a></li>
+                    <li><a class="page-scroll" href="{{ _route != 'homepage' ? url('homepage'):'' }}#features">{{ 'page.features_title'|trans }}</a></li>
+                    <li><a class="page-scroll" href="{{ _route != 'homepage' ? url('homepage'):'' }}#contact">{{ 'page.contact_title'|trans }}</a></li>
+                    <li><a class="page-scroll" href="{{ url('explore_homepage') }}">{{ 'page.explore_title'|trans }}</a></li>
                     <li><a class="page-scroll" href="{{ url('fos_user_security_login') }}">{{ 'page.login_title'|trans }}</a></li>
                     <li><a class="page-scroll" href="{{ url('fos_user_registration_register') }}">{{ 'page.signup_title'|trans }}</a></li>
                 </ul>

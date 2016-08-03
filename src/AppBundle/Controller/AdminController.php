@@ -2,12 +2,7 @@
 namespace AppBundle\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
-use AppBundle\Repository\WsdlRepository;
-use AppBundle\Repository\WsdlVersionRepository;
-use AppBundle\Repository\WsdlPackageRepository;
 use AppBundle\File\WsdlPackageContainerAwareFile;
-use AppBundle\File\WsdlVersionContainerAwareFile;
-use AppBundle\File\WsdlContainerAwareFile;
 use AppBundle\Entity\Wsdl;
 use AppBundle\Entity\WsdlVersion;
 use AppBundle\Entity\WsdlPackage;
@@ -21,7 +16,6 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilder;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Validator\Constraints\NotBlank;
-use Symfony\Component\Form\Extension\Core\Type\ButtonType;
 use Symfony\Component\HttpFoundation\Request;
 
 class AdminController extends Controller
@@ -149,48 +143,6 @@ class AdminController extends Controller
         /** @var \AppBundle\Entity\User $user */
         $user = $this->getUser();
         return $user->getWsdls();
-    }
-    /**
-     * @return WsdlRepository
-     */
-    public function getWsdlRepository()
-    {
-        return $this->getDoctrine()->getRepository('AppBundle:Wsdl');
-    }
-    /**
-     * @return WsdlVersionRepository
-     */
-    public function getWsdlVersionRepository()
-    {
-        return $this->getDoctrine()->getRepository('AppBundle:WsdlVersion');
-    }
-    /**
-     * @return WsdlPackageRepository
-     */
-    public function getWsdlPackageRepository()
-    {
-        return $this->getDoctrine()->getRepository('AppBundle:WsdlPackage');
-    }
-    /**
-     * @return WsdlPackageContainerAwareFile
-     */
-    public function getWsdlPackageFile()
-    {
-        return $this->get('providr.wsdl_package_file');
-    }
-    /**
-     * @return WsdlVersionContainerAwareFile
-     */
-    public function getWsdlVersionFile()
-    {
-        return $this->get('providr.wsdl_version_file');
-    }
-    /**
-     * @return WsdlContainerAwareFile
-     */
-    public function getWsdlFile()
-    {
-        return $this->get('providr.wsdl_file');
     }
     /**
      * @param int $id
