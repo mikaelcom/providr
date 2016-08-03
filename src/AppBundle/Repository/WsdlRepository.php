@@ -42,33 +42,31 @@ class WsdlRepository extends EntityRepository
     /**
      * @param number $offset
      */
-    public function findPublicProjects($offset = 0)
+    public function findPublicProjects($offset = 0, $returnQuery = false)
     {
         $queryBuilder = $this->createQueryBuilder('w')
             ->where('w.mode = :mode')
             ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
             ->setParameter('delete', Wsdl::$toBeDeleted)
             ->setParameter('mode', Wsdl::MODE_PUBLIC)
-            ->setFirstResult($offset);
-        return $queryBuilder->getQuery()->getResult();
+            ->setFirstResult($offset)
+            ->orderBy('w.createdAt', 'DESC');
+        return $returnQuery ? $queryBuilder : $queryBuilder->getQuery()->getResult();
     }
     /**
      * @param int $id
-     * @param string $name
      * @throws NotFoundHttpException
      * @return mixed|NULL|\Doctrine\DBAL\Driver\Statement
      */
-    public function findOnePublicProjectByIdAndName($id, $name)
+    public function findOnePublicProjectById($id)
     {
         $project = $this->createQueryBuilder('w')
             ->where('w.mode = :mode')
             ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
             ->andWhere('w.id = :id')
-            ->andWhere('w.name = :name')
             ->setParameter('delete', Wsdl::$toBeDeleted)
             ->setParameter('mode', Wsdl::MODE_PUBLIC)
             ->setParameter('id', $id)
-            ->setParameter('name', $name)
             ->setMaxResults(1)
             ->getQuery()
             ->getOneOrNullResult();

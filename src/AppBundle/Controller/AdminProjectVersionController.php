@@ -12,7 +12,7 @@ use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
 /**
- * @Route("/admin/projects/{id}/versions", requirements={"id":"\d+"})
+ * @Route("/admin/project/{id}/version", requirements={"id":"\d+"})
  */
 class AdminProjectVersionController extends AdminController
 {
@@ -22,11 +22,11 @@ class AdminProjectVersionController extends AdminController
      */
     public function deleteAction(Request $request)
     {
-        if ($this->validateDeleteForm($request, $request->attributes->get('versionId'))) {
-            $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $this->getUser());
+        if ($this->validateDeleteForm($request, $request->attributes->getInt('versionId'))) {
+            $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $this->getUser());
             $this->getWsdlVersionRepository()->markAsToBeDeleted($version->getId());
             return $this->redirectToRoute('admin_view_project', array(
-                'id' => $request->attributes->get('id')
+                'id' => $request->attributes->getInt('id')
             ));
         }
     }
@@ -68,7 +68,7 @@ class AdminProjectVersionController extends AdminController
      */
     public function newProjectVersionAction(Request $request)
     {
-        $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
+        $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->getInt('id'), $this->getUser());
         $form = $this->getNewVersionForm($wsdl);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
@@ -93,7 +93,7 @@ class AdminProjectVersionController extends AdminController
                 $em->flush();
             }
             return $this->redirectToRoute('admin_view_project', array(
-                'id' => $request->attributes->get('id')
+                'id' => $request->attributes->getInt('id')
             ));
         }
         return $this->render('AppBundle:Admin:Project/new_project_version.html.twig', array(
@@ -109,7 +109,7 @@ class AdminProjectVersionController extends AdminController
      */
     public function viewAction(Request $request)
     {
-        $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->get('id'), $request->attributes->get('versionId'), $this->getUser());
+        $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $this->getUser());
         $wsdl = $version->getWsdl();
         $package = $version->getLastPackage();
         return $this->renderProject($request, $wsdl, $version, $package);

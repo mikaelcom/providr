@@ -43,6 +43,10 @@
                 <source>user.email.already_used</source>
                 <target>This email address is already used, please choose another one.</target>
             </trans-unit>
+            <trans-unit id="project.name">
+                <source>project.name</source>
+                <target>The name may only contain letters, numbers or _.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

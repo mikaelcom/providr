@@ -12,7 +12,11 @@ use AppBundle\Validator\Constraints;
 class PackageCreation
 {
     /**
-     * @Assert\NotBlank(message="project.name")
+     * @Assert\Regex(
+     *     pattern="/^[a-zA-Z0-9_]+$/",
+     *     match=true,
+     *     message="project.name"
+     * )
      * @var string
      */
     public $name;

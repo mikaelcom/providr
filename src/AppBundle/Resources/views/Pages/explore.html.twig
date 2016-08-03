@@ -2,15 +2,22 @@
 
 {% block content %}
     <div class="container content">
-        <h1>Explore Providr.IO</h1>
+        <ol class="breadcrumb">
+            <li>
+                <a href="{{ url('explore_homepage') }}">Home</a>
+            </li>
+            <li>Explore</li>
+        </ol>
+        <h1 class="text-center">Explore</h1>
         <div class="filter">
         </div>
         <div class="pagination">
         </div>
         <div class="result">
-            {% include 'AppBundle:Pages:explore_results.html.twig' with {'projects':projects} %}
+            {% include 'AppBundle:Pages:explore_results.html.twig' with {'pagination':pagination} %}
         </div>
-        <div class="pagination">
+        <div class="row text-center">
+            {{ knp_pagination_render(pagination) }}
         </div>
     </div>
 {% endblock content %}

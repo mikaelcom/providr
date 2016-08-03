@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\Request;
 class ExploreController extends Controller
 {
     use Traits\Controller;
-    const LIMIT = 10;
+    const LIMIT = 5;
     public static function getBodyCssClass()
     {
         return 'landing-page no-header-image';
@@ -23,8 +23,9 @@ class ExploreController extends Controller
     public function exploreAction(Request $request)
     {
         return $this->render('AppBundle:Pages:explore.html.twig', array(
-            'projects' => $this->getWsdlRepository()
-                ->findPublicProjects($request->attributes->get('p') * self::LIMIT)
+            'pagination' => $this->get('knp_paginator')
+                ->paginate($this->getWsdlRepository()
+                ->findPublicProjects(), $request->query->getInt('p', 1), self::LIMIT)
         ));
     }
 }

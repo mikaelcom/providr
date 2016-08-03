@@ -19,3 +19,6 @@
 .no-header-image .container.content {
     margin-top: 100px;
 }
+.panel h2 {
+    margin-top: 0;
+}

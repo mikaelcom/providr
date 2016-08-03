@@ -17,7 +17,7 @@ use AppBundle\Entity\WsdlVersion;
 use AppBundle\Entity\PackageCreation;
 
 /**
- * @Route("/admin/projects")
+ * @Route("/admin/project")
  */
 class AdminProjectController extends AdminController
 {
@@ -27,8 +27,8 @@ class AdminProjectController extends AdminController
      */
     public function deleteAction(Request $request)
     {
-        if ($this->validateDeleteForm($request, $request->attributes->get('id'))) {
-            $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
+        if ($this->validateDeleteForm($request, $request->attributes->getInt('id'))) {
+            $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->getInt('id'), $this->getUser());
             $this->getWsdlRepository()->markAsToBeDeleted($wsdl->getId());
             return $this->redirectToRoute('admin_projects');
         }
@@ -125,7 +125,7 @@ class AdminProjectController extends AdminController
      */
     public function viewAction(Request $request)
     {
-        $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->get('id'), $this->getUser());
+        $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->getInt('id'), $this->getUser());
         $version = $wsdl->getLastVersion();
         $package = $version ? $version->getLastPackage() : null;
         return $this->renderProject($request, $wsdl, $version, $package);

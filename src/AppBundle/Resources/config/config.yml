@@ -2,3 +2,4 @@ imports:
     - { resource: "@AppBundle/Resources/config/listeners.yml" }
     - { resource: "@AppBundle/Resources/config/parameters.yml" }
     - { resource: "@AppBundle/Resources/config/services.yml" }
+    - { resource: "@AppBundle/Resources/config/pagination.yml" }

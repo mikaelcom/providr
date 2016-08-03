@@ -7,7 +7,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
- * @Route("/projects")
+ * @Route("/project/{id}", requirements={"id":"\d+"})
  * @Method({"GET"})
  */
 class PublicProjectController extends Controller
@@ -18,13 +18,13 @@ class PublicProjectController extends Controller
         return 'landing-page no-header-image';
     }
     /**
-     * @Route("/{id}-{name}", name="public_project", requirements={"id":"\d+","name":".*"})
+     * @Route("", name="public_project")
      */
     public function indexAction(Request $request)
     {
-        return $this->render('AppBundle:Project:homepage.html.twig', array(
+        return $this->render('AppBundle:Project:view_project.html.twig', array(
             'project' => $this->getWsdlRepository()
-                ->findOnePublicProjectByIdAndName($request->attributes->get('id'), $request->attributes->get('name'))
+                ->findOnePublicProjectById($request->attributes->getInt('id'))
         ));
     }
 }

@@ -102,6 +102,15 @@
                 <source>package.state.waiting</source>
                 <target>Waiting for generation</target>
             </trans-unit>
+            <!-- pagination -->
+            <trans-unit id="pagination.previous">
+                <source>Previous</source>
+                <target></target>
+            </trans-unit>
+            <trans-unit id="pagination.next">
+                <source>Next</source>
+                <target></target>
+            </trans-unit>
         </body>
     </file>
 </xliff>
