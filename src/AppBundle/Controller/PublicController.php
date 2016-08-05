@@ -8,9 +8,8 @@ use AppBundle\Entity\WsdlVersion;
 use AppBundle\Entity\WsdlPackage;
 use Symfony\Component\HttpFoundation\Request;
 
-class PublicController extends Controller
+class PublicController extends AbstractPublicController
 {
-    use Traits\Controller;
     /**
      * @param WsdlPackageContainerAwareFile $packageFile
      * @param string $message

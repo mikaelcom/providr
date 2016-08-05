@@ -15,9 +15,8 @@ use Symfony\Component\Form\Extension\Core\Type\ResetType;
 /**
  * @Method({"GET","POST"})
  */
-class ExploreController extends Controller
+class ExploreController extends AbstractPublicController
 {
-    use Traits\Controller;
     const LIMIT = 5;
     public static function getBodyCssClass()
     {
@@ -33,7 +32,7 @@ class ExploreController extends Controller
         if ($searchForm->isSubmitted()) {
             $searchData = $searchForm->getData();
         }
-        return $this->render('AppBundle:Pages:explore.html.twig', array(
+        return $this->render('AppBundle:Public:Pages/explore.html.twig', array(
             'search_form' => $searchForm->createView(),
             'pagination' => $this->get('knp_paginator')
                 ->paginate($this->getWsdlRepository()

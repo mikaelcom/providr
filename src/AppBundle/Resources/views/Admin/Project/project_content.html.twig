@@ -1,4 +1,6 @@
-<div class="row">
+{% extends 'AppBundle:Project:project_content.html.twig' %}
+
+{% block project_left_content %}
     <div class="col-lg-{{ isFile ? '12':'9' }}">
         <div class="wrapper wrapper-content project-content tab-{{ tab }}">
             {% if not(isFile) and entityPackage is not empty %}
@@ -26,7 +28,10 @@
             </div>
         </div>
     </div>
+{% endblock project_left_content %}
+
+{% block project_right_content %}
     {% if isDir %}
         {% include 'AppBundle:Admin:Project/project_content_infos.html.twig' %}
     {% endif %}
-</div>
+{% endblock project_right_content %}

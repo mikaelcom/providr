@@ -1,16 +1,6 @@
-{% extends 'AppBundle:Layouts:base.html.twig' %}
+{% extends 'AppBundle:'~(_ctrl.domain()|upfirst)~':Project/base.html.twig' %}
 
 {% block content %}
-    <div class="container content">
-        <ol class="breadcrumb">
-            <li>
-                <a href="{{ url('homepage') }}">Home</a>
-            </li>
-            <li>
-                <a href="{{ url('explore_homepage') }}">Explore</a>
-            </li>
-            <li>{{ project.displayName() }}</li>
-        </ol>
-        <h1>{{ project.displayName() }}</h1>
-    </div>
+    {% block project_head %}{% endblock project_head %}
+    {% include 'AppBundle:Project:project_content.html.twig' %}
 {% endblock content %}

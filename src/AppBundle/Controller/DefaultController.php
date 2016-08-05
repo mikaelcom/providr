@@ -9,9 +9,8 @@ use Symfony\Component\HttpFoundation\Request;
 /**
  * @Method({"GET"})
  */
-class DefaultController extends Controller
+class DefaultController extends AbstractPublicController
 {
-    use Traits\Controller;
     public static function getBodyCssClass()
     {
         return 'landing-page';
@@ -21,6 +20,6 @@ class DefaultController extends Controller
      */
     public function indexAction(Request $request)
     {
-        return $this->render('AppBundle:Pages:default.html.twig');
+        return $this->render('AppBundle:Public:Pages/default.html.twig');
     }
 }

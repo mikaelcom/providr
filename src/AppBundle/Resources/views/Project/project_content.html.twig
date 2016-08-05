@@ -1,29 +1,6 @@
 <div class="row">
-    <div class="col-lg-{{ isFile ? '12':'9' }}">
-        <div class="wrapper wrapper-content project-content tab-{{ tab }}">
-            {% if not(isFile) and entityPackage is not empty %}
-                <div class="tabs-container">
-                    <ul class="nav nav-tabs">
-                        <li class="{{ tab is empty or tab == 'sources' ? 'active':'' }}">
-                            <a href="{{ url('public_view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Sources</a>
-                        </li>
-                        {% if entityPackage.isGenerated() %}
-                            <li class="{{ tab == 'documentation' ? 'active':'' }}">
-                                <a href="{{ url('public_view_project_package_documentation', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Documentation</a>
-                            </li>
-                            <li class="{{ tab == 'options' ? 'active':'' }}">
-                                <a href="{{ url('public_view_project_package_options', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Options</a>
-                            </li>
-                        {% endif %}
-                    </ul>
-                </div>
-            {% endif %}
-            <div class="ibox">
-                {% include 'AppBundle:Admin:Project/project_content_tab_'~tab~'.html.twig' %}
-            </div>
-        </div>
-    </div>
-    {% if isDir %}
-        {% include 'AppBundle:Admin:Project/project_content_infos.html.twig' %}
-    {% endif %}
+    {% block project_right_content %}
+    {% endblock project_right_content %}
+    {% block project_left_content %}
+    {% endblock project_left_content %}
 </div>

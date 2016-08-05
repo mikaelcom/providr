@@ -3,16 +3,14 @@ namespace AppBundle\Controller;
 
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
-use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
  * @Route("/project/{id}/version/{versionId}/package/{packageId}", requirements={"id":"\d+","versionId":"\d+","packageId":"\d+"})
  * @Method({"GET"})
  */
-class PublicProjectPackageController extends Controller
+class PublicProjectPackageController extends PublicController
 {
-    use Traits\Controller;
     public static function getBodyCssClass()
     {
         return 'landing-page no-header-image';

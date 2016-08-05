@@ -32,7 +32,7 @@
             </div>
             <hr />
             {% if pagination.count %}
-                {% include 'AppBundle:Pages:explore_results.html.twig' with {'pagination':pagination} %}
+                {% include 'AppBundle:Public:Pages/explore_results.html.twig' with {'pagination':pagination} %}
             {% else %}
                 <p>
                     <em>No result found</em>

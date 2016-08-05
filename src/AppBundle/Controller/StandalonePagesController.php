@@ -6,9 +6,8 @@ use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
 use Symfony\Component\HttpFoundation\Request;
 
-class StandalonePagesController extends Controller
+class StandalonePagesController extends AbstractPublicController
 {
-    use Traits\Controller;
     public static function getBodyCssClass()
     {
         return 'gray-bg';
@@ -19,7 +18,7 @@ class StandalonePagesController extends Controller
      */
     public function termsAction(Request $request)
     {
-        return $this->render('AppBundle:Pages:terms.html.twig');
+        return $this->render('AppBundle:Public:Pages/terms.html.twig');
     }
     /**
      * @Route("/privacy", name="privacy_homepage")
@@ -27,6 +26,6 @@ class StandalonePagesController extends Controller
      */
     public function privacyAction(Request $request)
     {
-        return $this->render('AppBundle:Pages:privacy.html.twig');
+        return $this->render('AppBundle:Public:Pages/privacy.html.twig');
     }
 }

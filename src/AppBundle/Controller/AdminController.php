@@ -18,9 +18,8 @@ use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\HttpFoundation\Request;
 
-class AdminController extends Controller
+class AdminController extends AbstractAdminController
 {
-    use Traits\Controller;
     /**
      * @param FormInterface $form
      * @param WsdlVersion $version
@@ -183,37 +182,22 @@ class AdminController extends Controller
      */
     protected function renderProject(Request $request, Wsdl $wsdl, WsdlVersion $version = null, WsdlPackage $package = null, $dirname = '', $filename = '', array $args = array())
     {
-        $wsdlPackageFile = $this->getWsdlPackageFile();
-        $file = null;
-        if (isset($package)) {
-            $wsdlPackageFile->setPackage($package);
-            if (!empty($filename)) {
-                $file = $wsdlPackageFile->getFile($wsdlPackageFile->getFilePath($filename));
-            }
-        }
-        return $this->render('AppBundle:Admin:Project/view_project.html.twig', array_merge(array(
-            'entity' => $wsdl,
+        return parent::renderProject($request, $wsdl, $version, $package, $dirname, $filename, array_merge(array(
             'entityDeleteForm' => $this->getDeleteForm($request, $wsdl->getId(), $this->generateUrl('admin_delete_project', array(
                 'id' => $wsdl->getId()
             )))
                 ->createView(),
-            'entityVersion' => $version,
             'entityVersionDeleteForm' => $version ? $this->getDeleteForm($request, $version->getId(), $this->generateUrl('admin_delete_project_version', array(
                 'id' => $wsdl->getId(),
                 'versionId' => $version->getId()
             )))
                 ->createView() : null,
-            'entityPackage' => $package,
             'entityPackageDeleteForm' => $package ? $this->getDeleteForm($request, $package->getId(), $this->generateUrl('admin_delete_project_package', array(
                 'id' => $wsdl->getId(),
                 'versionId' => $version->getId(),
                 'packageId' => $package->getId()
             )))
                 ->createView() : null,
-            'entityPackageFile' => $wsdlPackageFile,
-            'dirname' => $dirname,
-            'filename' => $filename,
-            'file' => $file,
             'tab' => 'sources'
         ), $args));
     }
