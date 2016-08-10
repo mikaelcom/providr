@@ -72,6 +72,7 @@ class WsdlVersionRepository extends EntityRepository
         $version = $this->createQueryBuilder('v')
             ->join('v.wsdl', 'w')
             ->select('v,w')
+            ->where('w.mode = :mode')
             ->andwhere('w.id = :wsdlId')
             ->andWhere('v.id = :id')
             ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
@@ -79,6 +80,7 @@ class WsdlVersionRepository extends EntityRepository
             ->setParameter('wsdlId', $wsdlId)
             ->setParameter('id', $versionId)
             ->setParameter('delete', WsdlVersion::$toBeDeleted)
+            ->setParameter('mode', Wsdl::MODE_PUBLIC)
             ->setMaxResults(1)
             ->getQuery()
             ->getOneOrNullResult();

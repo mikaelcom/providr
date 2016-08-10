@@ -5,7 +5,6 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use AppBundle\Entity\User;
 use AppBundle\Entity\Wsdl;
 use AppBundle\Entity\ExploreSearchForm;
-use AppBundle\Entity\WsdlVersion;
 
 class WsdlRepository extends EntityRepository
 {

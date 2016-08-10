@@ -78,6 +78,7 @@ class WsdlPackageRepository extends EntityRepository
             ->join('p.wsdlVersion', 'v')
             ->join('v.wsdl', 'w')
             ->select('p,v,w')
+            ->where('w.mode = :mode')
             ->andwhere('w.id = :wsdlId')
             ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
             ->andWhere('v.id = :versionId')
@@ -88,6 +89,7 @@ class WsdlPackageRepository extends EntityRepository
             ->setParameter('versionId', $versionId)
             ->setParameter('id', $packageId)
             ->setParameter('delete', WsdlPackage::$toBeDeleted)
+            ->setParameter('mode', Wsdl::MODE_PUBLIC)
             ->setMaxResults(1)
             ->getQuery()
             ->getOneOrNullResult();
