@@ -16,9 +16,9 @@ class PublicProjectVersionController extends PublicController
         return 'landing-page no-header-image';
     }
     /**
-     * @Route("", name="public_project_version")
+     * @Route("", name="public_view_project_version")
      */
-    public function indexAction(Request $request)
+    public function viewAction(Request $request)
     {
         return $this->render('AppBundle:Project:homepage.html.twig', array(
             'project' => $this->getWsdlRepository()

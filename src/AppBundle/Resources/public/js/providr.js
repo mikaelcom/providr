@@ -20,6 +20,40 @@ $(document).ready(function() {
         $('input[type="text"],input[type="search"]', this.form).val('');
         this.form.submit();
     });
+
+    // Fullscreen ibox function
+    $('.fullscreen-link').click(function() {
+        var ibox = $(this).closest('div.ibox');
+        var button = $(this).find('i');
+        $('body').toggleClass('fullscreen-ibox-mode');
+        button.toggleClass('fa-expand').toggleClass('fa-compress');
+        ibox.toggleClass('fullscreen');
+        setTimeout(function() {
+            $(window).trigger('resize');
+        }, 100);
+    });
+
+    // http://codemirror.net/mode/index.html
+    $('.viewer.codemirror').each(function() {
+        var div = this;
+        this.codeMirror = CodeMirror.fromTextArea(this, {
+            mode: $(this).data('mode'),
+            lineNumbers: true,
+            indentUnit: 4,
+            indentWithTabs: false,
+            readOnly: true,
+            value: $(this).text(),
+            matchBrackets: true,
+            json: true
+        });
+    });
+
+    // copy to clipboard
+    (new Clipboard('.clipboard', {
+        text: function(trigger) {
+            return $($(trigger).data('clipboard-target')).text();
+        }
+    }));
 });
 
 var cbpAnimatedHeader = (function() {

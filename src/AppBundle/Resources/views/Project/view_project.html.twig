@@ -1,6 +1,5 @@
-{% extends 'AppBundle:'~(_ctrl.domain()|upfirst)~':Project/base.html.twig' %}
+{% extends 'AppBundle:'~(_ctrl.domain()|capitalize)~':Project/base.html.twig' %}
 
 {% block content %}
-    {% block project_head %}{% endblock project_head %}
-    {% include 'AppBundle:Project:project_content.html.twig' %}
+    {% include 'AppBundle:'~(_ctrl.domain()|capitalize)~':Project/project_content.html.twig' %}
 {% endblock content %}

@@ -64,6 +64,30 @@ class WsdlPackageRepository extends EntityRepository
         }
         return $package;
     }
+    public function findOnePublicByIds($wsdlId, $versionId, $packageId, $throwNotFoundException = true)
+    {
+        $package = $this->createQueryBuilder('p')
+            ->join('p.wsdlVersion', 'v')
+            ->join('v.wsdl', 'w')
+            ->select('p,v,w')
+            ->andwhere('w.id = :wsdlId')
+            ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
+            ->andWhere('v.id = :versionId')
+            ->andWhere(sprintf('v.%s != :delete', WsdlVersion::$deleteFieldName))
+            ->andWhere('p.id = :id')
+            ->andWhere(sprintf('p.%s != :delete', WsdlPackage::$deleteFieldName))
+            ->setParameter('wsdlId', $wsdlId)
+            ->setParameter('versionId', $versionId)
+            ->setParameter('id', $packageId)
+            ->setParameter('delete', WsdlPackage::$toBeDeleted)
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+        if (!$package && $throwNotFoundException) {
+            throw new NotFoundHttpException();
+        }
+        return $package;
+    }
     /**
      * @return WsdlPackage[]
      */

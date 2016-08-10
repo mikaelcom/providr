@@ -39,11 +39,6 @@ abstract class AbstractProjectController extends Controller
         'public'
     );
     /**
-     * MUST return the controller domain (public, admin)
-     * @return string
-     */
-    abstract protected function getDomain();
-    /**
      * @throws \InvalidaArgumentException
      * @return string
      */
@@ -56,6 +51,11 @@ abstract class AbstractProjectController extends Controller
         return $domain;
     }
     /**
+     * MUST return the controller domain (public, admin)
+     * @return string
+     */
+    abstract protected function getDomain();
+    /**
      * @param string $route         The name of the route
      * @param mixed  $parameters    An array of parameters
      * @param int    $referenceType The type of reference (one of the constants in UrlGeneratorInterface)
@@ -64,6 +64,14 @@ abstract class AbstractProjectController extends Controller
     public function getUrl($route, array $args = array(), $referenceType = UrlGeneratorInterface::ABSOLUTE_URL)
     {
         return $this->generateUrl(sprintf('%s_%s', $this->domain(), $route), $args, $referenceType);
+    }
+    /**
+     * {@inheritDoc}
+     * @see \Symfony\Bundle\FrameworkBundle\Controller\Controller::isGranted()
+     */
+    public function isGranted($attributes, $object = null)
+    {
+        return parent::isGranted($attributes, isset($object) ? $object : $this);
     }
     /**
      * @param Request $request
@@ -83,7 +91,10 @@ abstract class AbstractProjectController extends Controller
                 $file = $wsdlPackageFile->getFile($wsdlPackageFile->getFilePath($filename));
             }
         }
-        return $this->render(sprintf('AppBundle:%s:Project/view_project.html.twig', ucfirst($this->domain())), array_merge(array(
+        return $this->setWsdl($wsdl)
+            ->setWsdlVersion($version)
+            ->setWsdlPackage($package)
+            ->render('AppBundle:Project:view_project.html.twig', array_merge(array(
             'entity' => $wsdl,
             'entityVersion' => $version,
             'entityPackage' => $package,
@@ -107,7 +118,7 @@ abstract class AbstractProjectController extends Controller
      * @param Wsdl $wsdl
      * @return AbstractProjectController
      */
-    public function setWsdl($wsdl)
+    public function setWsdl(Wsdl $wsdl = null)
     {
         $this->wsdl = $wsdl;
         return $this;
@@ -123,7 +134,7 @@ abstract class AbstractProjectController extends Controller
      * @param WsdlVersion $wsdlVersion
      * @return AbstractProjectController
      */
-    public function setWsdlVersion($wsdlVersion)
+    public function setWsdlVersion(WsdlVersion $wsdlVersion = null)
     {
         $this->wsdlVersion = $wsdlVersion;
         return $this;
@@ -139,7 +150,7 @@ abstract class AbstractProjectController extends Controller
      * @param WsdlPackage $wsdlPackage
      * @return AbstractProjectController
      */
-    public function setWsdlPackage($wsdlPackage)
+    public function setWsdlPackage(WsdlPackage $wsdlPackage = null)
     {
         $this->wsdlPackage = $wsdlPackage;
         return $this;

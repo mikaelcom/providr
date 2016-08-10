@@ -1,0 +1,35 @@
+{% extends 'AppBundle:Project:project_content.html.twig' %}
+
+{% block project_left_content %}
+    {% set fullWidth = true %}
+    <div class="container content">
+        <div class="col-xs-12">
+            <ol class="breadcrumb">
+                <li>
+                    <a href="{{ url('homepage') }}">Home</a>
+                </li>
+                <li>
+                    <a href="{{ url('explore_homepage') }}">Explore</a>
+                </li>
+                <li>
+                    <a href="{{ _ctrl.getUrl('view_project', {id:entity.id}) }}">{{ entity.displayName() }}</a>
+                </li>
+                {% if (dirname is not empty or filename is not empty) and entityPackage is not empty and entityPackage.isGenerated() %}
+                    {% set parentDir = entityPackageFile.getParentDir(dirname ? dirname:filename) %}
+                    {% set dirs = (dirname ? dirname:filename)|split('/') %}
+                    {% for index,dir in dirs %}
+                        {% if index==dirs|length-1 and filename is not empty %}
+                            {% set href = _ctrl.getUrl('view_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:dirs|slice(0,index+1)|join('/')}) %}
+                        {% else %}
+                            {% set href = _ctrl.getUrl('view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:dirs|slice(0,index+1)|join('/')}) %}
+                        {% endif %}
+                        <li>
+                            <a href="{{ href }}">{{ dir }}</a>
+                        </li>
+                    {% endfor %}
+                {% endif %}
+            </ol>
+        </div>
+        <div>{{ parent() }}</div>
+    </div>
+{% endblock project_left_content %}

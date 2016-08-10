@@ -5,6 +5,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use AppBundle\Entity\User;
 use AppBundle\Entity\Wsdl;
 use AppBundle\Entity\ExploreSearchForm;
+use AppBundle\Entity\WsdlVersion;
 
 class WsdlRepository extends EntityRepository
 {
@@ -61,13 +62,16 @@ class WsdlRepository extends EntityRepository
     /**
      * @param int $id
      * @throws NotFoundHttpException
-     * @return mixed|NULL|\Doctrine\DBAL\Driver\Statement
+     * @return Wsdl
      */
     public function findOnePublicProjectById($id)
     {
         $project = $this->createQueryBuilder('w')
+            ->join('w.versions', 'v')
+            ->select('w, v')
             ->where('w.mode = :mode')
             ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
+            ->andWhere(sprintf('v.%s != :delete', WsdlVersion::$deleteFieldName))
             ->andWhere('w.id = :id')
             ->setParameter('delete', Wsdl::$toBeDeleted)
             ->setParameter('mode', Wsdl::MODE_PUBLIC)

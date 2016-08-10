@@ -16,13 +16,13 @@ class PublicProjectController extends PublicController
         return 'landing-page no-header-image';
     }
     /**
-     * @Route("", name="public_project")
+     * @Route("", name="public_view_project")
      */
-    public function indexAction(Request $request)
+    public function viewAction(Request $request)
     {
-        return $this->render('AppBundle:Project:view_project.html.twig', array(
-            'project' => $this->getWsdlRepository()
-                ->findOnePublicProjectById($request->attributes->getInt('id'))
-        ));
+        $wsdl = $this->getWsdlRepository()->findOnePublicProjectById($request->attributes->getInt('id'));
+        $version = $wsdl->getLastVersion();
+        $package = $version ? $version->getLastPackage() : null;
+        return parent::renderProject($request, $wsdl, $version, $package);
     }
 }

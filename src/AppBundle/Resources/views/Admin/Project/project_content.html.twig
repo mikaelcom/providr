@@ -1,33 +1,38 @@
 {% extends 'AppBundle:Project:project_content.html.twig' %}
 
-{% block project_left_content %}
-    <div class="col-lg-{{ isFile ? '12':'9' }}">
-        <div class="wrapper wrapper-content project-content tab-{{ tab }}">
-            {% if not(isFile) and entityPackage is not empty %}
-                <div class="tabs-container">
-                    <ul class="nav nav-tabs">
-                        <li class="{{ tab is empty or tab == 'sources' ? 'active':'' }}">
-                            <a href="{{ url('admin_view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Sources</a>
-                        </li>
-                        {% if entityPackage.isGenerated() %}
-                            <li class="{{ tab == 'execution' ? 'active':'' }}">
-                                <a href="{{ url('admin_view_project_package_execution', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Execution</a>
-                            </li>
-                            <li class="{{ tab == 'documentation' ? 'active':'' }}">
-                                <a href="{{ url('admin_view_project_package_documentation', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Documentation</a>
-                            </li>
-                            <li class="{{ tab == 'options' ? 'active':'' }}">
-                                <a href="{{ url('admin_view_project_package_options', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Options</a>
-                            </li>
+{% block project_head %}
+    <div class="row border-bottom white-bg page-heading">
+        <div class="col-xs-12">
+            <h2>{{ entity.displayName() }}</h2>
+            <ol class="breadcrumb">
+                <li>
+                    <a href="{{ _ctrl.getUrl('projects') }}">Projects</a>
+                </li>
+                <li>
+                    <a href="{{ _ctrl.getUrl('view_project', {id:entity.id}) }}">{{ entity.displayName() }}</a>
+                </li>
+                {% if (dirname is not empty or filename is not empty) and entityPackage is not empty and entityPackage.isGenerated() %}
+                    {% set parentDir = entityPackageFile.getParentDir(dirname ? dirname:filename) %}
+                    {% set dirs = (dirname ? dirname:filename)|split('/') %}
+                    {% for index,dir in dirs %}
+                        {% if index==dirs|length-1 and filename is not empty %}
+                            {% set href = _ctrl.getUrl('view_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:dirs|slice(0,index+1)|join('/')}) %}
+                        {% else %}
+                            {% set href = _ctrl.getUrl('view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:dirs|slice(0,index+1)|join('/')}) %}
                         {% endif %}
-                    </ul>
-                </div>
-            {% endif %}
-            <div class="ibox">
-                {% include 'AppBundle:Admin:Project/project_content_tab_'~tab~'.html.twig' %}
-            </div>
+                        <li>
+                            <a href="{{ href }}">{{ dir }}</a>
+                        </li>
+                    {% endfor %}
+                {% endif %}
+            </ol>
         </div>
     </div>
+{% endblock project_head %}
+
+{% block project_left_content %}
+    {% set fullWidth = isFile %}
+    {{ parent() }}
 {% endblock project_left_content %}
 
 {% block project_right_content %}

@@ -1,16 +1,16 @@
 {% for project in _ctrl.getProjects() %}
-<tr>
-    <td class="project-title">
-        <a href="{{ url('admin_view_project', {id:project.id}) }}">{{ project.name }}</a><br />
-        <small>Created {{ project.createdAt | date }}</small>
-    </td>
-    <td class="project-completion">
-        <small>Versions: {{ project.versions.count }}, Packages: {{ project.packages.count }}</small>
-    </td>
-    <td class="project-actions">
-        <a href="{{ url('admin_view_project', {id:project.id}) }}" class="btn btn-white btn-sm">
-            <i class="fa fa-folder"></i> View
-        </a>
-    </td>
-</tr>
+    <tr>
+        <td class="project-title">
+            <a href="{{ url('admin_view_project', {id:project.id}) }}">{{ project.name }}</a><br />
+            <small>Created {{ project.createdAt | date }}</small>
+        </td>
+        <td class="project-completion">
+            <small>Versions: {{ project.versions.count }}, Packages: {{ project.packages.count }}</small>
+        </td>
+        <td class="project-actions">
+            <a href="{{ url('admin_view_project', {id:project.id}) }}" class="btn btn-white btn-sm">
+                <i class="fa fa-folder"></i> View
+            </a>
+        </td>
+    </tr>
 {% endfor %}

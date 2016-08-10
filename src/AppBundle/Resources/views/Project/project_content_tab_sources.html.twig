@@ -2,8 +2,8 @@
     <div class="ibox-title">
         <h5>{{ file.basename }} | {{ file.getSize(true) }} octects | {{ file.lines }} lines | Created {{ file.getMTime|date }}</h5>
         <div class="ibox-tools">
-            <a href="{{ url('admin_download_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:filename}) }}" class="btn btn-primary btn-xs"><i class="fa fa-download"></i> Download file</a>
-            <a href="{{ url('admin_view_raw_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:filename}) }}" class="btn btn-primary btn-xs" target="_blank"><i class="fa fa-eye"></i> Raw</a>
+            <a href="{{ _ctrl.getUrl('download_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:filename}) }}" class="btn btn-primary btn-xs"><i class="fa fa-download"></i> Download file</a>
+            <a href="{{ _ctrl.getUrl('view_raw_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:filename}) }}" class="btn btn-primary btn-xs" target="_blank"><i class="fa fa-eye"></i> Raw</a>
             <a href="#" class="btn btn-primary btn-xs clipboard" data-clipboard-action="copy" data-clipboard-target="#file-content"><i class="fa fa-copy"></i> Copy</a>
             <a class="btn btn-primary btn-xs fullscreen-link"><i class="fa fa-expand"></i> Full screen</a>
         </div>
@@ -17,7 +17,7 @@
                     <ul class="folder-list">
                         {% if dirname is not empty %}
                         <li>
-                            <a href="{{ url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:entityPackageFile.getParentDir(dirname)}) }}">
+                            <a href="{{ _ctrl.getUrl('view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:entityPackageFile.getParentDir(dirname)}) }}">
                                 <i class="fa fa-level-up"></i> ...
                             </a>
                         </li>
@@ -29,7 +29,7 @@
                                 {% set dirs = [dirname,dir.getBasename()] %}
                             {% endif %}
                             <li>
-                                <a href="{{ url('admin_view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:dirs|join('/')}) }}">
+                                <a href="{{ _ctrl.getUrl('view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:dirs|join('/')}) }}">
                                     <i class="fa fa-folder"></i> {{ dir.getBasename() }}
                                 </a>
                             </li>
@@ -41,7 +41,7 @@
                                 {% set dirs = [dirname,file.getBasename()] %}
                             {% endif %}
                             <li>
-                                <a href="{{ url('admin_view_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:dirs|join('/')}) }}">
+                                <a href="{{ _ctrl.getUrl('view_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:dirs|join('/')}) }}">
                                     <i class="fa fa-file-code-o"></i> {{ file.getBaseName() }}
                                     <span class="pull-right">{{ file.getSize() }} octects</span>
                                 </a>
@@ -64,10 +64,10 @@
                 </ul>
             {% endif %}
         {% elseif entityVersion is not empty %}
-            <div>You did not create any package yet, go ahead, <a href="{{ url('admin_new_project_package', {id:entity.id,versionId:entityVersion.id}) }}" class="btn btn-xs btn-primary" title="create your first package">create your first package</a></div>
+            <div>You did not create any package yet, go ahead, <a href="{{ _ctrl.getUrl('new_project_package', {id:entity.id,versionId:entityVersion.id}) }}" class="btn btn-xs btn-primary" title="create your first package">create your first package</a></div>
         {% elseif entityVersion is empty %}
             {% if entity.canCreateNewVersion() %}
-                <div>You did not create any version yet, go ahead, <a href="{{ url('admin_new_project_version', {id:entity.id}) }}" class="btn btn-xs btn-primary" title="create your first version">create your first version</a></div>
+                <div>You did not create any version yet, go ahead, <a href="{{ _ctrl.getUrl('new_project_version', {id:entity.id}) }}" class="btn btn-xs btn-primary" title="create your first version">create your first version</a></div>
             {% else %}
                 <div class="alert alert-warning">Your WSDL is based on an URL and you enabled automatic version creation which is checked one a day at around midnight.<br />As soon as the update has been deteced you'll be notified by email. The first new version and its associated package will then be generated.</div>
             {% endif %}

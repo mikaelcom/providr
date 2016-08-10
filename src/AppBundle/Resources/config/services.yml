@@ -19,3 +19,16 @@ services:
     providr.wsdl_package_file:
         class: AppBundle\File\WsdlPackageContainerAwareFile
         arguments: ['@service_container']
+    # security voters
+    providr.admin_voter:
+        class: AppBundle\Security\AdminVoter
+        tags:
+            - { name: security.voter }
+        # small performance boost
+        public: false
+    providr.public_voter:
+        class: AppBundle\Security\PublicVoter
+        tags:
+            - { name: security.voter }
+        # small performance boost
+        public: false
