@@ -30,6 +30,57 @@
                 {% endif %}
             </ol>
         </div>
+        <div class="col-xs-12">
+            <div class="project-infos">
+                <h1>{{ entity.displayName() }}</h1>
+            </div>
+        </div>
+        {% if isDir %}
+            <div class="col-xs-12 col-md-6">
+                <div class="project-infos">
+                    <div class="ibox">
+                        <h2>Version</h2>
+                        <div class="ibox-title">
+                            <h5>{{ entityVersion ? entityVersion.displayName() : 'No version' }}</h5>
+                            <div class="ibox-tools">
+                                <select onchange="window.location=this.options[this.selectedIndex].value" id="versions">
+                                    {% for index,version in entity.versions %}
+                                        <option value="{{ _ctrl.getUrl('view_project_version', {id:entity.id,versionId:version.id}) }}"{{ version.id==entityVersion.id ? ' selected':'' }}>{{ version.displayName() }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-6">
+                <div class="project-infos">
+                    <div class="ibox">
+                        <h2>Package</h2>
+                        <div class="ibox-title">
+                            <h5>{{ entityPackage ? entityPackage.displayName() : 'No package' }}</h5>
+                            <div class="ibox-tools">
+                                <select onchange="window.location=this.options[this.selectedIndex].value" id="packages">
+                                    {% for index,package in entityVersion.packages %}
+                                        <option value="{{ _ctrl.getUrl('view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:package.id}) }}"{{ package.id==entityPackage.id ? ' selected':'' }}>{{ package.displayName() }}</option>
+                                    {% endfor %}
+                                </select>
+                                {% if entityPackage.isGenerated() and _ctrl.isGranted('download') %}
+                                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                                        <i class="fa fa-wrench"></i>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a href="{{ _ctrl.getUrl('download_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}"><i class="fa fa-download"></i> Download package</a>
+                                        </li>
+                                    </ul>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
         <div>{{ parent() }}</div>
     </div>
 {% endblock project_left_content %}

@@ -67,11 +67,9 @@ class WsdlRepository extends EntityRepository
     public function findOnePublicProjectById($id)
     {
         $project = $this->createQueryBuilder('w')
-            ->join('w.versions', 'v')
-            ->select('w, v')
+            ->select('w')
             ->where('w.mode = :mode')
             ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
-            ->andWhere(sprintf('v.%s != :delete', WsdlVersion::$deleteFieldName))
             ->andWhere('w.id = :id')
             ->setParameter('delete', Wsdl::$toBeDeleted)
             ->setParameter('mode', Wsdl::MODE_PUBLIC)

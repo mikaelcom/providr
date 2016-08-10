@@ -64,6 +64,14 @@ class WsdlPackageRepository extends EntityRepository
         }
         return $package;
     }
+    /**
+     * @param int $wsdlId
+     * @param int $versionId
+     * @param int $packageId
+     * @param string $throwNotFoundException
+     * @throws NotFoundHttpException
+     * @return WsdlPackage
+     */
     public function findOnePublicByIds($wsdlId, $versionId, $packageId, $throwNotFoundException = true)
     {
         $package = $this->createQueryBuilder('p')

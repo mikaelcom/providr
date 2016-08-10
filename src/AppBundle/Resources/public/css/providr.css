@@ -32,6 +32,17 @@ textarea.codemirror {
     padding: 6px 12px;
 }
 
+body[class*="_view_project"] .project-content {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+body[class*="_view_project"] .project-content .ibox-title h5 {
+    height: 33px;
+    line-height: 33px;
+    margin-bottom: 0;
+}
+
 body[class*="_view_project"] .project-content .ibox-content {
     border-width: 0 1px 1px 1px;
     border-style: solid;
@@ -46,6 +57,10 @@ body[class*="_view_project"] .project-content .ibox-content.file-content {
     border: none;
 }
 
-body[class*="view_project_package_options"] .project-content.tab-options dd:not (:last-child ) {
+body[class*="view_project_package_options"] .project-content.tab-options dd:not(:last-child ) {
     margin-bottom: 15px;
+}
+
+body[class*="_view_project"].landing-page .project-content .nav>li>a {
+    padding: 10px 20px 10px 25px;
 }

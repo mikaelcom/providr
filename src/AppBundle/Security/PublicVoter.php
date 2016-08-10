@@ -14,8 +14,9 @@ class PublicVoter extends AbstractProjectVoter
     {
         if ($subject instanceof AbstractPublicController) {
             return in_array($attribute, array(
-                self::ACTION_SOURCES,
-                self::ACTION_OPTIONS
+                self::ACTION_DOWNLOAD,
+                self::ACTION_OPTIONS,
+                self::ACTION_SOURCES
             ), true);
         }
         return false;

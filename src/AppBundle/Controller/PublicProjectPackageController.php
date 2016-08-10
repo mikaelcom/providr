@@ -17,6 +17,17 @@ class PublicProjectPackageController extends PublicController
         return 'landing-page no-header-image';
     }
     /**
+     * @Route("/download", name="public_download_project_package")
+     * @Method({"GET"})
+     */
+    public function downloadPackageAction(Request $request)
+    {
+        $package = $this->getWsdlPackageRepository()->findOnePublicByIds($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'));
+        return $this->sendDownload($this->getWsdlPackageFile()
+            ->setPackage($package)
+            ->getZipPath());
+    }
+    /**
      * @Route("", name="public_view_project_package")
      */
     public function viewAction(Request $request)

@@ -46,8 +46,36 @@ class WsdlVersionRepository extends EntityRepository
             ->where('w.user = :user')
             ->andwhere('w.id = :wsdlId')
             ->andWhere('v.id = :id')
+            ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
             ->andWhere(sprintf('v.%s != :delete', WsdlVersion::$deleteFieldName))
             ->setParameter('user', $user)
+            ->setParameter('wsdlId', $wsdlId)
+            ->setParameter('id', $versionId)
+            ->setParameter('delete', WsdlVersion::$toBeDeleted)
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+        if (!$version && $throwNotFoundException) {
+            throw new NotFoundHttpException();
+        }
+        return $version;
+    }
+    /**
+     * @param int $wsdlId
+     * @param int $versionId
+     * @param string $throwNotFoundException
+     * @throws NotFoundHttpException
+     * @return WsdlVersion
+     */
+    public function findOnePublicByIds($wsdlId, $versionId, $throwNotFoundException = true)
+    {
+        $version = $this->createQueryBuilder('v')
+            ->join('v.wsdl', 'w')
+            ->select('v,w')
+            ->andwhere('w.id = :wsdlId')
+            ->andWhere('v.id = :id')
+            ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
+            ->andWhere(sprintf('v.%s != :delete', WsdlVersion::$deleteFieldName))
             ->setParameter('wsdlId', $wsdlId)
             ->setParameter('id', $versionId)
             ->setParameter('delete', WsdlVersion::$toBeDeleted)

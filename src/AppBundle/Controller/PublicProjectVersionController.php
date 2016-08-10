@@ -20,9 +20,9 @@ class PublicProjectVersionController extends PublicController
      */
     public function viewAction(Request $request)
     {
-        return $this->render('AppBundle:Project:homepage.html.twig', array(
-            'project' => $this->getWsdlRepository()
-                ->findOnePublicProjectByIdAndName($request->attributes->get('id'), $request->attributes->get('name'))
-        ));
+        $version = $this->getWsdlVersionRepository()->findOnePublicByIds($request->attributes->getInt('id'), $request->attributes->getInt('versionId'));
+        $wsdl = $version->getWsdl();
+        $package = $version->getLastPackage();
+        return $this->renderProject($request, $wsdl, $version, $package);
     }
 }

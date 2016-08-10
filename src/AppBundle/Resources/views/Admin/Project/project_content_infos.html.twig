@@ -1,4 +1,4 @@
-<div class="col-lg-3 col-xs-12">
+<div class="col-md-3 col-xs-12">
     <div class="wrapper wrapper-content project-infos">
         <div class="ibox">
             <div class="ibox-title">
@@ -7,7 +7,7 @@
                     <div class="ibox-tools">
                         <select onchange="window.location=this.options[this.selectedIndex].value">
                             {% for index,package in entityVersion.packages %}
-                                <option value="{{ url('admin_view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:package.id}) }}"{{ package.id==entityPackage.id ? ' selected':'' }}>{{ package.displayName() }}</option>
+                                <option value="{{ _ctrl.getUrl('view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:package.id}) }}"{{ package.id==entityPackage.id ? ' selected':'' }}>{{ package.displayName() }}</option>
                             {% endfor %}
                         </select>
                         <a class="dropdown-toggle" data-toggle="dropdown" href="#">
@@ -16,7 +16,7 @@
                         <ul class="dropdown-menu">
                             {% if entityPackage.isGenerated() %}
                                 <li>
-                                    <a href="{{ url('admin_download_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}"><i class="fa fa-download"></i> Download package</a>
+                                    <a href="{{ _ctrl.getUrl('download_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}"><i class="fa fa-download"></i> Download package</a>
                                 </li>
                                 <li class="divider"></li>
                             {% endif %}
@@ -95,7 +95,7 @@
                     <div class="ibox-tools">
                         <select onchange="window.location=this.options[this.selectedIndex].value">
                             {% for index,version in entity.versions %}
-                                <option value="{{ url('admin_view_project_version', {id:entity.id,versionId:version.id}) }}"{{ version.id==entityVersion.id ? ' selected':'' }}>{{ version.displayName(entity.displayName(), entity.versions.count-index) }}</option>
+                                <option value="{{ _ctrl.getUrl('view_project_version', {id:entity.id,versionId:version.id}) }}"{{ version.id==entityVersion.id ? ' selected':'' }}>{{ version.displayName() }}</option>
                             {% endfor %}
                         </select>
                         <a class="dropdown-toggle" data-toggle="dropdown" href="#">
@@ -103,7 +103,7 @@
                         </a>
                         <ul class="dropdown-menu">
                             <li>
-                                <a href="{{ url('admin_new_project_package', {id:entity.id,versionId:entityVersion.id}) }}"><i class="fa fa-plus"></i> Create a new package</a>
+                                <a href="{{ _ctrl.getUrl('new_project_package', {id:entity.id,versionId:entityVersion.id}) }}"><i class="fa fa-plus"></i> Create a new package</a>
                             </li>
                             <li class="divider"></li>
                             <li>
@@ -156,7 +156,7 @@
                         <ul class="dropdown-menu">
                             {% if entity.canCreateNewVersion() %}
                                 <li>
-                                    <a href="{{ url('admin_new_project_version', {id:entity.id}) }}"><i class="fa fa-plus"></i> Create a new Version</a>
+                                    <a href="{{ _ctrl.getUrl('new_project_version', {id:entity.id}) }}"><i class="fa fa-plus"></i> Create a new Version</a>
                                 </li>
                                 <li class="divider"></li>
                             {% endif %}

@@ -2,43 +2,7 @@
 
 <div class="row">
     {% block project_left_content %}
-        <div class="col-xs-12 col-lg-{{ (fullWidth is defined and fullWidth) ? '12':'9' }}">
-            <div class="wrapper wrapper-content project-content tab-{{ tab }}">
-                {% if not(isFile) and entityPackage is not empty %}
-                    <div class="tabs-container">
-                        <ul class="nav nav-tabs">
-                            {% if _ctrl.isGranted('sources') %}
-                                <li class="{{ tab is empty or tab == 'sources' ? 'active':'' }}">
-                                    <a href="{{ _ctrl.getUrl('view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Sources</a>
-                                </li>
-                            {% endif %}
-                            {% if entityPackage.isGenerated() %}
-                                {% if _ctrl.isGranted('execution') %}
-                                    <li class="{{ tab == 'execution' ? 'active':'' }}">
-                                        <a href="{{ _ctrl.getUrl('view_project_package_execution', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Execution</a>
-                                    </li>
-                                {% endif %}
-                                {% if _ctrl.isGranted('documentation') %}
-                                    <li class="{{ tab == 'documentation' ? 'active':'' }}">
-                                        <a href="{{ _ctrl.getUrl('view_project_package_documentation', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Documentation</a>
-                                    </li>
-                                {% endif %}
-                                {% if _ctrl.isGranted('options') %}
-                                    <li class="{{ tab == 'options' ? 'active':'' }}">
-                                        <a href="{{ _ctrl.getUrl('view_project_package_options', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Options</a>
-                                    </li>
-                                {% endif %}
-                            {% endif %}
-                        </ul>
-                    </div>
-                {% endif %}
-                {% if _ctrl.isGranted(tab) %}
-                    <div class="ibox">
-                        {% include 'AppBundle:'~(_ctrl.domain()|capitalize)~':Project/project_content_tab_'~tab~'.html.twig' %}
-                    </div>
-                {% endif %}
-            </div>
-        </div>
+        {% include 'AppBundle:Project:project_left_content.html.twig' %}
     {% endblock project_left_content %}
 
     {% block project_right_content %}{% endblock project_right_content %}
