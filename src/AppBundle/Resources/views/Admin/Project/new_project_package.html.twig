@@ -52,7 +52,10 @@
                                     <div class="form-group">
                                         <label class="col-sm-3 control-label" for="options">{{ (name~'.title')|trans }}{{ data.isRequired(name) ? '&nbsp;*' : '' }}</label>
                                         <div class="col-sm-9">
-                                        {{ form_widget(form[fieldName]) }}
+                                            {{ form_widget(form[fieldName]) }}
+                                            {% if form[fieldName].vars.attr is defined and form[fieldName].vars.attr.help is defined %}
+                                                <span class="help-block m-b-none">{{ form[fieldName].vars.attr.help|trans|raw }}</span>
+                                            {% endif %}
                                         </div>
                                     </div>
                                     <div class="hr-line-dashed"></div>
