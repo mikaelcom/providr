@@ -39,9 +39,9 @@ return [
     'connections'      => [
         'production' => [
             'host'      => 'sd-47527.dedibox.fr',
-            'username'  => '',
-            'password'  => '',
-            'key'       => '/home/mikael/.ssh/id_rsa',
+            'username'  => 'providr', 
+            'password'  => 'pr0v1d3r10',
+            'key'       => '',
             'keyphrase' => '',
             'agent'     => '',
             'db_role'   => true,

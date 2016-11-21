@@ -85,6 +85,13 @@ class User extends FOSUSer
         return empty($this->name) ? $this->username : $this->name;
     }
     /**
+     * @return string
+     */
+    public function displayName()
+    {
+        return $this->getFullName();
+    }
+    /**
      * Set metaTitle
      *
      * @param string $metaTitle

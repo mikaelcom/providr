@@ -31,8 +31,13 @@
             </ol>
         </div>
         <div class="col-xs-12">
-            <div class="project-infos">
-                <h1>{{ entity.displayName() }}</h1>
+            <div class="row">
+                <div class="col-xs-12 col-md-9">
+                    <h1>{{ entity.displayName() }}</h1>
+                </div>
+                <div class="col-xs-12 col-md-3 text-right">
+                    <h4>Created by {{ entity.user.displayName() }}</h4>
+                </div>
             </div>
         </div>
         {% if isDir %}
@@ -42,13 +47,15 @@
                         <h2>Version</h2>
                         <div class="ibox-title">
                             <h5>{{ entityVersion ? entityVersion.displayName() : 'No version' }}</h5>
-                            <div class="ibox-tools">
-                                <select onchange="window.location=this.options[this.selectedIndex].value" id="versions">
-                                    {% for index,version in entity.versions %}
-                                        <option value="{{ _ctrl.getUrl('view_project_version', {id:entity.id,versionId:version.id}) }}"{{ version.id==entityVersion.id ? ' selected':'' }}>{{ version.displayName() }}</option>
-                                    {% endfor %}
-                                </select>
-                            </div>
+                            {% if entity.versions.count() > 0 %}
+                                <div class="ibox-tools">
+                                    <select onchange="window.location=this.options[this.selectedIndex].value" id="versions">
+                                        {% for index,version in entity.versions %}
+                                            <option value="{{ _ctrl.getUrl('view_project_version', {id:entity.id,versionId:version.id}) }}"{{ version.id==entityVersion.id ? ' selected':'' }}>{{ version.displayName() }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
@@ -59,23 +66,18 @@
                         <h2>Package</h2>
                         <div class="ibox-title">
                             <h5>{{ entityPackage ? entityPackage.displayName() : 'No package' }}</h5>
-                            <div class="ibox-tools">
-                                <select onchange="window.location=this.options[this.selectedIndex].value" id="packages">
-                                    {% for index,package in entityVersion.packages %}
-                                        <option value="{{ _ctrl.getUrl('view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:package.id}) }}"{{ package.id==entityPackage.id ? ' selected':'' }}>{{ package.displayName() }}</option>
-                                    {% endfor %}
-                                </select>
-                                {% if entityPackage.isGenerated() and _ctrl.isGranted('download') %}
-                                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
-                                        <i class="fa fa-wrench"></i>
-                                    </a>
-                                    <ul class="dropdown-menu">
-                                        <li>
-                                            <a href="{{ _ctrl.getUrl('download_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}"><i class="fa fa-download"></i> Download package</a>
-                                        </li>
-                                    </ul>
-                                {% endif %}
-                            </div>
+                            {% if entityVersion is defined and entityVersion != null and entityVersion.packages.count() > 0 %}
+                                <div class="ibox-tools">
+                                    <select onchange="window.location=this.options[this.selectedIndex].value" id="packages">
+                                        {% for index,package in entityVersion.packages %}
+                                            <option value="{{ _ctrl.getUrl('view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:package.id}) }}"{{ package.id==entityPackage.id ? ' selected':'' }}>{{ package.displayName() }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    {% if entityPackage.isGenerated() and _ctrl.isGranted('download') %}
+                                        <a href="{{ _ctrl.getUrl('download_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}" title="Download package"><i class="fa fa-download"></i></a>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
                         </div>
                     </div>
                 </div>

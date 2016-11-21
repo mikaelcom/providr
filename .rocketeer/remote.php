@@ -20,7 +20,7 @@ return [
 
     // The root directory where your applications will be deployed
     // This path *needs* to start at the root, ie. start with a /
-    'root_directory' => '/home/www/',
+    'root_directory' => '/home/providr/public_html/www/',
 
     // The folder the application will be cloned in
     // Leave empty to use `application_name` as your folder name
@@ -30,8 +30,13 @@ return [
     // Use this to list folders that need to keep their state, like
     // user uploaded data, file-based databases, etc.
     'shared'         => [
-        'wsdls',
-        'assets',
+        'web/wsdls',
+        'web/assets',
+        'web/uploads',
+        'web/.htaccess',
+        'vendor',
+        'app/config/parameters.yml',
+        'var'
     ],
 
     // Execution

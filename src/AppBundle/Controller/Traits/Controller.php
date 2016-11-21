@@ -10,6 +10,7 @@ use AppBundle\Repository\WsdlPackageRepository;
 use AppBundle\File\WsdlPackageContainerAwareFile;
 use AppBundle\File\WsdlVersionContainerAwareFile;
 use AppBundle\File\WsdlContainerAwareFile;
+use AppBundle\Entity\User;
 
 trait Controller {
     /**
@@ -27,6 +28,9 @@ trait Controller {
         $parameters['_upperID'] = static::getUpperID();
         $parameters['_bodyClass'] = static::getBodyCssClass();
         $parameters['_ctrl'] = $this;
+        if ($this->getUser() instanceof User) {
+            $parameters['_userID'] = $this->getUser()->getId();
+        }
         return parent::render($view, $parameters, $response);
     }
     /**

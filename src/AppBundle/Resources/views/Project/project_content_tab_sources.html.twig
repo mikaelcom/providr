@@ -1,11 +1,20 @@
 {% if isFile %}
     <div class="ibox-title">
-        <h5>{{ file.basename }} | {{ file.getSize(true) }} octects | {{ file.lines }} lines | Created {{ file.getMTime|date }}</h5>
+        <div class="col-xs-12 col-md-9">
+            <div class="row">
+                <h5 class="col-xs-12">{{ file.basename }}</h5>
+                <h6 class="col-xs-12">{{ file.getSize(true) }} octects | {{ file.lines }} lines | Created {{ file.getMTime|date }}</h6>
+            </div>
+        </div>
         <div class="ibox-tools">
-            <a href="{{ _ctrl.getUrl('download_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:filename}) }}" class="btn btn-primary btn-xs"><i class="fa fa-download"></i> Download file</a>
-            <a href="{{ _ctrl.getUrl('view_raw_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:filename}) }}" class="btn btn-primary btn-xs" target="_blank"><i class="fa fa-eye"></i> Raw</a>
-            <a href="#" class="btn btn-primary btn-xs clipboard" data-clipboard-action="copy" data-clipboard-target="#file-content"><i class="fa fa-copy"></i> Copy</a>
-            <a class="btn btn-primary btn-xs fullscreen-link"><i class="fa fa-expand"></i> Full screen</a>
+            <div class="col-xs-12 col-md-3 text-right">
+                <div class="row">
+                    <a href="{{ _ctrl.getUrl('download_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:filename}) }}" class="btn btn-primary btn-xs" title="Download file"><i class="fa fa-download"></i></a>
+                    <a href="{{ _ctrl.getUrl('view_raw_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:filename}) }}" class="btn btn-primary btn-xs" target="_blank" title="View Raw"><i class="fa fa-eye"></i></a>
+                    <a href="#" class="btn btn-primary btn-xs clipboard" data-clipboard-action="copy" data-clipboard-target="#file-content" title="Copy content"><i class="fa fa-copy"></i></a>
+                    <a class="btn btn-primary btn-xs fullscreen-link" title="Full screen"><i class="fa fa-expand"></i></a>
+                </div>
+            </div>
         </div>
     </div>
 {% endif %}
@@ -69,7 +78,7 @@
             {% if entity.canCreateNewVersion() %}
                 <div>You did not create any version yet, go ahead, <a href="{{ _ctrl.getUrl('new_project_version', {id:entity.id}) }}" class="btn btn-xs btn-primary" title="create your first version">create your first version</a></div>
             {% else %}
-                <div class="alert alert-warning">Your WSDL is based on an URL and you enabled automatic version creation which is checked one a day at around midnight.<br />As soon as the update has been deteced you'll be notified by email. The first new version and its associated package will then be generated.</div>
+                <div class="alert alert-warning">The WSDL is based on an URL with automatic version creation which is checked one a day at around midnight.<br />As soon as the update has been detected the project creator will be notified by email.<br />The first new version and its associated package will then be generated.</div>
             {% endif %}
         {% endif %}
     </div>

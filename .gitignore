@@ -17,6 +17,7 @@
 .buildpath
 .project
 .settings
+.rocketeer/logs
 composer.phar
 web/assets/vendor/*
 /web/wsdls/*
