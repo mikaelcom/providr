@@ -1,5 +1,5 @@
 <?php
-namespace AppBundle\Controller;
+namespace AppBundle\Controller\Front;
 
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\Request;
 /**
  * @Method({"GET"})
  */
-class DefaultController extends AbstractPublicController
+class FrontDefaultController extends AbstractFrontController
 {
     public static function getBodyCssClass()
     {

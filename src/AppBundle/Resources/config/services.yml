@@ -27,7 +27,7 @@ services:
         # small performance boost
         public: false
     providr.public_voter:
-        class: AppBundle\Security\PublicVoter
+        class: AppBundle\Security\FrontVoter
         tags:
             - { name: security.voter }
         # small performance boost

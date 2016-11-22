@@ -2,7 +2,7 @@
 namespace AppBundle\Security;
 
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
-use AppBundle\Controller\AbstractAdminController;
+use AppBundle\Controller\Admin\AbstractAdminController;
 
 class AdminVoter extends AbstractProjectVoter
 {

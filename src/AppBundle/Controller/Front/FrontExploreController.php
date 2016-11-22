@@ -1,5 +1,5 @@
 <?php
-namespace AppBundle\Controller;
+namespace AppBundle\Controller\Front;
 
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
@@ -15,7 +15,7 @@ use Symfony\Component\Form\Extension\Core\Type\ResetType;
 /**
  * @Method({"GET","POST"})
  */
-class ExploreController extends AbstractPublicController
+class FrontExploreController extends AbstractFrontController
 {
     const LIMIT = 5;
     public static function getBodyCssClass()

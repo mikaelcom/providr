@@ -1,5 +1,5 @@
 <?php
-namespace AppBundle\Controller;
+namespace AppBundle\Controller\Front;
 
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
  * @Route("/project/{id}/version/{versionId}/package/{packageId}", requirements={"id":"\d+","versionId":"\d+","packageId":"\d+"})
  * @Method({"GET"})
  */
-class PublicProjectPackageController extends PublicController
+class FrontProjectPackageController extends FrontController
 {
     public static function getBodyCssClass()
     {

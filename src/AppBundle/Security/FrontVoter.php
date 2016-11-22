@@ -2,17 +2,17 @@
 namespace AppBundle\Security;
 
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
-use AppBundle\Controller\AbstractPublicController;
+use AppBundle\Controller\Front\AbstractFrontController;
 
-class PublicVoter extends AbstractProjectVoter
+class FrontVoter extends AbstractProjectVoter
 {
     protected function supports($attribute, $subject)
     {
-        return ($subject instanceof AbstractPublicController || is_subclass_of($subject, AbstractPublicController::class));
+        return ($subject instanceof AbstractFrontController || is_subclass_of($subject, AbstractFrontController::class));
     }
     protected function voteOnAttribute($attribute, $subject, TokenInterface $token)
     {
-        if ($subject instanceof AbstractPublicController) {
+        if ($subject instanceof AbstractFrontController) {
             return in_array($attribute, array(
                 self::ACTION_DOWNLOAD,
                 self::ACTION_OPTIONS,

@@ -1,5 +1,5 @@
 <?php
-namespace AppBundle\Controller;
+namespace AppBundle\Controller\Admin;
 
 class AdminUserController extends AdminController
 {

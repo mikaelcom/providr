@@ -1,10 +1,10 @@
 <?php
-namespace AppBundle\Controller;
+namespace AppBundle\Controller\Front;
 
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use AppBundle\File\WsdlPackageContainerAwareFile;
 
-class PublicController extends AbstractPublicController
+class FrontController extends AbstractFrontController
 {
     /**
      * @param WsdlPackageContainerAwareFile $packageFile

@@ -1,12 +1,12 @@
 <?php
-namespace AppBundle\Controller;
+namespace AppBundle\Controller\Front;
 
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
 use Symfony\Component\HttpFoundation\Request;
 
-class StandalonePagesController extends AbstractPublicController
+class FrontStandalonePagesController extends AbstractFrontController
 {
     public static function getBodyCssClass()
     {

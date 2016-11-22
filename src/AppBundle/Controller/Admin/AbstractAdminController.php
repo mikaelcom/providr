@@ -1,5 +1,7 @@
 <?php
-namespace AppBundle\Controller;
+namespace AppBundle\Controller\Admin;
+
+use AppBundle\Controller\AbstractProjectController;
 
 class AbstractAdminController extends AbstractProjectController
 {
