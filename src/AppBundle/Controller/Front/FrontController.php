@@ -13,8 +13,8 @@ class FrontController extends AbstractFrontController
      */
     public function cleanExceptionMessage(WsdlPackageContainerAwareFile $packageFile, $message)
     {
-        $message = str_replace($packageFile->getVersionDir() . '/', '', $message);
-        return $message;
+        // don't display error message content on frontend!
+        return '';
     }
     public function displayLeftMenu()
     {
