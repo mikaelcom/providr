@@ -3,3 +3,14 @@ imports:
     - { resource: "@AppBundle/Resources/config/parameters.yml" }
     - { resource: "@AppBundle/Resources/config/services.yml" }
     - { resource: "@AppBundle/Resources/config/pagination.yml" }
+
+fos_user:
+    registration:
+        confirmation:
+            enabled: false
+    from_email:
+        address:        contact@providr.io
+        sender_name:    Providr.IO
+    # resetting:
+    #     email:
+    #         template:   email/password_resetting.email.twig
