@@ -20,6 +20,9 @@
 .rocketeer/logs
 composer.phar
 web/assets/vendor/*
+web/assetic
+web/js
+web/css
 /web/wsdls/*
 !/web/wsdls/.htaccess
 /web/uploads/*

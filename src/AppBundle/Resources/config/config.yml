@@ -14,3 +14,70 @@ fos_user:
     # resetting:
     #     email:
     #         template:   email/password_resetting.email.twig
+
+assetic:
+    assets:
+        front_stylesheets:
+            inputs:
+                - 'assets/vendor/bootstrap/dist/css/bootstrap.min.css'
+                - 'assets/vendor/font-awesome/css/font-awesome.min.css'
+                - 'assets/vendor/codemirror/lib/codemirror.css'
+                - 'bundles/app/css/animate.css'
+                - 'bundles/app/css/theme.css'
+                - 'bundles/user/css/user.css'
+                - 'bundles/app/css/providr.css'
+        front_javascripts:
+            inputs:
+                - 'assets/vendor/jquery/dist/jquery.min.js'
+                - 'assets/vendor/bootstrap/dist/js/bootstrap.min.js'
+                - 'assets/vendor/metisMenu/dist/metisMenu.min.js'
+                - 'assets/vendor/jquery-slimscroll/jquery.slimscroll.min.js'
+                - 'assets/vendor/PACE/pace.min.js'
+                - 'assets/vendor/wow/dist/wow.min.js'
+                - 'assets/vendor/codemirror/lib/codemirror.js'
+                - 'assets/vendor/codemirror/mode/htmlmixed/htmlmixed.js'
+                - 'assets/vendor/codemirror/mode/css/css.js'
+                - 'assets/vendor/codemirror/mode/javascript/javascript.js'
+                - 'assets/vendor/codemirror/mode/xml/xml.js'
+                - 'assets/vendor/codemirror/mode/php/php.js'
+                - 'assets/vendor/codemirror/mode/yaml/yaml.js'
+                - 'assets/vendor/codemirror/mode/markdown/markdown.js'
+                - 'assets/vendor/codemirror/mode/clike/clike.js'
+                - 'assets/vendor/clipboard/dist/clipboard.min.js'
+                - 'bundles/app/js/providr.js'
+        admin_stylesheets:
+            inputs:
+                - 'assets/vendor/bootstrap/dist/css/bootstrap.min.css'
+                - 'assets/vendor/metisMenu/dist/metisMenu.min.css'
+                - 'assets/vendor/font-awesome/css/font-awesome.min.css'
+                - 'assets/vendor/codemirror/lib/codemirror.css'
+                - 'bundles/app/css/animate.css'
+                - 'bundles/app/css/plugins/jquery.steps.css'
+                - 'bundles/app/css/admin_theme.css'
+                - 'bundles/app/css/admin.css'
+        admin_javascripts:
+            inputs:
+                - 'assets/vendor/jquery/dist/jquery.min.js'
+                - 'assets/vendor/bootstrap/dist/js/bootstrap.min.js'
+                - 'assets/vendor/metisMenu/dist/metisMenu.min.js'
+                - 'assets/vendor/PACE/pace.min.js'
+                - 'assets/vendor/jquery-slimscroll/jquery.slimscroll.min.js'
+                - 'assets/vendor/jquery.steps/build/jquery.steps.min.js'
+                - 'assets/vendor/jquery-validation/dist/jquery.validate.min.js'
+                - 'assets/vendor/jquery-validation/dist/additional-methods.min.js'
+                - 'assets/vendor/codemirror/lib/codemirror.js'
+                - 'assets/vendor/codemirror/mode/htmlmixed/htmlmixed.js'
+                - 'assets/vendor/codemirror/mode/css/css.js'
+                - 'assets/vendor/codemirror/mode/javascript/javascript.js'
+                - 'assets/vendor/codemirror/mode/xml/xml.js'
+                - 'assets/vendor/codemirror/mode/php/php.js'
+                - 'assets/vendor/codemirror/mode/yaml/yaml.js'
+                - 'assets/vendor/codemirror/mode/markdown/markdown.js'
+                - 'assets/vendor/codemirror/mode/clike/clike.js'
+                - 'assets/vendor/clipboard/dist/clipboard.min.js'
+                - 'bundles/app/js/admin.js'
+                
+    debug:          '%kernel.debug%'
+    use_controller: '%kernel.debug%'
+    filters:
+        cssrewrite: ~
