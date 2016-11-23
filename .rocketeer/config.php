@@ -39,7 +39,7 @@ return [
     'connections'      => [
         'production' => [
             'host'      => 'sd-47527.dedibox.fr',
-            'username'  => 'providr', 
+            'username'  => 'providr',
             'password'  => 'pr0v1d3r10',
             'key'       => '',
             'keyphrase' => '',
