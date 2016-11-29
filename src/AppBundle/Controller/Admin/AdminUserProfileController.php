@@ -20,7 +20,7 @@ class AdminUserProfileController extends AdminUserController
 {
     /**
      * @Route("/", name="admin_user_profile")
-     * @method({"GET"})
+     * @Method({"GET"})
      */
     public function viewUserProfileAction($profileForm = null, $passwordForm = null)
     {
@@ -33,7 +33,7 @@ class AdminUserProfileController extends AdminUserController
     }
     /**
      * @Route("/update/", name="admin_user_profile_update")
-     * @method({"POST"})
+     * @Method({"POST"})
      */
     public function updateUserProfileAction(Request $request)
     {
@@ -52,7 +52,7 @@ class AdminUserProfileController extends AdminUserController
     }
     /**
      * @Route("/updatepassword/", name="admin_user_profile_update_password")
-     * @method({"POST"})
+     * @Method({"POST"})
      */
     public function updateUserProfilePasswordAction(Request $request)
     {

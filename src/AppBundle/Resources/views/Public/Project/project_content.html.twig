@@ -36,7 +36,7 @@
                     <h1>{{ entity.displayName() }}</h1>
                 </div>
                 <div class="col-xs-12 col-md-3 text-right">
-                    <h4>Created by {{ entity.user.displayName() }}</h4>
+                    <h4>Created by <a href="{{ _ctrl.getUrl('view_user_profile', {id:entity.user.id}) }}" title="{{ entity.user.displayName() }}">{{ entity.user.displayName() }}</a></h4>
                 </div>
             </div>
         </div>

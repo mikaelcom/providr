@@ -81,4 +81,22 @@ class WsdlRepository extends EntityRepository
         }
         return $project;
     }
+    /**
+     * @param User $user
+     * @return Wsdl[]
+     */
+    public function findPublicProjectsByUser(User $user)
+    {
+        $projects = $this->createQueryBuilder('w')
+            ->select('w')
+            ->where('w.mode = :mode')
+            ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
+            ->andWhere('w.user = :user')
+            ->setParameter('delete', Wsdl::$toBeDeleted)
+            ->setParameter('mode', Wsdl::MODE_PUBLIC)
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getResult();
+        return $projects;
+    }
 }

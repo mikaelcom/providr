@@ -1,0 +1,106 @@
+{% extends 'AppBundle:Layouts:base.html.twig' %}
+
+{% block content %}
+<div class="container content">
+    <div class="col-xs-12">
+        <ol class="breadcrumb">
+            <li>
+                <a href="{{ url('homepage') }}">Home</a>
+            </li>
+            <li>User</li>
+        </ol>
+    </div>
+    <div class="col-xs-12 col-md-3">
+        <div class="ibox float-e-margins profil-details">
+            <div class="ibox-title">
+                <h5>Profile Detail</h5>
+            </div>
+            <div>
+                <div class="ibox-content no-padding border-left-right">
+                    <img alt="image" class="img-responsive" src="{{ user.getGravatarUrl() }}">
+                </div>
+                <div class="ibox-content profile-content">
+                    {% if user.name %}
+                        <h3>
+                            <strong>{{ user.name }}</strong>
+                        </h3>
+                    {% endif %}
+                    <h6>{{ user.username }}</h6>
+                    <div class="m-t-lg">
+                        <h5>
+                            <strong>{{ user.getWsdls().count }} Projects</strong>
+                        </h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xs-12 col-md-9">
+        <div class="ibox float-e-margins profil-projects">
+            <div class="ibox-title">
+                <h5>Projects</h5>
+            </div>
+            <div>
+                <div class="ibox-content">
+                    <table class="table">
+                    {% if projects|length %}
+                        {% for project in projects %}
+                            <tr>
+                                <td>
+                                    <h2>
+                                        <a href="{{ _ctrl.getUrl('view_project', {id:project.id}) }}">{{ project.displayName() }}</a>
+                                    </h2>
+                                    <div>
+                                        <em>Created at {{ project.createdAt|date }}</em>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-6">
+                                            <div>
+                                                <h4>Versions</h4>
+                                                {% if project.versions.count > 0 %}
+                                                    <ul>
+                                                        {% for version in project.versions %}
+                                                            <li>
+                                                                <a href="{{ _ctrl.getUrl('view_project_version',{id:project.id,versionId:version.id}) }}">{{ version.displayName() }}</a>
+                                                            </li>
+                                                        {% endfor %}
+                                                    </ul>
+                                                {% else %}
+                                                    <em>No version yet</em>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-6">
+                                            <div>
+                                                <h5>Packages</h5>
+                                                {% if project.packages.count > 0 %}
+                                                    <ul>
+                                                        {% for package in project.packages %}
+                                                            <li>
+                                                                <a href="{{ _ctrl.getUrl('view_project_package',{id:project.id,versionId:package.wsdlVersion.id,packageId:package.id}) }}">{{ package.displayName() }}</a>
+                                                            </li>
+                                                        {% endfor %}
+                                                    </ul>
+                                                {% else %}
+                                                    <em>No package yet</em>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td>
+                                <em>No project yet</em>
+                            </td>
+                        </tr>
+                    {% endif %}
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

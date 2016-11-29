@@ -57,7 +57,7 @@ $(document).ready(function() {
 });
 
 var cbpAnimatedHeader = (function() {
-    var docElem = document.documentElement, header = document.querySelector('.navbar-default'), didScroll = false, changeHeaderOn = 200;
+    var docElem = document.documentElement, header = document.querySelector('.navbar-default'), didScroll = false, changeHeaderOn = 50;
     function init() {
         window.addEventListener('scroll', function(event) {
             if (!didScroll) {

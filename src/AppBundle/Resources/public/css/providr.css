@@ -99,3 +99,18 @@ body[class*="_view_project"].landing-page .project-content .nav>li>a {
 select option[selected] {
     font-weight: bold;
 }
+
+body.public_view_user_profile div[class*="profil-"] {
+    border: solid 1px #e7eaec;
+}
+
+body.public_view_user_profile .profil-details img {
+    display: block;
+    margin: 0 auto;
+    object-fit: contain;
+    width: 100%;
+}
+
+body.public_view_user_profile .table>tbody>tr:first-child>td {
+    border-top: none;
+}
