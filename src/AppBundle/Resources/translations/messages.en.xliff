@@ -28,7 +28,7 @@
             </trans-unit>
             <trans-unit id="page_account_title">
                 <source>page.account_title</source>
-                <target>Account</target>
+                <target>Your Account</target>
             </trans-unit>
             <trans-unit id="page_signup_title">
                 <source>page.signup_title</source>
