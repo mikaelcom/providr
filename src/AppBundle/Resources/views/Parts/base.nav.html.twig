@@ -13,8 +13,12 @@
                     <li><a class="page-scroll" href="{{ _route != 'homepage' ? url('homepage'):'' }}#features">{{ 'page.features_title'|trans }}</a></li>
                     <li><a class="page-scroll" href="{{ _route != 'homepage' ? url('homepage'):'' }}#contact">{{ 'page.contact_title'|trans }}</a></li>
                     <li{{ _route == 'explore_homepage'?' class="active"':'' }}><a class="page-scroll" href="{{ url('explore_homepage') }}">{{ 'page.explore_title'|trans }}</a></li>
-                    <li><a class="page-scroll" href="{{ url('fos_user_security_login') }}">{{ 'page.login_title'|trans }}</a></li>
-                    <li><a class="page-scroll" href="{{ url('fos_user_registration_register') }}">{{ 'page.signup_title'|trans }}</a></li>
+                    {% if _userID is defined %}
+                        <li><a href="{{ url('admin_dashboard') }}">{{ 'page.account_title'|trans }}</a></li>
+                    {% else %}
+                        <li><a href="{{ url('fos_user_security_login') }}">{{ 'page.login_title'|trans }}</a></li>
+                    {% endif %}
+                    <li><a href="{{ url('fos_user_registration_register') }}">{{ 'page.signup_title'|trans }}</a></li>
                 </ul>
             </div>
         </div>

@@ -73,12 +73,20 @@
                 </ul>
             {% endif %}
         {% elseif entityVersion is not empty %}
-            <div>You did not create any package yet, go ahead, <a href="{{ _ctrl.getUrl('new_project_package', {id:entity.id,versionId:entityVersion.id}) }}" class="btn btn-xs btn-primary" title="create your first package">create your first package</a></div>
-        {% elseif entityVersion is empty %}
-            {% if entity.canCreateNewVersion() %}
-                <div>You did not create any version yet, go ahead, <a href="{{ _ctrl.getUrl('new_project_version', {id:entity.id}) }}" class="btn btn-xs btn-primary" title="create your first version">create your first version</a></div>
+            {% if _ctrl.isGranted('new_project_package') %}
+                <div>You did not create any package yet, go ahead, <a href="{{ _ctrl.getUrl('new_project_package', {id:entity.id,versionId:entityVersion.id}) }}" class="btn btn-xs btn-primary" title="create your first package">create your first package</a></div>
             {% else %}
-                <div class="alert alert-warning">The WSDL is based on an URL with automatic version creation which is checked one a day at around midnight.<br />As soon as the update has been detected the project creator will be notified by email.<br />The first new version and its associated package will then be generated.</div>
+                <div>This WSDL version does not contain any package yet.</div>
+            {% endif %}
+        {% elseif entityVersion is empty %}
+            {% if _ctrl.isGranted('new_project_version') %}
+                {% if entity.canCreateNewVersion() %}
+                    <div>You did not create any version yet, go ahead, <a href="{{ _ctrl.getUrl('new_project_version', {id:entity.id}) }}" class="btn btn-xs btn-primary" title="create your first version">create your first version</a></div>
+                {% else %}
+                    <div class="alert alert-warning">The WSDL is based on an URL with automatic version creation which is checked one a day at around midnight.<br />As soon as the update has been detected the project creator will be notified by email.<br />The first new version and its associated package will then be generated.</div>
+                {% endif %}
+            {% else %}
+                <div>This WSDL does not contain any version yet.</div>
             {% endif %}
         {% endif %}
     </div>

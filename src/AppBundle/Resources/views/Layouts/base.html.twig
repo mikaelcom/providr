@@ -7,8 +7,7 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{% block title %}{{ "brand.name"|trans }}{% endblock %}</title>
-        {% block meta_description %}{% endblock %}
-        {% block meta_keywords %}{% endblock %}
+        {% block meta_description %}<meta name="description" content="Providr.IO is made for developers to ease SOAP integration. Provider.IO is made for companies that provides SOAP WS. Provider.IO is made to transform SOAP to REST" />{% endblock meta_description %}
         <!-- <meta name="apple-mobile-web-app-capable" content="yes" /> -->
         {% block favicon %}{% endblock %}
         {% stylesheets '@front_stylesheets' filter='cssrewrite' %}
@@ -47,6 +46,7 @@
                 {% include "AppBundle:Parts:base.footer.html.twig" %}
             {% endblock footer %}
         </div>
+        {#<script type="text/javascript" src="//s7.addthis.com/js/300/addthis_widget.js#pubid=ra-58408e48894ee62d"></script>#}
         {% javascripts '@front_javascripts' %}
             <script src="{{ asset_url }}"></script>
         {% endjavascripts %}

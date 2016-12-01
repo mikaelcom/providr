@@ -1,5 +1,7 @@
 {% extends 'AppBundle:Layouts:base.html.twig' %}
 
+{% block title %}{{ user.displayName() }} ~ {{ parent() }}{% endblock title %}
+
 {% block content %}
 <div class="container content">
     <div class="col-xs-12">
@@ -41,6 +43,9 @@
         <div class="ibox float-e-margins profil-projects">
             <div class="ibox-title">
                 <h5>Projects</h5>
+                {#<div class="pull-right">
+                    <div class="addthis_inline_share_toolbox"></div>
+                </div>#}
             </div>
             <div>
                 <div class="ibox-content">

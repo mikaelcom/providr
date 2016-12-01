@@ -26,6 +26,10 @@
                 <source>page.login_title</source>
                 <target>Log in</target>
             </trans-unit>
+            <trans-unit id="page_account_title">
+                <source>page.account_title</source>
+                <target>Account</target>
+            </trans-unit>
             <trans-unit id="page_signup_title">
                 <source>page.signup_title</source>
                 <target>Sign Up</target>
