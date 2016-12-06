@@ -43,8 +43,8 @@ class User extends FOSUSer
      */
     private $name;
     /**
-     * @var string $currentPassword
      * used for form
+     * @var string $currentPassword
      */
     public $currentPassword;
     /**
