@@ -13,7 +13,7 @@ class PackageCreation
 {
     /**
      * @Assert\Regex(
-     *     pattern="/^[a-zA-Z0-9_]+$/",
+     *     pattern="/^[a-zA-Z0-9_\-]+$/",
      *     match=true,
      *     message="project.name"
      * )

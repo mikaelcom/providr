@@ -16,7 +16,8 @@
                 <div class="form-group">
                     <input type="text" class="form-control" placeholder="{{ 'form.username'|trans }}" required name="username" autofocus />
                 </div>
-                <button type="submit" class="btn btn-primary block full-width m-b">{{ 'form.submit'|trans }}</button>
+                <a href="{{ url('fos_user_security_login') }}" class="btn btn-default m-b">{{ 'form.cancel'|trans }}</a>
+                <button type="submit" class="btn btn-primary m-b">{{ 'form.submit'|trans }}</button>
             </form>
             <p class="m-t">
                 <a href="{{ url('homepage') }}">

@@ -83,7 +83,7 @@
             <!-- new project -->
             <trans-unit id="form.name.placeholder">
                 <source>form.name.placeholder</source>
-                <target>eBay SOAP API</target>
+                <target>php-eBay</target>
             </trans-unit>
             <trans-unit id="form.uri.placeholder">
                 <source>form.uri.placeholder</source>

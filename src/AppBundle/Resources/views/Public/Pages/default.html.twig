@@ -2,10 +2,12 @@
 
 {% block content %}
     <div id="inSlider" class="carousel carousel-fade" data-ride="carousel">
+        <!-- 
         <ol class="carousel-indicators">
             <li data-target="#inSlider" data-slide-to="0" class="active"></li>
             <li data-target="#inSlider" data-slide-to="1"></li>
         </ol>
+         -->
         <div class="carousel-inner" role="listbox">
             <div class="item active">
                 <div class="container">
@@ -19,10 +21,9 @@
                         </p>
                     </div>
                 </div>
-                <!-- Set background for slide in css -->
                 <div class="header-back one"></div>
             </div>
-            <div class="item">
+            <!-- <div class="item">
                 <div class="container">
                     <div class="carousel-caption blank">
                         <h1>We aim to provide you with<br /> a powerful platform that<br /> makes you powerful.</h1>
@@ -32,13 +33,19 @@
                         </p>
                     </div>
                 </div>
-                <!-- Set background for slide in css -->
                 <div class="header-back two"></div>
-            </div>
+            </div> -->
         </div>
-        <a class="left carousel-control" href="#inSlider" role="button" data-slide="prev"> <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span> <span class="sr-only">Previous</span>
-        </a> <a class="right carousel-control" href="#inSlider" role="button" data-slide="next"> <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span> <span class="sr-only">Next</span>
+        <!-- 
+        <a class="left carousel-control" href="#inSlider" role="button" data-slide="prev">
+            <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+            <span class="sr-only">Previous</span>
         </a>
+        <a class="right carousel-control" href="#inSlider" role="button" data-slide="next">
+            <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+            <span class="sr-only">Next</span>
+        </a>
+         -->
     </div>
     <section id="features" class="container services">
         <div class="row m-b-lg">
@@ -48,22 +55,26 @@
                 <p>Look to some of the features currently available or in progress.</p>
             </div>
         </div>
-        <div class="row">
+        <div class="row text-center">
             <div class="col-sm-3">
+                <i class="fa fa-folder-open features-icon"></i>
                 <h2>Project oriented</h2>
                 <p>Use a professional approach to manage your project around the SOAP Web Services you need to consume.</p>
             </div>
             <div class="col-sm-3">
+                <i class="fa fa-cubes features-icon"></i>
                 <h2>Package generation</h2>
                 <p>You really don't know how to use the generator, get your generated package in less than 5 minutes, just fill and click.</p>
             </div>
             <div class="col-sm-3">
+                <i class="fa fa-globe features-icon"></i>
                 <h2>PHP, Composer</h2>
                 <p>Using the most common used languages and tools, you'll be ensured to have a very easy usable code.</p>
             </div>
             <div class="col-sm-3">
+                <i class="fa fa-book features-icon"></i>
                 <h2>phpDocumentor</h2>
-                <p>phpDocumentor gives you an easy-to-read documentation so you easily know how the code is structured. <em class="text-navy">In progress</em></p>
+                <p>phpDocumentor gives you an easy-to-read documentation so you easily know how the code is structured. <strong><em class="text-navy">In progress</em></strong></p>
             </div>
         </div>
     </section>
@@ -79,28 +90,28 @@
                 <div class="m-t-lg">
                     <i class="fa fa-play features-icon"></i>
                     <h2>Send requests</h2>
-                    <p>Send requests without writing one line of code. In exchange, get the script that send the request for you. <em class="text-navy">In progress</em></p>
+                    <p>Send requests without writing one line of code. In exchange, get the script that send the request for you. <strong><em class="text-navy">Not started</em></strong></p>
                 </div>
             </div>
             <div class="col-md-3 text-center wow fadeInLeft">
                 <div class="m-t-lg">
                     <i class="fa fa-comments-o features-icon"></i>
                     <h2>Comment and share</h2>
-                    <p>You're probably not the only one using this SOAP Web Service, so share with others your comments and scripts. <em class="text-navy">In progress</em></p>
+                    <p>You're probably not the only one using this SOAP Web Service, so share with others your comments and scripts. <strong><em class="text-navy">Not started</em></strong></p>
                 </div>
             </div>
             <div class="col-md-3 text-center wow fadeInRight">
                 <div class="m-t-lg">
                     <i class="fa fa-tasks features-icon"></i>
                     <h2>Create request tasks</h2>
-                    <p>You always send the same requests? Don't do it by your own, let the platform do it and be notified every time it is done. <em class="text-navy">Not started</em></p>
+                    <p>You always send the same requests? Don't do it by your own, let the platform do it and be notified every time it is done. <strong><em class="text-navy">Not started</em></strong></p>
                 </div>
             </div>
             <div class="col-md-3 text-center wow fadeInRight">
                 <div class="m-t-lg">
                     <i class="fa fa-exchange features-icon"></i>
                     <h2>SOAP / REST</h2>
-                    <p>You're tired of SOAP, you want to have a unique code no you side using REST, we transform the SOAP to the REST so you only wonder about the result. <em class="text-navy">Not started</em></p>
+                    <p>You're tired of SOAP, you want to only use REST, we transform SOAP to REST so you only wonder about the result. <strong><em class="text-navy">Not started</em></strong></p>
                 </div>
             </div>
         </div>
