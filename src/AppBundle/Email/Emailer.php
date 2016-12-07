@@ -1,0 +1,129 @@
+<?php
+namespace AppBundle\Email;
+
+use AppBundle\Entity\Email;
+use AppBundle\Entity\User;
+use Symfony\Component\DependencyInjection\Container;
+use Doctrine\ORM\EntityManager;
+use Doctrine\Bundle\DoctrineBundle\Registry;
+use AppBundle\Repository\EmailRepository;
+
+class Emailer
+{
+    /**
+     * @var Container $container
+     */
+    private $container;
+    /**
+     * @var Registry $registry
+     */
+    private $registry;
+    /**
+     * @param Container $container
+     * @param Registry $registry
+     */
+    public function __construct(Container $container, Registry $registry)
+    {
+        $this->container = $container;
+        $this->registry = $registry;
+    }
+    /**
+     * @param string $recipient
+     * @param string $subject
+     * @param string $tpl
+     * @param array $values
+     * @param User $user
+     * @retrun bool
+     */
+    public function sendTplNow($recipient, $subject, $tpl, array $values, User $user = null)
+    {
+        return $this->send($this->getEmail($recipient, $subject, $this->container->get('templating')
+            ->renderView($tpl, $values)), true);
+    }
+    /**
+     * @param string $recipient
+     * @param string $subject
+     * @param string $content
+     * @param User $user
+     * @retrun bool
+     */
+    public function sendNow($recipient, $subject, $content, User $user = null)
+    {
+        return $this->send($this->getEmail($recipient, $subject, $content), true);
+    }
+    /**
+     * @param string $recipient
+     * @param string $subject
+     * @param string $tpl
+     * @param array $values
+     * @param User $user
+     * @retrun bool
+     */
+    public function sendTplLater($recipient, $subject, $tpl, array $values, User $user = null)
+    {
+        return $this->send($this->getEmail($recipient, $subject, $this->container->get('templating')
+            ->renderView($tpl, $values)), false);
+    }
+    /**
+     * @param string $recipient
+     * @param string $subject
+     * @param string $content
+     * @param User $user
+     * @retrun bool
+     */
+    public function sendLater($recipient, $subject, $content, User $user = null)
+    {
+        return $this->send($this->getEmail($recipient, $subject, $content), false);
+    }
+    /**
+     * @param Email $email
+     * @return bool
+     */
+    public function send(Email $email, $now = false)
+    {
+        /**
+         * @var EmailRepository $repository
+         */
+        $repository = $this->registry->getRepository('AppBundle:Email');
+        /**
+         * @var EntityManager $em
+         */
+        $em = $this->registry->getManager();
+        $em->persist($email);
+        $em->flush();
+        if ($now) {
+            /**
+             * Send
+             * @var Swift_Mime_MimePart $message
+             */
+            $message = \Swift_Message::newInstance()->setSubject($email->getSubject())
+                ->setFrom($this->container->getParameter('email.from_email'), $this->container->getParameter('email.from_name'))
+                ->setTo($email->getRecipient())
+                ->setBody($email->getContent());
+            /**
+             * @var bool $sent
+             */
+            $sent = $this->container->get('mailer')->send($message);
+            if ($sent) {
+                return $repository->markAsSent($email);
+            }
+            return $sent;
+        }
+        return true;
+    }
+    /**
+     * @param string $recipient
+     * @param string $subject
+     * @param string $content
+     * @param User $user
+     * @return \AppBundle\Entity\Email
+     */
+    protected function getEmail($recipient, $subject, $content, User $user = null)
+    {
+        $email = new Email();
+        return $email->setRecipient($recipient)
+            ->setSubject($subject)
+            ->setContent($content)
+            ->setUser($user);
+    }
+}
