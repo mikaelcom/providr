@@ -1,5 +1,5 @@
 services:
-    # basic services
+    # basic file services
     providr.basic_wsdl_file:
         class: AppBundle\File\WsdlFile
         arguments: ['%web_directory%','%wsdl_directory%']
@@ -9,7 +9,7 @@ services:
     providr.basic_wsdl_package_file:
         class: AppBundle\File\WsdlPackageFile
         arguments: ['%web_directory%','%wsdl_packages_directory%']
-    # advanced services
+    # advanced file services
     providr.wsdl_file:
         class: AppBundle\File\WsdlContainerAwareFile
         arguments: ['@service_container']
@@ -32,3 +32,7 @@ services:
             - { name: security.voter }
         # small performance boost
         public: false
+    # emails
+    providr.emailer:
+        class: AppBundle\Email\Emailer
+        arguments: ['@service_container','@doctrine']

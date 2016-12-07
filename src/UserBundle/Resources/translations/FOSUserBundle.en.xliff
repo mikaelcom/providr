@@ -6,6 +6,10 @@
                 <source>security.login.forgot_password</source>
                 <target>Forgot password</target>
             </trans-unit>
+            <trans-unit id="security_login_submit">
+                <source>security.login.submit</source>
+                <target>Sign in</target>
+            </trans-unit>
             <trans-unit id="security_login_sign_up_now">
                 <source>security.login.sign_up_now</source>
                 <target>Sign up now</target>

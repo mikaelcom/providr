@@ -9,8 +9,8 @@ fos_user:
         confirmation:
             enabled: false
     from_email:
-        address:        contact@providr.io
-        sender_name:    Providr.IO
+        address:        '%email.from_email%'
+        sender_name:    '%email.from_name%'
     # resetting:
     #     email:
     #         template:   email/password_resetting.email.twig

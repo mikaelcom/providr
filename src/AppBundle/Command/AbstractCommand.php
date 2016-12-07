@@ -8,6 +8,8 @@ use AppBundle\Repository\WsdlPackageRepository;
 use AppBundle\Repository\WsdlVersionRepository;
 use AppBundle\Repository\EntityRepository;
 use AppBundle\Repository\WsdlRepository;
+use AppBundle\Repository\EmailRepository;
+use AppBundle\Email\Emailer;
 
 abstract class AbstractCommand extends ContainerAwareCommand
 {
@@ -54,6 +56,20 @@ abstract class AbstractCommand extends ContainerAwareCommand
     protected function getWsdlVersionRepository()
     {
         return $this->getRepository('AppBundle:WsdlVersion');
+    }
+    /**
+     * @return EmailRepository
+     */
+    protected function getEmailRepository()
+    {
+        return $this->getRepository('AppBundle:Email');
+    }
+    /**
+     * @return Emailer
+     */
+    protected function getEmailSender()
+    {
+        return $this->get('providr.emailer');
     }
     /**
      * @param string $id

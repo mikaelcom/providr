@@ -9,6 +9,8 @@ parameters:
     mailer_user:      'SMTP_Injection'
     mailer_password:  '956cec968c63fad1ba23406d76a2ec27e8ec1960'
     mailer_port:      587
+    email.from_email: 'contact@providr.io'
+    email.from_name:  'Providr.IO'
 
     #wsdls
     web_directory: '%kernel.root_dir%/../web'

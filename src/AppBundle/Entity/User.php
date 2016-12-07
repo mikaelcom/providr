@@ -6,6 +6,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Criteria;
 use FOS\UserBundle\Model\User as FOSUSer;
 use EmailChecker\Constraints as EmailCheckerAssert;
+use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 /**
@@ -26,6 +27,7 @@ class User extends FOSUSer
      */
     protected $id;
     /**
+     * @Assert\Email()
      * @EmailCheckerAssert\NotThrowawayEmail
      * @var string
      */
@@ -54,10 +56,21 @@ class User extends FOSUSer
      * @ORM\OrderBy({"name" = "ASC"})
      */
     private $wsdls;
+    /**
+     * @var ArrayCollection $emails
+     *
+     * @ORM\OneToMany(targetEntity="\AppBundle\Entity\Email", mappedBy="user")
+     * @ORM\OrderBy({"name" = "ASC"})
+     */
+    private $emails;
+    /**
+     * User constructor
+     */
     public function __construct()
     {
         parent::__construct();
         $this->wsdls = new ArrayCollection();
+        $this->emails = new ArrayCollection();
     }
     /**
      * @ORM\PrePersist
@@ -277,5 +290,35 @@ class User extends FOSUSer
     public function getName()
     {
         return $this->name;
+    }
+    /**
+     * Add email
+     *
+     * @param \AppBundle\Entity\Email $email
+     *
+     * @return User
+     */
+    public function addEmail(\AppBundle\Entity\Email $email)
+    {
+        $this->emails[] = $email;
+        return $this;
+    }
+    /**
+     * Remove email
+     *
+     * @param \AppBundle\Entity\Email $email
+     */
+    public function removeEmail(\AppBundle\Entity\Email $email)
+    {
+        $this->emails->removeElement($email);
+    }
+    /**
+     * Get emails
+     *
+     * @return \Doctrine\Common\Collections\Collection
+     */
+    public function getEmails()
+    {
+        return $this->emails;
     }
 }

@@ -36,7 +36,7 @@ class EntityRepository extends ORMEntityRepository
     {
         return $this->createQueryBuilder('e')
             ->update()
-            ->where('e.id= :id')
+            ->where('e.id = :id')
             ->setParameter('id', $id)
             ->set(sprintf('e.%s', Entity::$deleteFieldName), Entity::$toBeDeleted)
             ->getQuery()
