@@ -8,6 +8,7 @@ use EmailChecker\Constraints as EmailCheckerAssert;
 /**
  * @ORM\Entity
  * @ORM\Table(name="email")
+ * @ORM\Entity(repositoryClass="AppBundle\Repository\EmailRepository")
  */
 class Email extends Entity
 {
@@ -52,7 +53,6 @@ class Email extends Entity
      * @ORM\Column(type="datetime", nullable=true, options={"default":null})
      */
     private $sent;
-
     /**
      * Get id
      *
@@ -62,7 +62,6 @@ class Email extends Entity
     {
         return $this->id;
     }
-
     /**
      * Set recipient
      *
@@ -73,10 +72,8 @@ class Email extends Entity
     public function setRecipient($recipient)
     {
         $this->recipient = $recipient;
-
         return $this;
     }
-
     /**
      * Get recipient
      *
@@ -86,7 +83,6 @@ class Email extends Entity
     {
         return $this->recipient;
     }
-
     /**
      * Set subject
      *
@@ -97,10 +93,8 @@ class Email extends Entity
     public function setSubject($subject)
     {
         $this->subject = $subject;
-
         return $this;
     }
-
     /**
      * Get subject
      *
@@ -110,7 +104,6 @@ class Email extends Entity
     {
         return $this->subject;
     }
-
     /**
      * Set content
      *
@@ -121,10 +114,8 @@ class Email extends Entity
     public function setContent($content)
     {
         $this->content = $content;
-
         return $this;
     }
-
     /**
      * Get content
      *
@@ -134,7 +125,6 @@ class Email extends Entity
     {
         return $this->content;
     }
-
     /**
      * Set sent
      *
@@ -145,10 +135,8 @@ class Email extends Entity
     public function setSent($sent)
     {
         $this->sent = $sent;
-
         return $this;
     }
-
     /**
      * Get sent
      *
@@ -158,7 +146,6 @@ class Email extends Entity
     {
         return $this->sent;
     }
-
     /**
      * Set toDelete
      *
@@ -169,10 +156,8 @@ class Email extends Entity
     public function setToDelete($toDelete)
     {
         $this->toDelete = $toDelete;
-
         return $this;
     }
-
     /**
      * Get toDelete
      *
@@ -182,7 +167,6 @@ class Email extends Entity
     {
         return $this->toDelete;
     }
-
     /**
      * Set createdAt
      *
@@ -193,10 +177,8 @@ class Email extends Entity
     public function setCreatedAt($createdAt)
     {
         $this->createdAt = $createdAt;
-
         return $this;
     }
-
     /**
      * Get createdAt
      *
@@ -206,7 +188,6 @@ class Email extends Entity
     {
         return $this->createdAt;
     }
-
     /**
      * Set updatedAt
      *
@@ -217,10 +198,8 @@ class Email extends Entity
     public function setUpdatedAt($updatedAt)
     {
         $this->updatedAt = $updatedAt;
-
         return $this;
     }
-
     /**
      * Get updatedAt
      *
@@ -230,7 +209,6 @@ class Email extends Entity
     {
         return $this->updatedAt;
     }
-
     /**
      * Set user
      *
@@ -241,10 +219,8 @@ class Email extends Entity
     public function setUser(\AppBundle\Entity\User $user = null)
     {
         $this->user = $user;
-
         return $this;
     }
-
     /**
      * Get user
      *
