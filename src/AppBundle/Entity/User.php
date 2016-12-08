@@ -60,7 +60,7 @@ class User extends FOSUSer
      * @var ArrayCollection $emails
      *
      * @ORM\OneToMany(targetEntity="\AppBundle\Entity\Email", mappedBy="user")
-     * @ORM\OrderBy({"name" = "ASC"})
+     * @ORM\OrderBy({"sent" = "DESC"})
      */
     private $emails;
     /**

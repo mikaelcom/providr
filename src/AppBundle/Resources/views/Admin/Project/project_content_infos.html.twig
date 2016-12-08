@@ -6,6 +6,7 @@
                 {% if entityPackage is not empty %}
                     <div class="ibox-tools">
                         <select onchange="window.location=this.options[this.selectedIndex].value">
+                            <option disabled="disabled">Select a package</option>
                             {% for index,package in entityVersion.packages %}
                                 <option value="{{ _ctrl.getUrl('view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:package.id}) }}"{{ package.id==entityPackage.id ? ' selected':'' }}>{{ package.displayName() }}</option>
                             {% endfor %}
@@ -94,6 +95,7 @@
                 {% if entityVersion is not empty %}
                     <div class="ibox-tools">
                         <select onchange="window.location=this.options[this.selectedIndex].value">
+                            <option disabled="disabled">Select a version</option>
                             {% for index,version in entity.versions %}
                                 <option value="{{ _ctrl.getUrl('view_project_version', {id:entity.id,versionId:version.id}) }}"{{ version.id==entityVersion.id ? ' selected':'' }}>{{ version.displayName() }}</option>
                             {% endfor %}
