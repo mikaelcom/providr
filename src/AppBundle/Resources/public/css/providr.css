@@ -37,7 +37,7 @@ textarea.codemirror {
 }
 
 .landing-page .container.content .btn-primary {
-    padding: 6px 12px;
+    /*padding: 6px 12px;*/
 }
 
 body[class*="_view_project"] .project-content {
@@ -52,8 +52,8 @@ body[class*="_view_project"] .project-content .ibox-title {
 }
 
 body[class*="_view_project"] .project-content .ibox-title h5 {
-    height: 33px;
-    line-height: 33px;
+    /*height: 33px;
+    line-height: 33px;*/
     margin-bottom: 0;
 }
 
