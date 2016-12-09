@@ -39,3 +39,7 @@ services:
     providr.user_emailer:
         class: AppBundle\Email\UserEmailer
         arguments: ['@service_container','@doctrine']
+    # exception controller
+    providr.exception_controller:
+        class: AppBundle\Controller\ExceptionController
+        arguments: ['@service_container']

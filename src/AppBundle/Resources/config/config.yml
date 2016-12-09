@@ -14,6 +14,8 @@ fos_user:
     # resetting:
     #     email:
     #         template:   email/password_resetting.email.twig
+twig:
+    exception_controller:  providr.exception_controller:showExceptionAction
 
 assetic:
     assets:

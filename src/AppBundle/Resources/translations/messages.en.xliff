@@ -26,9 +26,9 @@
                 <source>page.login_title</source>
                 <target>Sign in</target>
             </trans-unit>
-            <trans-unit id="page_account_title">
-                <source>page.account_title</source>
-                <target>Your Account</target>
+            <trans-unit id="page_dashboard_title">
+                <source>page.dashboard_title</source>
+                <target>Your dashboard</target>
             </trans-unit>
             <trans-unit id="page_signup_title">
                 <source>page.signup_title</source>

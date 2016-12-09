@@ -2,12 +2,12 @@
 
 {% block content %}
     <div id="inSlider" class="carousel carousel-fade" data-ride="carousel">
-        <!-- 
+        {# 
         <ol class="carousel-indicators">
             <li data-target="#inSlider" data-slide-to="0" class="active"></li>
             <li data-target="#inSlider" data-slide-to="1"></li>
         </ol>
-         -->
+        #}
         <div class="carousel-inner" role="listbox">
             <div class="item active">
                 <div class="container">
@@ -15,7 +15,7 @@
                         <h1>
                             We love code,<br /> code generation,<br /> and helping people,<br /> we are Providr.IO.
                         </h1>
-                        <p>Sign up and start generating code by yourself.</p>
+                        <p>Sign up and get your SOAP's SDK in PHP quickly.</p>
                         <p>
                             <a class="btn btn-lg btn-primary" href="{{ url('fos_user_registration_register') }}" role="button">Sign Up</a>
                         </p>
@@ -23,7 +23,7 @@
                 </div>
                 <div class="header-back one"></div>
             </div>
-            <!-- <div class="item">
+            {#<div class="item">
                 <div class="container">
                     <div class="carousel-caption blank">
                         <h1>We aim to provide you with<br /> a powerful platform that<br /> makes you powerful.</h1>
@@ -34,9 +34,9 @@
                     </div>
                 </div>
                 <div class="header-back two"></div>
-            </div> -->
+            </div>#}
         </div>
-        <!-- 
+        {# 
         <a class="left carousel-control" href="#inSlider" role="button" data-slide="prev">
             <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
             <span class="sr-only">Previous</span>
@@ -45,7 +45,7 @@
             <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
             <span class="sr-only">Next</span>
         </a>
-         -->
+        #}
     </div>
     <section id="features" class="container services">
         <div class="row m-b-lg">
@@ -56,22 +56,22 @@
             </div>
         </div>
         <div class="row text-center">
-            <div class="col-sm-3">
+            <div class="col-sm-3 wow fadeInLeft">
                 <i class="fa fa-folder-open features-icon"></i>
                 <h2>Project oriented</h2>
                 <p>Use a professional approach to manage your project around the SOAP Web Services you need to consume.</p>
             </div>
-            <div class="col-sm-3">
+            <div class="col-sm-3 wow fadeInLeft">
                 <i class="fa fa-cubes features-icon"></i>
                 <h2>Package generation</h2>
                 <p>You really don't know how to use the generator, get your generated package in less than 5 minutes, just fill and click.</p>
             </div>
-            <div class="col-sm-3">
+            <div class="col-sm-3 wow fadeInRight">
                 <i class="fa fa-globe features-icon"></i>
                 <h2>PHP, Composer</h2>
                 <p>Using the most common used languages and tools, you'll be ensured to have a very easy usable code.</p>
             </div>
-            <div class="col-sm-3">
+            <div class="col-sm-3 wow fadeInRight">
                 <i class="fa fa-book features-icon"></i>
                 <h2>phpDocumentor</h2>
                 <p>phpDocumentor gives you an easy-to-read documentation so you easily know how the code is structured. <strong><em class="text-navy">In progress</em></strong></p>
@@ -104,7 +104,7 @@
                 <div class="m-t-lg">
                     <i class="fa fa-tasks features-icon"></i>
                     <h2>Create request tasks</h2>
-                    <p>You always send the same requests? Don't do it by your own, let the platform do it and be notified every time it is done. <strong><em class="text-navy">Not started</em></strong></p>
+                    <p>Create sequences of requests and tasks (FTP, BDD, API, ...) then get notified as soon it is done. <strong><em class="text-navy">Not started</em></strong></p>
                 </div>
             </div>
             <div class="col-md-3 text-center wow fadeInRight">
@@ -112,6 +112,36 @@
                     <i class="fa fa-exchange features-icon"></i>
                     <h2>SOAP / REST</h2>
                     <p>You're tired of SOAP, you want to only use REST, we transform SOAP to REST so you only wonder about the result. <strong><em class="text-navy">Not started</em></strong></p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 text-center wow fadeInLeft">
+                <div class="m-t-lg">
+                    <i class="fa fa-github features-icon"></i>
+                    <h2>Publish on GitHub</h2>
+                    <p>Public your package automatically on GitHub privately or publicly. Releases are handled safely and easily. <strong><em class="text-navy">Not started</em></strong></p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center wow fadeInLeft">
+                <div class="m-t-lg">
+                    <i class="fa fa-bitbucket features-icon"></i>
+                    <h2>Publish on Bitbucket</h2>
+                    <p>Public your package automatically on Bitbucket privately or publicly. Releases are handled safely and easily. <strong><em class="text-navy">Not started</em></strong></p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center wow fadeInRight">
+                <div class="m-t-lg">
+                    <i class="fa fa-at features-icon"></i>
+                    <h2>Choose your domain name</h2>
+                    <p>As a comany providing your SOAP trough our REST API, use your own domain name pointing to our platform. <strong><em class="text-navy">Not started</em></strong></p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center wow fadeInRight">
+                <div class="m-t-lg">
+                    <i class="fa fa-dollar features-icon"></i>
+                    <h2>Get paid by helping</h2>
+                    <p>As a developer, help other developers to get rid of their scripts providing your skills online trhough our platform. <strong><em class="text-navy">Not started</em></strong></p>
                 </div>
             </div>
         </div>
