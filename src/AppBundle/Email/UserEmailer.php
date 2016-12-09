@@ -7,6 +7,7 @@ use AppBundle\Entity\User;
 class UserEmailer extends Emailer
 {
     /**
+     * @throws \Swift_TransportException
      * @param User $user
      * @return boolean
      */
@@ -17,6 +18,7 @@ class UserEmailer extends Emailer
         ));
     }
     /**
+     * @throws \Swift_TransportException
      * @param WsdlPackage $package
      * @return boolean
      */
@@ -25,6 +27,7 @@ class UserEmailer extends Emailer
         return $this->sendPackageEmail('AppBundle:Email:generated_package.html.twig', 'email.package.generated', $package);
     }
     /**
+     * @throws \Swift_TransportException
      * @param string $tpl
      * @param string $subject
      * @param WsdlPackage $package

@@ -9,6 +9,8 @@ use AppBundle\Repository\WsdlPackageRepository;
 use AppBundle\Repository\WsdlVersionRepository;
 use AppBundle\Repository\WsdlRepository;
 use Symfony\Component\DependencyInjection\Container;
+use AppBundle\Email\Emailer;
+use AppBundle\Email\UserEmailer;
 
 abstract class AbstractListener
 {
@@ -71,5 +73,19 @@ abstract class AbstractListener
             throw new UndefinedPropertyException('You MUST inject as first parameter to this listener the @doctrine service');
         }
         return $this->registry->getRepository($name);
+    }
+    /**
+     * @return Emailer
+     */
+    protected function getEmailer()
+    {
+        return $this->container->get('providr.emailer');
+    }
+    /**
+     * @return UserEmailer
+     */
+    protected function getUserEmailer()
+    {
+        return $this->container->get('providr.user_emailer');
     }
 }

@@ -1,4 +1,7 @@
 {% extends 'AppBundle:Email:base.html.twig' %}
 
 {% block content %}
+    <p>Hi {{ user.displayName() }},</p>
+    <p>Welcome on Providr.IO.</p>
+    <p>Feel free to <a href="mailto:support@providr.io">contact us</a> if you need any help.</p>
 {% endblock content %}

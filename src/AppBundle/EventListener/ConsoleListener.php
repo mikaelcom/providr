@@ -17,7 +17,7 @@ class ConsoleListener
         $command = $event->getCommand();
         $exception = $event->getException();
         $message = sprintf('%s: %s (uncaught exception) at %s line %s while running console command `%s`', get_class($exception), $exception->getMessage(), $exception->getFile(), $exception->getLine(), $command->getName());
-        fwrite(STDERR, __METHOD__ . $message);
+        fwrite(STDERR, sprintf('%s: %s error on console', __METHOD__, $message));
         $this->logger->error($message, array(
             'exception' => $exception
         ));
@@ -33,7 +33,7 @@ class ConsoleListener
             $statusCode = 255;
             $event->setExitCode($statusCode);
         }
-        fwrite(STDERR, __METHOD__ . $command->getName());
+        fwrite(STDERR, sprintf('%s: %s error on execution', __METHOD__, $command->getName()));
         $this->logger->warning(sprintf('Command `%s` exited with status code %d', $command->getName(), $statusCode));
     }
 }

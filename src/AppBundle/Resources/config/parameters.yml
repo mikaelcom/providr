@@ -18,6 +18,10 @@ parameters:
     wsdl_directory: 'wsdls'
     wsdl_versions_directory: 'versions'
     wsdl_packages_directory: 'packages'
+    
+    # router
+    router.request_context.host: providr.io
+    router.request_context.scheme: https
 
 twig:
     globals:

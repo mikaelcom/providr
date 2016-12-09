@@ -28,6 +28,7 @@ class Emailer
         $this->registry = $registry;
     }
     /**
+     * @throws \Swift_TransportException
      * @param string $recipient
      * @param string $subject
      * @param string $tpl
@@ -38,9 +39,10 @@ class Emailer
     public function sendTplNow($recipient, $subject, $tpl, array $values, User $user = null)
     {
         return $this->send($this->getEmail($recipient, $subject, $this->container->get('templating')
-            ->renderView($tpl, $values)), true);
+            ->render($tpl, $values)), true);
     }
     /**
+     * @throws \Swift_TransportException
      * @param string $recipient
      * @param string $subject
      * @param string $content
@@ -52,6 +54,7 @@ class Emailer
         return $this->send($this->getEmail($recipient, $subject, $content), true);
     }
     /**
+     * @throws \Swift_TransportException
      * @param string $recipient
      * @param string $subject
      * @param string $tpl
@@ -62,9 +65,10 @@ class Emailer
     public function sendTplLater($recipient, $subject, $tpl, array $values, User $user = null)
     {
         return $this->send($this->getEmail($recipient, $subject, $this->container->get('templating')
-            ->renderView($tpl, $values)), false);
+            ->render($tpl, $values)), false);
     }
     /**
+     * @throws \Swift_TransportException
      * @param string $recipient
      * @param string $subject
      * @param string $content
@@ -76,6 +80,7 @@ class Emailer
         return $this->send($this->getEmail($recipient, $subject, $content), false);
     }
     /**
+     * @throws \Swift_TransportException
      * @param Email $email
      * @return bool
      */
@@ -105,7 +110,7 @@ class Emailer
              */
             $sent = $this->container->get('mailer')->send($message);
             if ($sent) {
-                return $repository->markAsSent($email);
+                return true; //$repository->markAsSent($email);
             }
             return $sent;
         }

@@ -8,6 +8,7 @@ use EmailChecker\Constraints as EmailCheckerAssert;
 /**
  * @ORM\Entity
  * @ORM\Table(name="email")
+ * @ORM\HasLifecycleCallbacks()
  * @ORM\Entity(repositoryClass="AppBundle\Repository\EmailRepository")
  */
 class Email extends Entity
