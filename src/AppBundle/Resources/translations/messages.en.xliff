@@ -128,6 +128,15 @@
                 <source>explore.search.reset</source>
                 <target>Cancel</target>
             </trans-unit>
+            <!-- emails -->
+            <trans-unit id="email.user.account.created">
+                <source>email.user.account.created</source>
+                <target>Your account on Providr.IO</target>
+            </trans-unit>
+            <trans-unit id="email.package.generated">
+                <source>email.package.generated</source>
+                <target>Your package has been generated</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

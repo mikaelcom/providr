@@ -33,7 +33,7 @@ class Emailer
      * @param string $tpl
      * @param array $values
      * @param User $user
-     * @retrun bool
+     * @return bool
      */
     public function sendTplNow($recipient, $subject, $tpl, array $values, User $user = null)
     {
@@ -45,7 +45,7 @@ class Emailer
      * @param string $subject
      * @param string $content
      * @param User $user
-     * @retrun bool
+     * @return bool
      */
     public function sendNow($recipient, $subject, $content, User $user = null)
     {
@@ -57,7 +57,7 @@ class Emailer
      * @param string $tpl
      * @param array $values
      * @param User $user
-     * @retrun bool
+     * @return bool
      */
     public function sendTplLater($recipient, $subject, $tpl, array $values, User $user = null)
     {
@@ -69,7 +69,7 @@ class Emailer
      * @param string $subject
      * @param string $content
      * @param User $user
-     * @retrun bool
+     * @return bool
      */
     public function sendLater($recipient, $subject, $content, User $user = null)
     {
@@ -122,7 +122,8 @@ class Emailer
     {
         $email = new Email();
         return $email->setRecipient($recipient)
-            ->setSubject($subject)
+            ->setSubject($this->container->get('translator')
+            ->trans($subject))
             ->setContent($content)
             ->setUser($user);
     }

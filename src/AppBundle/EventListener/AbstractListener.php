@@ -8,24 +8,30 @@ use AppBundle\Exception\UndefinedPropertyException;
 use AppBundle\Repository\WsdlPackageRepository;
 use AppBundle\Repository\WsdlVersionRepository;
 use AppBundle\Repository\WsdlRepository;
+use Symfony\Component\DependencyInjection\Container;
 
 abstract class AbstractListener
 {
+    /**
+     * @var Container $container
+     */
+    private $container;
+    /**
+     * @var AbstractContainerAwareFile $file
+     */
+    private $file;
     /**
      * @var Registry $registry
      */
     private $registry;
     /**
-     * @var AbstractContainerAwareFile
-     */
-    private $file;
-    /**
-     * @param Registry $registry
+     * @param Container $container
      * @param AbstractContainerAwareFile $file
      */
-    public function __construct(Registry $registry = null, AbstractContainerAwareFile $file = null)
+    public function __construct(Container $container = null, AbstractContainerAwareFile $file = null)
     {
-        $this->registry = $registry;
+        $this->container = $container;
+        $this->registry = $container->get('doctrine');
         $this->file = $file;
     }
     /**

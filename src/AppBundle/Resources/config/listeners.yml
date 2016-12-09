@@ -5,7 +5,7 @@ services:
     #        - { name: "kernel.event_listener", event: "kernel.response", method: "onKernelResponse" }
     providr.packages_being_generated_listener:
         class:  AppBundle\EventListener\WsdlPackagesListener
-        arguments: ['@doctrine']
+        arguments: ['@service_container']
         tags:
             - { name: "kernel.event_listener", event: "packages.being.generated", method: "onPackagesBeingGenerated" }
             - { name: "kernel.event_listener", event: "package.generation.starts", method: "onPackageGenerationStarts" }
@@ -20,18 +20,18 @@ services:
     # delete package listener
     providr.delete_package_listener:
         class: AppBundle\EventListener\WsdlPackageListener
-        arguments: ['@doctrine','@providr.wsdl_package_file']
+        arguments: ['@service_container','@providr.wsdl_package_file']
         tags:
             - { name: "kernel.event_listener", event: "delete.package", method: "onDeletePackage" }
     # delete version listener
     providr.delete_version_listener:
         class: AppBundle\EventListener\WsdlVersionListener
-        arguments: ['@doctrine','@providr.wsdl_version_file']
+        arguments: ['@service_container','@providr.wsdl_version_file']
         tags:
             - { name: "kernel.event_listener", event: "delete.version", method: "onDeleteVersion" }
     # delete wsdl listener
     providr.delete_wsdl_listener:
         class: AppBundle\EventListener\WsdlListener
-        arguments: ['@doctrine','@providr.wsdl_file']
+        arguments: ['@service_container','@providr.wsdl_file']
         tags:
             - { name: "kernel.event_listener", event: "delete.wsdl", method: "onDeleteWsdl" }

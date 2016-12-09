@@ -36,3 +36,6 @@ services:
     providr.emailer:
         class: AppBundle\Email\Emailer
         arguments: ['@service_container','@doctrine']
+    providr.user_emailer:
+        class: AppBundle\Email\UserEmailer
+        arguments: ['@service_container','@doctrine']
