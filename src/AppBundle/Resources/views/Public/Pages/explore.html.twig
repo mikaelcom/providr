@@ -5,9 +5,9 @@
 {% block content %}
     <div class="container content">
         <div class="result col-xs-12">
-            <ol class="breadcrumb">
+            <ol class="breadcrumb" itemscope itemtype="http://data-vocabulary.org/Breadcrumb">
                 <li>
-                    <a href="{{ url('homepage') }}">Home</a>
+                    <a itemprop="url" href="{{ url('homepage') }}">Home</a>
                 </li>
                 <li>Explore</li>
             </ol>
