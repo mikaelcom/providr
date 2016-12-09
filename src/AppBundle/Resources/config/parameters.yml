@@ -3,7 +3,7 @@ parameters:
     default.page.help.type: "aide"
     default.page.help.url:  "accueil"
 
-   # emails
+    # emails
     mailer_transport: smtp
     mailer_host:      'smtp.sparkpostmail.com'
     mailer_user:      'SMTP_Injection'
@@ -18,10 +18,6 @@ parameters:
     wsdl_directory: 'wsdls'
     wsdl_versions_directory: 'versions'
     wsdl_packages_directory: 'packages'
-    
-    # router
-    router.request_context.host: providr.io
-    router.request_context.scheme: https
 
 twig:
     globals:

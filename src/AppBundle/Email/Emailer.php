@@ -104,13 +104,13 @@ class Emailer
             $message = \Swift_Message::newInstance()->setSubject($email->getSubject())
                 ->setFrom($this->container->getParameter('email.from_email'), $this->container->getParameter('email.from_name'))
                 ->setTo($email->getRecipient())
-                ->setBody($email->getContent());
+                ->setBody($email->getContent(), 'text/html');
             /**
              * @var bool $sent
              */
             $sent = $this->container->get('mailer')->send($message);
             if ($sent) {
-                return true; //$repository->markAsSent($email);
+                return $repository->markAsSent($email);
             }
             return $sent;
         }
