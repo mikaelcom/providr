@@ -38,6 +38,19 @@ class WsdlPackageFile extends AbstractFile
         }
     }
     /**
+     * Ensure local path is not contained by composer file
+     */
+    public function fixComposerFile()
+    {
+        if ($this->isComposerFileCreated()) {
+            $content = file_get_contents($this->getComposerPath());
+            if (!empty($content)) {
+                $content = str_replace(sprintf('%s/', realpath(sprintf('%s/../..', $this->getPackageDir()))), '', $content);
+                file_put_contents($this->getComposerPath(), $content);
+            }
+        }
+    }
+    /**
      * composer.json file path
      * @return string
      */

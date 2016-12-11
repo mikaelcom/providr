@@ -28,6 +28,7 @@ class WsdlPackagesListener extends AbstractListener
     public function onPackageGenerationEnds(PackageGenerationEndsEvent $event)
     {
         $this->getPackageRepository()->updatePackageGenerationEndedAt($event->package, $event->packageFile->getPackageFilesCount(), $event->packageFile->getPackageLinesCount(), $event->packageFile->getPackageFoldersCount(), $event->packageFile->getPackageSize(), $event->at, $event->duration);
+        $event->packageFile->fixComposerFile();
         $this->getUserEmailer()->sendGeneratedPackageEmail($event->package);
     }
     /**
