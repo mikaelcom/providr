@@ -2,8 +2,10 @@
 namespace AppBundle\Entity\Traits;
 
 use Doctrine\Common\Collections\Collection;
+use Doctrine\Common\Collections\Criteria;
 
 trait ArrayUtility {
+    private $specialCollections = array();
     protected function getFirst(Collection $array)
     {
         if ($array->count() > 0 && $array->offsetExists(0)) {
@@ -17,6 +19,24 @@ trait ArrayUtility {
             return $array->offsetGet($array->count() - 1);
         }
         return null;
+    }
+    /**
+     * Avoid several same queries
+     * @param string $index
+     * @param Collection $collection
+     * @param Criteria $criteria
+     * @return mixed
+     */
+    protected function filterSpecialCollection($index, Collection $collection, Criteria $criteria)
+    {
+        if (!is_scalar($index)) {
+            return $collection;
+        }
+        $key = sprintf('%s_%s', get_called_class(), $index);
+        if (!array_key_exists($key, $this->specialCollections)) {
+            $this->specialCollections[$key] = $collection->matching($criteria);
+        }
+        return $this->specialCollections[$key];
     }
 }
 

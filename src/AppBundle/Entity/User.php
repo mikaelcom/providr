@@ -17,7 +17,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
  */
 class User extends FOSUSer
 {
-    use Traits\SeoIndexable, Traits\Timestampable;
+    use Traits\SeoIndexable, Traits\Timestampable, Traits\ArrayUtility;
     /**
      * @var int $id
      *
@@ -244,7 +244,7 @@ class User extends FOSUSer
      */
     public function getWsdls()
     {
-        return $this->wsdls->matching(Criteria::create()->where(Criteria::expr()->neq(Wsdl::$deleteFieldName, Wsdl::$toBeDeleted))
+        return $this->filterSpecialCollection('wsdls', $this->wsdls, Criteria::create()->where(Criteria::expr()->neq(Wsdl::$deleteFieldName, Wsdl::$toBeDeleted))
             ->orderBy(array(
             'name' => 'ASC'
         )));

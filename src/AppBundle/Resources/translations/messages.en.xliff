@@ -137,6 +137,10 @@
                 <source>email.package.generated</source>
                 <target>Your package has been generated</target>
             </trans-unit>
+            <trans-unit id="email.user.password.reset">
+                <source>email.user.password.reset</source>
+                <target>Resetting your password on Providr.IO</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

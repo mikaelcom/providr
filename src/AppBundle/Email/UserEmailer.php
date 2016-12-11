@@ -2,16 +2,17 @@
 namespace AppBundle\Email;
 
 use AppBundle\Entity\WsdlPackage;
-use AppBundle\Entity\User;
+use FOS\UserBundle\Mailer\MailerInterface;
+use FOS\UserBundle\Model\UserInterface;
 
-class UserEmailer extends Emailer
+class UserEmailer extends Emailer implements MailerInterface
 {
     /**
      * @throws \Swift_TransportException
      * @param User $user
      * @return boolean
      */
-    public function sendCreatedAccountEmail(User $user)
+    public function sendCreatedAccountEmail(UserInterface $user)
     {
         return $this->sendTplLater($user->getEmail(), 'email.user.account.created', 'AppBundle:Email:created_user_account.html.twig', array(
             'user' => $user
@@ -45,5 +46,21 @@ class UserEmailer extends Emailer
             'package' => $package
         );
         return $this->sendTplLater($user->getEmail(), $subject, $tpl, $values, $user);
+    }
+    /**
+     * @see \FOS\UserBundle\Mailer::sendConfirmationEmailMessage()
+     */
+    public function sendConfirmationEmailMessage(UserInterface $user)
+    {
+        throw new \BadMethodCallException();
+    }
+    /**
+     * @see \FOS\UserBundle\Mailer::sendResettingEmailMessage()
+     */
+    public function sendResettingEmailMessage(UserInterface $user)
+    {
+        return $this->sendTplNow($user->getEmail(), 'email.user.password.reset', 'AppBundle:Email:reset_password.html.twig', array(
+            'user' => $user
+        ));
     }
 }

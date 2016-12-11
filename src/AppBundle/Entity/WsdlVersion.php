@@ -32,7 +32,7 @@ class WsdlVersion
      */
     private $uri;
     /**
-     * @var string $contentMd5
+     * @var string $content
      * @ORM\Column(type="text", nullable=true)
      */
     private $content;
@@ -41,13 +41,6 @@ class WsdlVersion
      * @ORM\Column(type="text", nullable=true)
      */
     private $file;
-    /**
-     * Used in order to ensure unicity
-     *
-     * @var string $contentMd5
-     * @ORM\Column(type="string", length=255, nullable=true)
-     */
-    private $contentMd5;
     /**
      * @var Wsdl $wsdl
      *
@@ -180,27 +173,6 @@ class WsdlVersion
         return $this->content;
     }
     /**
-     * Set contentMd5
-     *
-     * @param string $contentMd5
-     *
-     * @return WsdlVersion
-     */
-    public function setContentMd5($contentMd5)
-    {
-        $this->contentMd5 = $contentMd5;
-        return $this;
-    }
-    /**
-     * Get contentMd5
-     *
-     * @return string
-     */
-    public function getContentMd5()
-    {
-        return $this->contentMd5;
-    }
-    /**
      * Set createdAt
      *
      * @param \DateTime $createdAt
@@ -291,7 +263,7 @@ class WsdlVersion
      */
     public function getPackages()
     {
-        return $this->packages->matching(Criteria::create()->where(Criteria::expr()->neq(WsdlPackage::$deleteFieldName, WsdlPackage::$toBeDeleted))
+        return $this->filterSpecialCollection('packages', $this->packages, Criteria::create()->where(Criteria::expr()->neq(WsdlPackage::$deleteFieldName, WsdlPackage::$toBeDeleted))
             ->orderBy(array(
             'createdAt' => 'DESC'
         )));
