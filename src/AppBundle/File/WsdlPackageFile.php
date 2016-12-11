@@ -37,10 +37,15 @@ class WsdlPackageFile extends AbstractFile
             $this->fs->remove($this->getZipPath());
         }
     }
+    public function fixWsdlPaths()
+    {
+        $this->fixComposerFile()->fixTutorialFile();
+    }
     /**
      * Ensure local path is not contained by composer file
+     * @return \AppBundle\File\WsdlPackageFile
      */
-    public function fixComposerFile()
+    protected function fixComposerFile()
     {
         if ($this->isComposerFileCreated()) {
             $content = file_get_contents($this->getComposerPath());
@@ -49,6 +54,22 @@ class WsdlPackageFile extends AbstractFile
                 file_put_contents($this->getComposerPath(), $content);
             }
         }
+        return $this;
+    }
+    /**
+     * Ensure local path is not contained by tutorial file
+     * @return \AppBundle\File\WsdlPackageFile
+     */
+    protected function fixTutorialFile()
+    {
+        if ($this->isTutorialFileCreated()) {
+            $content = file_get_contents($this->getTutorialPath());
+            if (!empty($content)) {
+                $content = str_replace(sprintf('%s/', realpath(sprintf('%s/../..', $this->getPackageDir()))), '', $content);
+                file_put_contents($this->getTutorialPath(), $content);
+            }
+        }
+        return $this;
     }
     /**
      * composer.json file path
@@ -136,6 +157,14 @@ class WsdlPackageFile extends AbstractFile
         return $this->getSize($this->getPackageDir(), 'src');
     }
     /**
+     * tutorial.php file path
+     * @return string
+     */
+    public function getTutorialPath()
+    {
+        return sprintf('%s/tutorial.php', $this->getPackageDir());
+    }
+    /**
      * @throws UndefinedPropertyException
      * @return string
      */
@@ -160,6 +189,13 @@ class WsdlPackageFile extends AbstractFile
     public function isComposerFileCreated()
     {
         return realpath($this->getComposerPath()) !== false;
+    }
+    /**
+     * @return boolean
+     */
+    public function isTutorialFileCreated()
+    {
+        return realpath($this->getTutorialPath()) !== false;
     }
     /**
      * @return boolean
