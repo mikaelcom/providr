@@ -25,4 +25,3 @@ trait Deleteable {
      */
     public $toDelete = 0;
 }
-

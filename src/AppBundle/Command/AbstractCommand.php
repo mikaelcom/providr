@@ -4,6 +4,7 @@ namespace AppBundle\Command;
 use Symfony\Bundle\FrameworkBundle\Command\ContainerAwareCommand;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Command\LockableTrait;
 use AppBundle\Repository\WsdlPackageRepository;
 use AppBundle\Repository\WsdlVersionRepository;
 use AppBundle\Repository\EntityRepository;
@@ -13,12 +14,18 @@ use AppBundle\Email\Emailer;
 
 abstract class AbstractCommand extends ContainerAwareCommand
 {
+    use LockableTrait;
     protected $input;
     protected $output;
     protected function execute(InputInterface $input, OutputInterface $output)
     {
         $this->input = $input;
         $this->output = $output;
+        $key = sprintf('%s-%s', str_replace('\\', '_', get_called_class()), $this->getName());
+        if (!$this->lock($key)) {
+            $this->writeln(sprintf('The command "%s" is already running in another process.', $this->getName()));
+            die(0);
+        }
     }
     /**
      * @param string $name

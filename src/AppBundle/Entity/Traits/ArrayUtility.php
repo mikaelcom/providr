@@ -39,4 +39,3 @@ trait ArrayUtility {
         return $this->specialCollections[$key];
     }
 }
-

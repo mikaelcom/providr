@@ -1,8 +1,4 @@
 parameters:
-    # default help page
-    default.page.help.type: "aide"
-    default.page.help.url:  "accueil"
-
     # emails
     mailer_transport: smtp
     mailer_host:      'smtp.sparkpostmail.com'
@@ -20,6 +16,4 @@ parameters:
     wsdl_packages_directory: 'packages'
 
 twig:
-    globals:
-        default_page_help_type: '%default.page.help.type%'
-        default_page_help_url:  '%default.page.help.url%'
+    globals: ~

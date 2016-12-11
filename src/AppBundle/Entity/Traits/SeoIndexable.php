@@ -23,4 +23,3 @@ trait SeoIndexable {
      */
     private $metaKeywords;
 }
-

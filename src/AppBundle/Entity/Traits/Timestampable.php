@@ -35,4 +35,3 @@ trait Timestampable
         $this->updatedAt = new \DateTime();
     }
 }
-

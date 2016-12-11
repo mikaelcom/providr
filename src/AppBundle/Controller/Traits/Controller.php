@@ -30,6 +30,7 @@ trait Controller {
         $parameters['_ctrl'] = $this;
         if ($this->getUser() instanceof User) {
             $parameters['_userID'] = $this->getUser()->getId();
+            $parameters['user'] = $this->getUser();
         }
         return parent::render($view, $parameters, $response);
     }

@@ -5,7 +5,11 @@
         <div class="col-xs-12">
             <h2>Welcome {{ _ctrl.getUserFullName() }}</h2>
             <p>The dashboard is being built by our team so it'll be more complete in the next weeks/months.</p>
-            <p>Meanwhile, if you did not already create one, you can start by <a href="{{ url('admin_new_project') }}" class="btn btn-xs btn-primary">creating a project</a>.
+            {% if user.getWsdls().count == 0 %}
+                <p>Meanwhile, you can start by <a href="{{ url('admin_new_project') }}" class="btn btn-xs btn-primary">creating your first project</a>.
+            {% else %}
+                <p>Meanwhile, you can go to <a href="{{ url('admin_projects') }}" class="btn btn-xs btn-primary">your projects</a>.
+            {% endif %}
         </div>
     </div>
 {% endblock content %}

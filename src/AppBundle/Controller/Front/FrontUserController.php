@@ -18,8 +18,8 @@ class FrontUserController extends AbstractFrontController
     public function viewUserProfileAction(User $user)
     {
         return $this->render('AppBundle:Public:User/view_profile.html.twig', array(
-            'user' => $user,
-            'projects' => $this->getWsdlRepository()->findPublicProjectsByUser($user)
+            'projects' => $this->getWsdlRepository()
+                ->findPublicProjectsByUser($user)
         ));
     }
 }

@@ -17,7 +17,7 @@ use Symfony\Component\Form\Extension\Core\Type\ResetType;
  */
 class FrontExploreController extends AbstractFrontController
 {
-    const LIMIT = 5;
+    const LIMIT = 10;
     public static function getBodyCssClass()
     {
         return 'landing-page no-header-image';

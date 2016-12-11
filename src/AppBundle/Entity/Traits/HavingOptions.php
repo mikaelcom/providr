@@ -90,4 +90,3 @@ trait HavingOptions {
         return $this->options;
     }
 }
-

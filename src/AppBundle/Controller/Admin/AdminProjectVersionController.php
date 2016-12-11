@@ -42,7 +42,8 @@ class AdminProjectVersionController extends AdminController
             ->add('uri', TextType::class, array(
             'required' => false,
             'error_bubbling' => true,
-            'invalid_message' => 'project.uri'
+            'invalid_message' => 'project.uri',
+            'data' => $wsdl->getUri()
         ))
             ->add('name', TextType::class, array(
             'constraints' => new NotBlank(),
@@ -52,7 +53,8 @@ class AdminProjectVersionController extends AdminController
             ->add('content', TextareaType::class, array(
             'required' => false,
             'error_bubbling' => true,
-            'invalid_message' => 'project.content'
+            'invalid_message' => 'project.content',
+            'data' => $wsdl->getContent()
         ))
             ->add('file', FileType::class, array(
             'required' => false,
