@@ -32,6 +32,7 @@ return [
     'shared'         => [
         'web/wsdls',
         'web/assets',
+        'web/stats',
         'web/uploads',
         'web/.htaccess',
         'vendor',
