@@ -63,6 +63,10 @@
                 <source>form.request_password_sub_title</source>
                 <target>Please enter your email address below and we'll email you a link to a page where you can easily create a new password.</target>
             </trans-unit>
+            <trans-unit id="resetting.request.invalid_username">
+                <source>resetting.request.invalid_username</source>
+                <target>The username "%username%" does not exist.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>
