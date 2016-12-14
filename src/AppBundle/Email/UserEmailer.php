@@ -29,6 +29,15 @@ class UserEmailer extends Emailer implements MailerInterface
     }
     /**
      * @throws \Swift_TransportException
+     * @param WsdlPackage $package
+     * @return boolean
+     */
+    public function sendFailedPackageGenerationEmail(WsdlPackage $package)
+    {
+        return $this->sendPackageEmail('AppBundle:Email:failed_package_generation.html.twig', 'email.package.failed_generation', $package);
+    }
+    /**
+     * @throws \Swift_TransportException
      * @param string $tpl
      * @param string $subject
      * @param WsdlPackage $package

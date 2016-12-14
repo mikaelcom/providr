@@ -1,0 +1,25 @@
+{% extends 'AppBundle:Email:base.html.twig' %}
+
+{% block content %}
+    <p>Hi {{ user.displayName() }},</p>
+    <p>Your package <a href="{{ url('admin_view_project_package', {id:package.wsdlVersion.wsdl.id,versionId:package.wsdlVersion.id,packageId:package.id}) }}"><strong>{{ package.displayName() }}</strong></a> could not be generated due to the following error:</p>
+    <p>
+        <em>{{ package.trace }}</em>
+    </p>
+    <table border="0" cellpadding="0" cellspacing="0">
+        <tr>
+            <td align="left">
+                <p>Soon, new features will be available:</p>
+                <ul>
+                    <li>phpDocumentor generation</li>
+                    <li>Send requests online</li>
+                    <li>Comment and share your package</li>
+                    <li>Create requests tasks</li>
+                    <li>Send SOAP request using a REST API</li>
+                </ul>
+                <p>To be notified, don't forget to subscribe to our newsletter at your <a href="{{ url('admin_user_profile') }}">profile page</a>.
+            </td>
+        </tr>
+    </table>
+    <p>Feel free to <a href="mailto:support@providr.io">contact us</a> if you need any help fixing the error.</p>
+{% endblock content %}

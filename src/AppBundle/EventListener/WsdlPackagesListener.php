@@ -37,5 +37,6 @@ class WsdlPackagesListener extends AbstractListener
     public function onPackageGenerationFails(PackageGenerationFailsEvent $event)
     {
         $this->getPackageRepository()->updatePackageGenerationFailed($event->package, $event->at, $event->exception->getMessage());
+        $this->getUserEmailer()->sendFailedPackageGenerationEmail($event->package);
     }
 }
