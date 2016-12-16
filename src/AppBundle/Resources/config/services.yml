@@ -43,3 +43,7 @@ services:
     providr.exception_controller:
         class: AppBundle\Controller\ExceptionController
         arguments: ['@service_container']
+    # exception controller
+    providr.pingomatic:
+        class: AppBundle\Ping\Pingomatic
+        arguments: ['@service_container']

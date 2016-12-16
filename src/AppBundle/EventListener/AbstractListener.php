@@ -11,6 +11,7 @@ use AppBundle\Repository\WsdlRepository;
 use Symfony\Component\DependencyInjection\Container;
 use AppBundle\Email\Emailer;
 use AppBundle\Email\UserEmailer;
+use AppBundle\Ping\Pingomatic;
 
 abstract class AbstractListener
 {
@@ -87,5 +88,12 @@ abstract class AbstractListener
     protected function getUserEmailer()
     {
         return $this->container->get('providr.user_emailer');
+    }
+    /**
+     * @return Pingomatic
+     */
+    protected function getPingomatic()
+    {
+        return $this->container->get('providr.pingomatic');
     }
 }

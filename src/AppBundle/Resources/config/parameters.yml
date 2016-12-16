@@ -15,5 +15,12 @@ parameters:
     wsdl_versions_directory: 'versions'
     wsdl_packages_directory: 'packages'
 
+    # pingomatic
+    ping_services:
+        - http://rpc.pingomatic.com
+        - http://rpc.weblogs.com/RPC2
+        - http://www.blogpeople.net/servlet/weblogUpdates
+        - http://xping.pubsub.com/ping
+
 twig:
     globals: ~

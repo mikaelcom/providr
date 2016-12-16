@@ -108,6 +108,13 @@ class WsdlPackage
         return $this->state === self::STATE_ON_ERROR;
     }
     /**
+     * @return boolean
+     */
+    public function isPublic()
+    {
+        return $this->getWsdlVersion()->getWsdl()->getPublic();
+    }
+    /**
      * @return string
      */
     public function getStateBadgeClass()

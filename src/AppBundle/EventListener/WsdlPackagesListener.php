@@ -30,6 +30,9 @@ class WsdlPackagesListener extends AbstractListener
         $event->packageFile->fixWsdlPaths();
         $this->getPackageRepository()->updatePackageGenerationEndedAt($event->package, $event->packageFile->getPackageFilesCount(), $event->packageFile->getPackageLinesCount(), $event->packageFile->getPackageFoldersCount(), $event->packageFile->getPackageSize(), $event->at, $event->duration);
         $this->getUserEmailer()->sendGeneratedPackageEmail($event->package);
+        if ($event->package->isPublic()) {
+            $this->getPingomatic()->sendPackage($event->package);
+        }
     }
     /**
      * @param PackageGenerationFailsEvent $event
