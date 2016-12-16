@@ -1,6 +1,6 @@
 {% if isFile %}
     <div class="ibox-title">
-        <h5>{{ file.basename }}</h5>
+        <h5>{{ file.getFilename() }}</h5>
         <div class="ibox-tools">
             <div class="col-xs-12 col-md-3 pull-right">
                 <div class="row">
@@ -43,13 +43,13 @@
                         {% endfor %}
                         {% for file in entityPackageFile.getFiles(dirname).files() %}
                             {% if dirname is empty %}
-                                {% set dirs = [file.getBasename()] %}
+                                {% set dirs = [file.getFilename()] %}
                             {% else %}
-                                {% set dirs = [dirname,file.getBasename()] %}
+                                {% set dirs = [dirname,file.getFilename()] %}
                             {% endif %}
                             <li>
                                 <a href="{{ _ctrl.getUrl('view_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:dirs|join('/')}) }}">
-                                    <i class="fa fa-file-code-o"></i> {{ file.getBaseName() }}
+                                    <i class="fa fa-file-code-o"></i> {{ file.getFilename() }}
                                     <span class="pull-right">{{ file.getSize() }} octects</span>
                                 </a>
                             </li>
