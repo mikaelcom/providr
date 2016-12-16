@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<methodCall>
+    <methodName>weblogUpdates.ping</methodName>
+    <params>
+        <param>
+            <value>Providr.IO - {{ package.displayName() }}</value>
+        </param>
+        <param>
+            <value>{{ url('homepage') }}</value>
+        </param>
+        <param>
+            <value>{{ url('public_view_project_package', {id:package.wsdlVersion.wsdl.id,versionId:package.wsdlVersion.id,packageId:package.id}) }}</value>
+        </param>
+    </params>
+</methodCall>
