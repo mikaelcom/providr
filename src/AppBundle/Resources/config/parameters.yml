@@ -16,11 +16,15 @@ parameters:
     wsdl_packages_directory: 'packages'
 
     # pingomatic
+    # see https://inkplant.com/code/blog-ping
     ping_services:
         - http://rpc.pingomatic.com
+        - http://blogsearch.google.com/ping/RPC2
         - http://rpc.weblogs.com/RPC2
+        - http://services.newsgator.com/ngws/xmlrpcping.aspx
+        - http://xping.pubsub.com/ping/
+        - http://ping.feedburner.com
         - http://www.blogpeople.net/servlet/weblogUpdates
-        - http://xping.pubsub.com/ping
 
 twig:
     globals: ~

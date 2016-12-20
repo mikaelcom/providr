@@ -42,7 +42,6 @@ class Pingomatic
     {
         $services = $this->container->getParameter('ping_services');
         $xmlString = $this->generateXml($tpl, $data);
-        die($xmlString);
         if (is_array($services)) {
             foreach ($services as $service) {
                 $this->pingToService($xmlString, $service);
