@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Email;
 
 use AppBundle\Entity\Email;
@@ -38,8 +39,7 @@ class Emailer
      */
     public function sendTplNow($recipient, $subject, $tpl, array $values, User $user = null)
     {
-        return $this->send($this->getEmail($recipient, $subject, $this->container->get('templating')
-            ->render($tpl, $values)), true);
+        return $this->send($this->getEmail($recipient, $subject, $this->container->get('templating')->render($tpl, $values), $user), true);
     }
     /**
      * @throws \Swift_TransportException
@@ -51,7 +51,7 @@ class Emailer
      */
     public function sendNow($recipient, $subject, $content, User $user = null)
     {
-        return $this->send($this->getEmail($recipient, $subject, $content), true);
+        return $this->send($this->getEmail($recipient, $subject, $content, $user), true);
     }
     /**
      * @throws \Swift_TransportException
@@ -64,8 +64,7 @@ class Emailer
      */
     public function sendTplLater($recipient, $subject, $tpl, array $values, User $user = null)
     {
-        return $this->send($this->getEmail($recipient, $subject, $this->container->get('templating')
-            ->render($tpl, $values)), false);
+        return $this->send($this->getEmail($recipient, $subject, $this->container->get('templating')->render($tpl, $values), $user), false);
     }
     /**
      * @throws \Swift_TransportException
@@ -77,7 +76,7 @@ class Emailer
      */
     public function sendLater($recipient, $subject, $content, User $user = null)
     {
-        return $this->send($this->getEmail($recipient, $subject, $content), false);
+        return $this->send($this->getEmail($recipient, $subject, $content, $user), false);
     }
     /**
      * @throws \Swift_TransportException
@@ -126,8 +125,7 @@ class Emailer
     protected function getEmail($recipient, $subject, $content, User $user = null)
     {
         $email = new Email();
-        return $email->setRecipient($recipient)
-            ->setSubject($this->container->get('translator')
+        return $email->setRecipient($recipient)->setSubject($this->container->get('translator')
             ->trans($subject))
             ->setContent($content)
             ->setUser($user);
