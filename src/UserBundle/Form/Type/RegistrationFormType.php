@@ -14,13 +14,14 @@ class RegistrationFormType extends BaseRegistrationFormType
             'label' => 'form.email',
             'translation_domain' => 'FOSUserBundle',
             'error_bubbling' => true
-        ))
-            ->add('username', null, array(
+        ))->add('username', null, array(
             'label' => 'form.username',
             'translation_domain' => 'FOSUserBundle',
-            'error_bubbling' => true
-        ))
-            ->add('plainPassword', LegacyFormHelper::getType('Symfony\Component\Form\Extension\Core\Type\RepeatedType'), array(
+            'error_bubbling' => true,
+            'attr' => array(
+                'pattern' => '[a-zA-Z0-9_\-]*'
+            )
+        ))->add('plainPassword', LegacyFormHelper::getType('Symfony\Component\Form\Extension\Core\Type\RepeatedType'), array(
             'type' => LegacyFormHelper::getType('Symfony\Component\Form\Extension\Core\Type\PasswordType'),
             'error_bubbling' => true,
             'options' => array(

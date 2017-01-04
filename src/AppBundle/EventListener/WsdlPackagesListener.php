@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\EventListener;
 
 use AppBundle\Event\PackagesBeingGeneratedEvent;
@@ -30,7 +31,7 @@ class WsdlPackagesListener extends AbstractListener
         $event->packageFile->fixWsdlPaths();
         $this->getPackageRepository()->updatePackageGenerationEndedAt($event->package, $event->packageFile->getPackageFilesCount(), $event->packageFile->getPackageLinesCount(), $event->packageFile->getPackageFoldersCount(), $event->packageFile->getPackageSize(), $event->at, $event->duration);
         $this->getUserEmailer()->sendGeneratedPackageEmail($event->package);
-        if ($event->package->isPublic()) {
+        if ($this->isProd() && $event->package->isPublic()) {
             $this->getPingomatic()->sendPackage($event->package);
         }
     }

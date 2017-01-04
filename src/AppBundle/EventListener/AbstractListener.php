@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\EventListener;
 
 use Doctrine\Bundle\DoctrineBundle\Registry;
@@ -95,5 +96,19 @@ abstract class AbstractListener
     protected function getPingomatic()
     {
         return $this->container->get('providr.pingomatic');
+    }
+    /**
+     * @return boolean
+     */
+    protected function isDev()
+    {
+        return $this->container->get('kernel')->getEnvironment() === 'dev';
+    }
+    /**
+     * @return boolean
+     */
+    protected function isProd()
+    {
+        return $this->container->get('kernel')->getEnvironment() === 'prod';
     }
 }
