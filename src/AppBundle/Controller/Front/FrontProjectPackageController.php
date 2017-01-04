@@ -23,6 +23,7 @@ class FrontProjectPackageController extends FrontController
     public function downloadPackageAction(Request $request)
     {
         $package = $this->getWsdlPackageRepository()->findOnePublicByIds($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'));
+        $this->getWsdlPackageRepository()->updatePackageDownloadCount($package);
         return $this->sendDownload($this->getWsdlPackageFile()
             ->setPackage($package)
             ->getZipPath());

@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Repository;
 
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -121,7 +122,7 @@ class WsdlPackageRepository extends EntityRepository
             ->getResult();
     }
     /**
-     * Mark as begin processed
+     * Mark as being generated
      * @param WsdlPackage[] $packages
      * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
      */
@@ -137,7 +138,7 @@ class WsdlPackageRepository extends EntityRepository
             ->getQuery()
             ->execute();
     }
-    public function updatePackage(WsdlPackage $package)
+    protected function updatePackage(WsdlPackage $package)
     {
         $this->getEntityManager()->persist($package);
         return $this->getEntityManager()->flush($package);
@@ -176,8 +177,15 @@ class WsdlPackageRepository extends EntityRepository
      */
     public function updatePackageGenerationFailed(WsdlPackage $package, \DateTime $failedAt, $trace)
     {
-        return $this->updatePackage($package->setGenerationEndedAt($failedAt)
-            ->setTrace($trace)
-            ->setState(WsdlPackage::STATE_ON_ERROR));
+        return $this->updatePackage($package->setGenerationEndedAt($failedAt)->setTrace($trace)->setState(WsdlPackage::STATE_ON_ERROR));
+    }
+    /**
+     * @param WsdlPackage $package
+     * @param \DateTime $failedAt
+     * @param string $trace
+     */
+    public function updatePackageDownloadCount(WsdlPackage $package, $count = 1)
+    {
+        return $this->updatePackage($package->setDownloadCount($package->getDownloadCount() + $count));
     }
 }

@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
@@ -80,6 +81,11 @@ class WsdlPackage
      * @ORM\JoinColumn(name="wsdlVersionId", referencedColumnName="id", onDelete="cascade")
      */
     private $wsdlVersion;
+    /**
+     * @var int $downloadCount
+     * @ORM\Column(type="integer", nullable=true, options={"default":0})
+     */
+    private $downloadCount;
     /**
      * @ORM\PrePersist
      */
@@ -520,5 +526,26 @@ class WsdlPackage
     public function getToDelete()
     {
         return $this->toDelete;
+    }
+    /**
+     * Set downloadCount
+     *
+     * @param integer $downloadCount
+     *
+     * @return WsdlPackage
+     */
+    public function setDownloadCount($downloadCount)
+    {
+        $this->downloadCount = $downloadCount;
+        return $this;
+    }
+    /**
+     * Get downloadCount
+     *
+     * @return integer
+     */
+    public function getDownloadCount()
+    {
+        return $this->downloadCount;
     }
 }
