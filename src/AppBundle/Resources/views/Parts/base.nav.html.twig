@@ -13,7 +13,7 @@
                     <li><a class="page-scroll" href="{{ _route != 'homepage' ? url('homepage'):'' }}#features">{{ 'page.features_title'|trans }}</a></li>
                     <li><a class="page-scroll" href="{{ _route != 'homepage' ? url('homepage'):'' }}#contact">{{ 'page.contact_title'|trans }}</a></li>
                     <li{{ _route == 'explore_homepage'?' class="active"':'' }}><a class="page-scroll" href="{{ url('explore_homepage') }}">{{ 'page.explore_title'|trans }}</a></li>
-                    {% if _userID is defined %}
+                    {% if _currentUserID is defined %}
                         <li><a href="{{ url('admin_dashboard') }}"><span class="text-navy">{{ 'page.dashboard_title'|trans }}</span></a></li>
                     {% else %}
                         <li><a href="{{ url('fos_user_security_login') }}"><span class="text-navy">{{ 'page.login_title'|trans }}</span></a></li>
