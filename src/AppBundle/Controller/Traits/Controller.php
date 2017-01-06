@@ -30,8 +30,8 @@ trait Controller {
         $parameters['_bodyClass'] = static::getBodyCssClass();
         $parameters['_ctrl'] = $this;
         if ($this->getUser() instanceof User) {
-            $parameters['_userID'] = $this->getUser()->getId();
-            $parameters['user'] = $this->getUser();
+            $parameters['_currentUserID'] = $this->getUser()->getId();
+            $parameters['currentUser'] = $this->getUser();
         }
         return parent::render($view, $parameters, $response);
     }

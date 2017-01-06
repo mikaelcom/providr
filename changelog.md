@@ -1,5 +1,10 @@
 # Releases
 
+## 1.0.2, 1.0.3 - 2017-01-06
+- Hotfixes in order to:
+    - differentiate logged in user and user object passed to templates
+    - fix voting for feature behaviour
+
 ## 1.0.1 - 2017-01-06
 - Add vote for feature on homepage, review routes definition
 
