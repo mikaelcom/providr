@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Command;
 
 use Symfony\Bundle\FrameworkBundle\Command\ContainerAwareCommand;
@@ -21,7 +22,7 @@ abstract class AbstractCommand extends ContainerAwareCommand
     {
         $this->input = $input;
         $this->output = $output;
-        $key = sprintf('%s-%s', str_replace('\\', '_', get_called_class()), $this->getName());
+        $key = sprintf('%s-%s-%s', $this->get('kernel')->getEnvironment(), str_replace('\\', '_', get_called_class()), $this->getName());
         if (!$this->lock($key)) {
             $this->writeln(sprintf('The command "%s" is already running in another process.', $this->getName()));
             die(0);
