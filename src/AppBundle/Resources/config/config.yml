@@ -35,6 +35,7 @@ assetic:
                 - 'assets/vendor/jquery-slimscroll/jquery.slimscroll.min.js'
                 - 'assets/vendor/PACE/pace.min.js'
                 - 'assets/vendor/wow/dist/wow.min.js'
+                - 'assets/vendor/bootbox.js/bootbox.js'
                 - 'assets/vendor/codemirror/lib/codemirror.js'
                 - 'assets/vendor/codemirror/mode/htmlmixed/htmlmixed.js'
                 - 'assets/vendor/codemirror/mode/css/css.js'
@@ -46,6 +47,7 @@ assetic:
                 - 'assets/vendor/codemirror/mode/clike/clike.js'
                 - 'assets/vendor/clipboard/dist/clipboard.min.js'
                 - 'bundles/app/js/providr.js'
+                - 'bundles/app/js/feature_voting.js'
         admin_stylesheets:
             inputs:
                 - 'assets/vendor/bootstrap/dist/css/bootstrap.min.css'

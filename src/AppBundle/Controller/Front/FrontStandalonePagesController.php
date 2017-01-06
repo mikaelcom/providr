@@ -6,6 +6,9 @@ use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
 use Symfony\Component\HttpFoundation\Request;
 
+/**
+ * @Method({"GET"})
+ */
 class FrontStandalonePagesController extends AbstractFrontController
 {
     public static function getBodyCssClass()
@@ -14,7 +17,6 @@ class FrontStandalonePagesController extends AbstractFrontController
     }
     /**
      * @Route("/terms", name="terms_homepage")
-     * @Method({"GET"})
      */
     public function termsAction(Request $request)
     {
@@ -22,7 +24,6 @@ class FrontStandalonePagesController extends AbstractFrontController
     }
     /**
      * @Route("/privacy", name="privacy_homepage")
-     * @Method({"GET"})
      */
     public function privacyAction(Request $request)
     {

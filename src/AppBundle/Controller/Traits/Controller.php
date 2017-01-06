@@ -11,6 +11,7 @@ use AppBundle\File\WsdlPackageContainerAwareFile;
 use AppBundle\File\WsdlVersionContainerAwareFile;
 use AppBundle\File\WsdlContainerAwareFile;
 use AppBundle\Entity\User;
+use AppBundle\Repository\VoteRepository;
 
 trait Controller {
     /**
@@ -94,6 +95,13 @@ trait Controller {
     public function getWsdlPackageRepository()
     {
         return $this->getDoctrine()->getRepository('AppBundle:WsdlPackage');
+    }
+    /**
+     * @return VoteRepository
+     */
+    public function getVoteRepository()
+    {
+        return $this->getDoctrine()->getRepository('AppBundle:Vote');
     }
     /**
      * @return WsdlPackageContainerAwareFile

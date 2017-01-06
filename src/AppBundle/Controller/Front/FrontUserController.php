@@ -6,6 +6,9 @@ use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use AppBundle\Entity\User;
 
+/**
+ * @Method({"GET"})
+ */
 class FrontUserController extends AbstractFrontController
 {
     public static function getBodyCssClass()
@@ -14,7 +17,6 @@ class FrontUserController extends AbstractFrontController
     }
     /**
      * @Route("/user/{id}", name="public_view_user_profile", requirements={"id":"\d+"})
-     * @Method({"GET"})
      */
     public function viewUserProfileAction(User $user)
     {

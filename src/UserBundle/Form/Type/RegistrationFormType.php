@@ -4,13 +4,15 @@ namespace UserBundle\Form\Type;
 
 use FOS\UserBundle\Form\Type\RegistrationFormType as BaseRegistrationFormType;
 use Symfony\Component\Form\FormBuilderInterface;
-use FOS\UserBundle\Util\LegacyFormHelper;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
+use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 
 class RegistrationFormType extends BaseRegistrationFormType
 {
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
-        $builder->add('email', LegacyFormHelper::getType('Symfony\Component\Form\Extension\Core\Type\EmailType'), array(
+        $builder->add('email', EmailType::class, array(
             'label' => 'form.email',
             'translation_domain' => 'FOSUserBundle',
             'error_bubbling' => true
@@ -21,8 +23,8 @@ class RegistrationFormType extends BaseRegistrationFormType
             'attr' => array(
                 'pattern' => '[a-zA-Z0-9_\-]*'
             )
-        ))->add('plainPassword', LegacyFormHelper::getType('Symfony\Component\Form\Extension\Core\Type\RepeatedType'), array(
-            'type' => LegacyFormHelper::getType('Symfony\Component\Form\Extension\Core\Type\PasswordType'),
+        ))->add('plainPassword', RepeatedType::class, array(
+            'type' => PasswordType::class,
             'error_bubbling' => true,
             'options' => array(
                 'translation_domain' => 'FOSUserBundle'
