@@ -16,8 +16,8 @@ $afterDeploy = function (Rocketeer\Tasks\Closure $task) {
         'export SYMFONY_ENV=' . $env . ' && /usr/bin/php70 bin/console assets:install --symlink --verbose',
         'bower install',
         'export SYMFONY_ENV=' . $env . ' && /usr/bin/php70 bin/console assetic:dump --env=' . $env . ' --verbose',
-        '/usr/bin/php70 bin/console doctrine:schema:update --dump-sql --force --env=' . $env . ' --verbose',
         '/usr/bin/php70 bin/console cache:clear --env=' . $env . ' --verbose',
+        '/usr/bin/php70 bin/console doctrine:schema:update --dump-sql --force --env=' . $env . ' --verbose',
         'rm -rf bower.json .bowerrc clearcache.sh composer.json composer.lock dumpsql.sh genentities.sh .git .gitignore  LICENSE phpunit.xml.dist prod.clearcache.sh README.md .rocketeer upsql.sh web/config.php'
     ];
     foreach ($commands as $command) {
