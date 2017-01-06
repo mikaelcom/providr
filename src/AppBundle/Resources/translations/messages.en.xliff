@@ -145,6 +145,15 @@
                 <source>email.user.password.reset</source>
                 <target>Resetting your password on Providr.IO</target>
             </trans-unit>
+            <!-- vote -->
+            <trans-unit id="vote.email">
+                <source>vote.email</source>
+                <target>Your email</target>
+            </trans-unit>
+            <trans-unit id="vote.email.placeholder">
+                <source>vote.email.placeholder</source>
+                <target>any@domain.com</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

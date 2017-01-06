@@ -18,7 +18,6 @@ class FrontProjectPackageController extends FrontController
     }
     /**
      * @Route("/download", name="public_download_project_package")
-     * @Method({"GET"})
      */
     public function downloadPackageAction(Request $request)
     {
@@ -39,7 +38,6 @@ class FrontProjectPackageController extends FrontController
     }
     /**
      * @Route("/options", name="public_view_project_package_options")
-     * @Method({"GET"})
      */
     public function viewOptionsAction(Request $request)
     {
@@ -51,7 +49,6 @@ class FrontProjectPackageController extends FrontController
     }
     /**
      * @Route("/dir/{dirName}", name="public_view_project_package_directory", requirements={"dirName":".*"})
-     * @Method({"GET"})
      */
     public function viewDirectoryAction(Request $request)
     {
@@ -69,7 +66,6 @@ class FrontProjectPackageController extends FrontController
     }
     /**
      * @Route("/file/{fileName}/download", name="public_download_project_package_file", requirements={"fileName":".*"})
-     * @Method({"GET"})
      */
     public function downloadFileAction(Request $request)
     {
@@ -80,7 +76,6 @@ class FrontProjectPackageController extends FrontController
     }
     /**
      * @Route("/file/{fileName}/raw", name="public_view_raw_project_package_file", requirements={"fileName":".*"})
-     * @Method({"GET"})
      */
     public function viewRawFileAction(Request $request)
     {
@@ -91,7 +86,6 @@ class FrontProjectPackageController extends FrontController
     }
     /**
      * @Route("/file/{fileName}", name="public_view_project_package_file", requirements={"fileName":".*"})
-     * @Method({"GET"})
      */
     public function viewFileAction(Request $request)
     {

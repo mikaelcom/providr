@@ -79,6 +79,10 @@
         </div>
     </section>
     <section  class="container features">
+        <div id="voteForFeature-modal" class="hidden">
+            <p>Optionally, indicate your email address to be notified as soon as the feature is published.</p>
+            {{ form(vote_for_feature_form) }}
+        </div>
         <div class="row">
             <div class="col-xs-12 text-center">
                 <div class="navy-line"></div>
@@ -88,6 +92,10 @@
         <div class="row">
             <div class="col-md-3 text-center wow fadeInLeft">
                 <div class="m-t-lg">
+                    <a href="#" class="voting" data-title="Send requests" data-type="send-requests">
+                        <i class="fa fa-heart-o" aria-hidden="true"></i>
+                        {% if votes['send-requests'] is defined %}<span>{{ votes['send-requests'] }}</span>{% endif %}
+                    </a>
                     <i class="fa fa-play features-icon"></i>
                     <h2>Send requests</h2>
                     <p>Send requests without writing one line of code. In exchange, get the script that send the request for you. <strong><em class="text-navy">Not started</em></strong></p>
@@ -95,6 +103,10 @@
             </div>
             <div class="col-md-3 text-center wow fadeInLeft">
                 <div class="m-t-lg">
+                    <a href="#" class="voting" data-title="Comment and share" data-type="comment-share" title="Vote for this feature">
+                        <i class="fa fa-heart-o" aria-hidden="true"></i>
+                        {% if votes['send-requests'] is defined %}<span>{{ votes['comment-share'] }}</span>{% endif %}
+                    </a>
                     <i class="fa fa-comments-o features-icon"></i>
                     <h2>Comment and share</h2>
                     <p>You're probably not the only one using this SOAP Web Service, so share with others your comments and scripts. <strong><em class="text-navy">Not started</em></strong></p>
@@ -102,6 +114,10 @@
             </div>
             <div class="col-md-3 text-center wow fadeInRight">
                 <div class="m-t-lg">
+                    <a href="#" class="voting" data-title="Create request tasks" data-type="request-tasks" title="Vote for this feature">
+                        <i class="fa fa-heart-o" aria-hidden="true"></i>
+                        {% if votes['send-requests'] is defined %}<span>{{ votes['request-tasks'] }}</span>{% endif %}
+                    </a>
                     <i class="fa fa-tasks features-icon"></i>
                     <h2>Create request tasks</h2>
                     <p>Create sequences of requests and tasks (FTP, BDD, API, ...) then get notified as soon it is done. <strong><em class="text-navy">Not started</em></strong></p>
@@ -109,6 +125,10 @@
             </div>
             <div class="col-md-3 text-center wow fadeInRight">
                 <div class="m-t-lg">
+                    <a href="#" class="voting" data-title="SOAP / REST" data-type="soap-rest" title="Vote for this feature">
+                        <i class="fa fa-heart-o" aria-hidden="true"></i>
+                        {% if votes['send-requests'] is defined %}<span>{{ votes['soap-rest'] }}</span>{% endif %}
+                    </a>
                     <i class="fa fa-exchange features-icon"></i>
                     <h2>SOAP / REST</h2>
                     <p>You're tired of SOAP, you want to only use REST, we transform SOAP to REST so you only wonder about the result. <strong><em class="text-navy">Not started</em></strong></p>
@@ -118,6 +138,10 @@
         <div class="row">
             <div class="col-md-3 text-center wow fadeInLeft">
                 <div class="m-t-lg">
+                    <a href="#" class="voting" data-title="Publish on GitHub" data-type="publish-github" title="Vote for this feature">
+                        <i class="fa fa-heart-o" aria-hidden="true"></i>
+                        {% if votes['send-requests'] is defined %}<span>{{ votes['publish-github'] }}</span>{% endif %}
+                    </a>
                     <i class="fa fa-github features-icon"></i>
                     <h2>Publish on GitHub</h2>
                     <p>Public your package automatically on GitHub privately or publicly. Releases are handled safely and easily. <strong><em class="text-navy">Not started</em></strong></p>
@@ -125,6 +149,10 @@
             </div>
             <div class="col-md-3 text-center wow fadeInLeft">
                 <div class="m-t-lg">
+                    <a href="#" class="voting" data-title="Publish on Bitbucket" data-type="publish-bitbucket" title="Vote for this feature">
+                        <i class="fa fa-heart-o" aria-hidden="true"></i>
+                        {% if votes['send-requests'] is defined %}<span>{{ votes['publish-bitbucket'] }}</span>{% endif %}
+                    </a>
                     <i class="fa fa-bitbucket features-icon"></i>
                     <h2>Publish on Bitbucket</h2>
                     <p>Public your package automatically on Bitbucket privately or publicly. Releases are handled safely and easily. <strong><em class="text-navy">Not started</em></strong></p>
@@ -132,6 +160,10 @@
             </div>
             <div class="col-md-3 text-center wow fadeInRight">
                 <div class="m-t-lg">
+                    <a href="#" class="voting" data-title="Choose your domain name" data-type="domain-name" title="Vote for this feature">
+                        <i class="fa fa-heart-o" aria-hidden="true"></i>
+                        {% if votes['send-requests'] is defined %}<span>{{ votes['domain-name'] }}</span>{% endif %}
+                    </a>
                     <i class="fa fa-at features-icon"></i>
                     <h2>Choose your domain name</h2>
                     <p>As a comany providing your SOAP trough our REST API, use your own domain name pointing to our platform. <strong><em class="text-navy">Not started</em></strong></p>
@@ -139,6 +171,10 @@
             </div>
             <div class="col-md-3 text-center wow fadeInRight">
                 <div class="m-t-lg">
+                    <a href="#" class="voting" data-title="Get paid by helping" data-type="paid-helping" title="Vote for this feature">
+                        <i class="fa fa-heart-o" aria-hidden="true"></i>
+                        {% if votes['send-requests'] is defined %}<span>{{ votes['paid-helping'] }}</span>{% endif %}
+                    </a>
                     <i class="fa fa-dollar features-icon"></i>
                     <h2>Get paid by helping</h2>
                     <p>As a developer, help other developers to get rid of their scripts providing your skills online trhough our platform. <strong><em class="text-navy">Not started</em></strong></p>
