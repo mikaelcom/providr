@@ -1,5 +1,8 @@
 # Releases
 
+## 1.0.4 - 2017-01-07
+- Implement GA tracking id based on parameters.yml, track features voting events using GA
+
 ## 1.0.2, 1.0.3 - 2017-01-06
 - Hotfixes in order to:
     - differentiate logged in user and user object passed to templates
