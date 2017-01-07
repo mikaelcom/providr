@@ -27,4 +27,5 @@ parameters:
         - http://www.blogpeople.net/servlet/weblogUpdates
 
 twig:
-    globals: ~
+    globals:
+        ga_tracking:    '%ga.id%'
