@@ -19,5 +19,8 @@ parameters:
     secret:            ThisTokenIsNotSoSecretChangeIt
     
     # The console routing generation parameters
-	router.request_context.host: providr.io
+    router.request_context.host: providr.io
     router.request_context.scheme: https
+
+    # GA ID
+    ga.id:             UA-XXXXXXX-XX

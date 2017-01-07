@@ -28,6 +28,7 @@
                 for (index in response.content) {
                     $('.features > div > div > div .voting[data-type="' + index + '"] span').text(response.content[index]);
                 }
+                gaEvent('vote', 'voted-feature', type, 2);
             }
         }
         /**
@@ -48,6 +49,7 @@
                 }
             }
         });
+        gaEvent('vote', 'clicked-feature', type, 1);
         return false;
     }
     $('.features > div > div > div .voting').click(voteForFeature);

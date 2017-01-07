@@ -84,3 +84,8 @@ var cbpAnimatedHeader = (function() {
 
 // Activate WOW.js plugin for animation on scrol
 new WOW().init();
+
+// send event
+function gaEvent(cat, action, label, value) {
+    typeof ga === 'function' ? ga('send', 'event', cat, action, label, value) : null;
+}
