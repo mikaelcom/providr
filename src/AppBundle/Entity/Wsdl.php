@@ -62,11 +62,6 @@ class Wsdl
      */
     private $updateDetection;
     /**
-     * @var bool $public
-     * @ORM\Column(type="boolean", options={"default":true})
-     */
-    private $public = true;
-    /**
      * @var User $user
      * @ORM\ManyToOne(inversedBy="wsdls", targetEntity="\AppBundle\Entity\User")
      * @ORM\JoinColumn(name="userId", referencedColumnName="id", onDelete="cascade")
@@ -464,26 +459,5 @@ class Wsdl
     public function getToDelete()
     {
         return $this->toDelete;
-    }
-    /**
-     * Set public
-     *
-     * @param boolean $public
-     *
-     * @return Wsdl
-     */
-    public function setPublic($public)
-    {
-        $this->public = $public;
-        return $this;
-    }
-    /**
-     * Get public
-     *
-     * @return boolean
-     */
-    public function getPublic()
-    {
-        return $this->public;
     }
 }
