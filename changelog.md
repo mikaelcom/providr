@@ -1,5 +1,8 @@
 # Releases
 
+## 1.0.5 - 2017-01-09
+- Fix basic authentication handling
+
 ## 1.0.4 - 2017-01-07
 - Implement GA tracking id based on parameters.yml, track features voting events using GA
 

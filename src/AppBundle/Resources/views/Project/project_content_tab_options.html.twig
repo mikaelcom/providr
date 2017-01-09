@@ -2,7 +2,7 @@
     <h2>Options used to generate this package</h2>
     <dl class="dl-vertical">
         {% for name,value in entityPackage.options %}
-            {% if name != 'basic_login' and name != 'basic_password' %}
+            {% if name not in ['basic_login','basic_password'] %}
                 <dt>{{ (name~'.title')|trans({}, 'GeneratorOptions') }}</dt>
                 {% if name in ['add_comments','namespace_prefix','prefix','suffix','structs_folder','enums_folder','arrays_folder','services_folder'] %}
                     {% set value = entityPackage.getOptionValue(name) %}

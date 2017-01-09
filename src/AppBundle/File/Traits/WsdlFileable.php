@@ -8,8 +8,12 @@ use AppBundle\Exception\EmptyWsdlContentException;
 use AppBundle\Exception\EmptyWsdlFromUriException;
 use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
 use Symfony\Component\Finder\Finder;
+use AppBundle\Entity\Wsdl;
 
 trait WsdlFileable {
+    /**
+     * @var Wsdl
+     */
     protected $wsdl;
     /**
      * @return boolean
@@ -40,8 +44,8 @@ trait WsdlFileable {
         $message = 'exceptions.wsdl.content.empty';
         $wsdlPath = $this->getWsdlPath();
         if (empty($content)) {
-            $basicUserLogin = $this->wsdl->getOptionValue(ProjectCreation::getOptionField(GeneratorOptions::BASIC_LOGIN));
-            $basicUserPassword = $this->wsdl->getOptionValue(ProjectCreation::getOptionField(GeneratorOptions::BASIC_PASSWORD));
+            $basicUserLogin = $this->wsdl->getOptionValue(GeneratorOptions::BASIC_LOGIN);
+            $basicUserPassword = $this->wsdl->getOptionValue(GeneratorOptions::BASIC_PASSWORD);
             $uri = $this->wsdl->getUri();
             $file = $this->wsdl->getFile();
             if (!empty($uri)) {
