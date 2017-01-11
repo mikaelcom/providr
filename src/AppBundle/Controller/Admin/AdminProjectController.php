@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Controller\Admin;
 
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
@@ -58,7 +59,10 @@ class AdminProjectController extends AdminController
             ->add('content', TextareaType::class, array(
             'required' => false,
             'error_bubbling' => true,
-            'invalid_message' => 'project.content'
+            'invalid_message' => 'project.content',
+            'attr' => array(
+                'placeholder' => 'form.content.placeholder'
+            )
         ))
             ->add('file', FileType::class, array(
             'required' => false,

@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Controller\Admin;
 
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
@@ -54,7 +55,10 @@ class AdminProjectVersionController extends AdminController
             'required' => false,
             'error_bubbling' => true,
             'invalid_message' => 'project.content',
-            'data' => $wsdl->getContent()
+            'data' => $wsdl->getContent(),
+            'attr' => array(
+                'placeholder' => 'form.content.placeholder'
+            )
         ))
             ->add('file', FileType::class, array(
             'required' => false,

@@ -1,5 +1,9 @@
 # Releases
 
+## 1.0.6 - 2017-01-11
+- Several text updates
+- Placeholder for WSDL content textarea
+
 ## 1.0.5 - 2017-01-09
 - Fix basic authentication handling
 
