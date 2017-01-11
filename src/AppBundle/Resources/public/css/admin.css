@@ -6,13 +6,17 @@ body[class*="admin_new_project"] textarea#content {
     position: absolute;
 }
 
-body[class*="admin_new_project"] .wizard > .content > .body .help-block ul {
-    list-style: none!important;
+body[class*="admin_new_project"] .wizard>.content>.body .help-block ul {
+    list-style: none !important;
     padding-left: 15px;
-} 
+}
 
 textarea.codemirror {
     display: none;
+}
+
+.CodeMirror-placeholder {
+    color: #ACACAC!important;
 }
 
 body[class*="_view_project"] .project-content .ibox-content {
@@ -29,6 +33,6 @@ body[class*="_view_project"] .project-content .ibox-content.file-content {
     border: none;
 }
 
-body[class*="view_project_package_options"] .project-content.tab-options dd:not(:last-child) {
+body[class*="view_project_package_options"] .project-content.tab-options dd:not(:last-child ) {
     margin-bottom: 15px;
 }

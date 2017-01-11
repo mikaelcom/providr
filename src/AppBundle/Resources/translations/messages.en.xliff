@@ -89,6 +89,10 @@
                 <source>form.uri.placeholder</source>
                 <target>http://developer.ebay.com/webservices/latest/ebaysvc.wsdl</target>
             </trans-unit>
+            <trans-unit id="form.content.placeholder">
+                <source>form.content.placeholder</source>
+                <target><![CDATA[<?xml version="1.0" encoding="utf-8" ?><wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">...</wsdl:definitions>]]></target>
+            </trans-unit>
             <!-- project view -->
             <trans-unit id="package.state.generated">
                 <source>package.state.generated</source>

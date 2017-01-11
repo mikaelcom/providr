@@ -156,7 +156,7 @@
             <!-- prefix -->
             <trans-unit id="prefix.title">
                 <source>prefix.title</source>
-                <target>Prefix every generated class with your choice</target>
+                <target>Prefix every generated class of your choice</target>
             </trans-unit>
             <trans-unit id="prefix.placeholder">
                 <source>prefix.placeholder</source>
@@ -165,7 +165,7 @@
             <!-- suffix -->
             <trans-unit id="suffix.title">
                 <source>suffix.title</source>
-                <target>Suffix every generated class with your choice</target>
+                <target>Suffix every generated class of your choice</target>
             </trans-unit>
             <trans-unit id="suffix.placeholder">
                 <source>suffix.placeholder</source>
@@ -178,7 +178,7 @@
             </trans-unit>
             <trans-unit id="basic_login.placeholder">
                 <source>basic_login.placeholder</source>
-                <target>If you submit a WSDL URL which requires a basic authentication, you must fill in this field in with your login</target>
+                <target>If you submit a WSDL URL which requires a basic authentication, you must fill in this field with your login</target>
             </trans-unit>
             <!-- basic_password -->
             <trans-unit id="basic_password.title">
@@ -187,7 +187,7 @@
             </trans-unit>
             <trans-unit id="basic_password.placeholder">
                 <source>basic_password.placeholder</source>
-                <target>If you submit a WSDL URL which requires a basic authentication, you must fill in this field in with your password</target>
+                <target>If you submit a WSDL URL which requires a basic authentication, you must fill in this field with your password</target>
             </trans-unit>
             <!-- structs_folder -->
             <trans-unit id="structs_folder.title">

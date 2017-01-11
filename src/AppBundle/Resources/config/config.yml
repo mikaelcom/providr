@@ -69,6 +69,7 @@ assetic:
                 - 'assets/vendor/jquery-validation/dist/jquery.validate.min.js'
                 - 'assets/vendor/jquery-validation/dist/additional-methods.min.js'
                 - 'assets/vendor/codemirror/lib/codemirror.js'
+                - 'assets/vendor/codemirror/addon/display/placeholder.js'
                 - 'assets/vendor/codemirror/mode/htmlmixed/htmlmixed.js'
                 - 'assets/vendor/codemirror/mode/css/css.js'
                 - 'assets/vendor/codemirror/mode/javascript/javascript.js'
