@@ -50,7 +50,7 @@ class WsdlPackageFile extends AbstractFile
         if ($this->isComposerFileCreated()) {
             $content = file_get_contents($this->getComposerPath());
             if (!empty($content)) {
-                $content = str_replace(sprintf('%s/', realpath(sprintf('%s/../..', $this->getPackageDir()))), '', $content);
+                $content = str_replace(sprintf('%s/', $this->getVersionDir()), '', $content);
                 file_put_contents($this->getComposerPath(), $content);
             }
         }
@@ -65,7 +65,7 @@ class WsdlPackageFile extends AbstractFile
         if ($this->isTutorialFileCreated()) {
             $content = file_get_contents($this->getTutorialPath());
             if (!empty($content)) {
-                $content = str_replace(sprintf('%s/', realpath(sprintf('%s/../..', $this->getPackageDir()))), '', $content);
+                $content = str_replace(sprintf('%s/', $this->getVersionDir()), '', $content);
                 file_put_contents($this->getTutorialPath(), $content);
             }
         }
