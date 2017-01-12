@@ -1,5 +1,8 @@
 # Releases
 
+## 1.0.7 - 2017-01-12
+- Minor update on features display on homepage
+
 ## 1.0.6 - 2017-01-11
 - Several text updates
 - Placeholder for WSDL content textarea
