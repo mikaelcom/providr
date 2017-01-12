@@ -1,5 +1,8 @@
 # Releases
 
+## 1.0.8 - 2017-01-12
+- Fix Wsdl path replacement in composer.json and tutorial.php files
+
 ## 1.0.7 - 2017-01-12
 - Minor update on features display on homepage
 
