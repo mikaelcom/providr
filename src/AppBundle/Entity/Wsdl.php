@@ -139,6 +139,13 @@ class Wsdl
         return $packages;
     }
     /**
+     * @return boolean
+     */
+    public function isPublic()
+    {
+        return $this->getMode() === self::MODE_PUBLIC;
+    }
+    /**
      * Constructor
      */
     public function __construct()
