@@ -118,7 +118,7 @@ class WsdlPackage
      */
     public function isPublic()
     {
-        return $this->getWsdlVersion()->getWsdl()->getPublic();
+        return $this->getWsdlVersion()->getWsdl()->isPublic();
     }
     /**
      * @return string

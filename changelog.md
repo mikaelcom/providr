@@ -1,5 +1,8 @@
 # Releases
 
+## 1.0.9 - 2017-01-13
+- Replace call to getPublic by isPublic on wsdl entity when testing if package has to be pinged
+
 ## 1.0.8 - 2017-01-12
 - Fix Wsdl path replacement in composer.json and tutorial.php files
 
