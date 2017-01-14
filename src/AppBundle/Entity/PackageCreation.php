@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Entity;
 
 use Symfony\Component\Validator\Constraints as Assert;
@@ -123,9 +124,6 @@ class PackageCreation
     public function hydrateWsdlPackage(WsdlVersion $version)
     {
         $wsdlPackage = new WsdlPackage();
-        return $wsdlPackage->setName($this->name)
-            ->setWsdlVersion($version)
-            ->setOptions($this->optionsToArray())
-            ->setState(WsdlPackage::STATE_WAITING);
+        return $wsdlPackage->setName($this->name)->setWsdlVersion($version)->setOptions($this->optionsToArray())->setState(WsdlPackage::STATE_WAITING);
     }
 }

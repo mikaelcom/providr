@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
@@ -91,10 +92,7 @@ abstract class AbstractProjectController extends Controller
                 $file = $wsdlPackageFile->getFile($wsdlPackageFile->getFilePath($filename));
             }
         }
-        return $this->setWsdl($wsdl)
-            ->setWsdlVersion($version)
-            ->setWsdlPackage($package)
-            ->render('AppBundle:Project:view_project.html.twig', array_merge(array(
+        return $this->setWsdl($wsdl)->setWsdlVersion($version)->setWsdlPackage($package)->render('AppBundle:Project:view_project.html.twig', array_merge(array(
             'entity' => $wsdl,
             'entityVersion' => $version,
             'entityPackage' => $package,

@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Generator;
 
 use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;

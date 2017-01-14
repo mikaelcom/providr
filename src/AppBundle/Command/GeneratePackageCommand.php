@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Command;
 
 use Symfony\Component\Console\Output\OutputInterface;
@@ -134,10 +135,7 @@ class GeneratePackageCommand extends AbstractCommand
         foreach ($package->getOptions() as $name => $value) {
             $options->setOptionValue($name, $value);
         }
-        $options->setOrigin($wsdlPath)
-            ->setDestination($wsdlPackageFile->getPackageDir())
-            ->setStandalone(true)
-            ->setComposerName(sprintf('providr-packages/package-%d', $package->getId()));
+        $options->setOrigin($wsdlPath)->setDestination($wsdlPackageFile->getPackageDir())->setStandalone(true)->setComposerName(sprintf('providr-packages/package-%d', $package->getId()));
         /**
          * Load the generator
          */

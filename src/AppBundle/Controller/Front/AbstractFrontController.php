@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Controller\Front;
 
 use AppBundle\Controller\AbstractProjectController;

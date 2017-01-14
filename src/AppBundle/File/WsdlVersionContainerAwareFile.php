@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\File;
 
 use AppBundle\Entity\WsdlVersion;
@@ -32,10 +33,7 @@ class WsdlVersionContainerAwareFile extends AbstractContainerAwareFile
     {
         if (!isset($this->packageFile) || $version instanceof WsdlVersion) {
             $version = empty($version) ? $this->entity : $version;
-            $this->versionFile = $this->getWsdlVersionFile()
-                ->setWsdl($version)
-                ->setWsdlFile($this->getWsdlFile()
-                ->setWsdl($version->getWsdl()));
+            $this->versionFile = $this->getWsdlVersionFile()->setWsdl($version)->setWsdlFile($this->getWsdlFile()->setWsdl($version->getWsdl()));
         }
         return $this->versionFile;
     }

@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Entity\Traits;
 
 use Doctrine\ORM\Mapping as ORM;
@@ -35,7 +36,7 @@ trait HavingOptions {
             $comments = array();
             foreach ($this->options[Options::ADD_COMMENTS] as $index => $value) {
                 if (is_numeric($index) && strpos($value, ':') > 0) {
-                    list ($tag, $val) = explode(':', $value);
+                    list($tag, $val) = explode(':', $value);
                     $comments[$tag] = $val;
                 } else {
                     $comments[$index] = $value;

@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Entity;
 
 use Symfony\Component\Validator\Constraints as Assert;
@@ -33,9 +34,7 @@ class VersionCreation extends PackageCreation
     public function hydrateVersion(Wsdl $wsdl)
     {
         $version = new WsdlVersion();
-        $version->setName($this->name)
-            ->setOptions($this->optionsToArray())
-            ->setWsdl($wsdl);
+        $version->setName($this->name)->setOptions($this->optionsToArray())->setWsdl($wsdl);
         if (!empty($this->uri)) {
             $version->setUri($this->uri);
         } elseif (!empty($this->content)) {

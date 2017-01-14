@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\File;
 
 use AppBundle\Exception\UndefinedPropertyException;
@@ -113,9 +114,7 @@ class WsdlPackageFile extends AbstractFile
      */
     public function getFiles($from = '')
     {
-        return (new Finder())->in(sprintf('%s/%s', $this->getPackageDir(), $from))
-            ->depth(0)
-            ->sortByName();
+        return (new Finder())->in(sprintf('%s/%s', $this->getPackageDir(), $from))->depth(0)->sortByName();
     }
     /**
      * @throws UndefinedPropertyException

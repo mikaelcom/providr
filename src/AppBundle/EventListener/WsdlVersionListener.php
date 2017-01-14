@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\EventListener;
 
 use AppBundle\File\WsdlVersionContainerAwareFile;

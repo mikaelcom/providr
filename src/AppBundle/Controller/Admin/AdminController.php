@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Controller\Admin;
 
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
@@ -185,19 +186,16 @@ class AdminController extends AbstractAdminController
         return parent::renderProject($request, $wsdl, $version, $package, $dirname, $filename, array_merge(array(
             'entityDeleteForm' => $this->getDeleteForm($request, $wsdl->getId(), $this->getUrl('delete_project', array(
                 'id' => $wsdl->getId()
-            )))
-                ->createView(),
+            )))->createView(),
             'entityVersionDeleteForm' => $version ? $this->getDeleteForm($request, $version->getId(), $this->getUrl('delete_project_version', array(
                 'id' => $wsdl->getId(),
                 'versionId' => $version->getId()
-            )))
-                ->createView() : null,
+            )))->createView() : null,
             'entityPackageDeleteForm' => $package ? $this->getDeleteForm($request, $package->getId(), $this->getUrl('delete_project_package', array(
                 'id' => $wsdl->getId(),
                 'versionId' => $version->getId(),
                 'packageId' => $package->getId()
-            )))
-                ->createView() : null,
+            )))->createView() : null,
             'tab' => 'sources'
         ), $args));
     }
