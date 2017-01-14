@@ -92,12 +92,11 @@ class WsdlVersion
         return $this->getFirst($this->getPackages());
     }
     /**
-     * @return WsdlVersion
+     * @return WsdlPackage
      */
-    public function resetId()
+    public function __clone()
     {
-        $this->id = null;
-        return $this;
+        return $this->setCreatedAt(new \DateTime())->setUpdatedAt(null)->setToDelete(self::$notToBeDeleted);
     }
     /**
      * Constructor

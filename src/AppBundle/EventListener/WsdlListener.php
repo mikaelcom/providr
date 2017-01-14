@@ -39,14 +39,17 @@ class WsdlListener extends AbstractListener
          */
         $package = null;
         if ($previousVersion instanceof WsdlVersion) {
-            $version = $previousVersion;
+            $version = clone $previousVersion;
             $package = $version->getLastPackage();
+            if (!$package instanceof WsdlPackage) {
+                $package = $version->hydrateWsdlPackage();
+            } else {
+                $package = clone $package;
+            }
         } else {
             $version = $event->wsdl->hydrateWsdlVersion();
             $package = $version->hydrateWsdlPackage();
         }
-        $version->setCreatedAt(new \DateTime())->setUpdatedAt(null)->resetId()->setWsdl($event->wsdl);
-        $package->setCreatedAt(new \DateTime())->setUpdatedAt(null)->resetId()->setWsdlVersion($version);
         $em = $this->getDoctrine()->getManager();
         $em->persist($version);
         $em->persist($package);

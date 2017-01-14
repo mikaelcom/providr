@@ -94,14 +94,6 @@ abstract class AbstractCommand extends ContainerAwareCommand
         return $this->get('providr.basic_wsdl_file')->setWsdl($wsdl);
     }
     /**
-     * @param Wsdl $wsdl
-     * @return WsdlContainerAwareFile
-     */
-    protected function getWsdlContainerAwareFile(Wsdl $wsdl)
-    {
-        return $this->get('providr.wsdl_file')->setWsdl($wsdl);
-    }
-    /**
      * @param WsdlVersion $wsdlVersion
      * @param WsdlFile $wsdlFile
      * @return WsdlVersionFile

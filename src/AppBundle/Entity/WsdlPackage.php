@@ -164,10 +164,20 @@ class WsdlPackage
     /**
      * @return WsdlPackage
      */
-    public function resetId()
+    public function __clone()
     {
-        $this->id = null;
-        return $this;
+        return $this->setCreatedAt(new \DateTime())
+            ->setUpdatedAt(null)
+            ->setGeneratedFiles(0)
+            ->setGeneratedFolders(0)
+            ->setGeneratedLines(0)
+            ->setGeneratedSize('')
+            ->setGenerationDuration(0)
+            ->setGenerationEndedAt(null)
+            ->setGenerationStartedAt(null)
+            ->setDownloadCount(0)
+            ->setState(WsdlPackage::STATE_WAITING)
+            ->setToDelete(self::$notToBeDeleted);
     }
     /**
      * Get id

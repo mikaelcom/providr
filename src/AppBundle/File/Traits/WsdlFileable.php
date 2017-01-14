@@ -35,7 +35,7 @@ trait WsdlFileable {
      */
     public function getWsdlContent()
     {
-        return $this->getFile($this->getWsdlPath())->getContent();
+        return $this->wsdlExists() ? $this->getFile($this->getWsdlPath())->getContent() : null;
     }
     /**
      * @return NULL|string
