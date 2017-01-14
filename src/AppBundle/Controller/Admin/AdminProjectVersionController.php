@@ -49,7 +49,8 @@ class AdminProjectVersionController extends AdminController
             ->add('name', TextType::class, array(
             'constraints' => new NotBlank(),
             'error_bubbling' => true,
-            'invalid_message' => 'project.name'
+            'invalid_message' => 'project.name',
+            'data' => $wsdl->displayName()
         ))
             ->add('content', TextareaType::class, array(
             'required' => false,
@@ -94,7 +95,6 @@ class AdminProjectVersionController extends AdminController
                 $em = $this->getDoctrine()->getManager();
                 $em->persist($wsdlVersion = $versionCreation->hydrateVersion($wsdl));
                 // Wsdl Package
-                $em = $this->getDoctrine()->getManager();
                 $em->persist($wsdlVersion->hydrateWsdlPackage());
                 $em->flush();
             }

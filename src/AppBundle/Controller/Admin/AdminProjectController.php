@@ -98,10 +98,8 @@ class AdminProjectController extends AdminController
                 $em = $this->getDoctrine()->getManager();
                 $em->persist($wsdl);
                 // Wsdl Version
-                $em = $this->getDoctrine()->getManager();
                 $em->persist($wsdlVersion = $wsdl->hydrateWsdlVersion());
                 // Wsdl Package
-                $em = $this->getDoctrine()->getManager();
                 $em->persist($wsdlVersion->hydrateWsdlPackage());
                 $em->flush();
             }

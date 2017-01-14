@@ -17,7 +17,6 @@ use AppBundle\File\WsdlFile;
 use AppBundle\File\WsdlPackageFile;
 use AppBundle\File\WsdlVersionFile;
 use AppBundle\Entity\Wsdl;
-use AppBundle\Entity\WsdlVersion;
 use AppBundle\Entity\WsdlPackage;
 use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
 use WsdlToPhp\PackageGenerator\Generator\Generator;
@@ -146,30 +145,5 @@ class GeneratePackageCommand extends AbstractCommand
         $generator->generatePackage();
         $this->writeln(sprintf("\tFinished to generate package #%d named %s", $package->getId(), $package->getName()));
         return $wsdlPackageFile;
-    }
-    /**
-     * @return WsdlFile
-     */
-    protected function getWsdlFile(Wsdl $wsdl)
-    {
-        return $this->get('providr.basic_wsdl_file')->setWsdl($wsdl);
-    }
-    /**
-     * @return WsdlVersionFile
-     */
-    protected function getWsdlVersionFile(WsdlVersion $wsdlVersion, WsdlFile $wsdlFile)
-    {
-        return $this->get('providr.basic_wsdl_version_file')
-            ->setWsdl($wsdlVersion)
-            ->setWsdlFile($wsdlFile);
-    }
-    /**
-     * @return WsdlPackageFile
-     */
-    protected function getWsdlPackageFile(WsdlPackage $wsdlPackage, WsdlVersionFile $versionFile)
-    {
-        return $this->get('providr.basic_wsdl_package_file')
-            ->setPackage($wsdlPackage)
-            ->setWsdlVersionFile($versionFile);
     }
 }

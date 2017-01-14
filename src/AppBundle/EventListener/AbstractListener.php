@@ -111,4 +111,11 @@ abstract class AbstractListener
     {
         return $this->container->get('kernel')->getEnvironment() === 'prod';
     }
+    /**
+     * @return Registry
+     */
+    protected function getDoctrine()
+    {
+        return $this->container->get('doctrine');
+    }
 }

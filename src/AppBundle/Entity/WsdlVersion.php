@@ -94,6 +94,14 @@ class WsdlVersion
         return $this->getFirst($this->getPackages());
     }
     /**
+     * @return WsdlVersion
+     */
+    public function resetId()
+    {
+        $this->id = null;
+        return $this;
+    }
+    /**
      * Constructor
      */
     public function __construct()

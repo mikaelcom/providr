@@ -162,6 +162,14 @@ class WsdlPackage
         return $translation;
     }
     /**
+     * @return WsdlPackage
+     */
+    public function resetId()
+    {
+        $this->id = null;
+        return $this;
+    }
+    /**
      * Get id
      *
      * @return integer

@@ -1,9 +1,11 @@
 <?php
+
 namespace AppBundle\Email;
 
 use AppBundle\Entity\WsdlPackage;
 use FOS\UserBundle\Mailer\MailerInterface;
 use FOS\UserBundle\Model\UserInterface;
+use AppBundle\Entity\Wsdl;
 
 class UserEmailer extends Emailer implements MailerInterface
 {
@@ -35,6 +37,15 @@ class UserEmailer extends Emailer implements MailerInterface
     public function sendFailedPackageGenerationEmail(WsdlPackage $package)
     {
         return $this->sendPackageEmail('AppBundle:Email:failed_package_generation.html.twig', 'email.package.failed_generation', $package);
+    }
+    /**
+     * @throws \Swift_TransportException
+     * @param WsdlPackage $package
+     * @return boolean
+     */
+    public function sendUpdateWsdlContentEmail(WsdlPackage $package)
+    {
+        return $this->sendPackageEmail('AppBundle:Email:wsdl_content_update_detected.html.twig', 'email.wsdl.updated_content', $package);
     }
     /**
      * @throws \Swift_TransportException
