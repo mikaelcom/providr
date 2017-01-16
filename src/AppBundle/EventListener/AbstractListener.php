@@ -1,5 +1,4 @@
 <?php
-
 namespace AppBundle\EventListener;
 
 use Doctrine\Bundle\DoctrineBundle\Registry;

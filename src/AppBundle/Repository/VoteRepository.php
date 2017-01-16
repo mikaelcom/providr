@@ -1,5 +1,4 @@
 <?php
-
 namespace AppBundle\Repository;
 
 class VoteRepository extends EntityRepository

@@ -16,9 +16,7 @@ class ProjectCreation extends VersionCreation
     public function hydrateWsdl()
     {
         $wsdl = new Wsdl();
-        $wsdl->setName($this->name)
-            ->setUpdateDetection($this->updateDetection)
-            ->setOptions($this->optionsToArray());
+        $wsdl->setName($this->name)->setUpdateDetection($this->updateDetection)->setOptions($this->optionsToArray());
         if (!empty($this->uri)) {
             $wsdl->setUri($this->uri);
         } elseif (!empty($this->content)) {

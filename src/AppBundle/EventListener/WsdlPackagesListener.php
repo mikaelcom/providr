@@ -1,5 +1,4 @@
 <?php
-
 namespace AppBundle\EventListener;
 
 use AppBundle\Event\PackagesBeingGeneratedEvent;

@@ -66,9 +66,7 @@ trait WsdlFileable {
                              * Get Wsdl
                              */
                             $wsdlFinder = new Finder();
-                            $wsdlFiles = $wsdlFinder->in($tmpDir)
-                                ->name('xml.wsdl')
-                                ->files();
+                            $wsdlFiles = $wsdlFinder->in($tmpDir)->name('xml.wsdl')->files();
                             if ($wsdlFiles->count() === 1) {
                                 foreach ($wsdlFiles as $wsdlFile) {
                                     $content = $wsdlFile->getContents();

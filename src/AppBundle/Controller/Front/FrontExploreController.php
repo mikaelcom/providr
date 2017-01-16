@@ -34,9 +34,7 @@ class FrontExploreController extends AbstractFrontController
         }
         return $this->render('AppBundle:Public:Pages/explore.html.twig', array(
             'search_form' => $searchForm->createView(),
-            'pagination' => $this->get('knp_paginator')
-                ->paginate($this->getWsdlRepository()
-                ->getPublicProjectsQuery($searchData), $request->query->getInt('p', 1), self::LIMIT)
+            'pagination' => $this->get('knp_paginator')->paginate($this->getWsdlRepository()->getPublicProjectsQuery($searchData), $request->query->getInt('p', 1), self::LIMIT)
         ));
     }
     /**
