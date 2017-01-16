@@ -23,7 +23,9 @@ class AdminProjectPackageController extends AdminController
     {
         if ($this->validateDeleteForm($request, $request->attributes->getInt('packageId'))) {
             $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'), $this->getUser());
-            $this->getWsdlPackageRepository()->markAsToBeDeleted($package->getId());
+            if ($package->canBeDeleted()) {
+                $this->getWsdlPackageRepository()->markAsToBeDeleted($package->getId());
+            }
             return $this->redirectToRoute('admin_view_project_version', array(
                 'id' => $request->attributes->getInt('id'),
                 'versionId' => $request->attributes->getInt('versionId')
