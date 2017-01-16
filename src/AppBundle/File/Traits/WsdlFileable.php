@@ -1,7 +1,6 @@
 <?php
 namespace AppBundle\File\Traits;
 
-use AppBundle\Entity\ProjectCreation;
 use WsdlToPhp\PackageGenerator\Generator\Utils;
 use AppBundle\Exception\UnableToExtractWsdlArchiveException;
 use AppBundle\Exception\EmptyWsdlContentException;
