@@ -48,14 +48,15 @@ class DetectWsdlUpdateCommand extends AbstractCommand
          */
         $lastVersion = $wsdl->getLastVersion();
         if (!$lastVersion instanceof WsdlVersion) {
-            return $this->writeln("\t\tNo last version, can't do anything!");
+            $wsdlFile = $this->getWsdlVersionFile($lastVersion, $this->getWsdlFile($wsdl));
+        } else {
+            $wsdlFile = $this->getWsdlFile($wsdl);
         }
-        $wsdlVersionFile = $this->getWsdlVersionFile($lastVersion, $this->getWsdlFile($wsdl));
-        $localWsdlContent = trim($wsdlVersionFile->getWsdlContent());
+        $localWsdlContent = trim($wsdlFile->getWsdlContent());
         if (empty($localWsdlContent)) {
             return $this->writeln("\t\tEmpty content, can't do anything!");
         }
-        $currentWsdlContent = trim($wsdlVersionFile->getWsdlContentFromUri());
+        $currentWsdlContent = trim($wsdlFile->getWsdlContentFromUri());
         if ($localWsdlContent === $currentWsdlContent) {
             return $this->writeln("\t\tSame content, nothing to do!");
         }

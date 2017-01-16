@@ -17,7 +17,6 @@ use AppBundle\Entity\WsdlVersion;
 use AppBundle\Entity\WsdlPackage;
 use AppBundle\File\WsdlFile;
 use AppBundle\File\WsdlVersionFile;
-use AppBundle\File\WsdlContainerAwareFile;
 
 abstract class AbstractCommand extends ContainerAwareCommand
 {
