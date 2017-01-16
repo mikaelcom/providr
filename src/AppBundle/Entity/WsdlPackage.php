@@ -109,6 +109,13 @@ class WsdlPackage
     /**
      * @return boolean
      */
+    public function isBeingGenerated()
+    {
+        return $this->state === self::STATE_GENERATING;
+    }
+    /**
+     * @return boolean
+     */
     public function isOnError()
     {
         return $this->state === self::STATE_ON_ERROR;
