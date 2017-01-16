@@ -47,7 +47,7 @@ class DetectWsdlUpdateCommand extends AbstractCommand
          * @var WsdlVersion $lastVersion
          */
         $lastVersion = $wsdl->getLastVersion();
-        if (!$lastVersion instanceof WsdlVersion) {
+        if ($lastVersion instanceof WsdlVersion) {
             $wsdlFile = $this->getWsdlVersionFile($lastVersion, $this->getWsdlFile($wsdl));
         } else {
             $wsdlFile = $this->getWsdlFile($wsdl);
@@ -61,5 +61,6 @@ class DetectWsdlUpdateCommand extends AbstractCommand
             return $this->writeln("\t\tSame content, nothing to do!");
         }
         $this->dispatchEvent(UpdateWsdlContentEvent::NAME, new UpdateWsdlContentEvent($wsdl, $currentWsdlContent));
+        return $this->writeln("\t\tContent has changed, event fired!");
     }
 }
