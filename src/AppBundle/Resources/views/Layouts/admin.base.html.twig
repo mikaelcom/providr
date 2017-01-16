@@ -22,7 +22,7 @@
         <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" />
         <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:400,300,500,700" />
         {% stylesheets '@admin_stylesheets' filter='cssrewrite' %}
-            <link rel="stylesheet" type="text/css" href="{{ asset_url }}" />
+            <link rel="stylesheet" type="text/css" href="{{ asset_url }}?{{ product_version }}" />
         {% endstylesheets %}
         <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
         <!--[if lt IE 9]>
@@ -42,7 +42,7 @@
             </div>
         </div>
         {% javascripts '@admin_javascripts' %}
-            <script src="{{ asset_url }}"></script>
+            <script src="{{ asset_url }}?{{ product_version }}"></script>
         {% endjavascripts %}
     </body>
 </html>
