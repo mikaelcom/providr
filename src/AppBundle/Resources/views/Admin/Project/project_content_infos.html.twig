@@ -11,21 +11,23 @@
                                 <option value="{{ _ctrl.getUrl('view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:package.id}) }}"{{ package.id==entityPackage.id ? ' selected':'' }}>{{ package.displayName() }}</option>
                             {% endfor %}
                         </select>
-                        <a class="dropdown-toggle" data-toggle="dropdown" href="#">
-                            <i class="fa fa-wrench"></i>
-                        </a>
-                        <ul class="dropdown-menu">
-                            {% if entityPackage.isGenerated() %}
+                        {% if canDelete %}
+                            <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                                <i class="fa fa-wrench"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                {% if entityPackage.isGenerated() %}
+                                    <li>
+                                        <a href="{{ _ctrl.getUrl('download_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}"><i class="fa fa-download"></i> Download package</a>
+                                    </li>
+                                    <li class="divider"></li>
+                                {% endif %}
                                 <li>
-                                    <a href="{{ _ctrl.getUrl('download_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}"><i class="fa fa-download"></i> Download package</a>
+                                    {{ form(entityPackageDeleteForm) }}
+                                    <a href="#" id="delete_entity_link_{{ entityPackage.id }}" class="delete" data-confirm="Do you really wish to delete this package permanently?"><i class="fa fa-trash"></i> Delete package</a>
                                 </li>
-                                <li class="divider"></li>
-                            {% endif %}
-                            <li>
-                                {{ form(entityPackageDeleteForm) }}
-                                <a href="#" id="delete_entity_link_{{ entityPackage.id }}" class="delete" data-confirm="Do you really wish to delete this package permanently?"><i class="fa fa-trash"></i> Delete package</a>
-                            </li>
-                        </ul>
+                            </ul>
+                        {% endif %}
                         <a class="collapse-link">
                             <i class="fa fa-chevron-up"></i>
                         </a>
@@ -107,11 +109,13 @@
                             <li>
                                 <a href="{{ _ctrl.getUrl('new_project_package', {id:entity.id,versionId:entityVersion.id}) }}"><i class="fa fa-plus"></i> Create a new package</a>
                             </li>
-                            <li class="divider"></li>
-                            <li>
-                                {{ form(entityVersionDeleteForm) }}
-                                <a href="#" id="delete_entity_link_{{ entityVersion.id }}" class="delete" data-confirm="Do you really wish to delete this version and its packages permanently?"><i class="fa fa-trash"></i> Delete version</a>
-                            </li>
+                            {% if canDelete %}
+                                <li class="divider"></li>
+                                <li>
+                                    {{ form(entityVersionDeleteForm) }}
+                                    <a href="#" id="delete_entity_link_{{ entityVersion.id }}" class="delete" data-confirm="Do you really wish to delete this version and its packages permanently?"><i class="fa fa-trash"></i> Delete version</a>
+                                </li>
+                            {% endif %}
                         </ul>
                         <a class="collapse-link">
                             <i class="fa fa-chevron-up"></i>
@@ -160,12 +164,16 @@
                                 <li>
                                     <a href="{{ _ctrl.getUrl('new_project_version', {id:entity.id}) }}"><i class="fa fa-plus"></i> Create a new Version</a>
                                 </li>
-                                <li class="divider"></li>
+                                {% if canDelete %}
+                                    <li class="divider"></li>
+                                {% endif %}
                             {% endif %}
-                            <li>
-                                {{ form(entityDeleteForm) }}
-                                <a href="#" id="delete_entity_link_{{ entity.id }}" class="delete" data-confirm="Do you really wish to delete this project, its versions and packages permanently?"><i class="fa fa-trash"></i> Delete projet</a>
-                            </li>
+                            {% if canDelete %}
+                                <li>
+                                    {{ form(entityDeleteForm) }}
+                                    <a href="#" id="delete_entity_link_{{ entity.id }}" class="delete" data-confirm="Do you really wish to delete this project, its versions and packages permanently?"><i class="fa fa-trash"></i> Delete projet</a>
+                                </li>
+                            {% endif %}
                         </ul>
                         <a class="collapse-link">
                             <i class="fa fa-chevron-up"></i>

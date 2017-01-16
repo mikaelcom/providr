@@ -182,22 +182,27 @@ class AdminController extends AbstractAdminController
      */
     protected function renderProject(Request $request, Wsdl $wsdl, WsdlVersion $version = null, WsdlPackage $package = null, $dirname = '', $filename = '', array $args = array())
     {
-        return parent::renderProject($request, $wsdl, $version, $package, $dirname, $filename, array_merge(array(
-            'entityDeleteForm' => $this->getDeleteForm($request, $wsdl->getId(), $this->getUrl('delete_project', array(
+        $entityDeleteForm = $entityVersionDeleteForm = $entityPackageDeleteForm = null;
+        $canDelete = !($package instanceof WsdlPackage && $package->isBeingGenerated());
+        if ($canDelete) {
+            $entityDeleteForm = $this->getDeleteForm($request, $wsdl->getId(), $this->getUrl('delete_project', array(
                 'id' => $wsdl->getId()
-            )))
-                ->createView(),
-            'entityVersionDeleteForm' => $version ? $this->getDeleteForm($request, $version->getId(), $this->getUrl('delete_project_version', array(
+            )))->createView();
+            $entityVersionDeleteForm = $version ? $this->getDeleteForm($request, $version->getId(), $this->getUrl('delete_project_version', array(
                 'id' => $wsdl->getId(),
                 'versionId' => $version->getId()
-            )))
-                ->createView() : null,
-            'entityPackageDeleteForm' => $package ? $this->getDeleteForm($request, $package->getId(), $this->getUrl('delete_project_package', array(
+            )))->createView() : null;
+            $entityPackageDeleteForm = $package ? $this->getDeleteForm($request, $package->getId(), $this->getUrl('delete_project_package', array(
                 'id' => $wsdl->getId(),
                 'versionId' => $version->getId(),
                 'packageId' => $package->getId()
-            )))
-                ->createView() : null,
+            )))->createView() : null;
+        }
+        return parent::renderProject($request, $wsdl, $version, $package, $dirname, $filename, array_merge(array(
+            'entityDeleteForm' => $entityDeleteForm,
+            'entityVersionDeleteForm' => $entityVersionDeleteForm,
+            'entityPackageDeleteForm' => $entityPackageDeleteForm,
+            'canDelete' => $canDelete,
             'tab' => 'sources'
         ), $args));
     }
