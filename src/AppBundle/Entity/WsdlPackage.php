@@ -1,5 +1,4 @@
 <?php
-
 namespace AppBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
@@ -167,6 +166,13 @@ class WsdlPackage
                 break;
         }
         return $translation;
+    }
+    /**
+     * @return boolean
+     */
+    public function canBeDeleted()
+    {
+        return !$this->isBeingGenerated();
     }
     /**
      * Get id
