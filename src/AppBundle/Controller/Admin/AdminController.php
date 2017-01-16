@@ -183,15 +183,18 @@ class AdminController extends AbstractAdminController
     protected function renderProject(Request $request, Wsdl $wsdl, WsdlVersion $version = null, WsdlPackage $package = null, $dirname = '', $filename = '', array $args = array())
     {
         $entityDeleteForm = $entityVersionDeleteForm = $entityPackageDeleteForm = null;
-        $canDelete = !($package instanceof WsdlPackage && $package->isBeingGenerated());
-        if ($canDelete) {
+        if ($wsdl->canBeDeleted()) {
             $entityDeleteForm = $this->getDeleteForm($request, $wsdl->getId(), $this->getUrl('delete_project', array(
                 'id' => $wsdl->getId()
             )))->createView();
+        }
+        if ($version && $version->canBeDeleted()) {
             $entityVersionDeleteForm = $version ? $this->getDeleteForm($request, $version->getId(), $this->getUrl('delete_project_version', array(
                 'id' => $wsdl->getId(),
                 'versionId' => $version->getId()
             )))->createView() : null;
+        }
+        if ($package && $package->canBeDeleted()) {
             $entityPackageDeleteForm = $package ? $this->getDeleteForm($request, $package->getId(), $this->getUrl('delete_project_package', array(
                 'id' => $wsdl->getId(),
                 'versionId' => $version->getId(),
@@ -202,7 +205,6 @@ class AdminController extends AbstractAdminController
             'entityDeleteForm' => $entityDeleteForm,
             'entityVersionDeleteForm' => $entityVersionDeleteForm,
             'entityPackageDeleteForm' => $entityPackageDeleteForm,
-            'canDelete' => $canDelete,
             'tab' => 'sources'
         ), $args));
     }

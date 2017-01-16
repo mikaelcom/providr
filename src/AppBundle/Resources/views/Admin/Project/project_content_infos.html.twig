@@ -11,7 +11,7 @@
                                 <option value="{{ _ctrl.getUrl('view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:package.id}) }}"{{ package.id==entityPackage.id ? ' selected':'' }}>{{ package.displayName() }}</option>
                             {% endfor %}
                         </select>
-                        {% if canDelete %}
+                        {% if entityPackageDeleteForm %}
                             <a class="dropdown-toggle" data-toggle="dropdown" href="#">
                                 <i class="fa fa-wrench"></i>
                             </a>
@@ -109,7 +109,7 @@
                             <li>
                                 <a href="{{ _ctrl.getUrl('new_project_package', {id:entity.id,versionId:entityVersion.id}) }}"><i class="fa fa-plus"></i> Create a new package</a>
                             </li>
-                            {% if canDelete %}
+                            {% if entityVersionDeleteForm %}
                                 <li class="divider"></li>
                                 <li>
                                     {{ form(entityVersionDeleteForm) }}
@@ -164,11 +164,11 @@
                                 <li>
                                     <a href="{{ _ctrl.getUrl('new_project_version', {id:entity.id}) }}"><i class="fa fa-plus"></i> Create a new Version</a>
                                 </li>
-                                {% if canDelete %}
+                                {% if entityDeleteForm %}
                                     <li class="divider"></li>
                                 {% endif %}
                             {% endif %}
-                            {% if canDelete %}
+                            {% if entityDeleteForm %}
                                 <li>
                                     {{ form(entityDeleteForm) }}
                                     <a href="#" id="delete_entity_link_{{ entity.id }}" class="delete" data-confirm="Do you really wish to delete this project, its versions and packages permanently?"><i class="fa fa-trash"></i> Delete projet</a>
