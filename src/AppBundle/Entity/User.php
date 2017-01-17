@@ -15,6 +15,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
  * @ORM\Table(name="user")
  * @ORM\HasLifecycleCallbacks()
  * @UniqueEntity(fields={"email"}, message="user.email.already_used")
+ * @ORM\Entity(repositoryClass="AppBundle\Repository\UserRepository")
  */
 class User extends FOSUSer
 {
