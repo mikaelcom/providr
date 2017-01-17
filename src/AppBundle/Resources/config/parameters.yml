@@ -23,10 +23,9 @@ parameters:
         - http://rpc.weblogs.com/RPC2
         - http://services.newsgator.com/ngws/xmlrpcping.aspx
         - http://xping.pubsub.com/ping/
-        - http://ping.feedburner.com
         - http://www.blogpeople.net/servlet/weblogUpdates
 
 twig:
     globals:
         ga_tracking:     '%ga.id%'
-        product_version: '1.0.10'
+        product_version: '1.0.11'

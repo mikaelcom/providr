@@ -1,5 +1,8 @@
 # Releases
 
+## 1.0.11 - 2017-01-17
+- Add sitemap.xml generation
+
 ## 1.0.10 - 2017-01-17
 - Add task to detect wsdl updates
 - Improve package generation in order to avoid using WSDL uri
