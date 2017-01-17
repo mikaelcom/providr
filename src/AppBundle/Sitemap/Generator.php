@@ -66,7 +66,7 @@ class Generator
     protected function subDefineWsdlUrls(Wsdl $wsdl)
     {
         $this->addUrl('public_view_project', array(
-            'id' => $wsdl->getId()
+            'id' => $wsdl->getId(),
         ), $wsdl->getUpdatedAt());
         foreach ($wsdl->getVersions() as $version) {
             $this->subDefineWsdlVersionUrls($wsdl->getId(), $version);
@@ -76,7 +76,7 @@ class Generator
     {
         $this->addUrl('public_view_project_version', array(
             'id' => $wsdlId,
-            'versionId' => $version->getId()
+            'versionId' => $version->getId(),
         ), $version->getUpdatedAt());
         foreach ($version->getPackages() as $package) {
             $this->subDefineWsdlPackageUrls($wsdlId, $version->getId(), $package);
@@ -87,13 +87,13 @@ class Generator
         $this->addUrl('public_view_project_package', array(
             'id' => $wsdlId,
             'versionId' => $versionId,
-            'packageId' => $package->getId()
+            'packageId' => $package->getId(),
         ), $package->getUpdatedAt());
     }
     protected function subDefineUserUrls(User $user)
     {
         $this->addUrl('public_view_user_profile', array(
-            'id' => $user->getId()
+            'id' => $user->getId(),
         ));
     }
     /**

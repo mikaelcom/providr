@@ -15,7 +15,7 @@ class Url
         'weekly',
         'monthly',
         'yearly',
-        'never'
+        'never',
     );
     const FREQUENCY_ALWAYS = 'always';
     const FREQUENCY_HOURLY = 'hourly';
