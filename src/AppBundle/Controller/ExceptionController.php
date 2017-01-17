@@ -21,7 +21,7 @@ class ExceptionController extends Controller
     {
         if (in_array($exception->getStatusCode(), array(
             403,
-            404
+            404,
         ))) {
             return $this->render(sprintf('AppBundle:Exception:error%s.html.twig', $exception->getStatusCode()));
         }

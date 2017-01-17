@@ -36,12 +36,12 @@ class AdminController extends AbstractAdminController
             $attributes = array(
                 'error_bubbling' => true,
                 'attr' => array(
-                    'class' => 'form-control'
+                    'class' => 'form-control',
                 ),
                 'required' => ProjectCreation::isRequired($option),
                 'invalid_message' => sprintf('project.%s', $option),
                 'data' => $config['default'],
-                'translation_domain' => 'GeneratorOptions'
+                'translation_domain' => 'GeneratorOptions',
             );
             if ($option === Options::ADD_COMMENTS) {
                 $type = TextareaType::class;
@@ -59,7 +59,7 @@ class AdminController extends AbstractAdminController
                 $attributes['placeholder'] = false;
                 $attributes['choice_attr'] = function ($val, $key, $index) use ($option) {
                     return array(
-                        'title' => sprintf('%s.option.%s.tooltip', $option, $val)
+                        'title' => sprintf('%s.option.%s.tooltip', $option, $val),
                     );
                 };
             } else {
@@ -156,12 +156,12 @@ class AdminController extends AbstractAdminController
             'action' => $action,
             'method' => 'delete',
             'attr' => array(
-                'id' => sprintf('delete_entity_%s', $id)
-            )
+                'id' => sprintf('delete_entity_%s', $id),
+            ),
         ))->add('id', HiddenType::class, array(
             'constraints' => new NotBlank(),
             'error_bubbling' => true,
-            'invalid_message' => 'entity.delete'
+            'invalid_message' => 'entity.delete',
         ));
         return $form->getForm()->handleRequest($request);
     }
@@ -186,27 +186,27 @@ class AdminController extends AbstractAdminController
         $entityDeleteForm = $entityVersionDeleteForm = $entityPackageDeleteForm = null;
         if ($wsdl->canBeDeleted()) {
             $entityDeleteForm = $this->getDeleteForm($request, $wsdl->getId(), $this->getUrl('delete_project', array(
-                'id' => $wsdl->getId()
+                'id' => $wsdl->getId(),
             )))->createView();
         }
         if ($version && $version->canBeDeleted()) {
             $entityVersionDeleteForm = $version ? $this->getDeleteForm($request, $version->getId(), $this->getUrl('delete_project_version', array(
                 'id' => $wsdl->getId(),
-                'versionId' => $version->getId()
+                'versionId' => $version->getId(),
             )))->createView() : null;
         }
         if ($package && $package->canBeDeleted()) {
             $entityPackageDeleteForm = $package ? $this->getDeleteForm($request, $package->getId(), $this->getUrl('delete_project_package', array(
                 'id' => $wsdl->getId(),
                 'versionId' => $version->getId(),
-                'packageId' => $package->getId()
+                'packageId' => $package->getId(),
             )))->createView() : null;
         }
         return parent::renderProject($request, $wsdl, $version, $package, $dirname, $filename, array_merge(array(
             'entityDeleteForm' => $entityDeleteForm,
             'entityVersionDeleteForm' => $entityVersionDeleteForm,
             'entityPackageDeleteForm' => $entityPackageDeleteForm,
-            'tab' => 'sources'
+            'tab' => 'sources',
         ), $args));
     }
     /**

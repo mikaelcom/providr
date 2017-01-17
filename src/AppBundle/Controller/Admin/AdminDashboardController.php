@@ -20,4 +20,3 @@ class AdminDashboardController extends AdminController
         return $this->render('AppBundle:Admin:dashboard.html.twig');
     }
 }
-

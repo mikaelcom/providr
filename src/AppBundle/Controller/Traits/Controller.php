@@ -14,7 +14,8 @@ use AppBundle\File\WsdlContainerAwareFile;
 use AppBundle\Entity\User;
 use AppBundle\Repository\VoteRepository;
 
-trait Controller {
+trait Controller
+{
     /**
      * Used to pass some default parameters
      * @param string $view
@@ -124,4 +125,3 @@ trait Controller {
         return $this->get('providr.wsdl_file');
     }
 }
-

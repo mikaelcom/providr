@@ -8,4 +8,3 @@ interface WsdlFileInterface
 {
     public function setWsdl(Wsdl $wsdl);
 }
-

@@ -27,10 +27,10 @@ class FrontDefaultController extends AbstractFrontController
             'vote_for_feature_form' => $this->createForm(VoteFormType::class, new FeatureVote(), array(
                 'action' => $this->getUrl('vote_for_feature'),
                 'attr' => array(
-                    'id' => 'voteForFeature-form'
-                )
+                    'id' => 'voteForFeature-form',
+                ),
             ))->createView(),
-            'votes' => $this->getVoteRepository()->getVotesPerFeature()
+            'votes' => $this->getVoteRepository()->getVotesPerFeature(),
         ));
     }
 }

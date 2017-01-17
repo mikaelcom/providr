@@ -9,4 +9,3 @@ class UndefinedPropertyException extends \Exception
         parent::__construct($message ? $message : 'The property is not defined', $code, $previous);
     }
 }
-

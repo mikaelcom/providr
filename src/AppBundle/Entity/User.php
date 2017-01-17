@@ -246,7 +246,7 @@ class User extends FOSUSer
     public function getWsdls()
     {
         return $this->filterSpecialCollection('wsdls', $this->wsdls, Criteria::create()->where(Criteria::expr()->neq(Wsdl::$deleteFieldName, Wsdl::$toBeDeleted))->orderBy(array(
-            'name' => 'ASC'
+            'name' => 'ASC',
         )));
     }
     /**

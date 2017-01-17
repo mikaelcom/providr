@@ -41,7 +41,7 @@ class FrontProjectPackageController extends FrontController
     {
         $package = $this->getWsdlPackageRepository()->findOnePublicByIds($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'));
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', array(
-            'tab' => 'options'
+            'tab' => 'options',
         ));
     }
     /**
@@ -54,7 +54,7 @@ class FrontProjectPackageController extends FrontController
             return $this->redirectToRoute('public_view_project_package', array(
                 'id' => $request->attributes->getInt('id'),
                 'versionId' => $request->attributes->getInt('versionId'),
-                'packageId' => $request->attributes->getInt('packageId')
+                'packageId' => $request->attributes->getInt('packageId'),
             ), Response::HTTP_MOVED_PERMANENTLY);
         }
         $package = $this->getWsdlPackageRepository()->findOnePublicByIds($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'));

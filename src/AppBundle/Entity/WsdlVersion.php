@@ -276,7 +276,7 @@ class WsdlVersion
     public function getPackages()
     {
         return $this->filterSpecialCollection('packages', $this->packages, Criteria::create()->where(Criteria::expr()->neq(WsdlPackage::$deleteFieldName, WsdlPackage::$toBeDeleted))->orderBy(array(
-            'createdAt' => 'DESC'
+            'createdAt' => 'DESC',
         )));
     }
     /**

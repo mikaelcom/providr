@@ -16,16 +16,16 @@ class VoteFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
         $builder->add('type', HiddenType::class, array(
-            'error_bubbling' => true
+            'error_bubbling' => true,
         ))->add('value', HiddenType::class, array(
-            'error_bubbling' => true
+            'error_bubbling' => true,
         ))->add('email', EmailType::class, array(
             'label' => 'vote.email',
             'attr' => array(
                 'class' => 'form-control',
-                'placeholder' => 'vote.email.placeholder'
+                'placeholder' => 'vote.email.placeholder',
             ),
-            'error_bubbling' => true
+            'error_bubbling' => true,
         ));
     }
 }

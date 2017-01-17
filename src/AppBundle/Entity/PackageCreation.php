@@ -74,7 +74,7 @@ class PackageCreation
             Options::STRUCTS_FOLDER => $options[Options::STRUCTS_FOLDER],
             Options::ARRAYS_FOLDER => $options[Options::ARRAYS_FOLDER],
             Options::ENUMS_FOLDER => $options[Options::ENUMS_FOLDER],
-            Options::SERVICES_FOLDER => $options[Options::SERVICES_FOLDER]
+            Options::SERVICES_FOLDER => $options[Options::SERVICES_FOLDER],
         );
     }
     public static function getDefaultOptionsFilePath()
@@ -94,7 +94,7 @@ class PackageCreation
             Options::STRUCTS_FOLDER,
             Options::ARRAYS_FOLDER,
             Options::ENUMS_FOLDER,
-            Options::SERVICES_FOLDER
+            Options::SERVICES_FOLDER,
         ), true);
     }
     /**

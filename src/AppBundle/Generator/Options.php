@@ -55,7 +55,7 @@ class Options extends GeneratorOptions
             GeneratorOptions::STRUCTS_FOLDER,
             GeneratorOptions::ARRAYS_FOLDER,
             GeneratorOptions::ENUMS_FOLDER,
-            GeneratorOptions::SERVICES_FOLDER
+            GeneratorOptions::SERVICES_FOLDER,
         ), true);
     }
 }

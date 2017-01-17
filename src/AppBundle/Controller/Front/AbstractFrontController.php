@@ -11,4 +11,3 @@ class AbstractFrontController extends AbstractProjectController
         return self::DOMAIN_PUBLIC;
     }
 }
-

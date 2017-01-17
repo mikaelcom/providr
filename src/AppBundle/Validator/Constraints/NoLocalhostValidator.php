@@ -11,7 +11,7 @@ class NoLocalhostValidator extends ConstraintValidator
         '192.168',
         '127.0.0.1',
         'localhost',
-        '224.0.0.0'
+        '224.0.0.0',
     );
     public function validate($value, Constraint $constraint)
     {

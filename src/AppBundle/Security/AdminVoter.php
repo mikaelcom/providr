@@ -19,4 +19,3 @@ class AdminVoter extends AbstractProjectVoter
         return false;
     }
 }
-

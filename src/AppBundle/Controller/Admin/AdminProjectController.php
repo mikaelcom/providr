@@ -42,34 +42,34 @@ class AdminProjectController extends AdminController
     protected function getNewProjectForm()
     {
         $form = $this->createFormBuilder(new ProjectCreation(), array(
-            'csrf_protection' => true
+            'csrf_protection' => true,
         ))
             ->add('name', TextType::class, array(
             'constraints' => new NotBlank(),
             'error_bubbling' => true,
-            'invalid_message' => 'project.name'
+            'invalid_message' => 'project.name',
         ))
             ->add('updateDetection', CheckboxType::class, array(
             'required' => false,
-            'error_bubbling' => true
+            'error_bubbling' => true,
         ))
             ->add('uri', TextType::class, array(
             'required' => false,
             'error_bubbling' => true,
-            'invalid_message' => 'project.uri'
+            'invalid_message' => 'project.uri',
         ))
             ->add('content', TextareaType::class, array(
             'required' => false,
             'error_bubbling' => true,
             'invalid_message' => 'project.content',
             'attr' => array(
-                'placeholder' => 'form.content.placeholder'
-            )
+                'placeholder' => 'form.content.placeholder',
+            ),
         ))
             ->add('file', FileType::class, array(
             'required' => false,
             'error_bubbling' => true,
-            'invalid_message' => 'project.file'
+            'invalid_message' => 'project.file',
         ));
         $this->addOptionsToForm($form);
         return $form->getForm();
@@ -106,13 +106,13 @@ class AdminProjectController extends AdminController
                 $em->flush();
             }
             return $this->redirectToRoute('admin_view_project', array(
-                'id' => $wsdl->getId()
+                'id' => $wsdl->getId(),
             ));
         }
         return $this->render('AppBundle:Admin:Project/new_project.html.twig', array(
             'form' => $form->createView(),
             'options' => PackageCreation::getAllowedOptions(),
-            'data' => $form->getData()
+            'data' => $form->getData(),
         ));
     }
     /**
@@ -135,4 +135,3 @@ class AdminProjectController extends AdminController
         return $this->renderProject($request, $wsdl, $version, $package);
     }
 }
-

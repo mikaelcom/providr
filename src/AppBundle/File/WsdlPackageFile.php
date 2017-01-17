@@ -103,7 +103,7 @@ class WsdlPackageFile extends AbstractFile
         if ($highlight) {
             $content = str_replace(array(
                 '<code>',
-                '</code>'
+                '</code>',
             ), '', highlight_string($content, true));
         }
         return $content;

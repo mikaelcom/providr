@@ -11,7 +11,7 @@ class Xml extends Constraint
 {
     const IS_XML_ERROR = 'error.xml';
     protected static $errorNames = array(
-        self::IS_XML_ERROR => 'IS_XML_ERROR'
+        self::IS_XML_ERROR => 'IS_XML_ERROR',
     );
     public $message = 'error.xml';
 }

@@ -27,7 +27,7 @@ class UserListener
                 '_upperClass' => 'upper-wrapper',
                 '_upperID' => 'wrap',
                 '_bodyClass' => 'gray-bg fos-user-form',
-                '_ctrl' => null
+                '_ctrl' => null,
             ))));
         }
     }

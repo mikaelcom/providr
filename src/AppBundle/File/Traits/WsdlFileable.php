@@ -10,7 +10,8 @@ use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
 use Symfony\Component\Finder\Finder;
 use AppBundle\Entity\Wsdl;
 
-trait WsdlFileable {
+trait WsdlFileable
+{
     /**
      * @var Wsdl
      */
@@ -102,7 +103,7 @@ trait WsdlFileable {
                                         $schemas[] = array(
                                             'name' => $schemaFile->getBasename(),
                                             'content' => $schemaFile->getContents(),
-                                            'dir' => $schemaFile->getRelativePath()
+                                            'dir' => $schemaFile->getRelativePath(),
                                         );
                                     }
                                 }

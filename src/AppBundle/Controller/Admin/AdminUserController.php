@@ -13,4 +13,3 @@ class AdminUserController extends AdminController
         return false;
     }
 }
-

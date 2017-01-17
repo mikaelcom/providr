@@ -29,7 +29,7 @@ class AdminProjectPackageController extends AdminController
             }
             return $this->redirectToRoute('admin_view_project_version', array(
                 'id' => $request->attributes->getInt('id'),
-                'versionId' => $request->attributes->getInt('versionId')
+                'versionId' => $request->attributes->getInt('versionId'),
             ));
         }
     }
@@ -49,12 +49,12 @@ class AdminProjectPackageController extends AdminController
     protected function getNewProjectPackageForm(WsdlVersion $version)
     {
         $form = $this->createFormBuilder(new PackageCreation(), array(
-            'csrf_protection' => true
+            'csrf_protection' => true,
         ))->add('name', TextType::class, array(
             'constraints' => new NotBlank(),
             'error_bubbling' => true,
             'invalid_message' => 'project.name',
-            'data' => $version->displayName()
+            'data' => $version->displayName(),
         ));
         $this->addOptionsToForm($form, $version);
         return $form->getForm();
@@ -78,7 +78,7 @@ class AdminProjectPackageController extends AdminController
             }
             return $this->redirectToRoute('admin_view_project_version', array(
                 'id' => $request->attributes->getInt('id'),
-                'versionId' => $request->attributes->getInt('versionId')
+                'versionId' => $request->attributes->getInt('versionId'),
             ));
         }
         return $this->render('AppBundle:Admin:Project/new_project_package.html.twig', array(
@@ -86,7 +86,7 @@ class AdminProjectPackageController extends AdminController
             'entityVersion' => $version,
             'form' => $form->createView(),
             'options' => PackageCreation::getAllowedOptions(),
-            'data' => $form->getData()
+            'data' => $form->getData(),
         ));
     }
     /**
@@ -100,7 +100,7 @@ class AdminProjectPackageController extends AdminController
             return $this->redirectToRoute('admin_view_project_package', array(
                 'id' => $request->attributes->getInt('id'),
                 'versionId' => $request->attributes->getInt('versionId'),
-                'packageId' => $request->attributes->getInt('packageId')
+                'packageId' => $request->attributes->getInt('packageId'),
             ), Response::HTTP_MOVED_PERMANENTLY);
         }
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'), $this->getUser());
@@ -114,7 +114,7 @@ class AdminProjectPackageController extends AdminController
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'), $this->getUser());
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', array(
-            'tab' => 'documentation'
+            'tab' => 'documentation',
         ));
     }
     /**
@@ -125,7 +125,7 @@ class AdminProjectPackageController extends AdminController
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'), $this->getUser());
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', array(
-            'tab' => 'execution'
+            'tab' => 'execution',
         ));
     }
     /**
@@ -167,7 +167,7 @@ class AdminProjectPackageController extends AdminController
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'), $this->getUser());
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', array(
-            'tab' => 'options'
+            'tab' => 'options',
         ));
     }
     /**

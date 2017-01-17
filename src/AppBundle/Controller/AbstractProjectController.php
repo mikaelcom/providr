@@ -37,7 +37,7 @@ abstract class AbstractProjectController extends Controller
      */
     private static $domains = array(
         'admin',
-        'public'
+        'public',
     );
     /**
      * @throws \InvalidaArgumentException
@@ -102,7 +102,7 @@ abstract class AbstractProjectController extends Controller
             'file' => $file,
             'tab' => 'sources',
             'isDir' => empty($filename),
-            'isFile' => !empty($filename)
+            'isFile' => !empty($filename),
         ), $args));
     }
     /**

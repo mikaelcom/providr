@@ -392,7 +392,7 @@ class Wsdl
     public function getVersions()
     {
         return $this->filterSpecialCollection('versions', $this->versions, Criteria::create()->where(Criteria::expr()->neq(WsdlVersion::$deleteFieldName, WsdlVersion::$toBeDeleted))->orderBy(array(
-            'createdAt' => 'DESC'
+            'createdAt' => 'DESC',
         )));
     }
     /**
