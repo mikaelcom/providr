@@ -23,7 +23,6 @@ parameters:
         - http://rpc.weblogs.com/RPC2
         - http://services.newsgator.com/ngws/xmlrpcping.aspx
         - http://xping.pubsub.com/ping/
-        - http://ping.feedburner.com
         - http://www.blogpeople.net/servlet/weblogUpdates
 
 twig:
