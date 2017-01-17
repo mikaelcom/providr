@@ -29,4 +29,4 @@ parameters:
 twig:
     globals:
         ga_tracking:     '%ga.id%'
-        product_version: '1.0.9'
+        product_version: '1.0.10'

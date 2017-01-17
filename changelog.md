@@ -1,5 +1,12 @@
 # Releases
 
+## 1.0.10 - 2017-01-17
+- Add task to detect wsdl updates
+- Improve package generation in order to avoid using WSDL uri
+- Auto complete fields for package/version creation
+- Avoid deletion of a WSDL/version when a package is being generated
+- Add product version in assets url
+
 ## 1.0.9 - 2017-01-13
 - Replace call to getPublic by isPublic on wsdl entity when testing if package has to be pinged
 
