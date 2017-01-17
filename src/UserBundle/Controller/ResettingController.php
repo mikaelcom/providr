@@ -1,4 +1,5 @@
 <?php
+
 namespace UserBundle\Controller;
 
 use FOS\UserBundle\Controller\ResettingController as BaseController;
