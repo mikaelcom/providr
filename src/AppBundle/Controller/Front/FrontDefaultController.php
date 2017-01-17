@@ -33,4 +33,13 @@ class FrontDefaultController extends AbstractFrontController
             'votes' => $this->getVoteRepository()->getVotesPerFeature(),
         ));
     }
+    /**
+     * @Route("sitemap.xml", name="sitemap", defaults={"_format"="xml"})
+     */
+    public function sitemapAction(Request $request)
+    {
+        return $this->render('AppBundle:Public:Pages/sitemap.xml.twig', array(
+            'urlSet' => $this->get('providr.sitemap')->getUrls(),
+        ));
+    }
 }
