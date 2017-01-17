@@ -47,3 +47,7 @@ services:
     providr.pingomatic:
         class: AppBundle\Ping\Pingomatic
         arguments: ['@service_container']
+    # sitemap url generator
+    providr.sitemap:
+        class: AppBundle\Sitemap\Generator
+        arguments: ['@service_container']
