@@ -23,9 +23,7 @@ class FrontProjectPackageController extends FrontController
     {
         $package = $this->getWsdlPackageRepository()->findOnePublicByIds($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'));
         $this->getWsdlPackageRepository()->updatePackageDownloadCount($package);
-        return $this->sendDownload($this->getWsdlPackageFile()
-            ->setPackage($package)
-            ->getZipPath());
+        return $this->sendDownload($this->getWsdlPackageFile()->setPackage($package)->getZipPath());
     }
     /**
      * @Route("", name="public_view_project_package")
@@ -33,8 +31,7 @@ class FrontProjectPackageController extends FrontController
     public function viewAction(Request $request)
     {
         $package = $this->getWsdlPackageRepository()->findOnePublicByIds($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'));
-        return $this->renderProject($request, $package->getWsdlVersion()
-            ->getWsdl(), $package->getWsdlVersion(), $package);
+        return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package);
     }
     /**
      * @Route("/options", name="public_view_project_package_options")
@@ -42,8 +39,7 @@ class FrontProjectPackageController extends FrontController
     public function viewOptionsAction(Request $request)
     {
         $package = $this->getWsdlPackageRepository()->findOnePublicByIds($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'));
-        return $this->renderProject($request, $package->getWsdlVersion()
-            ->getWsdl(), $package->getWsdlVersion(), $package, '', '', array(
+        return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', array(
             'tab' => 'options'
         ));
     }
@@ -61,8 +57,7 @@ class FrontProjectPackageController extends FrontController
             ), Response::HTTP_MOVED_PERMANENTLY);
         }
         $package = $this->getWsdlPackageRepository()->findOnePublicByIds($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'));
-        return $this->renderProject($request, $package->getWsdlVersion()
-            ->getWsdl(), $package->getWsdlVersion(), $package, $dirName);
+        return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, $dirName);
     }
     /**
      * @Route("/file/{fileName}/download", name="public_download_project_package_file", requirements={"fileName":".*"})
@@ -90,7 +85,6 @@ class FrontProjectPackageController extends FrontController
     public function viewFileAction(Request $request)
     {
         $package = $this->getWsdlPackageRepository()->findOnePublicByIds($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'));
-        return $this->renderProject($request, $package->getWsdlVersion()
-            ->getWsdl(), $package->getWsdlVersion(), $package, null, $request->attributes->get('fileName'));
+        return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, null, $request->attributes->get('fileName'));
     }
 }

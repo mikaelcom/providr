@@ -25,12 +25,9 @@ class AdminUserProfileController extends AdminUserController
     public function viewUserProfileAction($profileForm = null, $passwordForm = null, $deleteForm = null, Request $request)
     {
         return $this->render('AppBundle:Admin:User/profile.html.twig', array(
-            'profile_form' => $profileForm ? $profileForm->createView() : $this->getUpdateProfileForm()
-                ->createView(),
-            'password_form' => $passwordForm ? $passwordForm->createView() : $this->getUpdatePasswordForm()
-                ->createView(),
-            'delete_form' => $deleteForm ? $deleteForm->createView() : $this->getDeleteForm($request, 'delete_user')
-                ->createView()
+            'profile_form' => $profileForm ? $profileForm->createView() : $this->getUpdateProfileForm()->createView(),
+            'password_form' => $passwordForm ? $passwordForm->createView() : $this->getUpdatePasswordForm()->createView(),
+            'delete_form' => $deleteForm ? $deleteForm->createView() : $this->getDeleteForm($request, 'delete_user')->createView()
         ));
     }
     /**
@@ -137,13 +134,11 @@ class AdminUserProfileController extends AdminUserController
         $user = $this->getUser();
         $form = $this->createFormBuilder($user, array(
             'csrf_protection' => true
-        ))
-            ->add('currentPassword', PasswordType::class, array(
+        ))->add('currentPassword', PasswordType::class, array(
             'constraints' => new UserPassword(),
             'error_bubbling' => true,
             'invalid_message' => 'error.current_password.mismatch'
-        ))
-            ->add('plainPassword', RepeatedType::class, array(
+        ))->add('plainPassword', RepeatedType::class, array(
             'type' => PasswordType::class,
             'error_bubbling' => true,
             'invalid_message' => 'error.repeated_password.mismatch'

@@ -1,5 +1,4 @@
 <?php
-
 namespace AppBundle\Controller\Admin;
 
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
@@ -25,7 +24,9 @@ class AdminProjectVersionController extends AdminController
     {
         if ($this->validateDeleteForm($request, $request->attributes->getInt('versionId'))) {
             $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $this->getUser());
-            $this->getWsdlVersionRepository()->markAsToBeDeleted($version->getId());
+            if ($version->canBeDeleted()) {
+                $this->getWsdlVersionRepository()->markAsToBeDeleted($version->getId());
+            }
             return $this->redirectToRoute('admin_view_project', array(
                 'id' => $request->attributes->getInt('id')
             ));

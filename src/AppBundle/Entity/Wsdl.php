@@ -88,9 +88,7 @@ class Wsdl
     public function hydrateWsdlVersion()
     {
         $wsdlVersion = new WsdlVersion();
-        $wsdlVersion->setName($this->name)
-            ->setWsdl($this)
-            ->setOptions($this->options);
+        $wsdlVersion->setName($this->name)->setWsdl($this)->setOptions($this->options);
         if (!empty($this->uri)) {
             $wsdlVersion->setUri($this->uri);
         } elseif (!empty($this->content)) {
@@ -137,6 +135,20 @@ class Wsdl
             }
         }
         return $packages;
+    }
+    /**
+     * @return boolean
+     */
+    public function canBeDeleted()
+    {
+        $canBeDeleted = true;
+        foreach ($this->getVersions() as $version) {
+            if ($canBeDeleted && !$version->canBeDeleted()) {
+                $canBeDeleted = false;
+                break;
+            }
+        }
+        return $canBeDeleted;
     }
     /**
      * @return boolean
@@ -378,8 +390,7 @@ class Wsdl
      */
     public function getVersions()
     {
-        return $this->filterSpecialCollection('versions', $this->versions, Criteria::create()->where(Criteria::expr()->neq(WsdlVersion::$deleteFieldName, WsdlVersion::$toBeDeleted))
-            ->orderBy(array(
+        return $this->filterSpecialCollection('versions', $this->versions, Criteria::create()->where(Criteria::expr()->neq(WsdlVersion::$deleteFieldName, WsdlVersion::$toBeDeleted))->orderBy(array(
             'createdAt' => 'DESC'
         )));
     }

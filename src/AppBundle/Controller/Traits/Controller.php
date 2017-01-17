@@ -22,9 +22,7 @@ trait Controller {
      */
     public function render($view, array $parameters = array(), Response $response = null)
     {
-        $parameters['_route'] = $this->get('request_stack')
-            ->getCurrentRequest()
-            ->get('_route');
+        $parameters['_route'] = $this->get('request_stack')->getCurrentRequest()->get('_route');
         $parameters['_upperClass'] = static::getUpperCssClass();
         $parameters['_upperID'] = static::getUpperID();
         $parameters['_bodyClass'] = static::getBodyCssClass();

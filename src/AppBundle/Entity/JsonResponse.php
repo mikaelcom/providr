@@ -1,5 +1,4 @@
 <?php
-
 namespace AppBundle\Entity;
 
 class JsonResponse

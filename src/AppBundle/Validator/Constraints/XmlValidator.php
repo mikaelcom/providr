@@ -15,9 +15,7 @@ class XmlValidator extends ConstraintValidator
         try {
             $xml->loadXML($value);
         } catch (\Exception $e) {
-            $this->context->buildViolation($constraint->message)
-                ->setParameter('%error%', $e->getMessage())
-                ->addViolation();
+            $this->context->buildViolation($constraint->message)->setParameter('%error%', $e->getMessage())->addViolation();
         }
     }
 }

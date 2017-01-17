@@ -182,22 +182,29 @@ class AdminController extends AbstractAdminController
      */
     protected function renderProject(Request $request, Wsdl $wsdl, WsdlVersion $version = null, WsdlPackage $package = null, $dirname = '', $filename = '', array $args = array())
     {
-        return parent::renderProject($request, $wsdl, $version, $package, $dirname, $filename, array_merge(array(
-            'entityDeleteForm' => $this->getDeleteForm($request, $wsdl->getId(), $this->getUrl('delete_project', array(
+        $entityDeleteForm = $entityVersionDeleteForm = $entityPackageDeleteForm = null;
+        if ($wsdl->canBeDeleted()) {
+            $entityDeleteForm = $this->getDeleteForm($request, $wsdl->getId(), $this->getUrl('delete_project', array(
                 'id' => $wsdl->getId()
-            )))
-                ->createView(),
-            'entityVersionDeleteForm' => $version ? $this->getDeleteForm($request, $version->getId(), $this->getUrl('delete_project_version', array(
+            )))->createView();
+        }
+        if ($version && $version->canBeDeleted()) {
+            $entityVersionDeleteForm = $version ? $this->getDeleteForm($request, $version->getId(), $this->getUrl('delete_project_version', array(
                 'id' => $wsdl->getId(),
                 'versionId' => $version->getId()
-            )))
-                ->createView() : null,
-            'entityPackageDeleteForm' => $package ? $this->getDeleteForm($request, $package->getId(), $this->getUrl('delete_project_package', array(
+            )))->createView() : null;
+        }
+        if ($package && $package->canBeDeleted()) {
+            $entityPackageDeleteForm = $package ? $this->getDeleteForm($request, $package->getId(), $this->getUrl('delete_project_package', array(
                 'id' => $wsdl->getId(),
                 'versionId' => $version->getId(),
                 'packageId' => $package->getId()
-            )))
-                ->createView() : null,
+            )))->createView() : null;
+        }
+        return parent::renderProject($request, $wsdl, $version, $package, $dirname, $filename, array_merge(array(
+            'entityDeleteForm' => $entityDeleteForm,
+            'entityVersionDeleteForm' => $entityVersionDeleteForm,
+            'entityPackageDeleteForm' => $entityPackageDeleteForm,
             'tab' => 'sources'
         ), $args));
     }

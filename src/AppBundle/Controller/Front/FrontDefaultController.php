@@ -1,5 +1,4 @@
 <?php
-
 namespace AppBundle\Controller\Front;
 
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;

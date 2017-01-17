@@ -135,10 +135,7 @@ class GeneratePackageCommand extends AbstractCommand
         foreach ($package->getOptions() as $name => $value) {
             $options->setOptionValue($name, $value);
         }
-        $options->setOrigin($wsdlPath)
-            ->setDestination($wsdlPackageFile->getPackageDir())
-            ->setStandalone(true)
-            ->setComposerName(sprintf('providr-packages/package-%d', $package->getId()));
+        $options->setOrigin($wsdlPath)->setDestination($wsdlPackageFile->getPackageDir())->setStandalone(true)->setComposerName(sprintf('providr-packages/package-%d', $package->getId()));
         /**
          * Load the generator
          */
@@ -159,17 +156,13 @@ class GeneratePackageCommand extends AbstractCommand
      */
     protected function getWsdlVersionFile(WsdlVersion $wsdlVersion, WsdlFile $wsdlFile)
     {
-        return $this->get('providr.basic_wsdl_version_file')
-            ->setWsdl($wsdlVersion)
-            ->setWsdlFile($wsdlFile);
+        return $this->get('providr.basic_wsdl_version_file')->setWsdl($wsdlVersion)->setWsdlFile($wsdlFile);
     }
     /**
      * @return WsdlPackageFile
      */
     protected function getWsdlPackageFile(WsdlPackage $wsdlPackage, WsdlVersionFile $versionFile)
     {
-        return $this->get('providr.basic_wsdl_package_file')
-            ->setPackage($wsdlPackage)
-            ->setWsdlVersionFile($versionFile);
+        return $this->get('providr.basic_wsdl_package_file')->setPackage($wsdlPackage)->setWsdlVersionFile($versionFile);
     }
 }
