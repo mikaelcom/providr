@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Command;
 
 use Symfony\Component\Console\Output\OutputInterface;
@@ -18,6 +19,7 @@ use AppBundle\File\WsdlPackageFile;
 use AppBundle\File\WsdlVersionFile;
 use AppBundle\Entity\Wsdl;
 use AppBundle\Entity\WsdlPackage;
+use AppBundle\Entity\WsdlVersion;
 use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
 use WsdlToPhp\PackageGenerator\Generator\Generator;
 

@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Email;
 
 use AppBundle\Entity\Email;
