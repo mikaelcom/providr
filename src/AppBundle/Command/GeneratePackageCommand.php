@@ -109,7 +109,6 @@ class GeneratePackageCommand extends AbstractCommand
         $this->writeln(sprintf("\tAbout to generate package #%d named %s", $package->getId(), $package->getName()));
         $version = $package->getWsdlVersion();
         $wsdl = $version->getWsdl();
-        $wsdlUri = $wsdl->getUri();
         $wsdlFile = $this->getWsdlFile($wsdl);
         $wsdlVersionFile = $this->getWsdlVersionFile($version, $wsdlFile);
         $wsdlPackageFile = $this->getWsdlPackageFile($package, $wsdlVersionFile);
@@ -124,8 +123,6 @@ class GeneratePackageCommand extends AbstractCommand
          */
         if (!$wsdlVersionFile->wsdlExists()) {
             $wsdlPath = $wsdlVersionFile->createWsdl();
-        } elseif (!empty($wsdlUri)) {
-            $wsdlPath = $wsdlUri;
         } else {
             $wsdlPath = $wsdlVersionFile->getWsdlPath();
         }
