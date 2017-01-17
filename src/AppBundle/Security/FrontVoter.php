@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Security;
 
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;

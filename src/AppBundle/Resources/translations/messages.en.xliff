@@ -149,6 +149,10 @@
                 <source>email.user.password.reset</source>
                 <target>Resetting your password on Providr.IO</target>
             </trans-unit>
+            <trans-unit id="email.wsdl.updated_content">
+                <source>email.wsdl.updated_content</source>
+                <target>A new version of the WSDL has been detected</target>
+            </trans-unit>
             <!-- vote -->
             <trans-unit id="vote.email">
                 <source>vote.email</source>

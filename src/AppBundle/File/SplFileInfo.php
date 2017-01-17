@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\File;
 
 use Symfony\Component\Finder\SplFileInfo as SplFileInfoBase;

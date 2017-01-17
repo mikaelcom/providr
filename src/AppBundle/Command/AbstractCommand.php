@@ -11,6 +11,11 @@ use AppBundle\Repository\EntityRepository;
 use AppBundle\Repository\WsdlRepository;
 use AppBundle\Repository\EmailRepository;
 use AppBundle\Email\Emailer;
+use AppBundle\Entity\Wsdl;
+use AppBundle\Entity\WsdlVersion;
+use AppBundle\Entity\WsdlPackage;
+use AppBundle\File\WsdlFile;
+use AppBundle\File\WsdlVersionFile;
 
 abstract class AbstractCommand extends ContainerAwareCommand
 {
@@ -77,6 +82,32 @@ abstract class AbstractCommand extends ContainerAwareCommand
     protected function getEmailSender()
     {
         return $this->get('providr.emailer');
+    }
+    /**
+     * @param Wsdl $wsdl
+     * @return WsdlFile
+     */
+    protected function getWsdlFile(Wsdl $wsdl)
+    {
+        return $this->get('providr.basic_wsdl_file')->setWsdl($wsdl);
+    }
+    /**
+     * @param WsdlVersion $wsdlVersion
+     * @param WsdlFile $wsdlFile
+     * @return WsdlVersionFile
+     */
+    protected function getWsdlVersionFile(WsdlVersion $wsdlVersion, WsdlFile $wsdlFile)
+    {
+        return $this->get('providr.basic_wsdl_version_file')->setWsdl($wsdlVersion)->setWsdlFile($wsdlFile);
+    }
+    /**
+     * @param WsdlPackage $wsdlPackage
+     * @param WsdlVersionFile $versionFile
+     * @return WsdlPackageFile
+     */
+    protected function getWsdlPackageFile(WsdlPackage $wsdlPackage, WsdlVersionFile $versionFile)
+    {
+        return $this->get('providr.basic_wsdl_package_file')->setPackage($wsdlPackage)->setWsdlVersionFile($versionFile);
     }
     /**
      * @param string $id

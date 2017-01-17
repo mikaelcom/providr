@@ -17,7 +17,6 @@ use AppBundle\File\WsdlFile;
 use AppBundle\File\WsdlPackageFile;
 use AppBundle\File\WsdlVersionFile;
 use AppBundle\Entity\Wsdl;
-use AppBundle\Entity\WsdlVersion;
 use AppBundle\Entity\WsdlPackage;
 use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
 use WsdlToPhp\PackageGenerator\Generator\Generator;

@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\File;
 
 use AppBundle\Exception\UndefinedPropertyException;

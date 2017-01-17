@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Controller\Admin;
 
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
@@ -52,7 +53,8 @@ class AdminProjectPackageController extends AdminController
         ))->add('name', TextType::class, array(
             'constraints' => new NotBlank(),
             'error_bubbling' => true,
-            'invalid_message' => 'project.name'
+            'invalid_message' => 'project.name',
+            'data' => $version->displayName()
         ));
         $this->addOptionsToForm($form, $version);
         return $form->getForm();

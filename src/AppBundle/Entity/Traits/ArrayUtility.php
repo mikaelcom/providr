@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Entity\Traits;
 
 use Doctrine\Common\Collections\Collection;

@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Exception;
 
 class UnableToExtractWsdlArchiveException extends \Exception

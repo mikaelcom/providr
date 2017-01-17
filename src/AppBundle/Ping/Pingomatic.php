@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Ping;
 
 use Symfony\Component\DependencyInjection\Container;

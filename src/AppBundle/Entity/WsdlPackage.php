@@ -175,6 +175,24 @@ class WsdlPackage
         return !$this->isBeingGenerated();
     }
     /**
+     * @return WsdlPackage
+     */
+    public function __clone()
+    {
+        return $this->setCreatedAt(new \DateTime())
+            ->setUpdatedAt(null)
+            ->setGeneratedFiles(0)
+            ->setGeneratedFolders(0)
+            ->setGeneratedLines(0)
+            ->setGeneratedSize('')
+            ->setGenerationDuration(0)
+            ->setGenerationEndedAt(null)
+            ->setGenerationStartedAt(null)
+            ->setDownloadCount(0)
+            ->setState(WsdlPackage::STATE_WAITING)
+            ->setToDelete(self::$notToBeDeleted);
+    }
+    /**
      * Get id
      *
      * @return integer

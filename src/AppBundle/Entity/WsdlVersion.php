@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
@@ -96,6 +97,13 @@ class WsdlVersion
     public function canBeDeleted()
     {
         return $this->filterSpecialCollection('generating_packages', $this->packages, Criteria::create()->where(Criteria::expr()->eq('state', WsdlPackage::STATE_GENERATING)))->count() === 0;
+    }
+    /**
+     * @return WsdlPackage
+     */
+    public function __clone()
+    {
+        return $this->setCreatedAt(new \DateTime())->setUpdatedAt(null)->setToDelete(self::$notToBeDeleted);
     }
     /**
      * Constructor
