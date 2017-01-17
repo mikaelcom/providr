@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\File;
 
 use Symfony\Component\Filesystem\Filesystem;
@@ -50,7 +51,7 @@ abstract class AbstractFile
     protected function getFullPath($pattern, $arguments)
     {
         return sprintf('%s/%s', $this->webDirectory, vsprintf($pattern, is_array($arguments) ? $arguments : array(
-            $arguments
+            $arguments,
         )));
     }
     /**

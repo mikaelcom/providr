@@ -1,7 +1,7 @@
 <?php
+
 namespace AppBundle\File\Traits;
 
-use AppBundle\Entity\ProjectCreation;
 use WsdlToPhp\PackageGenerator\Generator\Utils;
 use AppBundle\Exception\UnableToExtractWsdlArchiveException;
 use AppBundle\Exception\EmptyWsdlContentException;
@@ -10,7 +10,8 @@ use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
 use Symfony\Component\Finder\Finder;
 use AppBundle\Entity\Wsdl;
 
-trait WsdlFileable {
+trait WsdlFileable
+{
     /**
      * @var Wsdl
      */
@@ -31,6 +32,24 @@ trait WsdlFileable {
         return sprintf('%s/main.wsdl', $this->getWsdlDir());
     }
     /**
+     * @return string
+     */
+    public function getWsdlContent()
+    {
+        return $this->wsdlExists() ? $this->getFile($this->getWsdlPath())->getContent() : null;
+    }
+    /**
+     * @return NULL|string
+     */
+    public function getWsdlContentFromUri()
+    {
+        $uri = $this->wsdl->getUri();
+        if (empty($uri)) {
+            return null;
+        }
+        return Utils::getContentFromUrl($uri, $this->wsdl->getOptionValue(GeneratorOptions::BASIC_LOGIN), $this->wsdl->getOptionValue(GeneratorOptions::BASIC_PASSWORD));
+    }
+    /**
      * @throws UnableToExtractWsdlArchiveException
      * @throws EmptyWsdlContentException
      * @throws EmptyWsdlFromUriException
@@ -44,13 +63,11 @@ trait WsdlFileable {
         $message = 'exceptions.wsdl.content.empty';
         $wsdlPath = $this->getWsdlPath();
         if (empty($content)) {
-            $basicUserLogin = $this->wsdl->getOptionValue(GeneratorOptions::BASIC_LOGIN);
-            $basicUserPassword = $this->wsdl->getOptionValue(GeneratorOptions::BASIC_PASSWORD);
             $uri = $this->wsdl->getUri();
             $file = $this->wsdl->getFile();
             if (!empty($uri)) {
                 $message = 'exceptions.wsdl.uri.empty';
-                $content = Utils::getContentFromUrl($uri, $basicUserLogin, $basicUserPassword);
+                $content = $this->getWsdlContentFromUri();
                 $wsdlPath = $uri;
             } elseif (!empty($file)) {
                 if (stripos($file, 'wsdl') > 0 || stripos($file, 'xml') > 0) {
@@ -67,9 +84,7 @@ trait WsdlFileable {
                              * Get Wsdl
                              */
                             $wsdlFinder = new Finder();
-                            $wsdlFiles = $wsdlFinder->in($tmpDir)
-                                ->name('xml.wsdl')
-                                ->files();
+                            $wsdlFiles = $wsdlFinder->in($tmpDir)->name('xml.wsdl')->files();
                             if ($wsdlFiles->count() === 1) {
                                 foreach ($wsdlFiles as $wsdlFile) {
                                     $content = $wsdlFile->getContents();
@@ -88,7 +103,7 @@ trait WsdlFileable {
                                         $schemas[] = array(
                                             'name' => $schemaFile->getBasename(),
                                             'content' => $schemaFile->getContents(),
-                                            'dir' => $schemaFile->getRelativePath()
+                                            'dir' => $schemaFile->getRelativePath(),
                                         );
                                     }
                                 }

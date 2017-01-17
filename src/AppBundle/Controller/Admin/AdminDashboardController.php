@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Controller\Admin;
 
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
@@ -19,4 +20,3 @@ class AdminDashboardController extends AdminController
         return $this->render('AppBundle:Admin:dashboard.html.twig');
     }
 }
-

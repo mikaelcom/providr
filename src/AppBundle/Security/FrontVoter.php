@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Security;
 
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
@@ -16,10 +17,9 @@ class FrontVoter extends AbstractProjectVoter
             return in_array($attribute, array(
                 self::ACTION_DOWNLOAD,
                 self::ACTION_OPTIONS,
-                self::ACTION_SOURCES
+                self::ACTION_SOURCES,
             ), true);
         }
         return false;
     }
 }
-

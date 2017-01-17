@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Controller\Front;
 
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
@@ -34,9 +35,7 @@ class FrontExploreController extends AbstractFrontController
         }
         return $this->render('AppBundle:Public:Pages/explore.html.twig', array(
             'search_form' => $searchForm->createView(),
-            'pagination' => $this->get('knp_paginator')
-                ->paginate($this->getWsdlRepository()
-                ->getPublicProjectsQuery($searchData), $request->query->getInt('p', 1), self::LIMIT)
+            'pagination' => $this->get('knp_paginator')->paginate($this->getWsdlRepository()->getPublicProjectsQuery($searchData), $request->query->getInt('p', 1), self::LIMIT),
         ));
     }
     /**
@@ -50,8 +49,8 @@ class FrontExploreController extends AbstractFrontController
             'method' => 'get',
             'csrf_protection' => false,
             'attr' => array(
-                'class' => 'explore-search-form'
-            )
+                'class' => 'explore-search-form',
+            ),
         ))
             ->add('name', SearchType::class, array(
             'label' => false,
@@ -59,22 +58,22 @@ class FrontExploreController extends AbstractFrontController
             'error_bubbling' => true,
             'attr' => array(
                 'class' => 'form-control',
-                'placeholder' => 'explore.search.name'
-            )
+                'placeholder' => 'explore.search.name',
+            ),
         ))
             ->add('submit', SubmitType::class, array(
             'label' => 'explore.search.submit',
             'attr' => array(
                 'class' => 'btn btn-w-m btn-primary',
-                'name' => ''
-            )
+                'name' => '',
+            ),
         ))
             ->add('reset', ResetType::class, array(
             'label' => 'explore.search.reset',
             'attr' => array(
                 'class' => 'btn btn-w-m btn-default clear-and-submit',
-                'name' => ''
-            )
+                'name' => '',
+            ),
         ))
             ->getForm()
             ->handleRequest($request);

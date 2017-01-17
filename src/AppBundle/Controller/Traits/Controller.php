@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Controller\Traits;
 
 use Symfony\Component\HttpFoundation\Response;
@@ -13,7 +14,8 @@ use AppBundle\File\WsdlContainerAwareFile;
 use AppBundle\Entity\User;
 use AppBundle\Repository\VoteRepository;
 
-trait Controller {
+trait Controller
+{
     /**
      * Used to pass some default parameters
      * @param string $view
@@ -22,9 +24,7 @@ trait Controller {
      */
     public function render($view, array $parameters = array(), Response $response = null)
     {
-        $parameters['_route'] = $this->get('request_stack')
-            ->getCurrentRequest()
-            ->get('_route');
+        $parameters['_route'] = $this->get('request_stack')->getCurrentRequest()->get('_route');
         $parameters['_upperClass'] = static::getUpperCssClass();
         $parameters['_upperID'] = static::getUpperID();
         $parameters['_bodyClass'] = static::getBodyCssClass();
@@ -125,4 +125,3 @@ trait Controller {
         return $this->get('providr.wsdl_file');
     }
 }
-

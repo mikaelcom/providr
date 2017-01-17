@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Controller\Admin;
 
 class AdminUserController extends AdminController
@@ -12,4 +13,3 @@ class AdminUserController extends AdminController
         return false;
     }
 }
-

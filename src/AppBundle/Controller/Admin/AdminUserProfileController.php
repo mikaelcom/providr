@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Controller\Admin;
 
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
@@ -25,12 +26,9 @@ class AdminUserProfileController extends AdminUserController
     public function viewUserProfileAction($profileForm = null, $passwordForm = null, $deleteForm = null, Request $request)
     {
         return $this->render('AppBundle:Admin:User/profile.html.twig', array(
-            'profile_form' => $profileForm ? $profileForm->createView() : $this->getUpdateProfileForm()
-                ->createView(),
-            'password_form' => $passwordForm ? $passwordForm->createView() : $this->getUpdatePasswordForm()
-                ->createView(),
-            'delete_form' => $deleteForm ? $deleteForm->createView() : $this->getDeleteForm($request, 'delete_user')
-                ->createView()
+            'profile_form' => $profileForm ? $profileForm->createView() : $this->getUpdateProfileForm()->createView(),
+            'password_form' => $passwordForm ? $passwordForm->createView() : $this->getUpdatePasswordForm()->createView(),
+            'delete_form' => $deleteForm ? $deleteForm->createView() : $this->getDeleteForm($request, 'delete_user')->createView(),
         ));
     }
     /**
@@ -113,19 +111,19 @@ class AdminUserProfileController extends AdminUserController
     protected function getUpdateProfileForm()
     {
         $form = $this->createFormBuilder($this->getUser(), array(
-            'csrf_protection' => true
+            'csrf_protection' => true,
         ))
             ->add('email', EmailType::class, array(
             'required' => false,
-            'error_bubbling' => true
+            'error_bubbling' => true,
         ))
             ->add('name', TextType::class, array(
             'required' => false,
-            'error_bubbling' => true
+            'error_bubbling' => true,
         ))
             ->add('optin', CheckboxType::class, array(
             'required' => false,
-            'error_bubbling' => true
+            'error_bubbling' => true,
         ));
         return $form->getForm();
     }
@@ -136,17 +134,15 @@ class AdminUserProfileController extends AdminUserController
     {
         $user = $this->getUser();
         $form = $this->createFormBuilder($user, array(
-            'csrf_protection' => true
-        ))
-            ->add('currentPassword', PasswordType::class, array(
+            'csrf_protection' => true,
+        ))->add('currentPassword', PasswordType::class, array(
             'constraints' => new UserPassword(),
             'error_bubbling' => true,
-            'invalid_message' => 'error.current_password.mismatch'
-        ))
-            ->add('plainPassword', RepeatedType::class, array(
+            'invalid_message' => 'error.current_password.mismatch',
+        ))->add('plainPassword', RepeatedType::class, array(
             'type' => PasswordType::class,
             'error_bubbling' => true,
-            'invalid_message' => 'error.repeated_password.mismatch'
+            'invalid_message' => 'error.repeated_password.mismatch',
         ));
         return $form->getForm();
     }
@@ -157,11 +153,11 @@ class AdminUserProfileController extends AdminUserController
     {
         $user = $this->getUser();
         $form = $this->createFormBuilder($user, array(
-            'csrf_protection' => true
+            'csrf_protection' => true,
         ))->add('currentPassword', PasswordType::class, array(
             'constraints' => new UserPassword(),
             'error_bubbling' => true,
-            'invalid_message' => 'error.current_password.mismatch'
+            'invalid_message' => 'error.current_password.mismatch',
         ));
         return $form->getForm();
     }

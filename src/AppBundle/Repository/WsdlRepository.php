@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Repository;
 
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -39,6 +40,20 @@ class WsdlRepository extends EntityRepository
     public function findWsdlsToDelete()
     {
         return $this->findEntitiesToDelete();
+    }
+    /**
+     * @return Wsdl[]
+     */
+    public function findWsdlsToUpdate()
+    {
+        return $this->createQueryBuilder('w')
+            ->select('w')
+            ->where('w.updateDetection = :updateDetection')
+            ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
+            ->setParameter('updateDetection', true)
+            ->setParameter('delete', Wsdl::$toBeDeleted)
+            ->getQuery()
+            ->getResult();
     }
     /**
      *
@@ -87,7 +102,7 @@ class WsdlRepository extends EntityRepository
      */
     public function findPublicProjectsByUser(User $user)
     {
-        $projects = $this->createQueryBuilder('w')
+        return $this->createQueryBuilder('w')
             ->select('w')
             ->where('w.mode = :mode')
             ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
@@ -97,6 +112,5 @@ class WsdlRepository extends EntityRepository
             ->setParameter('user', $user)
             ->getQuery()
             ->getResult();
-        return $projects;
     }
 }

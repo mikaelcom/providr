@@ -2,7 +2,7 @@
   "name" : "providr/providr",
   "description" : "Providr backend",
   "require" : {
-    "php" : ">=5.5.9",
+    "php" : ">=7.0",
     "symfony/symfony" : "~3.0",
     "doctrine/orm" : "^2.5",
     "doctrine/doctrine-bundle" : "^1.6",
@@ -23,7 +23,8 @@
   },
   "require-dev" : {
     "sensio/generator-bundle" : "^3.0",
-    "symfony/phpunit-bridge" : "^3.0"
+    "symfony/phpunit-bridge" : "^3.0",
+    "friendsofphp/php-cs-fixer": "^2.0"
   },
   "license" : "MIT",
   "autoload-dev" : {
@@ -58,7 +59,7 @@
   },
   "config" : {
     "platform" : {
-      "php" : "5.5.9"
+      "php" : "7.0"
     }
   }
 }

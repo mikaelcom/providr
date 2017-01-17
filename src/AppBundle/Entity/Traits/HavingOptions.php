@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Entity\Traits;
 
 use Doctrine\ORM\Mapping as ORM;
@@ -7,7 +8,8 @@ use AppBundle\Generator\Options;
 /**
  * @ORM\HasLifecycleCallbacks()
  */
-trait HavingOptions {
+trait HavingOptions
+{
     /**
      * @var string $options
      * @ORM\Column(type="json_array")
@@ -35,7 +37,7 @@ trait HavingOptions {
             $comments = array();
             foreach ($this->options[Options::ADD_COMMENTS] as $index => $value) {
                 if (is_numeric($index) && strpos($value, ':') > 0) {
-                    list ($tag, $val) = explode(':', $value);
+                    list($tag, $val) = explode(':', $value);
                     $comments[$tag] = $val;
                 } else {
                     $comments[$index] = $value;

@@ -22,7 +22,7 @@ class FrontUserController extends AbstractFrontController
     {
         return $this->render('AppBundle:Public:User/view_profile.html.twig', array(
             'projects' => $this->getWsdlRepository()->findPublicProjectsByUser($user),
-            'user' => $user
+            'user' => $user,
         ));
     }
 }

@@ -21,7 +21,7 @@
         <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" />
         <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:400,300,500,700" />
         {% stylesheets '@front_stylesheets' filter='cssrewrite' %}
-            <link rel="stylesheet" type="text/css" href="{{ asset_url }}" />
+            <link rel="stylesheet" type="text/css" href="{{ asset_url }}?{{ product_version }}" />
         {% endstylesheets %}
         <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
         <!--[if lt IE 9]>
@@ -46,7 +46,7 @@
         </div>
         {#<script type="text/javascript" src="//s7.addthis.com/js/300/addthis_widget.js#pubid=ra-58408e48894ee62d"></script>#}
         {% javascripts '@front_javascripts' %}
-            <script src="{{ asset_url }}"></script>
+            <script src="{{ asset_url }}?{{ product_version }}"></script>
         {% endjavascripts %}
     </body>
 </html>

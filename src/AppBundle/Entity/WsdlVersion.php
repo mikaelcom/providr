@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
@@ -74,10 +75,7 @@ class WsdlVersion
     public function hydrateWsdlPackage()
     {
         $wsdlPackage = new WsdlPackage();
-        return $wsdlPackage->setName($this->name)
-            ->setWsdlVersion($this)
-            ->setOptions($this->options)
-            ->setState(WsdlPackage::STATE_WAITING);
+        return $wsdlPackage->setName($this->name)->setWsdlVersion($this)->setOptions($this->options)->setState(WsdlPackage::STATE_WAITING);
     }
     /**
      * @return NULL|WsdlPackage
@@ -92,6 +90,20 @@ class WsdlVersion
     public function getLastPackage()
     {
         return $this->getFirst($this->getPackages());
+    }
+    /**
+     * @return boolean
+     */
+    public function canBeDeleted()
+    {
+        return $this->filterSpecialCollection('generating_packages', $this->packages, Criteria::create()->where(Criteria::expr()->eq('state', WsdlPackage::STATE_GENERATING)))->count() === 0;
+    }
+    /**
+     * @return WsdlPackage
+     */
+    public function __clone()
+    {
+        return $this->setCreatedAt(new \DateTime())->setUpdatedAt(null)->setToDelete(self::$notToBeDeleted);
     }
     /**
      * Constructor
@@ -263,9 +275,8 @@ class WsdlVersion
      */
     public function getPackages()
     {
-        return $this->filterSpecialCollection('packages', $this->packages, Criteria::create()->where(Criteria::expr()->neq(WsdlPackage::$deleteFieldName, WsdlPackage::$toBeDeleted))
-            ->orderBy(array(
-            'createdAt' => 'DESC'
+        return $this->filterSpecialCollection('packages', $this->packages, Criteria::create()->where(Criteria::expr()->neq(WsdlPackage::$deleteFieldName, WsdlPackage::$toBeDeleted))->orderBy(array(
+            'createdAt' => 'DESC',
         )));
     }
     /**

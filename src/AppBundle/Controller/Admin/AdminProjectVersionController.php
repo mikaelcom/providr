@@ -25,9 +25,11 @@ class AdminProjectVersionController extends AdminController
     {
         if ($this->validateDeleteForm($request, $request->attributes->getInt('versionId'))) {
             $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $this->getUser());
-            $this->getWsdlVersionRepository()->markAsToBeDeleted($version->getId());
+            if ($version->canBeDeleted()) {
+                $this->getWsdlVersionRepository()->markAsToBeDeleted($version->getId());
+            }
             return $this->redirectToRoute('admin_view_project', array(
-                'id' => $request->attributes->getInt('id')
+                'id' => $request->attributes->getInt('id'),
             ));
         }
     }
@@ -38,18 +40,19 @@ class AdminProjectVersionController extends AdminController
     protected function getNewVersionForm(Wsdl $wsdl)
     {
         $form = $this->createFormBuilder(new VersionCreation(), array(
-            'csrf_protection' => true
+            'csrf_protection' => true,
         ))
             ->add('uri', TextType::class, array(
             'required' => false,
             'error_bubbling' => true,
             'invalid_message' => 'project.uri',
-            'data' => $wsdl->getUri()
+            'data' => $wsdl->getUri(),
         ))
             ->add('name', TextType::class, array(
             'constraints' => new NotBlank(),
             'error_bubbling' => true,
-            'invalid_message' => 'project.name'
+            'invalid_message' => 'project.name',
+            'data' => $wsdl->displayName(),
         ))
             ->add('content', TextareaType::class, array(
             'required' => false,
@@ -57,13 +60,13 @@ class AdminProjectVersionController extends AdminController
             'invalid_message' => 'project.content',
             'data' => $wsdl->getContent(),
             'attr' => array(
-                'placeholder' => 'form.content.placeholder'
-            )
+                'placeholder' => 'form.content.placeholder',
+            ),
         ))
             ->add('file', FileType::class, array(
             'required' => false,
             'error_bubbling' => true,
-            'invalid_message' => 'project.file'
+            'invalid_message' => 'project.file',
         ));
         $this->addOptionsToForm($form, null, $wsdl);
         return $form->getForm();
@@ -94,19 +97,18 @@ class AdminProjectVersionController extends AdminController
                 $em = $this->getDoctrine()->getManager();
                 $em->persist($wsdlVersion = $versionCreation->hydrateVersion($wsdl));
                 // Wsdl Package
-                $em = $this->getDoctrine()->getManager();
                 $em->persist($wsdlVersion->hydrateWsdlPackage());
                 $em->flush();
             }
             return $this->redirectToRoute('admin_view_project', array(
-                'id' => $request->attributes->getInt('id')
+                'id' => $request->attributes->getInt('id'),
             ));
         }
         return $this->render('AppBundle:Admin:Project/new_project_version.html.twig', array(
             'entity' => $wsdl,
             'form' => $form->createView(),
             'options' => VersionCreation::getAllowedOptions(),
-            'data' => $form->getData()
+            'data' => $form->getData(),
         ));
     }
     /**

@@ -1,9 +1,11 @@
 <?php
+
 namespace AppBundle\Email;
 
 use AppBundle\Entity\WsdlPackage;
 use FOS\UserBundle\Mailer\MailerInterface;
 use FOS\UserBundle\Model\UserInterface;
+use AppBundle\Entity\Wsdl;
 
 class UserEmailer extends Emailer implements MailerInterface
 {
@@ -15,7 +17,7 @@ class UserEmailer extends Emailer implements MailerInterface
     public function sendCreatedAccountEmail(UserInterface $user)
     {
         return $this->sendTplLater($user->getEmail(), 'email.user.account.created', 'AppBundle:Email:created_user_account.html.twig', array(
-            'user' => $user
+            'user' => $user,
         ));
     }
     /**
@@ -38,6 +40,15 @@ class UserEmailer extends Emailer implements MailerInterface
     }
     /**
      * @throws \Swift_TransportException
+     * @param WsdlPackage $package
+     * @return boolean
+     */
+    public function sendUpdateWsdlContentEmail(WsdlPackage $package)
+    {
+        return $this->sendPackageEmail('AppBundle:Email:wsdl_content_update_detected.html.twig', 'email.wsdl.updated_content', $package);
+    }
+    /**
+     * @throws \Swift_TransportException
      * @param string $tpl
      * @param string $subject
      * @param WsdlPackage $package
@@ -52,7 +63,7 @@ class UserEmailer extends Emailer implements MailerInterface
             'user' => $user,
             'wsdl' => $wsdl,
             'version' => $wsdlVersion,
-            'package' => $package
+            'package' => $package,
         );
         return $this->sendTplLater($user->getEmail(), $subject, $tpl, $values, $user);
     }
@@ -69,7 +80,7 @@ class UserEmailer extends Emailer implements MailerInterface
     public function sendResettingEmailMessage(UserInterface $user)
     {
         return $this->sendTplNow($user->getEmail(), 'email.user.password.reset', 'AppBundle:Email:reset_password.html.twig', array(
-            'user' => $user
+            'user' => $user,
         ));
     }
 }

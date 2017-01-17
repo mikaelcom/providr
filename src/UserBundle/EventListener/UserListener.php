@@ -1,4 +1,5 @@
 <?php
+
 namespace UserBundle\EventListener;
 
 use FOS\UserBundle\Event\GetResponseNullableUserEvent;
@@ -20,15 +21,13 @@ class UserListener
     {
         $user = $event->getUser();
         if (null === $user) {
-            $event->setResponse(new Response($this->container->get('templating')
-                ->render('UserBundle:Resetting:request.html.twig', array(
+            $event->setResponse(new Response($this->container->get('templating')->render('UserBundle:Resetting:request.html.twig', array(
                 'invalid_username' => $event->getRequest()->request->get('username'),
-                '_route' => $event->getRequest()
-                    ->get('_route'),
+                '_route' => $event->getRequest()->get('_route'),
                 '_upperClass' => 'upper-wrapper',
                 '_upperID' => 'wrap',
                 '_bodyClass' => 'gray-bg fos-user-form',
-                '_ctrl' => null
+                '_ctrl' => null,
             ))));
         }
     }

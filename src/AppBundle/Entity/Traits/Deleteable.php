@@ -1,9 +1,11 @@
 <?php
+
 namespace AppBundle\Entity\Traits;
 
 use Doctrine\ORM\Mapping as ORM;
 
-trait Deleteable {
+trait Deleteable
+{
     /**
      * Field name used to mark entity to be deleted
      * @var string

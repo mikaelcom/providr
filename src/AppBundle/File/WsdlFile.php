@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\File;
 
 use AppBundle\Entity\Wsdl;
@@ -27,7 +28,7 @@ class WsdlFile extends AbstractFile implements WsdlFileInterface
         }
         return $this->getFullPath('%s/%d', array(
             $this->directory,
-            $this->wsdl->getId()
+            $this->wsdl->getId(),
         ));
     }
     /**

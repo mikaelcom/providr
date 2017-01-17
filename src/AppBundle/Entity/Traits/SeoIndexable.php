@@ -1,9 +1,11 @@
 <?php
+
 namespace AppBundle\Entity\Traits;
 
 use Doctrine\ORM\Mapping as ORM;
 
-trait SeoIndexable {
+trait SeoIndexable
+{
     /**
      * @var string $metaTitle
      *

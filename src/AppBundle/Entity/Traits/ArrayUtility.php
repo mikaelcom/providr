@@ -1,10 +1,12 @@
 <?php
+
 namespace AppBundle\Entity\Traits;
 
 use Doctrine\Common\Collections\Collection;
 use Doctrine\Common\Collections\Criteria;
 
-trait ArrayUtility {
+trait ArrayUtility
+{
     private $specialCollections = array();
     protected function getFirst(Collection $array)
     {

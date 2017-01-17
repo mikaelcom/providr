@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Command;
 
 use Symfony\Component\Console\Output\OutputInterface;
@@ -28,9 +29,7 @@ class DeleteDataCommand extends AbstractCommand
     {
         parent::execute($input, $output);
         $output->writeln(__METHOD__);
-        $this->deleteWsdls()
-            ->deleteVersions()
-            ->deletePackages();
+        $this->deleteWsdls()->deleteVersions()->deletePackages();
     }
     /**
      * @return DeleteDataCommand

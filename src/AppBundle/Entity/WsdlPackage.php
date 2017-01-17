@@ -109,6 +109,13 @@ class WsdlPackage
     /**
      * @return boolean
      */
+    public function isBeingGenerated()
+    {
+        return $this->state === self::STATE_GENERATING;
+    }
+    /**
+     * @return boolean
+     */
     public function isOnError()
     {
         return $this->state === self::STATE_ON_ERROR;
@@ -160,6 +167,31 @@ class WsdlPackage
                 break;
         }
         return $translation;
+    }
+    /**
+     * @return boolean
+     */
+    public function canBeDeleted()
+    {
+        return !$this->isBeingGenerated();
+    }
+    /**
+     * @return WsdlPackage
+     */
+    public function __clone()
+    {
+        return $this->setCreatedAt(new \DateTime())
+            ->setUpdatedAt(null)
+            ->setGeneratedFiles(0)
+            ->setGeneratedFolders(0)
+            ->setGeneratedLines(0)
+            ->setGeneratedSize('')
+            ->setGenerationDuration(0)
+            ->setGenerationEndedAt(null)
+            ->setGenerationStartedAt(null)
+            ->setDownloadCount(0)
+            ->setState(WsdlPackage::STATE_WAITING)
+            ->setToDelete(self::$notToBeDeleted);
     }
     /**
      * Get id

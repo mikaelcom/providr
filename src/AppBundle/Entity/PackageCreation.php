@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Entity;
 
 use Symfony\Component\Validator\Constraints as Assert;
@@ -73,7 +74,7 @@ class PackageCreation
             Options::STRUCTS_FOLDER => $options[Options::STRUCTS_FOLDER],
             Options::ARRAYS_FOLDER => $options[Options::ARRAYS_FOLDER],
             Options::ENUMS_FOLDER => $options[Options::ENUMS_FOLDER],
-            Options::SERVICES_FOLDER => $options[Options::SERVICES_FOLDER]
+            Options::SERVICES_FOLDER => $options[Options::SERVICES_FOLDER],
         );
     }
     public static function getDefaultOptionsFilePath()
@@ -93,7 +94,7 @@ class PackageCreation
             Options::STRUCTS_FOLDER,
             Options::ARRAYS_FOLDER,
             Options::ENUMS_FOLDER,
-            Options::SERVICES_FOLDER
+            Options::SERVICES_FOLDER,
         ), true);
     }
     /**
@@ -123,9 +124,6 @@ class PackageCreation
     public function hydrateWsdlPackage(WsdlVersion $version)
     {
         $wsdlPackage = new WsdlPackage();
-        return $wsdlPackage->setName($this->name)
-            ->setWsdlVersion($version)
-            ->setOptions($this->optionsToArray())
-            ->setState(WsdlPackage::STATE_WAITING);
+        return $wsdlPackage->setName($this->name)->setWsdlVersion($version)->setOptions($this->optionsToArray())->setState(WsdlPackage::STATE_WAITING);
     }
 }

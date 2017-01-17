@@ -1,4 +1,5 @@
 <?php
+
 namespace AppBundle\Controller\Front;
 
 use AppBundle\Controller\AbstractProjectController;
@@ -10,4 +11,3 @@ class AbstractFrontController extends AbstractProjectController
         return self::DOMAIN_PUBLIC;
     }
 }
-
