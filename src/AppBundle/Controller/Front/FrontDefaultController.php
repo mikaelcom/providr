@@ -27,10 +27,19 @@ class FrontDefaultController extends AbstractFrontController
             'vote_for_feature_form' => $this->createForm(VoteFormType::class, new FeatureVote(), array(
                 'action' => $this->getUrl('vote_for_feature'),
                 'attr' => array(
-                    'id' => 'voteForFeature-form',
-                ),
+                    'id' => 'voteForFeature-form'
+                )
             ))->createView(),
-            'votes' => $this->getVoteRepository()->getVotesPerFeature(),
+            'votes' => $this->getVoteRepository()->getVotesPerFeature()
+        ));
+    }
+    /**
+     * @Route("sitemap.xml", name="sitemap", defaults={"_format"="xml"})
+     */
+    public function sitemapAction(Request $request)
+    {
+        return $this->render('AppBundle:Public:Pages/sitemap.xml.twig', array(
+            'urlSet' => $this->get('providr.sitemap')->getUrls()
         ));
     }
 }
