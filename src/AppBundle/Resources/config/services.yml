@@ -51,3 +51,11 @@ services:
     providr.sitemap:
         class: AppBundle\Sitemap\Generator
         arguments: ['@service_container']
+    # payment settings
+    providr.payment_settings:
+        class: AppBundle\Payment\PaymentSettings
+        arguments: ['%payment%']
+    # paypal payment
+    providr.paypal_payment:
+        class: AppBundle\Payment\PayPal\PayPalPayment
+        arguments: ['@providr.payment_settings','paypal']

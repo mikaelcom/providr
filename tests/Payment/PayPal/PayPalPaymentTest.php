@@ -7,6 +7,9 @@ use AppBundle\Payment\PayPal\PayPalPayment;
 
 class PayPalPaymentTest extends TestCase
 {
+    /**
+     * @var PayPalPayment $paypalPayment
+     */
     protected $paypalPayment;
     public function setUp()
     {
@@ -26,8 +29,5 @@ class PayPalPaymentTest extends TestCase
     public function testGetSellerName()
     {
         $this->assertSame($this->paypalPayment->getSellerName(), 'Providr.IO');
-    }
-    public function testCreateProfile()
-    {
     }
 }

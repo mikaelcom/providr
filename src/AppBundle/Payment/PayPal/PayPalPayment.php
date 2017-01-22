@@ -3,17 +3,24 @@
 namespace AppBundle\Payment\PayPal;
 
 use AppBundle\Payment\AbstractPayment;
-use PayPal\Api\FlowConfig;
-use PayPal\Api\Presentation;
-use PayPal\Api\InputFields;
-use PayPal\Api\WebProfile;
-use PayPal\Exception\PayPalConnectionException;
 use PayPal\Rest\ApiContext;
 use PayPal\Auth\OAuthTokenCredential;
-use PayPal\Api\CreateProfileResponse;
 
 class PayPalPayment extends AbstractPayment
 {
+    /**
+     * @return ApiContext
+     */
+    protected function getContext()
+    {
+        $context = new ApiContext(new OAuthTokenCredential($this->getClientId(), $this->getClientSecret()));
+        $context->setConfig(array(
+            'log.LogEnabled' => $this->getDebug(),
+            'log.FileName' => $this->getDebugFile(),
+            'log.LogLevel' => $this->getDebugLevel()
+        ));
+        return $context;
+    }
     /**
      * @return string[]
      */
@@ -23,15 +30,6 @@ class PayPalPayment extends AbstractPayment
             'client_id' => $this->getClientId(),
             'client_secret' => $this->getClientSecret()
         );
-    }
-    /**
-     * @param string $setting
-     * @return string
-     */
-    protected function getSetting($setting)
-    {
-        $paypal = $this->settings->getValue('paypal', array());
-        return array_key_exists($setting, $paypal) ? $paypal[$setting] : null;
     }
     /**
      * @return string
@@ -48,22 +46,24 @@ class PayPalPayment extends AbstractPayment
         return $this->getSetting('client_secret');
     }
     /**
-     * @return CreateProfileResponse|PayPalConnectionException
+     * @return string
      */
-    public function createProfile()
+    public function getDebug()
     {
-        $flowConfig = new FlowConfig();
-        $flowConfig->setLandingPageType('billing')->setUserAction('commit')->setReturnUriHttpMethod('GET');
-        $presentation = new Presentation();
-        $presentation->setBrandName('Providr.IO')->setLocaleCode('FR')->setReturnUrlLabel('Return');
-        $inputFields = new InputFields();
-        $inputFields->setAllowNote(true)->setNoShipping(1)->setAddressOverride(false);
-        $webProfile = new WebProfile();
-        $webProfile->setFlowConfig($flowConfig)->setInputFields($inputFields)->setName('Providr.IO')->setTemporary(false);
-        try {
-            return $webProfile->create(new ApiContext(new OAuthTokenCredential($this->getClientId(), $this->getClientSecret())));
-        } catch (PayPalConnectionException $e) {
-            return $e;
-        }
+        return $this->getSetting('debug');
+    }
+    /**
+     * @return string
+     */
+    public function getDebugLevel()
+    {
+        return $this->getSetting('debug_level');
+    }
+    /**
+     * @return string
+     */
+    public function getDebugFile()
+    {
+        return $this->getSetting('debug_file');
     }
 }
