@@ -24,3 +24,6 @@ parameters:
 
     # GA ID
     ga.id:             UA-XXXXXXX-XX
+
+    # Payment
+    payment:		   ~
