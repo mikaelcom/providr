@@ -1,0 +1,8 @@
+parameters.yml
+    payment:
+        paypal:
+            client_id: AW3--6Im3ZkTVMV31AiVEaoMI6Kh9ePzQ28qu1TiD-na-vEnPK18whDi7Pj3L95B-Emi2hrKmkvFhAPI
+            client_secret: EMt9PGcT7QE4_pYMvWUTGFVNjO2rmLAwBL0oEuccXQ9Rlv7rHkyy9506T5JeLRgaCStGU17uw3swgXhB
+            debug: true
+            debug_level: DEBUG
+            debug_file: '%kernel.root_dir%/../var/logs/paypal.log'
