@@ -22,7 +22,6 @@ class User extends FOSUSer
     use Traits\SeoIndexable, Traits\Timestampable, Traits\ArrayUtility;
     /**
      * @var int $id
-     *
      * @ORM\Column(type="integer")
      * @ORM\Id
      * @ORM\GeneratedValue(strategy="AUTO")
@@ -36,16 +35,39 @@ class User extends FOSUSer
     protected $email;
     /**
      * @var boolean $optin
-     *
      * @ORM\Column(type="boolean", nullable=true, options={"default":0})
      */
     private $optin;
     /**
      * @var string $name
-     *
      * @ORM\Column(type="string", nullable=true, options={"default":""})
      */
     private $name;
+    /**
+     * @var string $billingAddress
+     * @ORM\Column(type="string", nullable=true, options={"default":""})
+     */
+    private $billingAddress;
+    /**
+     * @var string $billingZip
+     * @ORM\Column(type="string", nullable=true, options={"default":""})
+     */
+    private $billingZip;
+    /**
+     * @var string $billingCity
+     * @ORM\Column(type="string", nullable=true, options={"default":""})
+     */
+    private $billingCity;
+    /**
+     * @var string $billingCountry
+     * @ORM\Column(type="string", nullable=true, options={"default":""})
+     */
+    private $billingCountry;
+    /**
+     * @var string $billingMethod
+     * @ORM\Column(type="string", nullable=true, options={"default":""})
+     */
+    private $billingMethod;
     /**
      * used for form
      * @var string $currentPassword
@@ -53,14 +75,12 @@ class User extends FOSUSer
     public $currentPassword;
     /**
      * @var ArrayCollection $wsdls
-     *
      * @ORM\OneToMany(targetEntity="\AppBundle\Entity\Wsdl", mappedBy="user")
      * @ORM\OrderBy({"name" = "ASC"})
      */
     private $wsdls;
     /**
      * @var ArrayCollection $emails
-     *
      * @ORM\OneToMany(targetEntity="\AppBundle\Entity\Email", mappedBy="user")
      * @ORM\OrderBy({"sent" = "DESC"})
      */
@@ -321,5 +341,113 @@ class User extends FOSUSer
     public function getEmails()
     {
         return $this->emails;
+    }
+    /**
+     * Set billingAddress
+     *
+     * @param string $billingAddress
+     *
+     * @return User
+     */
+    public function setBillingAddress($billingAddress)
+    {
+        $this->billingAddress = $billingAddress;
+        return $this;
+    }
+    /**
+     * Get billingAddress
+     *
+     * @return string
+     */
+    public function getBillingAddress()
+    {
+        return $this->billingAddress;
+    }
+    /**
+     * Set billingZip
+     *
+     * @param string $billingZip
+     *
+     * @return User
+     */
+    public function setBillingZip($billingZip)
+    {
+        $this->billingZip = $billingZip;
+        return $this;
+    }
+    /**
+     * Get billingZip
+     *
+     * @return string
+     */
+    public function getBillingZip()
+    {
+        return $this->billingZip;
+    }
+    /**
+     * Set billingCity
+     *
+     * @param string $billingCity
+     *
+     * @return User
+     */
+    public function setBillingCity($billingCity)
+    {
+        $this->billingCity = $billingCity;
+        return $this;
+    }
+    /**
+     * Get billingCity
+     *
+     * @return string
+     */
+    public function getBillingCity()
+    {
+        return $this->billingCity;
+    }
+    /**
+     * Set billingCountry
+     *
+     * @param string $billingCountry
+     *
+     * @return User
+     */
+    public function setBillingCountry($billingCountry)
+    {
+        $this->billingCountry = $billingCountry;
+        return $this;
+    }
+    /**
+     * Get billingCountry
+     *
+     * @return string
+     */
+    public function getBillingCountry()
+    {
+        return $this->billingCountry;
+    }
+
+    /**
+     * Set billingMethod
+     *
+     * @param string $billingMethod
+     *
+     * @return User
+     */
+    public function setBillingMethod($billingMethod)
+    {
+        $this->billingMethod = $billingMethod;
+
+        return $this;
+    }
+
+    /**
+     * Get billingMethod
+     *
+     * @return string
+     */
+    public function getBillingMethod()
+    {
+        return $this->billingMethod;
     }
 }
