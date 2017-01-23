@@ -44,7 +44,7 @@
                                             <div class="periodicity">
                                                 <strong>Cost duration</strong>
                                                 {% for index,periodicity in periodicities %}
-                                                    <strong class="text-navy {{periodicity}}" data-ng-if="ctrl.billingPeriodicity=='{{ periodicity }}'">{{ ('billing.periodicity.'~periodicity~'.cost')|trans({'%price%':user.getPlanFee(plan)*periodicities_factor[index]}) }}</strong>
+                                                    <div class="h3 text-navy {{periodicity}}" data-ng-if="ctrl.billingPeriodicity=='{{ periodicity }}'">{{ ('billing.periodicity.'~periodicity~'.cost')|trans({'%price%':user.getPlanFee(plan)*periodicities_factor[index]}) }}</div>
                                                 {% endfor %}
                                                 <em class="text-navy" data-ng-if="ctrl.billingPeriodicity==null">Select the periodicity</em>
                                             </div>
@@ -52,7 +52,7 @@
                                             <div class="method">
                                                 <strong>Payment method</strong>
                                                 {% for index,method in methods %}
-                                                    <strong class="text-navy method {{method}}" data-ng-if="ctrl.billingMethod=='{{ method }}'">{{ ('billing.method.'~method)|trans }}</strong>
+                                                    <div class="h3 text-navy method {{method}}" data-ng-if="ctrl.billingMethod=='{{ method }}'">{{ ('billing.method.'~method)|trans }}</div>
                                                 {% endfor %}
                                                 <em class="text-navy" data-ng-if="ctrl.billingMethod==null">Select one</em>
                                             </div>
