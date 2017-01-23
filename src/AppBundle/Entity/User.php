@@ -21,6 +21,16 @@ class User extends FOSUSer
 {
     use Traits\SeoIndexable, Traits\Timestampable, Traits\ArrayUtility;
     /**
+     * free default plan
+     * @var integer
+     */
+    const PLAN_PUBLIC = 0;
+    /**
+     * private plan
+     * @var integer
+     */
+    const PLAN_PRIVATE = 1;
+    /**
      * @var int $id
      * @ORM\Column(type="integer")
      * @ORM\Id
@@ -68,6 +78,11 @@ class User extends FOSUSer
      * @ORM\Column(type="string", nullable=true, options={"default":""})
      */
     private $billingMethod;
+    /**
+     * @var string $billingPlan
+     * @ORM\Column(type="integer", options={"default":0})
+     */
+    private $billingPlan = self::PLAN_PUBLIC;
     /**
      * used for form
      * @var string $currentPassword
@@ -132,6 +147,62 @@ class User extends FOSUSer
     public function getGravatarUrl()
     {
         return sprintf('https://www.gravatar.com/avatar/%s', md5(trim(strtolower($this->email))));
+    }
+    /**
+     * @return boolean
+     */
+    public function isBillingAddressComplete()
+    {
+        return !empty($this->billingAddress) && !empty($this->billingCity) && !empty($this->billingCountry) && !empty($this->billingZip);
+    }
+    /**
+     * @return int[]
+     */
+    public static function getAvailablePlans()
+    {
+        return array(
+            self::PLAN_PUBLIC,
+            self::PLAN_PRIVATE,
+        );
+    }
+    /**
+     * @param int $plan
+     * @return boolean
+     */
+    public static function planIsValid($plan)
+    {
+        return in_array($plan, self::getAvailablePlans(), true);
+    }
+    /**
+     * @return boolean
+     */
+    public function isPublicPlan()
+    {
+        return $this->billingPlan === self::PLAN_PUBLIC;
+    }
+    /**
+     * @return boolean
+     */
+    public function isPrivatePlan()
+    {
+        return $this->billingPlan === self::PLAN_PRIVATE;
+    }
+    /**
+     * @return string
+     */
+    public function getPlanTranslation($plan = null)
+    {
+        $plan = self::planIsValid($plan) ? $plan : $this->billingPlan;
+        $translation = '';
+        switch ($plan) {
+            case self::PLAN_PUBLIC:
+                $translation = 'billing.plan.public';
+                break;
+            case self::PLAN_PRIVATE:
+                $translation = 'billing.plan.private';
+                break;
+        }
+        return $translation;
     }
     /**
      * Set metaTitle
@@ -426,7 +497,6 @@ class User extends FOSUSer
     {
         return $this->billingCountry;
     }
-
     /**
      * Set billingMethod
      *
@@ -437,10 +507,8 @@ class User extends FOSUSer
     public function setBillingMethod($billingMethod)
     {
         $this->billingMethod = $billingMethod;
-
         return $this;
     }
-
     /**
      * Get billingMethod
      *

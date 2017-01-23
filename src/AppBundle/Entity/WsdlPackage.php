@@ -149,6 +149,9 @@ class WsdlPackage
         }
         return $class;
     }
+    /**
+     * @return string
+     */
     public function getStateTranslation()
     {
         $translation = '';

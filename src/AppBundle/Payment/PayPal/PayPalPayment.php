@@ -17,7 +17,7 @@ class PayPalPayment extends AbstractPayment
         $context->setConfig(array(
             'log.LogEnabled' => $this->getDebug(),
             'log.FileName' => $this->getDebugFile(),
-            'log.LogLevel' => $this->getDebugLevel()
+            'log.LogLevel' => $this->getDebugLevel(),
         ));
         return $context;
     }
@@ -28,7 +28,7 @@ class PayPalPayment extends AbstractPayment
     {
         return array(
             'client_id' => $this->getClientId(),
-            'client_secret' => $this->getClientSecret()
+            'client_secret' => $this->getClientSecret(),
         );
     }
     /**

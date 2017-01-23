@@ -18,6 +18,14 @@
                 <source>billing.country.label</source>
                 <target>Country</target>
             </trans-unit>
+            <trans-unit id="billing.plan.public">
+                <source>billing.plan.public</source>
+                <target>Public</target>
+            </trans-unit>
+            <trans-unit id="billing.plan.private">
+                <source>billing.plan.private</source>
+                <target>Private</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

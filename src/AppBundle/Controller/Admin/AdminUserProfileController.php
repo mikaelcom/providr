@@ -20,7 +20,7 @@ use Symfony\Component\Form\Extension\Core\Type\EmailType;
 class AdminUserProfileController extends AdminUserController
 {
     /**
-     * @Route("/", name="admin_user_profile")
+     * @Route("", name="admin_user_profile")
      * @Method({"GET"})
      */
     public function viewUserProfileAction($profileForm = null, $passwordForm = null, $deleteForm = null, Request $request)

@@ -1,0 +1,63 @@
+{% extends 'AppBundle:Layouts:admin.base.html.twig' %}
+
+{% trans_default_domain 'UserBilling' %}
+
+{% block content %}
+    <div class="row  border-bottom white-bg dashboard-header">
+        <div class="col-xs-12">
+            <h2>{{ _ctrl.getUserFullName() }}</h2>
+        </div>
+    </div>
+    <div class="wrapper wrapper-content">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h3>Upgrade your plan to <span class="text-navy">{{ user.getPlanTranslation(plan)|trans }}</span></h3>
+                    </div>
+                    <div class="ibox-content">
+                        {#
+                        {% include 'AppBundle:Parts:form_errors.html.twig' with {form:billing_upgrade_form} %}
+                        <form method="post" class="form-horizontal" action="{{ url('admin_user_billing_upgrade_update') }}">
+                            {{ form_widget(billing_form._token) }}
+                            <div class="form-group">
+                                {{ form_label(billing_form.billingAddress) }}
+                                <div class="col-sm-10">
+                                    {{ form_widget(billing_form.billingAddress) }}
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                {{ form_label(billing_form.billingZip) }}
+                                <div class="col-sm-10">
+                                    {{ form_widget(billing_form.billingZip) }}
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                {{ form_label(billing_form.billingCity) }}
+                                <div class="col-sm-10">
+                                    {{ form_widget(billing_form.billingCity) }}
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                {{ form_label(billing_form.billingCountry) }}
+                                <div class="col-sm-10">
+                                    {{ form_widget(billing_form.billingCountry) }}
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-white" type="reset">Cancel</button>
+                                    <button class="btn btn-primary" type="submit">Save changes</button>
+                                </div>
+                            </div>
+                        </form>
+                        #}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

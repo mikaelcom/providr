@@ -15,13 +15,13 @@ use Symfony\Component\Form\Extension\Core\Type\CountryType;
 class AdminUserBillingController extends AdminUserController
 {
     /**
-     * @Route("/", name="admin_user_billing")
+     * @Route("", name="admin_user_billing")
      * @Method({"GET"})
      */
     public function viewUserBillingAction($billingForm = null, Request $request)
     {
         return $this->render('AppBundle:Admin:User/billing.html.twig', array(
-            'billing_form' => $billingForm ? $billingForm : $this->getBillingForm()->createView()
+            'billing_form' => $billingForm ? $billingForm : $this->getBillingForm()->createView(),
         ));
     }
     /**
@@ -43,56 +43,66 @@ class AdminUserBillingController extends AdminUserController
             return $this->viewUserBillingAction($form);
         }
     }
+    /**
+     * @Route("/upgrade/{plan}", name="admin_user_billing_upgrade", requirements={"plan":"\d+"})
+     * @Method({"GET"})
+     */
+    public function viewUserBillingUpgradeAction($plan, $billingForm = null, Request $request)
+    {
+        return $this->render('AppBundle:Admin:User/billing_upgrade.html.twig', array(
+            'plan' => (int) $plan,
+        ));
+    }
     protected function getBillingForm()
     {
         $user = $this->getUser();
         $form = $this->createFormBuilder($user, array(
             'csrf_protection' => true,
-            'translation_domain' => 'UserBilling'
+            'translation_domain' => 'UserBilling',
         ))
             ->add('billingAddress', TextType::class, array(
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_address.required',
             'label_format' => 'billing.address.label',
             'label_attr' => array(
-                'class' => 'col-sm-2 control-label'
+                'class' => 'col-sm-2 control-label',
             ),
             'attr' => array(
-                'class' => 'form-control'
-            )
+                'class' => 'form-control',
+            ),
         ))
             ->add('billingZip', TextType::class, array(
             'label_format' => 'billing.zip.label',
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_zip.required',
             'label_attr' => array(
-                'class' => 'col-sm-2 control-label'
+                'class' => 'col-sm-2 control-label',
             ),
             'attr' => array(
-                'class' => 'form-control'
-            )
+                'class' => 'form-control',
+            ),
         ))
             ->add('billingCity', TextType::class, array(
             'label_format' => 'billing.city.label',
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_city.required',
             'label_attr' => array(
-                'class' => 'col-sm-2 control-label'
+                'class' => 'col-sm-2 control-label',
             ),
             'attr' => array(
-                'class' => 'form-control'
-            )
+                'class' => 'form-control',
+            ),
         ))
             ->add('billingCountry', CountryType::class, array(
             'label_format' => 'billing.country.label',
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_country.required',
             'label_attr' => array(
-                'class' => 'col-sm-2 control-label'
+                'class' => 'col-sm-2 control-label',
             ),
             'attr' => array(
-                'class' => 'form-control'
-            )
+                'class' => 'form-control',
+            ),
         ));
         return $form->getForm();
     }
