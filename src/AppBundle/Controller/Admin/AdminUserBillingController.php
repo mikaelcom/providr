@@ -8,6 +8,8 @@ use Symfony\Component\HttpFoundation\Request;
 use AppBundle\Entity\User;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\CountryType;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 
 /**
  * @Route("/admin/user/billing")
@@ -18,14 +20,14 @@ class AdminUserBillingController extends AdminUserController
      * @Route("", name="admin_user_billing")
      * @Method({"GET"})
      */
-    public function viewUserBillingAction($billingForm = null, Request $request)
+    public function viewUserBillingAction(Request $request, $billingForm = null)
     {
         return $this->render('AppBundle:Admin:User/billing.html.twig', array(
-            'billing_form' => $billingForm ? $billingForm : $this->getBillingForm()->createView(),
+            'billing_form' => $billingForm ? $billingForm : $this->getBillingForm()->createView()
         ));
     }
     /**
-     * @Route("/update/", name="admin_user_billing_update")
+     * @Route("/update", name="admin_user_billing_update")
      * @Method({"POST"})
      */
     public function updateUserBillingAction(Request $request)
@@ -40,69 +42,119 @@ class AdminUserBillingController extends AdminUserController
             return $this->redirectToRoute('admin_user_billing');
         } else {
             $this->addFlash('error', 'user.billing.notupdated');
-            return $this->viewUserBillingAction($form);
+            return $this->viewUserBillingAction($request, $form);
         }
     }
     /**
      * @Route("/upgrade/{plan}", name="admin_user_billing_upgrade", requirements={"plan":"\d+"})
      * @Method({"GET"})
      */
-    public function viewUserBillingUpgradeAction($plan, $billingForm = null, Request $request)
+    public function viewUserBillingUpgradeAction($plan, Request $request, $upragdeForm = null)
     {
         return $this->render('AppBundle:Admin:User/billing_upgrade.html.twig', array(
             'plan' => (int) $plan,
+            'upgrade_form' => $upragdeForm ? $upragdeForm : $this->getUpgradeForm($plan)->createView(),
+            'methods' => $this->getParameter('payment.methods'),
+            'periodicities' => $this->getParameter('payment.periodicities'),
+            'periodicities_factor' => $this->getParameter('payment.periodicities_factor'),
+            'next_payment_date' => new \DateTime('today + 1 month')
         ));
     }
+    /**
+     * @Route("/upgrade/update", name="admin_user_billing_upgrade_update")
+     * @Method({"POST"})
+     */
+    public function updateUserBillingUpgradeAction(Request $request)
+    {}
     protected function getBillingForm()
     {
         $user = $this->getUser();
         $form = $this->createFormBuilder($user, array(
             'csrf_protection' => true,
-            'translation_domain' => 'UserBilling',
+            'translation_domain' => 'UserBilling'
         ))
             ->add('billingAddress', TextType::class, array(
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_address.required',
             'label_format' => 'billing.address.label',
             'label_attr' => array(
-                'class' => 'col-sm-2 control-label',
+                'class' => 'col-sm-2 control-label'
             ),
             'attr' => array(
-                'class' => 'form-control',
-            ),
+                'class' => 'form-control'
+            )
         ))
             ->add('billingZip', TextType::class, array(
             'label_format' => 'billing.zip.label',
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_zip.required',
             'label_attr' => array(
-                'class' => 'col-sm-2 control-label',
+                'class' => 'col-sm-2 control-label'
             ),
             'attr' => array(
-                'class' => 'form-control',
-            ),
+                'class' => 'form-control'
+            )
         ))
             ->add('billingCity', TextType::class, array(
             'label_format' => 'billing.city.label',
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_city.required',
             'label_attr' => array(
-                'class' => 'col-sm-2 control-label',
+                'class' => 'col-sm-2 control-label'
             ),
             'attr' => array(
-                'class' => 'form-control',
-            ),
+                'class' => 'form-control'
+            )
         ))
             ->add('billingCountry', CountryType::class, array(
             'label_format' => 'billing.country.label',
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_country.required',
             'label_attr' => array(
-                'class' => 'col-sm-2 control-label',
+                'class' => 'col-sm-2 control-label'
             ),
             'attr' => array(
-                'class' => 'form-control',
+                'class' => 'form-control'
+            )
+        ));
+        return $form->getForm();
+    }
+    protected function getUpgradeForm($plan)
+    {
+        $user = $this->getUser();
+        $form = $this->createFormBuilder($user, array(
+            'csrf_protection' => true,
+            'translation_domain' => 'UserBilling'
+        ))->add('billingPlan', HiddenType::class, array(
+            'data' => $plan
+        ))->add('billingMethod', ChoiceType::class, array(
+            'error_bubbling' => true,
+            'invalid_message' => 'error.billing_method.required',
+            'label_format' => 'billing.method.label',
+            'label_attr' => array(
+                'class' => 'col-sm-2 control-label'
             ),
+            'attr' => array(
+                'class' => 'form-control'
+            ),
+            'choices' => $this->getParameter('payment.methods'),
+            'choice_label' => function ($choice) {
+                return sprintf('billing.method.%s', $choice);
+            },
+        ))->add('billingPeriodicity', ChoiceType::class, array(
+            'error_bubbling' => true,
+            'invalid_message' => 'error.billing_periodicity.required',
+            'label_format' => 'billing.periodicity.label',
+            'label_attr' => array(
+                'class' => 'col-sm-2 control-label'
+            ),
+            'attr' => array(
+                'class' => 'form-control'
+            ),
+            'choices' => $this->getParameter('payment.periodicities'),
+            'choice_label' => function ($choice) {
+                return sprintf('billing.periodicity.%s', $choice);
+            },
         ));
         return $form->getForm();
     }

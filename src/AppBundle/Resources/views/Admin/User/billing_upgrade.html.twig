@@ -8,7 +8,7 @@
             <h2>{{ _ctrl.getUserFullName() }}</h2>
         </div>
     </div>
-    <div class="wrapper wrapper-content">
+    <div class="wrapper wrapper-content" data-ng-controller="BillingController as ctrl">
         <div class="row">
             <div class="col-xs-12">
                 <div class="ibox float-e-margins">
@@ -16,45 +16,65 @@
                         <h3>Upgrade your plan to <span class="text-navy">{{ user.getPlanTranslation(plan)|trans }}</span></h3>
                     </div>
                     <div class="ibox-content">
-                        {#
-                        {% include 'AppBundle:Parts:form_errors.html.twig' with {form:billing_upgrade_form} %}
-                        <form method="post" class="form-horizontal" action="{{ url('admin_user_billing_upgrade_update') }}">
-                            {{ form_widget(billing_form._token) }}
-                            <div class="form-group">
-                                {{ form_label(billing_form.billingAddress) }}
-                                <div class="col-sm-10">
-                                    {{ form_widget(billing_form.billingAddress) }}
+                        {% if user.getPlanFee(plan) > 0 %}
+                            {% include 'AppBundle:Parts:form_errors.html.twig' with {form:upgrade_form} %}
+                            <form method="post" class="form-horizontal" action="{{ _ctrl.getUrl('user_billing_upgrade_update') }}">
+                                {{ form_widget(upgrade_form._token) }}
+                                {{ form_widget(upgrade_form.billingPlan) }}
+                                <div class="form-group">
+                                    {{ form_label(upgrade_form.billingPeriodicity) }}
+                                    <div class="col-sm-10">
+                                        {{ form_widget(upgrade_form.billingPeriodicity, {attr:{'data-ng-model':'ctrl.billingPeriodicity'}}) }}
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="hr-line-dashed"></div>
-                            <div class="form-group">
-                                {{ form_label(billing_form.billingZip) }}
-                                <div class="col-sm-10">
-                                    {{ form_widget(billing_form.billingZip) }}
+                                <div class="hr-line-dashed"></div>
+                                <div class="form-group">
+                                    {{ form_label(upgrade_form.billingMethod) }}
+                                    <div class="col-sm-10">
+                                        {{ form_widget(upgrade_form.billingMethod, {attr:{'data-ng-model':'ctrl.billingMethod'}}) }}
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="hr-line-dashed"></div>
-                            <div class="form-group">
-                                {{ form_label(billing_form.billingCity) }}
-                                <div class="col-sm-10">
-                                    {{ form_widget(billing_form.billingCity) }}
+                                <div class="hr-line-dashed"></div>
+                                <div class="col-xs-12 col-md-4 col-md-offset-4" data-ng-if="ctrl.billingPeriodicity!=null || ctrl.billingMethod!=null">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading">
+                                            <h4>Sumup</h4>
+                                        </div>
+                                        <div class="panel-body">
+                                            <div class="periodicity">
+                                                <strong>Cost duration</strong>
+                                                {% for index,periodicity in periodicities %}
+                                                    <strong class="text-navy {{periodicity}}" data-ng-if="ctrl.billingPeriodicity=='{{ periodicity }}'">{{ ('billing.periodicity.'~periodicity~'.cost')|trans({'%price%':user.getPlanFee(plan)*periodicities_factor[index]}) }}</strong>
+                                                {% endfor %}
+                                                <em class="text-navy" data-ng-if="ctrl.billingPeriodicity==null">Select the periodicity</em>
+                                            </div>
+                                            <div class="hr-line-dashed"></div>
+                                            <div class="method">
+                                                <strong>Payment method</strong>
+                                                {% for index,method in methods %}
+                                                    <strong class="text-navy method {{method}}" data-ng-if="ctrl.billingMethod=='{{ method }}'">{{ ('billing.method.'~method)|trans }}</strong>
+                                                {% endfor %}
+                                                <em class="text-navy" data-ng-if="ctrl.billingMethod==null">Select one</em>
+                                            </div>
+                                            <div class="hr-line-dashed"></div>
+                                            <div class="alert alert-success" data-ng-if="ctrl.billingPeriodicity!=null">
+                                                <h4>Charge today</h4>
+                                                {% for index,periodicity in periodicities %}
+                                                    <strong class="h1 {{periodicity}}" data-ng-if="ctrl.billingPeriodicity=='{{ periodicity }}'">{{ user.getPlanFee(plan)*periodicities_factor[index] }}&euro;</strong>
+                                                {% endfor %}
+                                                <div>Your next payment will be executed on {{ next_payment_date|date('Y-m-d') }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="panel-footer text-center">
+                                            <button class="btn btn-white" type="reset">Cancel</button>
+                                            <button class="btn btn-primary" type="submit" data-ng-disabled="!ctrl.canUpgrade()">Upgrade your plan</button>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="hr-line-dashed"></div>
-                            <div class="form-group">
-                                {{ form_label(billing_form.billingCountry) }}
-                                <div class="col-sm-10">
-                                    {{ form_widget(billing_form.billingCountry) }}
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <div class="col-sm-4 col-sm-offset-2">
-                                    <button class="btn btn-white" type="reset">Cancel</button>
-                                    <button class="btn btn-primary" type="submit">Save changes</button>
-                                </div>
-                            </div>
-                        </form>
-                        #}
+                                <div class="clearfix"></div>
+                            </form>
+                        {% else %}
+                        {% endif %}
                     </div>
                 </div>
             </div>

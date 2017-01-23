@@ -26,10 +26,20 @@ class User extends FOSUSer
      */
     const PLAN_PUBLIC = 0;
     /**
+     * free default plan fee
+     * @var integer
+     */
+    const PLAN_PUBLIC_FEE = 0;
+    /**
      * private plan
      * @var integer
      */
     const PLAN_PRIVATE = 1;
+    /**
+     * private plan fee
+     * @var integer
+     */
+    const PLAN_PRIVATE_FEE = 5;
     /**
      * @var int $id
      * @ORM\Column(type="integer")
@@ -70,12 +80,12 @@ class User extends FOSUSer
     private $billingCity;
     /**
      * @var string $billingCountry
-     * @ORM\Column(type="string", nullable=true, options={"default":""})
+     * @ORM\Column(type="string", nullable=true, options={"default":"","length"=5})
      */
     private $billingCountry;
     /**
      * @var string $billingMethod
-     * @ORM\Column(type="string", nullable=true, options={"default":""})
+     * @ORM\Column(type="string", nullable=true, options={"default":"","length"=20})
      */
     private $billingMethod;
     /**
@@ -83,6 +93,11 @@ class User extends FOSUSer
      * @ORM\Column(type="integer", options={"default":0})
      */
     private $billingPlan = self::PLAN_PUBLIC;
+    /**
+     * @var string $billingPeriodicity
+     * @ORM\Column(type="string", nullable=true, options={"default":"","length"=20})
+     */
+    private $billingPeriodicity;
     /**
      * used for form
      * @var string $currentPassword
@@ -203,6 +218,21 @@ class User extends FOSUSer
                 break;
         }
         return $translation;
+    }
+    /**
+     * @param int $plan
+     * @return int
+     */
+    public function getPlanFee($plan)
+    {
+        $plan = self::planIsValid($plan) ? $plan : $this->billingPlan;
+        switch ($plan) {
+            case self::PLAN_PUBLIC:
+                return self::PLAN_PUBLIC_FEE;
+            case self::PLAN_PRIVATE:
+                return self::PLAN_PRIVATE_FEE;
+        }
+        return null;
     }
     /**
      * Set metaTitle
@@ -517,5 +547,47 @@ class User extends FOSUSer
     public function getBillingMethod()
     {
         return $this->billingMethod;
+    }
+    /**
+     * Set billingPlan
+     *
+     * @param integer $billingPlan
+     *
+     * @return User
+     */
+    public function setBillingPlan($billingPlan)
+    {
+        $this->billingPlan = $billingPlan;
+        return $this;
+    }
+    /**
+     * Get billingPlan
+     *
+     * @return integer
+     */
+    public function getBillingPlan()
+    {
+        return $this->billingPlan;
+    }
+    /**
+     * Set billingPeriodicity
+     *
+     * @param string $billingPeriodicity
+     *
+     * @return User
+     */
+    public function setBillingPeriodicity($billingPeriodicity)
+    {
+        $this->billingPeriodicity = $billingPeriodicity;
+        return $this;
+    }
+    /**
+     * Get billingPeriodicity
+     *
+     * @return string
+     */
+    public function getBillingPeriodicity()
+    {
+        return $this->billingPeriodicity;
     }
 }

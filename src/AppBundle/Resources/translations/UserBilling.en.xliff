@@ -26,6 +26,38 @@
                 <source>billing.plan.private</source>
                 <target>Private</target>
             </trans-unit>
+            <trans-unit id="billing.method.label">
+                <source>billing.method.label</source>
+                <target>Payment method</target>
+            </trans-unit>
+            <trans-unit id="billing.method.paypal">
+                <source>billing.method.paypal</source>
+                <target>PayPal account</target>
+            </trans-unit>
+            <trans-unit id="billing.method.stripe">
+                <source>billing.method.stripe</source>
+                <target>Credit card</target>
+            </trans-unit>
+            <trans-unit id="billing.periodicity.label">
+                <source>billing.periodicity.label</source>
+                <target>Periodicity</target>
+            </trans-unit>
+            <trans-unit id="billing.periodicity.monthly">
+                <source>billing.periodicity.monthly</source>
+                <target>Monthly</target>
+            </trans-unit>
+            <trans-unit id="billing.periodicity.yearly">
+                <source>billing.periodicity.yearly</source>
+                <target>Yearly</target>
+            </trans-unit>
+            <trans-unit id="billing.periodicity.monthly.cost">
+                <source>billing.periodicity.monthly.cost</source>
+                <target>%price%€ / month</target>
+            </trans-unit>
+            <trans-unit id="billing.periodicity.yearly.cost">
+                <source>billing.periodicity.yearly.cost</source>
+                <target>%price%€ / year</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>
