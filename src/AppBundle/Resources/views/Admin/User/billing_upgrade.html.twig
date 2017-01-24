@@ -67,9 +67,11 @@
                                                 {% endfor %}
                                             </div>
                                             <div class="hr-line-dashed"></div>
-                                            <div>
+                                            <div class="method-form">
                                                 {% for index,method in methods %}
-                                                    {{ _ctrl.getPaymentForm(method)|raw }}
+                                                    <div data-ng-if="ctrl.billingMethod=='{{ method }}'">
+                                                        {{ _ctrl.getPaymentForm(method)|raw }}
+                                                    </div>
                                                 {% endfor %}
                                             </div>
                                         </div>
