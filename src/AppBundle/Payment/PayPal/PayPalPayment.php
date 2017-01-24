@@ -9,6 +9,14 @@ use PayPal\Auth\OAuthTokenCredential;
 class PayPalPayment extends AbstractPayment
 {
     /**
+     * {@inheritDoc}
+     * @see \AppBundle\Payment\AbstractPayment::getPaymentFormTpl()
+     */
+    protected function getPaymentFormTpl()
+    {
+        return 'AppBundle:Payment:PayPal/login_with_paypal.html.twig';
+    }
+    /**
      * @return ApiContext
      */
     protected function getContext()

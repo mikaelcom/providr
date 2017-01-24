@@ -10,6 +10,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\CountryType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use AppBundle\Payment\AbstractPayment;
 
 /**
  * @Route("/admin/user/billing")
@@ -68,6 +69,16 @@ class AdminUserBillingController extends AdminUserController
         $periodicities = $this->getParameter('payment.periodicities');
         $periodicitiesFactor = $this->getParameter('payment.periodicities_factor');
         return new \DateTime(sprintf('today + %s month', $periodicitiesFactor[array_search($periodicity, $periodicities)]));
+    }
+    /**
+     * @param string $method
+     * @return string
+     */
+    public function getPaymentForm($method)
+    {
+        /** @var AbstractPayment $paymentService */
+        $paymentService = $this->get(sprintf('providr.%s_payment', $method));
+        return $paymentService->getPaymentForm($this->getUser());
     }
     /**
      * @Route("/upgrade/update", name="admin_user_billing_upgrade_update")

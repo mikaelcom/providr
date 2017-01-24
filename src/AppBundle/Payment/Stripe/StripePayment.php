@@ -7,9 +7,12 @@ use Stripe\Stripe;
 
 class StripePayment extends AbstractPayment
 {
-    public function __construct($settings, $section)
+    /**
+     * {@inheritDoc}
+     * @see \AppBundle\Payment\AbstractPayment::getPaymentFormTpl()
+     */
+    protected function getPaymentFormTpl()
     {
-        parent::__construct($settings, $section);
-        Stripe::setApiKey($this->getSetting('secret_key'));
+        return 'AppBundle:Payment:Stripe/create_account.html.twig';
     }
 }

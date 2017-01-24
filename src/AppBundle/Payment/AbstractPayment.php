@@ -2,8 +2,15 @@
 
 namespace AppBundle\Payment;
 
+use Symfony\Component\DependencyInjection\Container;
+use AppBundle\Entity\User;
+
 abstract class AbstractPayment
 {
+    /**
+     * @var $container
+     */
+    protected $container;
     /**
      * @var PaymentSettings
      */
@@ -16,8 +23,9 @@ abstract class AbstractPayment
      * @param PaymentSettings $settings
      * @param string $section
      */
-    public function __construct(PaymentSettings $settings, $section)
+    public function __construct(PaymentSettings $settings, $section, Container $container)
     {
+        $this->container = $container;
         $this->settings = $settings;
         $this->section = $section;
     }
@@ -28,6 +36,27 @@ abstract class AbstractPayment
     {
         return $this->getGeneralSetting('seller_name');
     }
+    /**
+     * @return string
+     */
+    public function getIdentifier()
+    {
+        return $this->section;
+    }
+    /**
+     * @param User $user
+     * @return string
+     */
+    public function getPaymentForm(User $user = null)
+    {
+        return $this->container->get('templating')->render($this->getPaymentFormTpl(), array(
+            'user' => $user,
+        ));
+    }
+    /**
+     * @return string
+     */
+    abstract protected function getPaymentFormTpl();
     /**
      * @param string $setting
      * @return string

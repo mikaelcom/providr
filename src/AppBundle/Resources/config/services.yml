@@ -58,8 +58,8 @@ services:
     # paypal payment
     providr.paypal_payment:
         class: AppBundle\Payment\PayPal\PayPalPayment
-        arguments: ['@providr.payment_settings','paypal']
-    # paypal payment
+        arguments: ['@providr.payment_settings','paypal','@service_container']
+    # stripe payment
     providr.stripe_payment:
         class: AppBundle\Payment\Stripe\StripePayment
-        arguments: ['@providr.payment_settings','stripe']
+        arguments: ['@providr.payment_settings','stripe','@service_container']

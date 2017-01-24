@@ -1,0 +1,33 @@
+    <div class="col-xs-12">
+        <div class="form-group">
+            <label class="control-label col-xs-12 col-md-4" for="cc_number">Card Number</label>
+            <div class="col-xs-12 col-md-8">
+                <input type="text" size="20" id="cc_number" data-stripe="number" class="form-control" />
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-xs-12 col-md-4" for="cc_exp">Expiration (MM/YY)</label>
+            <div class="col-xs-12 col-md-8">
+                <div class="row">
+                    <span class="col-xs-12 col-md-6">
+                        <input type="text" size="2" id="cc_exp" data-stripe="exp_month" class="form-control" placeholder="MM" />
+                    </span>
+                    <span class="col-xs-12 col-md-6">
+                        <input type="text" size="2" data-stripe="exp_year" class="form-control" placeholder="YY" />
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-xs-12 col-md-4" for="cc_cvc">Security code</label>
+            <div class="col-xs-12 col-md-8">
+                <input type="text" size="4" id="cc_cvc" data-stripe="cvc" class="form-control" />
+            </div>
+        </div>
+        {% if user is defined %}
+            <input type="hidden" data-stripe="address_city" value="{{ user.billingCity }}" />
+            <input type="hidden" data-stripe="address_zip" value="{{ user.billingZip }}" />
+            <input type="hidden" data-stripe="address_line1" value="{{ user.billingAddress }}" />
+            <input type="hidden" data-stripe="address_country" value="{{ user.billingCountry }}" />
+        {% endif %}
+    </div>
