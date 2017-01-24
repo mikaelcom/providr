@@ -23,7 +23,7 @@ class AdminUserBillingController extends AdminUserController
     public function viewUserBillingAction(Request $request, $billingForm = null)
     {
         return $this->render('AppBundle:Admin:User/billing.html.twig', array(
-            'billing_form' => $billingForm ? $billingForm : $this->getBillingForm()->createView()
+            'billing_form' => $billingForm ? $billingForm : $this->getBillingForm()->createView(),
         ));
     }
     /**
@@ -57,65 +57,75 @@ class AdminUserBillingController extends AdminUserController
             'methods' => $this->getParameter('payment.methods'),
             'periodicities' => $this->getParameter('payment.periodicities'),
             'periodicities_factor' => $this->getParameter('payment.periodicities_factor'),
-            'next_payment_date' => new \DateTime('today + 1 month')
         ));
+    }
+    /**
+     * @param string $periodicity
+     * @return \DateTime
+     */
+    public function getNextPaymentDate($periodicity)
+    {
+        $periodicities = $this->getParameter('payment.periodicities');
+        $periodicitiesFactor = $this->getParameter('payment.periodicities_factor');
+        return new \DateTime(sprintf('today + %s month', $periodicitiesFactor[array_search($periodicity, $periodicities)]));
     }
     /**
      * @Route("/upgrade/update", name="admin_user_billing_upgrade_update")
      * @Method({"POST"})
      */
     public function updateUserBillingUpgradeAction(Request $request)
-    {}
+    {
+    }
     protected function getBillingForm()
     {
         $user = $this->getUser();
         $form = $this->createFormBuilder($user, array(
             'csrf_protection' => true,
-            'translation_domain' => 'UserBilling'
+            'translation_domain' => 'UserBilling',
         ))
             ->add('billingAddress', TextType::class, array(
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_address.required',
             'label_format' => 'billing.address.label',
             'label_attr' => array(
-                'class' => 'col-sm-2 control-label'
+                'class' => 'col-sm-2 control-label',
             ),
             'attr' => array(
-                'class' => 'form-control'
-            )
+                'class' => 'form-control',
+            ),
         ))
             ->add('billingZip', TextType::class, array(
             'label_format' => 'billing.zip.label',
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_zip.required',
             'label_attr' => array(
-                'class' => 'col-sm-2 control-label'
+                'class' => 'col-sm-2 control-label',
             ),
             'attr' => array(
-                'class' => 'form-control'
-            )
+                'class' => 'form-control',
+            ),
         ))
             ->add('billingCity', TextType::class, array(
             'label_format' => 'billing.city.label',
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_city.required',
             'label_attr' => array(
-                'class' => 'col-sm-2 control-label'
+                'class' => 'col-sm-2 control-label',
             ),
             'attr' => array(
-                'class' => 'form-control'
-            )
+                'class' => 'form-control',
+            ),
         ))
             ->add('billingCountry', CountryType::class, array(
             'label_format' => 'billing.country.label',
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_country.required',
             'label_attr' => array(
-                'class' => 'col-sm-2 control-label'
+                'class' => 'col-sm-2 control-label',
             ),
             'attr' => array(
-                'class' => 'form-control'
-            )
+                'class' => 'form-control',
+            ),
         ));
         return $form->getForm();
     }
@@ -124,18 +134,18 @@ class AdminUserBillingController extends AdminUserController
         $user = $this->getUser();
         $form = $this->createFormBuilder($user, array(
             'csrf_protection' => true,
-            'translation_domain' => 'UserBilling'
+            'translation_domain' => 'UserBilling',
         ))->add('billingPlan', HiddenType::class, array(
-            'data' => $plan
+            'data' => $plan,
         ))->add('billingMethod', ChoiceType::class, array(
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_method.required',
             'label_format' => 'billing.method.label',
             'label_attr' => array(
-                'class' => 'col-sm-2 control-label'
+                'class' => 'col-sm-2 control-label',
             ),
             'attr' => array(
-                'class' => 'form-control'
+                'class' => 'form-control',
             ),
             'choices' => $this->getParameter('payment.methods'),
             'choice_label' => function ($choice) {
@@ -146,10 +156,10 @@ class AdminUserBillingController extends AdminUserController
             'invalid_message' => 'error.billing_periodicity.required',
             'label_format' => 'billing.periodicity.label',
             'label_attr' => array(
-                'class' => 'col-sm-2 control-label'
+                'class' => 'col-sm-2 control-label',
             ),
             'attr' => array(
-                'class' => 'form-control'
+                'class' => 'form-control',
             ),
             'choices' => $this->getParameter('payment.periodicities'),
             'choice_label' => function ($choice) {

@@ -26,7 +26,7 @@ parameters:
         - http://www.blogpeople.net/servlet/weblogUpdates
 
     # Payment methods
-    payment.methods: ['paypal','stripe']
+    payment.methods: ['stripe','paypal']
     payment.periodicities: ['monthly','yearly']
     payment.periodicities_factor: [1,12]
 

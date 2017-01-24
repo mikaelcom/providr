@@ -60,13 +60,15 @@
                                             <div class="alert alert-success" data-ng-if="ctrl.billingPeriodicity!=null">
                                                 <h4>Charge today</h4>
                                                 {% for index,periodicity in periodicities %}
-                                                    <strong class="h1 {{periodicity}}" data-ng-if="ctrl.billingPeriodicity=='{{ periodicity }}'">{{ user.getPlanFee(plan)*periodicities_factor[index] }}&euro;</strong>
+                                                    <div data-ng-if="ctrl.billingPeriodicity=='{{ periodicity }}'">
+                                                        <strong class="h1 {{periodicity}}">{{ user.getPlanFee(plan)*periodicities_factor[index] }}&euro;</strong>
+                                                        <div>Your next payment will be executed on <strong>{{ _ctrl.getNextPaymentDate(periodicity)|date('Y-m-d') }}</strong></div>
+                                                    </div>
                                                 {% endfor %}
-                                                <div>Your next payment will be executed on {{ next_payment_date|date('Y-m-d') }}</div>
                                             </div>
                                         </div>
                                         <div class="panel-footer text-center">
-                                            <button class="btn btn-white" type="reset">Cancel</button>
+                                            <a class="btn btn-white" href="{{ _ctrl.getUrl('user_billing') }}">Cancel</a>
                                             <button class="btn btn-primary" type="submit" data-ng-disabled="!ctrl.canUpgrade()">Upgrade your plan</button>
                                         </div>
                                     </div>
