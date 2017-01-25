@@ -5,7 +5,7 @@
     <div class="form-group">
         <label class="control-label col-xs-12 col-md-4" for="cc_number">Card Number</label>
         <div class="col-xs-12 col-md-8">
-            <input type="text" size="20" maxlength="20" id="cc_number" data-stripe="number" class="form-control" data-ng-model="ctrl.stripe.number" required />
+            <input type="text" size="20" maxlength="20" id="cc_number" class="form-control" data-ng-model="ctrl.stripe.number" required />
         </div>
     </div>
     <div class="form-group">
@@ -13,10 +13,10 @@
         <div class="col-xs-12 col-md-8">
             <div class="row">
                 <span class="col-xs-12 col-md-4">
-                    <input type="text" size="2" maxlength="2" id="cc_exp" data-stripe="exp_month" class="form-control" placeholder="MM" data-ng-model="ctrl.stripe.exp_month" required />
+                    <input type="text" size="2" maxlength="2" id="cc_exp" class="form-control" placeholder="MM" data-ng-model="ctrl.stripe.exp_month" required />
                 </span>
                 <span class="col-xs-12 col-md-4">
-                    <input type="text" size="2" maxlength="2" data-stripe="exp_year" class="form-control" placeholder="YY" data-ng-model="ctrl.stripe.exp_year" required />
+                    <input type="text" size="2" maxlength="2" class="form-control" placeholder="YY" data-ng-model="ctrl.stripe.exp_year" required />
                 </span>
             </div>
         </div>
@@ -24,7 +24,7 @@
     <div class="form-group">
         <label class="control-label col-xs-12 col-md-4" for="cc_cvc">Security code</label>
         <div class="col-xs-12 col-md-3">
-            <input type="text" size="4" maxlength="4" id="cc_cvc" data-stripe="cvc" class="form-control" data-ng-model="ctrl.stripe.cvc" required />
+            <input type="text" size="4" maxlength="4" id="cc_cvc" class="form-control" data-ng-model="ctrl.stripe.cvc" required />
         </div>
     </div>
     <input type="hidden" data-ng-model="ctrl.stripe.key" data-ng-init="ctrl.stripe.key='{{ settings.publishable_key }}'" />

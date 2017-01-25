@@ -1,0 +1,24 @@
+{% extends 'AppBundle:Layouts:admin.base.html.twig' %}
+
+{% trans_default_domain 'UserBilling' %}
+
+{% block content %}
+    <div class="row  border-bottom white-bg dashboard-header">
+        <div class="col-xs-12">
+            <h2>{{ _ctrl.getUserFullName() }}</h2>
+        </div>
+    </div>
+    <div class="wrapper wrapper-content" data-ng-controller="BillingController as ctrl">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h3>Upgrade your plan to <span class="text-navy">{{ user.getPlanTranslation(plan)|trans }}</span></h3>
+                    </div>
+                    <div class="ibox-content">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

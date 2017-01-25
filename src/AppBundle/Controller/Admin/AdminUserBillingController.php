@@ -12,6 +12,7 @@ use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use AppBundle\Payment\AbstractPayment;
 use AppBundle\Entity\UpgradePlan;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * @Route("/admin/user/billing")
@@ -95,11 +96,41 @@ class AdminUserBillingController extends AdminUserController
             $upgradePlan->setUser($this->getUser())->setType(UpgradePlan::PLAN_PRIVATE);
             /** @var AbstractPayment $paymentService */
             $paymentService = $this->get(sprintf('providr.%s_payment', $upgradePlan->getBillingMethod()));
-            return $paymentService->proceedSubscription($upgradePlan);
+            $response = $paymentService->proceedSubscription($upgradePlan);
+            /**
+             * update user as data may have been updated
+             */
+            $em = $this->getDoctrine()->getManager();
+            $em->persist($upgradePlan->getUser());
+            $em->flush();
+            /**
+             * Handle response
+             */
+            if ($response === true) {
+                return $this->redirectToRoute('admin_user_billing_upgrade_succeeded', array(
+                    'plan' => $plan,
+                    'method' => $upgradePlan->getBillingMethod(),
+                    'periodicity' => $upgradePlan->getBillingPeriodicity(),
+                ));
+            } elseif ($response instanceof Response) {
+                return $response;
+            }
         } else {
             $this->addFlash('error', 'user.billing.notupdated');
             return $this->viewUserBillingUpgradeAction($plan, $request, $form);
         }
+    }
+    /**
+     * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/success", name="admin_user_billing_upgrade_succeeded", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]+"})
+     * @Method({"GET"})
+     */
+    public function viewUserBillingUpgradeSucceededAction($plan, $method, $periodicity)
+    {
+        return $this->render('AppBundle:Admin:User/billing_upgrade_succeeded.html.twig', array(
+            'plan' => $plan,
+            'method' => $method,
+            'periodicity' => $periodicity,
+        ));
     }
     protected function getBillingForm()
     {

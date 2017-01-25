@@ -21,22 +21,31 @@ class StripePayment extends AbstractPayment
     {
         return 'AppBundle:Payment:Stripe/create_account.html.twig';
     }
+    /**
+     * {@inheritDoc}
+     * @see \AppBundle\Payment\AbstractPayment::proceedSubscriptionUsingUpgradePlan()
+     */
     protected function proceedSubscriptionUsingUpgradePlan(UpgradePlan $upgradePlan)
     {
+        return $this->subscribeToPlan($upgradePlan);
     }
     /**
      * Check wether the user has a Stripe account or not
      * @param User $user
      * @throws StripeCustomerCreationException
+     * @return string
      */
-    protected function checkUserStripeAccount(User $user)
+    public function checkUserStripeAccount(User $user)
     {
         if (!$user->getStripeCustomerId()) {
             $this->setApiKey();
             $customer = Customer::create(array(
                 'email' => $user->getEmail(),
                 'description' => 'Providr.IO customer',
-                'metadata' => array(),
+                'metadata' => array(
+                    'id' => $user->getId(),
+                    'username' => $user->getUsername(),
+                ),
             ));
             if ($customer instanceof Customer) {
                 $user->setStripeCustomerId($customer->id);
@@ -44,6 +53,7 @@ class StripePayment extends AbstractPayment
                 throw new StripeCustomerCreationException();
             }
         }
+        return $user->getStripeCustomerId();
     }
     /**
      *

@@ -6,6 +6,9 @@ use Symfony\Component\DependencyInjection\Container;
 use AppBundle\Entity\User;
 use AppBundle\Entity\UpgradePlan;
 use Symfony\Component\HttpFoundation\RedirectResponse;
+use AppBundle\Payment\Exception\StripeCustomerCreationException;
+use AppBundle\Payment\Exception\StripeSubscriptionException;
+use Symfony\Component\HttpFoundation\Response;
 
 abstract class AbstractPayment
 {
@@ -56,9 +59,13 @@ abstract class AbstractPayment
             'settings' => $this->settings->getValue($this->section),
         ));
     }
+    /**
+     * @param UpgradePlan $upgradePlan
+     * @return mixed
+     */
     final public function proceedSubscription(UpgradePlan $upgradePlan)
     {
-        return new RedirectResponse($this->container->get('router')->generate('admin_user_billing'));
+        return $this->proceedSubscriptionUsingUpgradePlan($upgradePlan);
     }
     /**
      * @return string
