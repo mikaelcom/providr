@@ -35,13 +35,14 @@ class StripePayment extends AbstractPayment
      * @throws StripeCustomerCreationException
      * @return string
      */
-    public function checkUserStripeAccount(User $user)
+    public function checkUserStripeAccount(User $user, $token)
     {
         if (!$user->getStripeCustomerId()) {
             $this->setApiKey();
             $customer = Customer::create(array(
                 'email' => $user->getEmail(),
                 'description' => 'Providr.IO customer',
+                'source' => $token,
                 'metadata' => array(
                     'id' => $user->getId(),
                     'username' => $user->getUsername(),
@@ -64,7 +65,7 @@ class StripePayment extends AbstractPayment
     protected function subscribeToPlan(UpgradePlan $upgradePlan)
     {
         // check that user has a Stripe account, if not create it
-        $this->setApiKey()->checkUserStripeAccount($upgradePlan->getUser());
+        $this->setApiKey()->checkUserStripeAccount($upgradePlan->getUser(), $upgradePlan->getPaymentToken());
         $subscription = Subscription::create(array(
             'customer' => $upgradePlan->getUser()->getStripeCustomerId(),
             'plan' => $upgradePlan->getType(),
