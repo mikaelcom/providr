@@ -18,7 +18,7 @@
                     <div class="ibox-content">
                         {% if user.getPlanFee(plan) > 0 %}
                             {% include 'AppBundle:Parts:form_errors.html.twig' with {form:upgrade_form} %}
-                            <form method="post" class="form-horizontal" action="{{ _ctrl.getUrl('user_billing_upgrade_update') }}">
+                            <form method="post" class="form-horizontal" action="{{ _ctrl.getUrl('user_billing_upgrade_update', {plan:plan}) }}" id="upgrade_plan" name="ctrl.upgradeForm">
                                 {{ form_widget(upgrade_form._token) }}
                                 {{ form_widget(upgrade_form.billingPlan) }}
                                 <div class="form-group">
@@ -66,6 +66,10 @@
                                                     </div>
                                                 {% endfor %}
                                             </div>
+                                            <div class="alert alert-danger" data-ng-if="ctrl.errorMessage!=''">
+                                                <h4>An error occurred</h4>
+                                                <span data-ng-bind="ctrl.errorMessage"></span>
+                                            </div>
                                             <div class="hr-line-dashed"></div>
                                             <div class="method-form">
                                                 {% for index,method in methods %}
@@ -76,8 +80,13 @@
                                             </div>
                                         </div>
                                         <div class="panel-footer text-center">
-                                            <a class="btn btn-white" href="{{ _ctrl.getUrl('user_billing') }}">Cancel</a>
-                                            <button class="btn btn-primary" type="submit" data-ng-disabled="!ctrl.canUpgrade()">Upgrade your plan</button>
+                                            <a class="btn btn-white" href="{{ _ctrl.getUrl('user_billing') }}" data-ng-if="!ctrl.submitted">Cancel</a>
+                                            <button class="btn btn-primary" type="submit" data-ng-disabled="!ctrl.canUpgrade()" data-ng-click="ctrl.submitPayment($event)" data-ng-if="!ctrl.submitted">Upgrade your plan</button>
+                                            <div class="sk-spinner sk-spinner-three-bounce" data-ng-if="ctrl.submitted">
+                                                <div class="sk-bounce1"></div>
+                                                <div class="sk-bounce2"></div>
+                                                <div class="sk-bounce3"></div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

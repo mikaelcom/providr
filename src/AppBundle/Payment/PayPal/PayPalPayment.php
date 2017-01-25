@@ -5,6 +5,7 @@ namespace AppBundle\Payment\PayPal;
 use AppBundle\Payment\AbstractPayment;
 use PayPal\Rest\ApiContext;
 use PayPal\Auth\OAuthTokenCredential;
+use AppBundle\Entity\UpgradePlan;
 
 class PayPalPayment extends AbstractPayment
 {
@@ -15,6 +16,9 @@ class PayPalPayment extends AbstractPayment
     protected function getPaymentFormTpl()
     {
         return 'AppBundle:Payment:PayPal/login_with_paypal.html.twig';
+    }
+    protected function proceedSubscriptionUsingUpgradePlan(UpgradePlan $upgradePlan)
+    {
     }
     /**
      * @return ApiContext

@@ -4,6 +4,8 @@ namespace AppBundle\Payment;
 
 use Symfony\Component\DependencyInjection\Container;
 use AppBundle\Entity\User;
+use AppBundle\Entity\UpgradePlan;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 
 abstract class AbstractPayment
 {
@@ -47,16 +49,25 @@ abstract class AbstractPayment
      * @param User $user
      * @return string
      */
-    public function getPaymentForm(User $user = null)
+    final public function getPaymentForm(User $user = null)
     {
         return $this->container->get('templating')->render($this->getPaymentFormTpl(), array(
             'user' => $user,
+            'settings' => $this->settings->getValue($this->section),
         ));
+    }
+    final public function proceedSubscription(UpgradePlan $upgradePlan)
+    {
+        return new RedirectResponse($this->container->get('router')->generate('admin_user_billing'));
     }
     /**
      * @return string
      */
     abstract protected function getPaymentFormTpl();
+    /**
+     *
+     */
+    abstract protected function proceedSubscriptionUsingUpgradePlan(UpgradePlan $upgradePlan);
     /**
      * @param string $setting
      * @return string

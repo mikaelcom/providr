@@ -99,6 +99,11 @@ class User extends FOSUSer
      */
     private $billingPeriodicity;
     /**
+     * @var string $stripeCustomerId
+     * @ORM\Column(type="string", nullable=true, options={"default":""})
+     */
+    private $stripeCustomerId;
+    /**
      * used for form
      * @var string $currentPassword
      */
@@ -589,5 +594,26 @@ class User extends FOSUSer
     public function getBillingPeriodicity()
     {
         return $this->billingPeriodicity;
+    }
+    /**
+     * Set stripeCustomerId
+     *
+     * @param string $stripeCustomerId
+     *
+     * @return User
+     */
+    public function setStripeCustomerId($stripeCustomerId)
+    {
+        $this->stripeCustomerId = $stripeCustomerId;
+        return $this;
+    }
+    /**
+     * Get stripeCustomerId
+     *
+     * @return string
+     */
+    public function getStripeCustomerId()
+    {
+        return $this->stripeCustomerId;
     }
 }

@@ -2,8 +2,14 @@
 
 namespace AppBundle\Payment\Stripe;
 
-use AppBundle\Payment\AbstractPayment;
 use Stripe\Stripe;
+use Stripe\Customer;
+use Stripe\Subscription;
+use AppBundle\Payment\AbstractPayment;
+use AppBundle\Entity\UpgradePlan;
+use AppBundle\Entity\User;
+use AppBundle\Payment\Exception\StripeCustomerCreationException;
+use AppBundle\Payment\Exception\StripeSubscriptionException;
 
 class StripePayment extends AbstractPayment
 {
@@ -14,5 +20,57 @@ class StripePayment extends AbstractPayment
     protected function getPaymentFormTpl()
     {
         return 'AppBundle:Payment:Stripe/create_account.html.twig';
+    }
+    protected function proceedSubscriptionUsingUpgradePlan(UpgradePlan $upgradePlan)
+    {
+    }
+    /**
+     * Check wether the user has a Stripe account or not
+     * @param User $user
+     * @throws StripeCustomerCreationException
+     */
+    protected function checkUserStripeAccount(User $user)
+    {
+        if (!$user->getStripeCustomerId()) {
+            $this->setApiKey();
+            $customer = Customer::create(array(
+                'email' => $user->getEmail(),
+                'description' => 'Providr.IO customer',
+                'metadata' => array(),
+            ));
+            if ($customer instanceof Customer) {
+                $user->setStripeCustomerId($customer->id);
+            } else {
+                throw new StripeCustomerCreationException();
+            }
+        }
+    }
+    /**
+     *
+     * @param UpgradePlan $upgradePlan
+     * @throws StripeSubscriptionException|StripeCustomerCreationException
+     * @return boolean
+     */
+    protected function subscribeToPlan(UpgradePlan $upgradePlan)
+    {
+        // check that user has a Stripe account, if not create it
+        $this->setApiKey()->checkUserStripeAccount($upgradePlan->getUser());
+        $subscription = Subscription::create(array(
+            'customer' => $upgradePlan->getUser()->getStripeCustomerId(),
+            'plan' => $upgradePlan->getType(),
+        ));
+        if ($subscription instanceof Subscription) {
+            return true;
+        } else {
+            throw new StripeSubscriptionException($subscription);
+        }
+    }
+    /**
+     *
+     */
+    protected function setApiKey()
+    {
+        Stripe::setApiKey($this->getSetting('secret_key'));
+        return $this;
     }
 }

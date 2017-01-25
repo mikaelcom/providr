@@ -82,6 +82,7 @@ assetic:
                 - 'assets/vendor/angular/angular.min.js'
                 - 'bundles/app/js/admin.js'
                 - 'bundles/app/js/admin_angular.js'
+                - 'bundles/app/js/admin_billing.js'
                 
     debug:          '%kernel.debug%'
     use_controller: '%kernel.debug%'

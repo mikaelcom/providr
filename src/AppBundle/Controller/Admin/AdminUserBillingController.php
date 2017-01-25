@@ -11,6 +11,7 @@ use Symfony\Component\Form\Extension\Core\Type\CountryType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use AppBundle\Payment\AbstractPayment;
+use AppBundle\Entity\UpgradePlan;
 
 /**
  * @Route("/admin/user/billing")
@@ -81,11 +82,24 @@ class AdminUserBillingController extends AdminUserController
         return $paymentService->getPaymentForm($this->getUser());
     }
     /**
-     * @Route("/upgrade/update", name="admin_user_billing_upgrade_update")
+     * @Route("/upgrade/{plan}/update", name="admin_user_billing_upgrade_update", requirements={"plan":"\d+"})
      * @Method({"POST"})
      */
-    public function updateUserBillingUpgradeAction(Request $request)
+    public function updateUserBillingUpgradeAction($plan, Request $request)
     {
+        $form = $this->getUpgradeForm($plan);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            /** @var UpgradePlan $upgradePlan */
+            $upgradePlan = $form->getData();
+            $upgradePlan->setUser($this->getUser())->setType(UpgradePlan::PLAN_PRIVATE);
+            /** @var AbstractPayment $paymentService */
+            $paymentService = $this->get(sprintf('providr.%s_payment', $upgradePlan->getBillingMethod()));
+            return $paymentService->proceedSubscription($upgradePlan);
+        } else {
+            $this->addFlash('error', 'user.billing.notupdated');
+            return $this->viewUserBillingUpgradeAction($plan, $request, $form);
+        }
     }
     protected function getBillingForm()
     {
@@ -142,13 +156,15 @@ class AdminUserBillingController extends AdminUserController
     }
     protected function getUpgradeForm($plan)
     {
-        $user = $this->getUser();
-        $form = $this->createFormBuilder($user, array(
+        $form = $this->createFormBuilder(new UpgradePlan(), array(
             'csrf_protection' => true,
             'translation_domain' => 'UserBilling',
-        ))->add('billingPlan', HiddenType::class, array(
+        ))
+            ->add('paymentToken', HiddenType::class)
+            ->add('billingPlan', HiddenType::class, array(
             'data' => $plan,
-        ))->add('billingMethod', ChoiceType::class, array(
+        ))
+            ->add('billingMethod', ChoiceType::class, array(
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_method.required',
             'label_format' => 'billing.method.label',
@@ -162,7 +178,8 @@ class AdminUserBillingController extends AdminUserController
             'choice_label' => function ($choice) {
                 return sprintf('billing.method.%s', $choice);
             },
-        ))->add('billingPeriodicity', ChoiceType::class, array(
+        ))
+            ->add('billingPeriodicity', ChoiceType::class, array(
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_periodicity.required',
             'label_format' => 'billing.periodicity.label',
