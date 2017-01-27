@@ -39,7 +39,7 @@ class WsdlListener extends AbstractListener
          */
         $package = null;
         if ($previousVersion instanceof WsdlVersion) {
-            $package = $version->getLastPackage();
+            $package = $previousVersion->getLastPackage();
             $version = clone $previousVersion;
             if ($package instanceof WsdlPackage) {
                 $package = clone $package;
