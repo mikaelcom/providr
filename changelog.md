@@ -1,5 +1,8 @@
 # Releases
 
+## 1.0.12 - 2017-01-27
+- Fix variable usage when detecting a wsdl update
+
 ## 1.0.11 - 2017-01-17
 - Add sitemap.xml generation
 
