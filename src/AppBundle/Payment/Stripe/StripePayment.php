@@ -10,6 +10,8 @@ use AppBundle\Entity\UpgradePlan;
 use AppBundle\Entity\User;
 use AppBundle\Payment\Exception\StripeCustomerCreationException;
 use AppBundle\Payment\Exception\StripeSubscriptionException;
+use Stripe\Event;
+use AppBundle\Event\StripeEvent;
 
 class StripePayment extends AbstractPayment
 {
@@ -28,6 +30,19 @@ class StripePayment extends AbstractPayment
     protected function proceedSubscriptionUsingUpgradePlan(UpgradePlan $upgradePlan)
     {
         return $this->subscribeToPlan($upgradePlan);
+    }
+    /**
+     * {@inheritDoc}
+     * @see \AppBundle\Payment\AbstractPayment::handleIpnEvent()
+     */
+    protected function handleIpnEvent($event)
+    {
+        $eventObject = json_decode($event);
+        if ($eventObject instanceof \stdClass || !isset($eventObject->id)) {
+            $this->setApiKey()->dispatchEvent(StripeEvent::NAME, new StripeEvent(Event::retrieve($event->id)));
+        } else {
+            throw new \InvalidArgumentException(sprintf('Invalid event data: %s', $event));
+        }
     }
     /**
      * Check wether the user has a Stripe account or not

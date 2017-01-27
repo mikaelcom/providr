@@ -17,7 +17,18 @@ class PayPalPayment extends AbstractPayment
     {
         return 'AppBundle:Payment:PayPal/login_with_paypal.html.twig';
     }
+    /**
+     * {@inheritDoc}
+     * @see \AppBundle\Payment\AbstractPayment::proceedSubscriptionUsingUpgradePlan()
+     */
     protected function proceedSubscriptionUsingUpgradePlan(UpgradePlan $upgradePlan)
+    {
+    }
+    /**
+     * {@inheritDoc}
+     * @see \AppBundle\Payment\AbstractPayment::handleIpnEvent()
+     */
+    protected function handleIpnEvent($event)
     {
     }
     /**

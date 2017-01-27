@@ -5,9 +5,6 @@ namespace AppBundle\Payment;
 use Symfony\Component\DependencyInjection\Container;
 use AppBundle\Entity\User;
 use AppBundle\Entity\UpgradePlan;
-use Symfony\Component\HttpFoundation\RedirectResponse;
-use AppBundle\Payment\Exception\StripeCustomerCreationException;
-use AppBundle\Payment\Exception\StripeSubscriptionException;
 use Symfony\Component\HttpFoundation\Response;
 
 abstract class AbstractPayment
@@ -68,13 +65,25 @@ abstract class AbstractPayment
         return $this->proceedSubscriptionUsingUpgradePlan($upgradePlan);
     }
     /**
+     * @param mixed $event
+     * @return mixed
+     */
+    final public function handleIpn($event)
+    {
+        return $this->handleIpnEvent($event);
+    }
+    /**
      * @return string
      */
     abstract protected function getPaymentFormTpl();
     /**
-     *
+     * @return bool|Response
      */
     abstract protected function proceedSubscriptionUsingUpgradePlan(UpgradePlan $upgradePlan);
+    /**
+     * @return bool|Response
+     */
+    abstract protected function handleIpnEvent($event);
     /**
      * @param string $setting
      * @return string
@@ -100,5 +109,13 @@ abstract class AbstractPayment
     {
         $settings = $this->settings->getValue($section, array());
         return array_key_exists($setting, $settings) ? $settings[$setting] : null;
+    }
+    /**
+     * @param string $name
+     * @param string $event
+     */
+    protected function dispatchEvent($name, $event)
+    {
+        return $this->get('event_dispatcher')->dispatch($name, $event);
     }
 }
