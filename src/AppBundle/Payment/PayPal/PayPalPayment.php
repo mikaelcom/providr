@@ -75,11 +75,4 @@ class PayPalPayment extends AbstractPayment
     {
         return $this->getSetting('version');
     }
-    /**
-     * @return string
-     */
-    public function getDetailLevel()
-    {
-        return $this->getSetting('detail_level');
-    }
 }

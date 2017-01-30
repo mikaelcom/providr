@@ -2,16 +2,16 @@
 
 namespace AppBundle\Payment\Stripe;
 
-use Stripe\Stripe;
 use Stripe\Customer;
+use Stripe\Event;
 use Stripe\Subscription;
 use AppBundle\Payment\AbstractPayment;
 use AppBundle\Entity\UpgradePlan;
 use AppBundle\Entity\User;
 use AppBundle\Payment\Exception\StripeCustomerCreationException;
 use AppBundle\Payment\Exception\StripeSubscriptionException;
-use Stripe\Event;
 use AppBundle\Event\StripeEvent;
+use AppBundle\Payment\Stripe\StripeManager;
 
 class StripePayment extends AbstractPayment
 {
@@ -60,8 +60,8 @@ class StripePayment extends AbstractPayment
                 'source' => $token,
                 'metadata' => array(
                     'id' => $user->getId(),
-                    'username' => $user->getUsername(),
-                ),
+                    'username' => $user->getUsername()
+                )
             ));
             if ($customer instanceof Customer) {
                 $user->setStripeCustomerId($customer->id);
@@ -83,7 +83,7 @@ class StripePayment extends AbstractPayment
         $this->setApiKey()->checkUserStripeAccount($upgradePlan->getUser(), $upgradePlan->getPaymentToken());
         $subscription = Subscription::create(array(
             'customer' => $upgradePlan->getUser()->getStripeCustomerId(),
-            'plan' => $upgradePlan->getType(),
+            'plan' => $upgradePlan->getType()
         ));
         if ($subscription instanceof Subscription) {
             return true;
@@ -92,11 +92,18 @@ class StripePayment extends AbstractPayment
         }
     }
     /**
-     *
+     * @return StripePayment
      */
     protected function setApiKey()
     {
-        Stripe::setApiKey($this->getSetting('secret_key'));
+        $this->getManager()->initApi();
         return $this;
+    }
+    /**
+     * @return StripeManager
+     */
+    protected function getManager()
+    {
+        return parent::getManager();
     }
 }

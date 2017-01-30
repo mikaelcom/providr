@@ -3,6 +3,7 @@
 namespace AppBundle\Payment;
 
 use Symfony\Component\DependencyInjection\Container;
+use Symfony\Bridge\Twig\TwigEngine;
 
 abstract class AbstractPaymentManager
 {
@@ -37,6 +38,21 @@ abstract class AbstractPaymentManager
         return $this->getGeneralSetting('seller_name');
     }
     /**
+     * @return TwigEngine
+     */
+    public function getTemplating()
+    {
+        return $this->container->get('templating');
+    }
+    /**
+     * @param string $name
+     * @param string $event
+     */
+    public function dispatchEvent($name, $event)
+    {
+        return $this->get('event_dispatcher')->dispatch($name, $event);
+    }
+    /**
      * @return string
      */
     public function getIdentifier()
@@ -44,10 +60,17 @@ abstract class AbstractPaymentManager
         return $this->section;
     }
     /**
+     * @return array
+     */
+    public function getPaymentSettings()
+    {
+        return $this->settings->getValue($this->section);
+    }
+    /**
      * @param string $setting
      * @return string
      */
-    protected function getSetting($setting)
+    public function getSetting($setting)
     {
         return $this->getSettingValue($setting, $this->section);
     }
@@ -55,7 +78,7 @@ abstract class AbstractPaymentManager
      * @param string $setting
      * @return string
      */
-    protected function getGeneralSetting($setting)
+    public function getGeneralSetting($setting)
     {
         return $this->getSettingValue($setting, 'general');
     }
@@ -68,13 +91,5 @@ abstract class AbstractPaymentManager
     {
         $settings = $this->settings->getValue($section, array());
         return array_key_exists($setting, $settings) ? $settings[$setting] : null;
-    }
-    /**
-     * @param string $name
-     * @param string $event
-     */
-    protected function dispatchEvent($name, $event)
-    {
-        return $this->get('event_dispatcher')->dispatch($name, $event);
     }
 }

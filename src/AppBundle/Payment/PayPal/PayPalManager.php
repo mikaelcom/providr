@@ -19,8 +19,7 @@ class PayPalManager extends AbstractPaymentManager
      */
     public function getSetCaller()
     {
-        $set = $this->initiateCaller(new Set());
-        return $set;
+        return $this->initiateCaller(new Set());
     }
     /**
      * @return SetExpressCheckoutReq

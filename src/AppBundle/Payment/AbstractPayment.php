@@ -2,7 +2,6 @@
 
 namespace AppBundle\Payment;
 
-use Symfony\Component\DependencyInjection\Container;
 use AppBundle\Entity\User;
 use AppBundle\Entity\UpgradePlan;
 use Symfony\Component\HttpFoundation\Response;
@@ -10,40 +9,29 @@ use Symfony\Component\HttpFoundation\Response;
 abstract class AbstractPayment
 {
     /**
-     * @var $container
+     * @var AbstractPaymentManager $manager
      */
-    protected $container;
+    private $manager;
     /**
-     * @var PaymentSettings
+     * @param AbstractPaymentManager $manager
      */
-    protected $settings;
-    /**
-     * @var string
-     */
-    private $section;
-    /**
-     * @param PaymentSettings $settings
-     * @param string $section
-     */
-    public function __construct(PaymentSettings $settings, $section, Container $container)
+    public function __construct(AbstractPaymentManager $manager)
     {
-        $this->container = $container;
-        $this->settings = $settings;
-        $this->section = $section;
+        $this->manager = $manager;
+    }
+    /**
+     * @return AbstractPaymentManager
+     */
+    protected function getManager()
+    {
+        return $this->manager;
     }
     /**
      * @return string
      */
     public function getSellerName()
     {
-        return $this->getGeneralSetting('seller_name');
-    }
-    /**
-     * @return string
-     */
-    public function getIdentifier()
-    {
-        return $this->section;
+        return $this->manager->getGeneralSetting('seller_name');
     }
     /**
      * @param User $user
@@ -51,9 +39,9 @@ abstract class AbstractPayment
      */
     final public function getPaymentForm(User $user = null)
     {
-        return $this->container->get('templating')->render($this->getPaymentFormTpl(), array(
+        return $this->manager->getTemplating()->render($this->getPaymentFormTpl(), array(
             'user' => $user,
-            'settings' => $this->settings->getValue($this->section),
+            'settings' => $this->manager->getPaymentSettings()
         ));
     }
     /**
@@ -85,37 +73,19 @@ abstract class AbstractPayment
      */
     abstract protected function handleIpnEvent($event);
     /**
-     * @param string $setting
-     * @return string
-     */
-    protected function getSetting($setting)
-    {
-        return $this->getSettingValue($setting, $this->section);
-    }
-    /**
-     * @param string $setting
-     * @return string
-     */
-    protected function getGeneralSetting($setting)
-    {
-        return $this->getSettingValue($setting, 'general');
-    }
-    /**
-     * @param string $setting
-     * @param string $section
-     * @return string
-     */
-    private function getSettingValue($setting, $section)
-    {
-        $settings = $this->settings->getValue($section, array());
-        return array_key_exists($setting, $settings) ? $settings[$setting] : null;
-    }
-    /**
      * @param string $name
      * @param string $event
      */
     protected function dispatchEvent($name, $event)
     {
-        return $this->get('event_dispatcher')->dispatch($name, $event);
+        return $this->manager->dispatchEvent($name, $event);
+    }
+    /**
+     * @param string $setting
+     * @return string
+     */
+    protected function getSetting($setting)
+    {
+        return $this->manager->getSetting($setting);
     }
 }

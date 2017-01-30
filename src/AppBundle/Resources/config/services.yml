@@ -55,15 +55,19 @@ services:
     providr.payment_settings:
         class: AppBundle\Payment\PaymentSettings
         arguments: ['%payment%']
-    # paypal factory
+    # paypal manager
     providr.paypal_manager:
         class: AppBundle\Payment\PayPal\PayPalManager
         arguments: ['@providr.payment_settings','paypal','@service_container']
     # paypal payment
     providr.paypal_payment:
         class: AppBundle\Payment\PayPal\PayPalPayment
-        arguments: ['@providr.payment_settings','paypal','@service_container']
+        arguments: ['@providr.paypal_manager']
+    # stripe manager
+    providr.stripe_manager:
+        class: AppBundle\Payment\Stripe\StripeManager
+        arguments: ['@providr.payment_settings','stripe','@service_container']
     # stripe payment
     providr.stripe_payment:
         class: AppBundle\Payment\Stripe\StripePayment
-        arguments: ['@providr.payment_settings','stripe','@service_container']
+        arguments: ['@providr.stripe_manager']
