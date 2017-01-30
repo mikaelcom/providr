@@ -16,6 +16,7 @@ use PayPal\ServiceType\Create;
 use PayPal\StructType\CreateBillingAgreementReq;
 use PayPal\StructType\CreateBillingAgreementRequestType;
 use PayPal\StructType\CreateBillingAgreementResponseType;
+use Symfony\Component\HttpFoundation\Request;
 
 class PayPalPayment extends AbstractPayment
 {
@@ -57,7 +58,7 @@ class PayPalPayment extends AbstractPayment
      * {@inheritDoc}
      * @see \AppBundle\Payment\AbstractPayment::handleIpnEvent()
      */
-    protected function handleIpnEvent($event)
+    protected function handleIpnEvent(Request $request)
     {
     }
     /**

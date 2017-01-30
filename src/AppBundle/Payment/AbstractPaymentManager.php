@@ -50,7 +50,7 @@ abstract class AbstractPaymentManager
      */
     public function dispatchEvent($name, $event)
     {
-        return $this->get('event_dispatcher')->dispatch($name, $event);
+        return $this->container->get('event_dispatcher')->dispatch($name, $event);
     }
     /**
      * @return string

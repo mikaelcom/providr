@@ -2,8 +2,6 @@
 
 namespace Tests\Controller\Payment;
 
-use AppBundle\Controller\Payment\StripePaymentController;
-
 class StripePaymentControllerTest extends AbstractPaymentController
 {
     /**
@@ -12,13 +10,22 @@ class StripePaymentControllerTest extends AbstractPaymentController
      */
     protected function getSection()
     {
-        return StripePaymentController::SECTION;
+        return 'stripe';
     }
     /**
      *
      */
-    public function _testIpnAction()
+    public function testCustomerSubscriptionCreatedIpnAction()
     {
-        $this->sendRequest('POST', '/stripe/ipn', $this->getResourceContent('event.invoice.updated.json'));
+        $this->sendRequest('POST', '/payment/stripe/ipn', $this->getResourceContent('event.customer.subscription.created.json'));
+        $this->assertSame(204, $this->client->getResponse()->getStatusCode());
+    }
+    /**
+     *
+     */
+    public function testCustomerSubscriptionDeletedIpnAction()
+    {
+        $this->sendRequest('POST', '/payment/stripe/ipn', $this->getResourceContent('event.customer.subscription.deleted.json'));
+        $this->assertSame(204, $this->client->getResponse()->getStatusCode());
     }
 }

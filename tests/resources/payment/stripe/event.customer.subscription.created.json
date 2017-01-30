@@ -1,0 +1,75 @@
+{
+  "id": "evt_19fyiWB3ccCMeUb2tauPdxMT",
+  "object": "event",
+  "api_version": "2016-10-19",
+  "created": 1485381252,
+  "data": {
+    "object": {
+      "id": "sub_9zyfiwGIUGTyiR",
+      "object": "subscription",
+      "application_fee_percent": null,
+      "cancel_at_period_end": false,
+      "canceled_at": null,
+      "created": 1485381252,
+      "current_period_end": 1488059652,
+      "current_period_start": 1485381252,
+      "customer": "cus_9zyfQC4f3gkCgh",
+      "discount": null,
+      "ended_at": null,
+      "items": {
+        "object": "list",
+        "data": [
+          {
+            "id": "si_19fyiWB3ccCMeUb2z0Fdkxhf",
+            "object": "subscription_item",
+            "created": 1485381252,
+            "plan": {
+              "id": "private_projects",
+              "object": "plan",
+              "amount": 500,
+              "created": 1485128230,
+              "currency": "eur",
+              "interval": "month",
+              "interval_count": 1,
+              "livemode": false,
+              "metadata": {},
+              "name": "Private projects",
+              "statement_descriptor": "Pr.IO Private Projects",
+              "trial_period_days": null
+            },
+            "quantity": 1
+          }
+        ],
+        "has_more": false,
+        "total_count": 1,
+        "url": "/v1/subscription_items?subscription=sub_9zyfiwGIUGTyiR"
+      },
+      "livemode": false,
+      "metadata": {},
+      "plan": {
+        "id": "private_projects",
+        "object": "plan",
+        "amount": 500,
+        "created": 1485128230,
+        "currency": "eur",
+        "interval": "month",
+        "interval_count": 1,
+        "livemode": false,
+        "metadata": {},
+        "name": "Private projects",
+        "statement_descriptor": "Pr.IO Private Projects",
+        "trial_period_days": null
+      },
+      "quantity": 1,
+      "start": 1485381252,
+      "status": "active",
+      "tax_percent": null,
+      "trial_end": null,
+      "trial_start": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": "req_9zyfVxlP7KIQJm",
+  "type": "customer.subscription.created"
+}

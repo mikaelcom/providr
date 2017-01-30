@@ -12,6 +12,7 @@ use AppBundle\Payment\Exception\StripeCustomerCreationException;
 use AppBundle\Payment\Exception\StripeSubscriptionException;
 use AppBundle\Event\StripeEvent;
 use AppBundle\Payment\Stripe\StripeManager;
+use Symfony\Component\HttpFoundation\Request;
 
 class StripePayment extends AbstractPayment
 {
@@ -35,13 +36,13 @@ class StripePayment extends AbstractPayment
      * {@inheritDoc}
      * @see \AppBundle\Payment\AbstractPayment::handleIpnEvent()
      */
-    protected function handleIpnEvent($event)
+    protected function handleIpnEvent(Request $request)
     {
-        $eventObject = json_decode($event);
-        if ($eventObject instanceof \stdClass || !isset($eventObject->id)) {
-            $this->setApiKey()->dispatchEvent(StripeEvent::NAME, new StripeEvent(Event::retrieve($event->id)));
+        $eventObject = json_decode($request->getContent());
+        if ($eventObject instanceof \stdClass && isset($eventObject->id)) {
+            $this->setApiKey()->dispatchEvent(StripeEvent::NAME, new StripeEvent(Event::retrieve($eventObject->id)));
         } else {
-            throw new \InvalidArgumentException(sprintf('Invalid event data: %s', $event));
+            throw new \InvalidArgumentException(sprintf('Invalid event data: %s', $eventObject));
         }
     }
     /**

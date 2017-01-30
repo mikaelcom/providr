@@ -94,6 +94,16 @@ class User extends FOSUSer
      */
     private $billingPlan = self::PLAN_PUBLIC;
     /**
+     * @var string $billingPlanIsActive
+     * @ORM\Column(type="boolean", options={"default":0})
+     */
+    private $billingPlanIsActive = false;
+    /**
+     * @var string $billingPlanIsPaid
+     * @ORM\Column(type="boolean", options={"default":0})
+     */
+    private $billingPlanIsPaid = false;
+    /**
      * @var string $billingPeriodicity
      * @ORM\Column(type="string", nullable=true, options={"default":"","length"=20})
      */
@@ -206,6 +216,13 @@ class User extends FOSUSer
     public function isPrivatePlan()
     {
         return $this->billingPlan === self::PLAN_PRIVATE;
+    }
+    /**
+     * @return boolean
+     */
+    public function canUsePlan()
+    {
+        return $this->isPublicPlan() || ($this->isPrivatePlan() && $this->billingPlanIsActive && $this->billingPlanIsPaid);
     }
     /**
      * @return string
@@ -615,5 +632,47 @@ class User extends FOSUSer
     public function getStripeCustomerId()
     {
         return $this->stripeCustomerId;
+    }
+    /**
+     * Set billingPlanIsActive
+     *
+     * @param boolean $billingPlanIsActive
+     *
+     * @return User
+     */
+    public function setBillingPlanIsActive($billingPlanIsActive)
+    {
+        $this->billingPlanIsActive = $billingPlanIsActive;
+        return $this;
+    }
+    /**
+     * Get billingPlanIsActive
+     *
+     * @return boolean
+     */
+    public function getBillingPlanIsActive()
+    {
+        return $this->billingPlanIsActive;
+    }
+    /**
+     * Set billingPlanIsPaid
+     *
+     * @param boolean $billingPlanIsPaid
+     *
+     * @return User
+     */
+    public function setBillingPlanIsPaid($billingPlanIsPaid)
+    {
+        $this->billingPlanIsPaid = $billingPlanIsPaid;
+        return $this;
+    }
+    /**
+     * Get billingPlanIsPaid
+     *
+     * @return boolean
+     */
+    public function getBillingPlanIsPaid()
+    {
+        return $this->billingPlanIsPaid;
     }
 }

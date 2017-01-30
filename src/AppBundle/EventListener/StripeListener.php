@@ -3,6 +3,7 @@
 namespace AppBundle\EventListener;
 
 use AppBundle\Event\StripeEvent;
+use AppBundle\Entity\User;
 
 class StripeListener extends AbstractListener
 {
@@ -11,7 +12,7 @@ class StripeListener extends AbstractListener
      */
     public function onStripeEvent(StripeEvent $event)
     {
-        $pieces = explode('.', ucwords($event->event->type, '.'));
+        $pieces = explode('.', ucwords($event->getType(), '.'));
         array_unshift($pieces, 'on');
         $method = implode('', $pieces);
         if (method_exists($this, $method)) {
@@ -26,6 +27,7 @@ class StripeListener extends AbstractListener
      */
     protected function onUnHandledEvent(StripeEvent $event)
     {
+        throw new \InvalidArgumentException(sprintf('Unknown event %s', $event->event->type));
     }
     /**
      * https://stripe.com/docs/api#event_types-charge.succeeded
@@ -50,6 +52,12 @@ class StripeListener extends AbstractListener
      */
     protected function onCustomerSubscriptionCreated(StripeEvent $event)
     {
+        /** @var User $user */
+        $user = $this->getUserRepository()->findOneByStripeCustomerId($event->getCustomerId());
+        if ($user instanceof User) {
+            $user->setBillingPlanIsActive(true);
+            $this->persistAndFlush($user);
+        }
     }
     /**
      * https://stripe.com/docs/api#event_types-customer.subscription.deleted
@@ -58,6 +66,12 @@ class StripeListener extends AbstractListener
      */
     protected function onCustomerSubscriptionDeleted(StripeEvent $event)
     {
+        /** @var User $user */
+        $user = $this->getUserRepository()->findOneByStripeCustomerId($event->getCustomerId());
+        if ($user instanceof User) {
+            $user->setBillingPlanIsActive(false);
+            $this->persistAndFlush($user);
+        }
     }
     /**
      * https://stripe.com/docs/api#event_types-customer.subscription.updated

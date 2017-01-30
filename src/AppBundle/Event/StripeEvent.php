@@ -11,12 +11,26 @@ class StripeEvent extends Event
     /**
      * @var EventStripe
      */
-    public $event;
+    private $event;
     /**
      * @param EventStripe $event
      */
     public function __construct(EventStripe $event)
     {
         $this->event = $event;
+    }
+    /**
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->event->type;
+    }
+    /**
+     * @return string
+     */
+    public function getCustomerId()
+    {
+        return $this->event->data->object->customer;
     }
 }

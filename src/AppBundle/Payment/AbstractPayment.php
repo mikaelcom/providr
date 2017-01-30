@@ -5,6 +5,7 @@ namespace AppBundle\Payment;
 use AppBundle\Entity\User;
 use AppBundle\Entity\UpgradePlan;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Request;
 
 abstract class AbstractPayment
 {
@@ -65,13 +66,15 @@ abstract class AbstractPayment
      */
     abstract protected function getPaymentFormTpl();
     /**
+     * @param UpgradePlan $upgradePlan
      * @return bool|Response
      */
     abstract protected function proceedSubscriptionUsingUpgradePlan(UpgradePlan $upgradePlan);
     /**
+     * @param Request $request
      * @return bool|Response
      */
-    abstract protected function handleIpnEvent($event);
+    abstract protected function handleIpnEvent(Request $request);
     /**
      * @param string $name
      * @param string $event
