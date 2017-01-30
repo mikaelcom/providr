@@ -1,3 +1,6 @@
+Billing agreements
+https://developer.paypal.com/docs/classic/express-checkout/integration-guide/ECReferenceTxns/#billing-agreement-flows
+
 parameters.yml
     payment:
         paypal:

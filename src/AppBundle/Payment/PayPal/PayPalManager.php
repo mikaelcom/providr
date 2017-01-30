@@ -2,18 +2,49 @@
 
 namespace AppBundle\Payment\PayPal;
 
-use WsdlToPhp\PackageBase\SoapClientInterface;
 use AppBundle\Payment\AbstractPaymentManager;
 use PayPal\ServiceType\Set;
+use PayPal\ServiceType\Create;
+use PayPal\ServiceType\_Do;
+use PayPal\ServiceType\Get;
+use PayPal\EnumType\DetailLevelCodeType;
 use PayPal\StructType\CustomSecurityHeaderType;
 use PayPal\StructType\UserIdPasswordType;
 use PayPal\StructType\SetExpressCheckoutReq;
 use PayPal\StructType\SetExpressCheckoutRequestType;
-use PayPal\EnumType\DetailLevelCodeType;
 use PayPal\StructType\AbstractRequestType;
+use PayPal\StructType\GetExpressCheckoutDetailsReq;
+use PayPal\StructType\GetExpressCheckoutDetailsRequestType;
+use PayPal\StructType\DoExpressCheckoutPaymentReq;
+use PayPal\StructType\DoExpressCheckoutPaymentRequestType;
+use PayPal\StructType\DoExpressCheckoutPaymentRequestDetailsType;
+use PayPal\StructType\GetExpressCheckoutDetailsResponseType;
+use PayPal\StructType\CreateBillingAgreementReq;
+use PayPal\StructType\CreateBillingAgreementRequestType;
 
 class PayPalManager extends AbstractPaymentManager
 {
+    /**
+     * @return Create
+     */
+    public function getCreateCaller()
+    {
+        return $this->initiateCaller(new Create());
+    }
+    /**
+     * @return _Do
+     */
+    public function getDoCaller()
+    {
+        return $this->initiateCaller(new _Do());
+    }
+    /**
+     * @return Get
+     */
+    public function getGetCaller()
+    {
+        return $this->initiateCaller(new Get());
+    }
     /**
      * @return Set
      */
@@ -22,18 +53,49 @@ class PayPalManager extends AbstractPaymentManager
         return $this->initiateCaller(new Set());
     }
     /**
-     * @return SetExpressCheckoutReq
+     * @param GetExpressCheckoutDetailsResponseType $response
+     * @return CreateBillingAgreementReq
      */
-    public function getExpressCheckoutRequest()
+    public function getCreateBillingRequest(GetExpressCheckoutDetailsResponseType $response)
     {
-        $req = new SetExpressCheckoutReq();
-        $request = new SetExpressCheckoutRequestType();
-        return $req->setSetExpressCheckoutRequest($this->initiateRequest($request));
+        $responseDetails = $response->getGetExpressCheckoutDetailsResponseDetails();
+        $req = new CreateBillingAgreementReq();
+        return $req->setCreateBillingAgreementRequest($this->initiateRequest(new CreateBillingAgreementRequestType($responseDetails->getToken())));
     }
     /**
-     * @param SoapClientInterface $caller
+     * @param GetExpressCheckoutDetailsResponseType $response
+     * @return DoExpressCheckoutPaymentReq
      */
-    protected function initiateCaller(SoapClientInterface $caller)
+    public function getDoExpressCheckoutRequest(GetExpressCheckoutDetailsResponseType $response)
+    {
+        $responseDetails = $response->getGetExpressCheckoutDetailsResponseDetails();
+        $req = new DoExpressCheckoutPaymentReq();
+        $details = new DoExpressCheckoutPaymentRequestDetailsType();
+        $details->setToken($responseDetails->getToken())->setPayerID($responseDetails->getPayerInfo()->getPayerID())->setPaymentDetails($responseDetails->getPaymentDetails());
+        return $req->setDoExpressCheckoutPaymentRequest($this->initiateRequest(new DoExpressCheckoutPaymentRequestType($details)));
+    }
+    /**
+     * @param $token
+     * @return GetExpressCheckoutDetailsReq
+     */
+    public function getGetExpressCheckoutRequest($token)
+    {
+        $req = new GetExpressCheckoutDetailsReq();
+        return $req->setGetExpressCheckoutDetailsRequest($this->initiateRequest(new GetExpressCheckoutDetailsRequestType($token)));
+    }
+    /**
+     * @return SetExpressCheckoutReq
+     */
+    public function getSetExpressCheckoutRequest()
+    {
+        $req = new SetExpressCheckoutReq();
+        return $req->setSetExpressCheckoutRequest($this->initiateRequest(new SetExpressCheckoutRequestType()));
+    }
+    /**
+     * @param Set|_Do|Create|Get $caller
+     * @return Set|_Do|Create|Get
+     */
+    protected function initiateCaller($caller)
     {
         $credentials = new CustomSecurityHeaderType();
         $userIdPassword = new UserIdPasswordType();
