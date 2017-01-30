@@ -20,8 +20,8 @@
     "knplabs/knp-paginator-bundle": "^2.5",
     "symfony/assetic-bundle": "^2.8",
     "guzzlehttp/guzzle": "^6.1",
-    "paypal/rest-api-sdk-php": "^1.11",
-    "stripe/stripe-php": "^4.4"
+    "stripe/stripe-php": "^4.4",
+    "wsdltophp/package-paypal": "204.0"
   },
   "require-dev" : {
     "sensio/generator-bundle" : "^3.0",

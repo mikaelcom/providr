@@ -3,12 +3,34 @@
 namespace AppBundle\Payment\PayPal;
 
 use AppBundle\Payment\AbstractPayment;
-use PayPal\Rest\ApiContext;
-use PayPal\Auth\OAuthTokenCredential;
 use AppBundle\Entity\UpgradePlan;
+use PayPal\ServiceType\Set;
+use PayPal\EnumType\BillingCodeType;
+use PayPal\StructType\SetExpressCheckoutReq;
+use PayPal\StructType\SetExpressCheckoutRequestType;
+use PayPal\StructType\SetExpressCheckoutRequestDetailsType;
+use PayPal\StructType\BasicAmountType;
+use PayPal\EnumType\CurrencyCodeType;
+use PayPal\StructType\BillingAgreementDetailsType;
+use PayPal\ServiceType\Create;
+use PayPal\StructType\CreateBillingAgreementReq;
+use PayPal\StructType\CreateBillingAgreementRequestType;
+use PayPal\StructType\CreateBillingAgreementResponseType;
 
 class PayPalPayment extends AbstractPayment
 {
+    /**
+     * @param unknown $token
+     * @return CreateBillingAgreementResponseType|boolean
+     */
+    public function createBillingAggreement($token)
+    {
+        $create = new Create();
+        $request = new CreateBillingAgreementRequestType();
+        $request->setToken($token)->setDetailLevel($this->getDetailLevel())->setVersion($this->getVersion());
+        $req = new CreateBillingAgreementReq($request);
+        return $create->CreateBillingAgreement($req);
+    }
     /**
      * {@inheritDoc}
      * @see \AppBundle\Payment\AbstractPayment::getPaymentFormTpl()
@@ -23,70 +45,41 @@ class PayPalPayment extends AbstractPayment
      */
     protected function proceedSubscriptionUsingUpgradePlan(UpgradePlan $upgradePlan)
     {
+        $set = new Set();
+        $details = new SetExpressCheckoutRequestDetailsType(new BasicAmountType(CurrencyCodeType::VALUE_EUR, 0));
+        $details->setBillingAgreementDetails(new BillingAgreementDetailsType(BillingCodeType::VALUE_MERCHANT_INITIATED_BILLING_SINGLE_AGREEMENT, $upgradePlan->getBillingPlan()));
+        $request = new SetExpressCheckoutRequestType($details);
+        $request->setVersion($this->getVersion())->setDetailLevel($this->getDetailLevel());
+        $req = new SetExpressCheckoutReq($request);
+        $set->SetExpressCheckout($req);
     }
     /**
      * {@inheritDoc}
      * @see \AppBundle\Payment\AbstractPayment::handleIpnEvent()
      */
     protected function handleIpnEvent($event)
-    {
-    }
-    /**
-     * @return ApiContext
-     */
-    protected function getContext()
-    {
-        $context = new ApiContext(new OAuthTokenCredential($this->getClientId(), $this->getClientSecret()));
-        $context->setConfig(array(
-            'log.LogEnabled' => $this->getDebug(),
-            'log.FileName' => $this->getDebugFile(),
-            'log.LogLevel' => $this->getDebugLevel(),
-        ));
-        return $context;
-    }
+    {}
     /**
      * @return string[]
      */
     public function dumpSettings()
     {
         return array(
-            'client_id' => $this->getClientId(),
-            'client_secret' => $this->getClientSecret(),
+            'version' => $this->getVersion()
         );
     }
     /**
      * @return string
      */
-    public function getClientId()
+    public function getVersion()
     {
-        return $this->getSetting('client_id');
+        return $this->getSetting('version');
     }
     /**
      * @return string
      */
-    public function getClientSecret()
+    public function getDetailLevel()
     {
-        return $this->getSetting('client_secret');
-    }
-    /**
-     * @return string
-     */
-    public function getDebug()
-    {
-        return $this->getSetting('debug');
-    }
-    /**
-     * @return string
-     */
-    public function getDebugLevel()
-    {
-        return $this->getSetting('debug_level');
-    }
-    /**
-     * @return string
-     */
-    public function getDebugFile()
-    {
-        return $this->getSetting('debug_file');
+        return $this->getSetting('detail_level');
     }
 }

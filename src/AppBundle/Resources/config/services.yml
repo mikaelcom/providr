@@ -55,6 +55,10 @@ services:
     providr.payment_settings:
         class: AppBundle\Payment\PaymentSettings
         arguments: ['%payment%']
+    # paypal factory
+    providr.paypal_manager:
+        class: AppBundle\Payment\PayPal\PayPalManager
+        arguments: ['@providr.payment_settings','paypal','@service_container']
     # paypal payment
     providr.paypal_payment:
         class: AppBundle\Payment\PayPal\PayPalPayment
