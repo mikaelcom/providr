@@ -1,9 +1,10 @@
 <?php
 
-namespace Payment\PayPal;
+namespace Tests\Payment\PayPal;
 
 use Tests\TestCase;
 use AppBundle\Payment\PayPal\PayPalPayment;
+use AppBundle\Payment\PayPal\PayPalManager;
 
 class PayPalPaymentTest extends TestCase
 {
@@ -16,18 +17,11 @@ class PayPalPaymentTest extends TestCase
         parent::setUp();
         $this->paypalPayment = $this->container->get('providr.paypal_payment');
     }
-    public function testGetClientId()
+    /**
+     *
+     */
+    public function testGetManager()
     {
-        $this->assertNotNull($this->paypalPayment->getClientId());
-        $this->assertNotEmpty($this->paypalPayment->getClientId());
-    }
-    public function testGetClientSecret()
-    {
-        $this->assertNotNull($this->paypalPayment->getClientSecret());
-        $this->assertNotEmpty($this->paypalPayment->getClientSecret());
-    }
-    public function testGetSellerName()
-    {
-        $this->assertSame($this->paypalPayment->getSellerName(), 'Providr.IO');
+        $this->assertInstanceOf(PayPalManager::class, $this->paypalPayment->getManager());
     }
 }

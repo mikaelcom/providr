@@ -102,7 +102,7 @@ class StripePayment extends AbstractPayment
     /**
      * @return StripeManager
      */
-    protected function getManager()
+    public function getManager()
     {
         return parent::getManager();
     }

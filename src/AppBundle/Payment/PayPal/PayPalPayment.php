@@ -25,7 +25,7 @@ class PayPalPayment extends AbstractPayment
      */
     public function createBillingAggreement($token)
     {
-        $create = new Create();
+        $create = $this->getManager()->getCreateCaller();
         $request = new CreateBillingAgreementRequestType();
         $request->setToken($token)->setDetailLevel($this->getDetailLevel())->setVersion($this->getVersion());
         $req = new CreateBillingAgreementReq($request);
@@ -45,7 +45,7 @@ class PayPalPayment extends AbstractPayment
      */
     protected function proceedSubscriptionUsingUpgradePlan(UpgradePlan $upgradePlan)
     {
-        $set = new Set();
+        $set = $this->getManager()->getSetCaller();
         $details = new SetExpressCheckoutRequestDetailsType(new BasicAmountType(CurrencyCodeType::VALUE_EUR, 0));
         $details->setBillingAgreementDetails(new BillingAgreementDetailsType(BillingCodeType::VALUE_MERCHANT_INITIATED_BILLING_SINGLE_AGREEMENT, $upgradePlan->getBillingPlan()));
         $request = new SetExpressCheckoutRequestType($details);
@@ -75,5 +75,12 @@ class PayPalPayment extends AbstractPayment
     public function getVersion()
     {
         return $this->getSetting('version');
+    }
+    /**
+     * @return PayPalManager
+     */
+    public function getManager()
+    {
+        return parent::getManager();
     }
 }

@@ -17,9 +17,8 @@ class StripePaymentControllerTest extends AbstractPaymentController
     /**
      *
      */
-    public function testIpnAction()
+    public function _testIpnAction()
     {
         $this->sendRequest('POST', '/stripe/ipn', $this->getResourceContent('event.invoice.updated.json'));
-        print_r($this->client->getResponse());
     }
 }

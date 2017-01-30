@@ -22,7 +22,7 @@ abstract class AbstractPayment
     /**
      * @return AbstractPaymentManager
      */
-    protected function getManager()
+    public function getManager()
     {
         return $this->manager;
     }
