@@ -8,6 +8,7 @@ use PayPal\ServiceType\Create;
 use PayPal\ServiceType\_Do;
 use PayPal\ServiceType\Get;
 use PayPal\EnumType\DetailLevelCodeType;
+use PayPal\EnumType\PaymentActionCodeType;
 use PayPal\StructType\CustomSecurityHeaderType;
 use PayPal\StructType\UserIdPasswordType;
 use PayPal\StructType\SetExpressCheckoutReq;
@@ -23,9 +24,8 @@ use PayPal\StructType\CreateBillingAgreementReq;
 use PayPal\StructType\CreateBillingAgreementRequestType;
 use PayPal\StructType\DoReferenceTransactionReq;
 use PayPal\StructType\DoReferenceTransactionRequestType;
-use PayPal\StructType\DoReferenceTransactionResponseDetailsType;
-use PayPal\StructType\PaymentInfoType;
 use PayPal\StructType\DoExpressCheckoutPaymentResponseType;
+use PayPal\StructType\DoReferenceTransactionRequestDetailsType;
 
 class PayPalManager extends AbstractPaymentManager
 {
@@ -87,9 +87,9 @@ class PayPalManager extends AbstractPaymentManager
     {
         $responseDetails = $response->getDoExpressCheckoutPaymentResponseDetails();
         $req = new DoReferenceTransactionReq();
-        $details = new DoReferenceTransactionResponseDetailsType();
-        $details->setBillingAgreementID($responseDetails->getBillingAgreementID());
-        return $req->setDoReferenceTransactionRequest($this->initiateRequest(new DoReferenceTransactionRequestType()));
+        $details = new DoReferenceTransactionRequestDetailsType();
+        $details->setReferenceID($responseDetails->getBillingAgreementID())->setPaymentAction(PaymentActionCodeType::VALUE_SALE);
+        return $req->setDoReferenceTransactionRequest($this->initiateRequest(new DoReferenceTransactionRequestType($details)));
     }
     /**
      * @param $token
