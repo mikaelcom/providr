@@ -60,8 +60,8 @@ class StripePayment extends AbstractPayment
                 'source' => $token,
                 'metadata' => array(
                     'id' => $user->getId(),
-                    'username' => $user->getUsername()
-                )
+                    'username' => $user->getUsername(),
+                ),
             ));
             if ($customer instanceof Customer) {
                 $user->setStripeCustomerId($customer->id);
@@ -83,7 +83,7 @@ class StripePayment extends AbstractPayment
         $this->setApiKey()->checkUserStripeAccount($upgradePlan->getUser(), $upgradePlan->getPaymentToken());
         $subscription = Subscription::create(array(
             'customer' => $upgradePlan->getUser()->getStripeCustomerId(),
-            'plan' => $upgradePlan->getType()
+            'plan' => $upgradePlan->getType(),
         ));
         if ($subscription instanceof Subscription) {
             return true;

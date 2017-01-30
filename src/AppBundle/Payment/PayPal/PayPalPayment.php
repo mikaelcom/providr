@@ -58,14 +58,15 @@ class PayPalPayment extends AbstractPayment
      * @see \AppBundle\Payment\AbstractPayment::handleIpnEvent()
      */
     protected function handleIpnEvent($event)
-    {}
+    {
+    }
     /**
      * @return string[]
      */
     public function dumpSettings()
     {
         return array(
-            'version' => $this->getVersion()
+            'version' => $this->getVersion(),
         );
     }
     /**

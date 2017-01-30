@@ -41,7 +41,7 @@ abstract class AbstractPayment
     {
         return $this->manager->getTemplating()->render($this->getPaymentFormTpl(), array(
             'user' => $user,
-            'settings' => $this->manager->getPaymentSettings()
+            'settings' => $this->manager->getPaymentSettings(),
         ));
     }
     /**
