@@ -27,7 +27,7 @@ class StripeListener extends AbstractListener
      */
     protected function onUnHandledEvent(StripeEvent $event)
     {
-        throw new \InvalidArgumentException(sprintf('Unknown event %s', $event->event->type));
+        return null;
     }
     /**
      * https://stripe.com/docs/api#event_types-charge.succeeded
