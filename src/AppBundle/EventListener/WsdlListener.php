@@ -52,6 +52,7 @@ class WsdlListener extends AbstractListener
         }
         $em = $this->getDoctrine()->getManager();
         $em->persist($version);
+        $package->setWsdlVersion($version);
         $em->persist($package);
         $em->flush();
         /**
