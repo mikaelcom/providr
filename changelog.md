@@ -1,5 +1,8 @@
 # Releases
 
+## 1.0.14 - 2017-02-03
+- On new wsdl version, associate this version to the new version, otherwise the new package still uses the previous version
+
 ## 1.0.13 - 2017-01-28
 - Fix wsdl content update detection when new content is empty
 
