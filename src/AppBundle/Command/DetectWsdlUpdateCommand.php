@@ -52,11 +52,14 @@ class DetectWsdlUpdateCommand extends AbstractCommand
         } else {
             $wsdlFile = $this->getWsdlFile($wsdl);
         }
-        $localWsdlContent = trim($wsdlFile->getWsdlContent());
+        $localWsdlContent = $wsdlFile->getWsdlContent();
         if (empty($localWsdlContent)) {
-            return $this->writeln("\t\tEmpty content, can't do anything!");
+            return $this->writeln("\t\tLocal empty content, can't do anything!");
         }
-        $currentWsdlContent = trim($wsdlFile->getWsdlContentFromUri());
+        $currentWsdlContent = $wsdlFile->getWsdlContentFromUri();
+        if (empty($currentWsdlContent)) {
+            return $this->writeln("\t\tCurrent empty content, can't do anything!");
+        }
         if ($localWsdlContent === $currentWsdlContent) {
             return $this->writeln("\t\tSame content, nothing to do!");
         }

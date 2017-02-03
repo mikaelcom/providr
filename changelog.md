@@ -1,5 +1,8 @@
 # Releases
 
+## 1.0.13 - 2017-01-28
+- Fix wsdl content update detection when new content is empty
+
 ## 1.0.12 - 2017-01-27
 - Fix variable usage when detecting a wsdl update
 
