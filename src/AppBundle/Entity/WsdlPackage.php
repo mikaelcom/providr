@@ -5,10 +5,9 @@ namespace AppBundle\Entity;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * @ORM\Entity
+ * @ORM\Entity(repositoryClass="AppBundle\Repository\WsdlPackageRepository")
  * @ORM\Table(name="wsdlPackage")
  * @ORM\HasLifecycleCallbacks()
- * @ORM\Entity(repositoryClass="AppBundle\Repository\WsdlPackageRepository")
  */
 class WsdlPackage
 {

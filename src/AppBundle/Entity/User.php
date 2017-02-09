@@ -104,6 +104,12 @@ class User extends FOSUSer
      */
     private $billingPlanIsPaid = false;
     /**
+     * Extenal platform subscription id
+     * @var string $billingPlanToken
+     * @ORM\Column(type="string", nullable=true)
+     */
+    private $billingPlanToken = false;
+    /**
      * @var string $billingPeriodicity
      * @ORM\Column(type="string", nullable=true, options={"default":"","length"=20})
      */
@@ -131,6 +137,12 @@ class User extends FOSUSer
      */
     private $emails;
     /**
+     * @var ArrayCollection $invoices
+     * @ORM\OneToMany(targetEntity="\AppBundle\Entity\Invoice", mappedBy="user")
+     * @ORM\OrderBy({"createdAt" = "DESC"})
+     */
+    private $invoices;
+    /**
      * User constructor
      */
     public function __construct()
@@ -138,6 +150,7 @@ class User extends FOSUSer
         parent::__construct();
         $this->wsdls = new ArrayCollection();
         $this->emails = new ArrayCollection();
+        $this->invoices = new ArrayCollection();
     }
     /**
      * @ORM\PrePersist
@@ -202,6 +215,18 @@ class User extends FOSUSer
     public static function planIsValid($plan)
     {
         return in_array($plan, self::getAvailablePlans(), true);
+    }
+    /**
+     * @param string $plan
+     * @return int
+     */
+    public static function getPlanValue($plan)
+    {
+        $plan = self::PLAN_PUBLIC;
+        if (UpgradePlan::PLAN_PRIVATE == $plan) {
+            $plan = self::PLAN_PRIVATE;
+        }
+        return $plan;
     }
     /**
      * @return boolean
@@ -674,5 +699,56 @@ class User extends FOSUSer
     public function getBillingPlanIsPaid()
     {
         return $this->billingPlanIsPaid;
+    }
+    /**
+     * Add invoice
+     *
+     * @param \AppBundle\Entity\Invoice $invoice
+     *
+     * @return User
+     */
+    public function addInvoice(\AppBundle\Entity\Invoice $invoice)
+    {
+        $this->invoices[] = $invoice;
+        return $this;
+    }
+    /**
+     * Remove invoice
+     *
+     * @param \AppBundle\Entity\Invoice $invoice
+     */
+    public function removeInvoice(\AppBundle\Entity\Invoice $invoice)
+    {
+        $this->invoices->removeElement($invoice);
+    }
+    /**
+     * Get invoices
+     *
+     * @return \Doctrine\Common\Collections\Collection
+     */
+    public function getInvoices()
+    {
+        return $this->invoices;
+    }
+    /**
+     * Set billingPlanToken
+     *
+     * @param string $billingPlanToken
+     *
+     * @return User
+     */
+    public function setBillingPlanToken($billingPlanToken)
+    {
+        $this->billingPlanToken = $billingPlanToken;
+        return $this;
+    }
+    /**
+     * Get billingPlanToken
+     *
+     * @return string
+     */
+    public function getBillingPlanToken()
+    {
+        return $this->billingPlanToken;
     }
 }

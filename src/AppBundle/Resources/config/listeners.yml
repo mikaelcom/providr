@@ -40,7 +40,17 @@ services:
             - { name: "kernel.event_listener", event: "update.wsdl.content", method: "onUpdateWsdl" }
     # stripe listener
     providr.stripe_listener:
-        class: AppBundle\EventListener\StripeListener
+        class: AppBundle\EventListener\Payment\StripeListener
         arguments: ['@service_container']
         tags:
             - { name: "kernel.event_listener", event: "stripe.event", method: "onStripeEvent" }
+    # global payment listener
+    providr.payment_listener:
+        class: AppBundle\EventListener\Payment\PaymentListener
+        arguments: ['@service_container']
+        tags:
+            - { name: "kernel.event_listener", event: "payment.invoice.created", method: "onInvoiceCreated" }
+            - { name: "kernel.event_listener", event: "payment.invoice.paid", method: "onInvoicePaid" }
+            - { name: "kernel.event_listener", event: "payment.invoice.unpaid", method: "onInvoiceUnPaid" }
+            - { name: "kernel.event_listener", event: "payment.subscription.created", method: "onSubscriptionCreated" }
+            - { name: "kernel.event_listener", event: "payment.subscription.deleted", method: "onSubscriptionDeleted" }

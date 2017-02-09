@@ -10,7 +10,6 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\CountryType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use AppBundle\Payment\AbstractPayment;
 use AppBundle\Entity\UpgradePlan;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -78,9 +77,7 @@ class AdminUserBillingController extends AdminUserController
      */
     public function getPaymentForm($method)
     {
-        /** @var AbstractPayment $paymentService */
-        $paymentService = $this->get(sprintf('providr.%s_payment', $method));
-        return $paymentService->getPaymentForm($this->getUser());
+        return $this->getPaymentServiceForMethod($method)->getPaymentForm($this->getUser());
     }
     /**
      * @Route("/upgrade/{plan}/update", name="admin_user_billing_upgrade_update", requirements={"plan":"\d+"})
@@ -93,10 +90,8 @@ class AdminUserBillingController extends AdminUserController
         if ($form->isSubmitted() && $form->isValid()) {
             /** @var UpgradePlan $upgradePlan */
             $upgradePlan = $form->getData();
-            $upgradePlan->setUser($this->getUser())->setType(UpgradePlan::PLAN_PRIVATE);
-            /** @var AbstractPayment $paymentService */
-            $paymentService = $this->get(sprintf('providr.%s_payment', $upgradePlan->getBillingMethod()));
-            $response = $paymentService->proceedSubscription($upgradePlan);
+            $upgradePlan->setUser($this->getUser());
+            $response = $this->getPaymentServiceForMethod($upgradePlan->getBillingMethod())->proceedSubscription($upgradePlan);
             /**
              * update user as data may have been updated
              */
@@ -115,6 +110,7 @@ class AdminUserBillingController extends AdminUserController
             } elseif ($response instanceof Response) {
                 return $response;
             }
+            return new Response($response);
         } else {
             $this->addFlash('error', 'user.billing.notupdated');
             return $this->viewUserBillingUpgradeAction($plan, $request, $form);

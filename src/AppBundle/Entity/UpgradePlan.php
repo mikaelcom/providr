@@ -10,6 +10,11 @@ class UpgradePlan
      */
     const PLAN_PRIVATE = 'private_projects';
     /**
+     * Plan for public projects
+     * @var string
+     */
+    const PLAN_PUBLIC = 'public_projects';
+    /**
      * @var string
      */
     protected $type;

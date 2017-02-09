@@ -5,8 +5,12 @@ namespace Tests\Payment\Stripe;
 use Tests\TestCase;
 use AppBundle\Payment\Stripe\StripeManager;
 
-class StripeManagerTest extends TestCase
+abstract class StripeManagerTest extends TestCase
 {
+    protected function getSection()
+    {
+        return 'stripe';
+    }
     /**
      * @var StripeManager $stripeManager
      */

@@ -8,6 +8,10 @@ use AppBundle\Payment\Stripe\StripeManager;
 
 class StripePaymentTest extends TestCase
 {
+    protected function getSection()
+    {
+        return 'stripe';
+    }
     /**
      * @var StripePayment $stripePayment
      */

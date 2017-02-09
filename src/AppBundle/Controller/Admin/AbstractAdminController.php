@@ -5,6 +5,7 @@ namespace AppBundle\Controller\Admin;
 use AppBundle\Controller\AbstractProjectController;
 use Symfony\Component\HttpFoundation\Response;
 use AppBundle\Entity\User;
+use AppBundle\Payment\AbstractPayment;
 
 class AbstractAdminController extends AbstractProjectController
 {
@@ -24,5 +25,13 @@ class AbstractAdminController extends AbstractProjectController
             $parameters['user'] = $this->getUser();
         }
         return parent::render($view, $parameters, $response);
+    }
+    /**
+     * @param string $method
+     * @return AbstractPayment
+     */
+    protected function getPaymentServiceForMethod($method)
+    {
+        return $this->get(sprintf('providr.%s_payment', $method));
     }
 }

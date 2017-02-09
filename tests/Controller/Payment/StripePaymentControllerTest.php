@@ -28,4 +28,20 @@ class StripePaymentControllerTest extends AbstractPaymentController
         $this->sendRequest('POST', '/payment/stripe/ipn', $this->getResourceContent('event.customer.subscription.deleted.json'));
         $this->assertSame(204, $this->client->getResponse()->getStatusCode());
     }
+    /**
+     *
+     */
+    public function testInvoiceCreatedIpnAction()
+    {
+        $this->sendRequest('POST', '/payment/stripe/ipn', $this->getResourceContent('event.invoice.created.json'));
+        $this->assertSame(204, $this->client->getResponse()->getStatusCode());
+    }
+    /**
+     *
+     */
+    public function testInvoicePaymentSucceededIpnAction()
+    {
+        $this->sendRequest('POST', '/payment/stripe/ipn', $this->getResourceContent('event.invoice.payment_succeeded.json'));
+        $this->assertSame(204, $this->client->getResponse()->getStatusCode());
+    }
 }

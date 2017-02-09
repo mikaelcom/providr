@@ -10,7 +10,7 @@ use AppBundle\Entity\UpgradePlan;
 use AppBundle\Entity\User;
 use AppBundle\Payment\Exception\StripeCustomerCreationException;
 use AppBundle\Payment\Exception\StripeSubscriptionException;
-use AppBundle\Event\StripeEvent;
+use AppBundle\Event\Payment\StripeEvent;
 use AppBundle\Payment\Stripe\StripeManager;
 use Symfony\Component\HttpFoundation\Request;
 

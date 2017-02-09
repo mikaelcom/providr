@@ -14,6 +14,7 @@ use Symfony\Component\DependencyInjection\Container;
 use AppBundle\Email\Emailer;
 use AppBundle\Email\UserEmailer;
 use AppBundle\Ping\Pingomatic;
+use AppBundle\Repository\InvoiceRepository;
 
 abstract class AbstractListener
 {
@@ -38,6 +39,13 @@ abstract class AbstractListener
         $this->container = $container;
         $this->registry = $container->get('doctrine');
         $this->file = $file;
+    }
+    /**
+     * @return InvoiceRepository
+     */
+    protected function getInvoiceRepository()
+    {
+        return $this->getRepository('AppBundle:Invoice');
     }
     /**
      * @return AbstractContainerAwareFile
@@ -142,5 +150,13 @@ abstract class AbstractListener
     protected function getDoctrine()
     {
         return $this->container->get('doctrine');
+    }
+    /**
+     * @param string $name
+     * @param string $event
+     */
+    protected function dispatchEvent($name, $event)
+    {
+        return $this->container->get('event_dispatcher')->dispatch($name, $event);
     }
 }

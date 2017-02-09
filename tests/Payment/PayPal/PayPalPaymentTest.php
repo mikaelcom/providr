@@ -8,6 +8,10 @@ use AppBundle\Payment\PayPal\PayPalManager;
 
 class PayPalPaymentTest extends TestCase
 {
+    protected function getSection()
+    {
+        return 'paypal';
+    }
     /**
      * @var PayPalPayment $paypalPayment
      */

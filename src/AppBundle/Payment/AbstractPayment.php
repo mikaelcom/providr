@@ -51,6 +51,7 @@ abstract class AbstractPayment
      */
     final public function proceedSubscription(UpgradePlan $upgradePlan)
     {
+        $upgradePlan->getUser()->setBillingMethod($upgradePlan->getBillingMethod())->setBillingPeriodicity($upgradePlan->getBillingPeriodicity())->setBillingPlan(User::getPlanValue($upgradePlan->getBillingPlan()));
         return $this->proceedSubscriptionUsingUpgradePlan($upgradePlan);
     }
     /**

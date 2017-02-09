@@ -11,6 +11,10 @@ use PayPal\ServiceType\Get;
 
 class PayPalManagerTest extends TestCase
 {
+    protected function getSection()
+    {
+        return 'paypal';
+    }
     /**
      * @var PayPalManager $paypalManager
      */

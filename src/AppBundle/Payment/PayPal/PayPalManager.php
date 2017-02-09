@@ -30,6 +30,10 @@ use PayPal\StructType\DoReferenceTransactionRequestDetailsType;
 class PayPalManager extends AbstractPaymentManager
 {
     /**
+     * @var string
+     */
+    const METHOD = 'paypal';
+    /**
      * @return Create
      */
     public function getCreateCaller()
