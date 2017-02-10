@@ -9,7 +9,7 @@ class InvoiceRepository extends EntityRepository
 {
     /**
      * @param User $user
-     * @param strin $token
+     * @param string $token
      * @return Invoice|null
      */
     public function findOneInvoiceForUser(User $user, $token)

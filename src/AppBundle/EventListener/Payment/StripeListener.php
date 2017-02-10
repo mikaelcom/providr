@@ -36,6 +36,7 @@ class StripeListener extends PaymentListener
      */
     protected function onStripeEventChargeSucceeded(StripeEvent $event)
     {
+        return $this->onStripeEventUnHandledEvent($event);
     }
     /**
      * https://stripe.com/docs/api#event_types-charge.failed
@@ -44,6 +45,7 @@ class StripeListener extends PaymentListener
      */
     protected function onStripeEventChargeFailed(StripeEvent $event)
     {
+        return $this->onStripeEventUnHandledEvent($event);
     }
     /**
      * https://stripe.com/docs/api#event_types-customer.subscription.created
@@ -70,6 +72,7 @@ class StripeListener extends PaymentListener
      */
     protected function onStripeEventCustomerSubscriptionUpdated(StripeEvent $event)
     {
+        return $this->onStripeEventUnHandledEvent($event);
     }
     /**
      * https://stripe.com/docs/api#event_types-ping
@@ -78,6 +81,7 @@ class StripeListener extends PaymentListener
      */
     protected function onStripeEventPing(StripeEvent $event)
     {
+        return $this->onStripeEventUnHandledEvent($event);
     }
     /**
      * https://stripe.com/docs/api#event_types-customer.source.deleted
@@ -86,6 +90,7 @@ class StripeListener extends PaymentListener
      */
     protected function onStripeEventCustomerSourceDeleted(StripeEvent $event)
     {
+        return $this->onStripeEventUnHandledEvent($event);
     }
     /**
      * https://stripe.com/docs/api#event_types-customer.deleted
@@ -94,6 +99,7 @@ class StripeListener extends PaymentListener
      */
     protected function onStripeEventCustomerDeleted(StripeEvent $event)
     {
+        return $this->onStripeEventUnHandledEvent($event);
     }
     /**
      * https://stripe.com/docs/api#event_types-invoice.payment_succeeded
