@@ -32,24 +32,6 @@ class StripeListener extends PaymentListener
         return null;
     }
     /**
-     * https://stripe.com/docs/api#event_types-charge.succeeded
-     * Occurs whenever a new charge is created and is successful.
-     * @param StripeEvent $event
-     */
-    protected function onStripeEventChargeSucceeded(StripeEvent $event)
-    {
-        return $this->onStripeEventUnHandledEvent($event);
-    }
-    /**
-     * https://stripe.com/docs/api#event_types-charge.failed
-     * Occurs whenever a failed charge attempt occurs.
-     * @param StripeEvent $event
-     */
-    protected function onStripeEventChargeFailed(StripeEvent $event)
-    {
-        return $this->onStripeEventUnHandledEvent($event);
-    }
-    /**
      * https://stripe.com/docs/api#event_types-customer.subscription.created
      * Occurs whenever a customer with no subscription is signed up for a plan.
      * @param StripeEvent $event
@@ -66,42 +48,6 @@ class StripeListener extends PaymentListener
     protected function onStripeEventCustomerSubscriptionDeleted(StripeEvent $event)
     {
         $this->dispatchPlanUnsubscribed($event);
-    }
-    /**
-     * https://stripe.com/docs/api#event_types-customer.subscription.updated
-     * Occurs whenever a subscription changes. Examples would include switching from one plan to another, or switching status from trial to active.
-     * @param StripeEvent $event
-     */
-    protected function onStripeEventCustomerSubscriptionUpdated(StripeEvent $event)
-    {
-        return $this->onStripeEventUnHandledEvent($event);
-    }
-    /**
-     * https://stripe.com/docs/api#event_types-ping
-     * May be sent by Stripe at any time to see if a provided webhook URL is working.
-     * @param StripeEvent $event
-     */
-    protected function onStripeEventPing(StripeEvent $event)
-    {
-        return $this->onStripeEventUnHandledEvent($event);
-    }
-    /**
-     * https://stripe.com/docs/api#event_types-customer.source.deleted
-     * Occurs whenever a source is removed from a customer.
-     * @param StripeEvent $event
-     */
-    protected function onStripeEventCustomerSourceDeleted(StripeEvent $event)
-    {
-        return $this->onStripeEventUnHandledEvent($event);
-    }
-    /**
-     * https://stripe.com/docs/api#event_types-customer.deleted
-     * Occurs whenever a customer is deleted.
-     * @param StripeEvent $event
-     */
-    protected function onStripeEventCustomerDeleted(StripeEvent $event)
-    {
-        return $this->onStripeEventUnHandledEvent($event);
     }
     /**
      * https://stripe.com/docs/api#event_types-invoice.payment_succeeded
