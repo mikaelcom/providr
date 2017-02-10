@@ -15,10 +15,6 @@ class UpgradePlan
      */
     const PLAN_PUBLIC = 'public_projects';
     /**
-     * @var string
-     */
-    protected $type;
-    /**
      * @var User
      */
     protected $user;
@@ -42,6 +38,13 @@ class UpgradePlan
      * @var string
      */
     protected $paymentToken;
+    /**
+     * @return string
+     */
+    public function getPlan()
+    {
+        return User::getPlanValue($this->getBillingPlan());
+    }
     /**
      * @return the $billingMethod
      */
@@ -120,22 +123,6 @@ class UpgradePlan
     public function setUser($user)
     {
         $this->user = $user;
-        return $this;
-    }
-    /**
-     * @return the $type
-     */
-    public function getType()
-    {
-        return $this->type;
-    }
-    /**
-     * @param string $type
-     * @return UpgradePlan
-     */
-    public function setType($type)
-    {
-        $this->type = $type;
         return $this;
     }
 }

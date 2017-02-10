@@ -88,7 +88,7 @@ class StripePayment extends AbstractPayment
         $this->setApiKey()->checkUserStripeAccount($upgradePlan->getUser(), $upgradePlan->getPaymentToken());
         $subscription = Subscription::create(array(
             'customer' => $upgradePlan->getUser()->getStripeCustomerId(),
-            'plan' => $upgradePlan->getType(),
+            'plan' => $upgradePlan->getPlan(),
         ));
         if ($subscription instanceof Subscription) {
             return true;

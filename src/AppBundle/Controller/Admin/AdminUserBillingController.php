@@ -12,6 +12,7 @@ use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use AppBundle\Entity\UpgradePlan;
 use Symfony\Component\HttpFoundation\Response;
+use AppBundle\Payment\Exception\AbstractPaymentException;
 
 /**
  * @Route("/admin/user/billing")
@@ -112,11 +113,13 @@ class AdminUserBillingController extends AdminUserController
                     return $response;
                 }
                 return new Response($response);
-            } catch (\Exception $e) {
+            } catch (AbstractPaymentException $e) {
+                $this->addFlash($e->getErrorKey(), $e->getErrorMessage());
                 return $this->redirectToRoute('admin_user_billing_upgrade_failed', array(
                     'plan' => $plan,
                     'method' => $upgradePlan->getBillingMethod(),
                     'periodicity' => $upgradePlan->getBillingPeriodicity(),
+                    'error' => $e->getErrorKey(),
                 ));
             }
         } else {
@@ -137,15 +140,21 @@ class AdminUserBillingController extends AdminUserController
         ));
     }
     /**
-     * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/error", name="admin_user_billing_upgrade_failed", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]+"})
+     * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/error/{error}", name="admin_user_billing_upgrade_failed", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]+","error":"[a-zA-Z0-1_\-]+"})
      * @Method({"GET"})
+     * @param string $plan
+     * @param string $method
+     * @param string $periodicity
+     * @param string $error
+     * @param Request $request
      */
-    public function viewUserBillingUpgradeFailedAction($plan, $method, $periodicity)
+    public function viewUserBillingUpgradeFailedAction($plan, $method, $periodicity, $error, Request $request)
     {
         return $this->render('AppBundle:Admin:User/billing_upgrade_failed.html.twig', array(
             'plan' => $plan,
             'method' => $method,
             'periodicity' => $periodicity,
+            'error_messages' => $request->getSession()->getFlashBag()->get($error),
         ));
     }
     protected function getBillingForm()

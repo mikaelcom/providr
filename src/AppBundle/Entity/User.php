@@ -217,16 +217,25 @@ class User extends FOSUSer
         return in_array($plan, self::getAvailablePlans(), true);
     }
     /**
-     * @param string $plan
-     * @return int
+     * @param string|int $plan
+     * @return int|string
      */
     public static function getPlanValue($plan)
     {
-        $plan = self::PLAN_PUBLIC;
-        if (UpgradePlan::PLAN_PRIVATE == $plan) {
-            $plan = self::PLAN_PRIVATE;
+        $value = null;
+        if (UpgradePlan::PLAN_PUBLIC === $plan) {
+            $value = self::PLAN_PUBLIC;
         }
-        return $plan;
+        if (UpgradePlan::PLAN_PRIVATE === $plan) {
+            $value = self::PLAN_PRIVATE;
+        }
+        if (self::PLAN_PUBLIC === (int) $plan) {
+            $value = UpgradePlan::PLAN_PUBLIC;
+        }
+        if (self::PLAN_PRIVATE === (int) $plan) {
+            $value = UpgradePlan::PLAN_PRIVATE;
+        }
+        return $value;
     }
     /**
      * @return boolean
