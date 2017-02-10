@@ -55,15 +55,19 @@ class StripePayment extends AbstractPayment
     {
         if (!$user->getStripeCustomerId()) {
             $this->setApiKey();
-            $customer = Customer::create(array(
-                'email' => $user->getEmail(),
-                'description' => 'Providr.IO customer',
-                'source' => $token,
-                'metadata' => array(
-                    'id' => $user->getId(),
-                    'username' => $user->getUsername(),
-                ),
-            ));
+            try {
+                $customer = Customer::create(array(
+                    'email' => $user->getEmail(),
+                    'description' => 'Providr.IO customer',
+                    'source' => $token,
+                    'metadata' => array(
+                        'id' => $user->getId(),
+                        'username' => $user->getUsername(),
+                    ),
+                ));
+            } catch (\Exception $e) {
+                throw new StripeCustomerCreationException(null, null, $e);
+            }
             if ($customer instanceof Customer) {
                 $user->setStripeCustomerId($customer->id);
             } else {

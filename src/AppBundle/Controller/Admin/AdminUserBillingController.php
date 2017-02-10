@@ -91,26 +91,34 @@ class AdminUserBillingController extends AdminUserController
             /** @var UpgradePlan $upgradePlan */
             $upgradePlan = $form->getData();
             $upgradePlan->setUser($this->getUser());
-            $response = $this->getPaymentServiceForMethod($upgradePlan->getBillingMethod())->proceedSubscription($upgradePlan);
-            /**
-             * update user as data may have been updated
-             */
-            $em = $this->getDoctrine()->getManager();
-            $em->persist($upgradePlan->getUser());
-            $em->flush();
-            /**
-             * Handle response
-             */
-            if ($response === true) {
-                return $this->redirectToRoute('admin_user_billing_upgrade_succeeded', array(
+            try {
+                $response = $this->getPaymentServiceForMethod($upgradePlan->getBillingMethod())->proceedSubscription($upgradePlan);
+                /**
+                 * update user as data may have been updated
+                 */
+                $em = $this->getDoctrine()->getManager();
+                $em->persist($upgradePlan->getUser());
+                $em->flush();
+                /**
+                 * Handle response
+                 */
+                if ($response === true) {
+                    return $this->redirectToRoute('admin_user_billing_upgrade_succeeded', array(
+                        'plan' => $plan,
+                        'method' => $upgradePlan->getBillingMethod(),
+                        'periodicity' => $upgradePlan->getBillingPeriodicity(),
+                    ));
+                } elseif ($response instanceof Response) {
+                    return $response;
+                }
+                return new Response($response);
+            } catch (\Exception $e) {
+                return $this->redirectToRoute('admin_user_billing_upgrade_failed', array(
                     'plan' => $plan,
                     'method' => $upgradePlan->getBillingMethod(),
                     'periodicity' => $upgradePlan->getBillingPeriodicity(),
                 ));
-            } elseif ($response instanceof Response) {
-                return $response;
             }
-            return new Response($response);
         } else {
             $this->addFlash('error', 'user.billing.notupdated');
             return $this->viewUserBillingUpgradeAction($plan, $request, $form);
@@ -123,6 +131,18 @@ class AdminUserBillingController extends AdminUserController
     public function viewUserBillingUpgradeSucceededAction($plan, $method, $periodicity)
     {
         return $this->render('AppBundle:Admin:User/billing_upgrade_succeeded.html.twig', array(
+            'plan' => $plan,
+            'method' => $method,
+            'periodicity' => $periodicity,
+        ));
+    }
+    /**
+     * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/error", name="admin_user_billing_upgrade_failed", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]+"})
+     * @Method({"GET"})
+     */
+    public function viewUserBillingUpgradeFailedAction($plan, $method, $periodicity)
+    {
+        return $this->render('AppBundle:Admin:User/billing_upgrade_failed.html.twig', array(
             'plan' => $plan,
             'method' => $method,
             'periodicity' => $periodicity,
