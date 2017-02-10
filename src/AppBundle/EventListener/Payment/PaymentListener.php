@@ -35,20 +35,7 @@ class PaymentListener extends AbstractPaymentListener
      */
     public function onInvoiceCreated(AbstractPaymentEvent $event)
     {
-        $user = $this->getEventUser($event);
-        if ($user instanceof User) {
-            $invoice = $this->getInvoiceRepository()->findOneInvoiceForUser($user, $event->getInvoiceToken());
-            if (!$invoice instanceof Invoice) {
-                $invoice = new Invoice();
-                $invoice->setAmount($event->getAmount())
-                    ->setToken($event->getInvoiceToken())
-                    ->setUser($user)
-                    ->setTitle($event->getInvoiceTitle())
-                    ->setPlan($event->getPlan())
-                    ->setPaymentMethod($event->getMethod());
-                $this->persistAndFlush($invoice);
-            }
-        }
+        $this->createOnceOrFindInvoice($event);
     }
     /**
      * @param AbstractPaymentEvent $event
@@ -57,8 +44,8 @@ class PaymentListener extends AbstractPaymentListener
     {
         $user = $this->getEventUser($event);
         if ($user instanceof User) {
-            $invoice = $this->getInvoiceRepository()->findOneInvoiceForUser($user, $event->getInvoiceToken());
-            if ($invoice instanceof Invoice && $invoice->isCreated()) {
+            $invoice = $this->createOnceOrFindInvoice($event);
+            if ($invoice instanceof Invoice) {
                 $invoice->setStatus(Invoice::STATUS_PAID);
                 $this->persistAndFlush($invoice);
                 $subscription = $event->getSubscriptionToken();
@@ -76,7 +63,7 @@ class PaymentListener extends AbstractPaymentListener
     {
         $user = $this->getEventUser($event);
         if ($user instanceof User) {
-            $invoice = $this->getInvoiceRepository()->findOneInvoiceForUser($user, $event->getInvoiceToken());
+            $invoice = $this->createOnceOrFindInvoice($event);
             if ($invoice instanceof Invoice) {
                 $invoice->setStatus(Invoice::STATUS_UNPAID);
                 $this->persistAndFlush($invoice);
@@ -90,5 +77,28 @@ class PaymentListener extends AbstractPaymentListener
     protected function getEventUser(AbstractPaymentEvent $event)
     {
         return $this->getUserRepository()->findOneBy($event->getUserIdentificationFields());
+    }
+    /**
+     * @param AbstractPaymentEvent $event
+     * @return Invoice|NULL
+     */
+    protected function createOnceOrFindInvoice(AbstractPaymentEvent $event)
+    {
+        $user = $this->getEventUser($event);
+        $invoice = null;
+        if ($user instanceof User) {
+            $invoice = $this->getInvoiceRepository()->findOneInvoiceForUser($user, $event->getInvoiceToken());
+            if (!$invoice instanceof Invoice) {
+                $invoice = new Invoice();
+                $invoice->setAmount($event->getAmount())
+                    ->setToken($event->getInvoiceToken())
+                    ->setUser($user)
+                    ->setTitle($event->getInvoiceTitle())
+                    ->setPlan($event->getPlan())
+                    ->setPaymentMethod($event->getMethod());
+                $this->persistAndFlush($invoice);
+            }
+        }
+        return $invoice;
     }
 }
