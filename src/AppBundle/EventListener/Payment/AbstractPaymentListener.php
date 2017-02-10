@@ -12,7 +12,7 @@ class AbstractPaymentListener extends AbstractListener
      */
     protected function logDebug($message)
     {
-        $this->container->get('logger')->info($message);
+        $this->getLogger()->info($message);
     }
     /**
      * @param AbstractPaymentEvent $event

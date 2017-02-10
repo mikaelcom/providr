@@ -15,6 +15,7 @@ use AppBundle\Email\Emailer;
 use AppBundle\Email\UserEmailer;
 use AppBundle\Ping\Pingomatic;
 use AppBundle\Repository\InvoiceRepository;
+use Monolog\Logger;
 
 abstract class AbstractListener
 {
@@ -150,6 +151,13 @@ abstract class AbstractListener
     protected function getDoctrine()
     {
         return $this->container->get('doctrine');
+    }
+    /**
+     * @return Logger
+     */
+    protected function getLogger()
+    {
+        return $this->container->get('logger');
     }
     /**
      * @param string $name
