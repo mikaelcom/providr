@@ -16,9 +16,11 @@ class StripeListener extends PaymentListener
         array_unshift($pieces, 'onStripeEvent');
         $method = implode('', $pieces);
         if (method_exists($this, $method)) {
+            $this->logDebug(sprintf('Stripe Payment: event handled "%s" with method "%s"', $type, $method));
             return $this->$method($event);
         } else {
-            $this->onUnHandledEvent($event);
+            $this->logDebug(sprintf('Stripe Payment: event not handled "%s", calling onStripeEventUnHandledEvent', $type));
+            $this->onStripeEventUnHandledEvent($event);
         }
         return null;
     }

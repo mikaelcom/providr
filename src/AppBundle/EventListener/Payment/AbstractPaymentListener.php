@@ -8,6 +8,13 @@ use AppBundle\Event\Payment\AbstractPaymentEvent;
 class AbstractPaymentListener extends AbstractListener
 {
     /**
+     * @param string $message
+     */
+    protected function logDebug($message)
+    {
+        $this->container->get('logger')->info($message);
+    }
+    /**
      * @param AbstractPaymentEvent $event
      */
     protected function dispatchInvoiceCreated(AbstractPaymentEvent $event)
