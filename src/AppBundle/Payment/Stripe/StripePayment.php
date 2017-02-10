@@ -91,6 +91,7 @@ class StripePayment extends AbstractPayment
             'plan' => $upgradePlan->getPlan(),
         ));
         if ($subscription instanceof Subscription) {
+            $upgradePlan->getUser()->setBillingPlanToken($subscription->id);
             return true;
         } else {
             throw new StripeSubscriptionException($subscription);
