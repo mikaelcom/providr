@@ -14,8 +14,9 @@ use PayPal\StructType\SetExpressCheckoutRequestDetailsType;
 use PayPal\StructType\PaymentDetailsType;
 use PayPal\StructType\BasicAmountType;
 use PayPal\StructType\BillingAgreementDetailsType;
+use PayPal\StructType\CreateBillingAgreementResponseType;
 use PayPal\StructType\GetExpressCheckoutDetailsResponseType;
-use PayPal\StructType\GetExpressCheckoutDetailsResponseDetailsType;
+use PayPal\StructType\DoReferenceTransactionResponseType;
 use PayPal\EnumType\PaymentActionCodeType;
 use PayPal\EnumType\CurrencyCodeType;
 use PayPal\EnumType\LandingPageType;
@@ -29,7 +30,7 @@ class PayPalPayment extends AbstractPayment
      * @param string $token
      * @throws PayPayExpressChekoutAckErrorException
      * @throws PaymentException
-     * @return GetExpressCheckoutDetailsResponseDetailsType
+     * @return GetExpressCheckoutDetailsResponseType
      */
     public function getExpressCheckoutDetailsForBillingAgreement($token)
     {
@@ -43,10 +44,61 @@ class PayPalPayment extends AbstractPayment
             if ($result->getAck() === AckCodeType::VALUE_FAILURE || $result->getAck() === AckCodeType::VALUE_FAILURE_WITH_WARNING) {
                 throw new PayPayExpressChekoutAckErrorException($result->getErrors());
             } else {
-                return $result->getGetExpressCheckoutDetailsResponseDetails();
+                return $result;
             }
         } else {
             throw new PaymentException($get->getLastErrorForMethod(sprintf('%s::%s', get_class($get), 'GetExpressCheckoutDetails'))->getMessage());
+        }
+    }
+    /**
+     * @param string $token
+     * @throws PayPayExpressChekoutAckErrorException
+     * @throws PaymentException
+     * @return string Billing Agreement ID
+     */
+    public function confirmExpressCheckoutDetailsForBillingAgreement($token)
+    {
+        // main vars
+        $details = $this->getExpressCheckoutDetailsForBillingAgreement($token);
+        $create = $this->getManager()->getCreateCaller();
+        $req = $this->getManager()->getCreateBillingAgreementRequest($token);
+        // send request
+        $result = $create->CreateBillingAgreement($req);
+        $this->getManager()->logSoap($create, 'CreateBillingAgreement');
+        if ($result instanceof CreateBillingAgreementResponseType) {
+            if ($result->getAck() === AckCodeType::VALUE_FAILURE || $result->getAck() === AckCodeType::VALUE_FAILURE_WITH_WARNING) {
+                throw new PayPayExpressChekoutAckErrorException($result->getErrors());
+            } else {
+                $this->initiateBillingAgreementPayments($result->getBillingAgreementID(), $details);
+            }
+        } else {
+            throw new PaymentException($create->getLastErrorForMethod(sprintf('%s::%s', get_class($create), 'CreateBillingAgreement'))->getMessage());
+        }
+    }
+    /**
+     * @param string $billingAgreementId
+     * @param GetExpressCheckoutDetailsResponseType $details
+     * @throws PayPayExpressChekoutAckErrorException
+     * @throws PaymentException
+     */
+    protected function initiateBillingAgreementPayments($billingAgreementId, GetExpressCheckoutDetailsResponseType $details)
+    {
+        // main vars
+        /** @var PaymentDetailsType $paymentDetails */
+        $paymentDetails = $details->getGetExpressCheckoutDetailsResponseDetails()->getPaymentDetails();
+        $paymentDetails = array_shift($paymentDetails);
+        $paymentDetails->setShipToAddress(null);
+        $do = $this->getManager()->getDoCaller();
+        $req = $this->getManager()->getDoReferenceTransactionRequest($billingAgreementId, $paymentDetails);
+        // send request
+        $result = $do->DoReferenceTransaction($req);
+        $this->getManager()->logSoap($do, 'DoReferenceTransaction');
+        if ($result instanceof DoReferenceTransactionResponseType) {
+            if ($result->getAck() === AckCodeType::VALUE_FAILURE || $result->getAck() === AckCodeType::VALUE_FAILURE_WITH_WARNING) {
+                throw new PayPayExpressChekoutAckErrorException($result->getErrors());
+            }
+        } else {
+            throw new PaymentException($do->getLastErrorForMethod(sprintf('%s::%s', get_class($do), 'DoReferenceTransaction'))->getMessage());
         }
     }
     /**
@@ -84,8 +136,7 @@ class PayPalPayment extends AbstractPayment
         $billingAgreements = array(
             new BillingAgreementDetailsType(BillingCodeType::VALUE_MERCHANT_INITIATED_BILLING_SINGLE_AGREEMENT, $upgradePlan->getPlan(), MerchantPullPaymentCodeType::VALUE_ANY),
         );
-        $details->setAllowNote('1')
-            ->setBillingAgreementDetails($billingAgreements)
+        $details->setBillingAgreementDetails($billingAgreements)
             ->setCancelURL($cancelUrl)
             ->setLandingPage(LandingPageType::VALUE_LOGIN)
             ->setNoShipping('1')
@@ -97,6 +148,7 @@ class PayPalPayment extends AbstractPayment
         // send request
         $result = $set->SetExpressCheckout($req);
         $this->getManager()->logSoap($set, 'SetExpressCheckout');
+        // handle response
         if ($result instanceof SetExpressCheckoutResponseType) {
             if ($result->getAck() === AckCodeType::VALUE_FAILURE || $result->getAck() === AckCodeType::VALUE_FAILURE_WITH_WARNING) {
                 throw new PayPayExpressChekoutAckErrorException($result->getErrors());
@@ -107,20 +159,6 @@ class PayPalPayment extends AbstractPayment
             throw new PaymentException($set->getLastErrorForMethod(sprintf('%s::%s', get_class($set), 'setSetExpressCheckoutRequestDetails'))->getMessage());
         }
         return new RedirectResponse(sprintf($this->getCheckoutUrl(), $token));
-    }
-    /**
-     * @param UpgradePlan $upgradePlan
-     * @param string $token
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
-    protected function getConfirmPaymentDetails(UpgradePlan $upgradePlan, $token)
-    {
-        $response = new RedirectResponse($this->getManager()->getRouting()->generate('admin_user_billing_upgrade_confirmpaypalpayment', array(
-            'plan' => $upgradePlan->getBillingPlan(),
-            'method' => $upgradePlan->getBillingMethod(),
-            'periodicity' => $upgradePlan->getBillingPeriodicity(),
-        )));
-        return $response;
     }
     /**
      * {@inheritDoc}

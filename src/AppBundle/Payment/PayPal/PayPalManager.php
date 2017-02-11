@@ -9,6 +9,7 @@ use PayPal\ServiceType\_Do;
 use PayPal\ServiceType\Get;
 use PayPal\EnumType\DetailLevelCodeType;
 use PayPal\EnumType\PaymentActionCodeType;
+use PayPal\StructType\PaymentDetailsType;
 use PayPal\StructType\CustomSecurityHeaderType;
 use PayPal\StructType\UserIdPasswordType;
 use PayPal\StructType\SetExpressCheckoutReq;
@@ -16,10 +17,6 @@ use PayPal\StructType\SetExpressCheckoutRequestType;
 use PayPal\StructType\AbstractRequestType;
 use PayPal\StructType\GetExpressCheckoutDetailsReq;
 use PayPal\StructType\GetExpressCheckoutDetailsRequestType;
-use PayPal\StructType\DoExpressCheckoutPaymentReq;
-use PayPal\StructType\DoExpressCheckoutPaymentRequestType;
-use PayPal\StructType\DoExpressCheckoutPaymentRequestDetailsType;
-use PayPal\StructType\GetExpressCheckoutDetailsResponseType;
 use PayPal\StructType\CreateBillingAgreementReq;
 use PayPal\StructType\CreateBillingAgreementRequestType;
 use PayPal\StructType\DoReferenceTransactionReq;
@@ -64,37 +61,24 @@ class PayPalManager extends AbstractPaymentManager
         return $this->initiateCaller(Set::class);
     }
     /**
-     * @param GetExpressCheckoutDetailsResponseType $response
+     * @param string $token
      * @return CreateBillingAgreementReq
      */
-    public function getCreateBillingRequest(GetExpressCheckoutDetailsResponseType $response)
+    public function getCreateBillingAgreementRequest($token)
     {
-        $responseDetails = $response->getGetExpressCheckoutDetailsResponseDetails();
         $req = new CreateBillingAgreementReq();
-        return $req->setCreateBillingAgreementRequest($this->initiateRequest(new CreateBillingAgreementRequestType($responseDetails->getToken())));
-    }
-    /**
-     * @param GetExpressCheckoutDetailsResponseType $response
-     * @return DoExpressCheckoutPaymentReq
-     */
-    public function getDoExpressCheckoutRequest(GetExpressCheckoutDetailsResponseType $response)
-    {
-        $responseDetails = $response->getGetExpressCheckoutDetailsResponseDetails();
-        $req = new DoExpressCheckoutPaymentReq();
-        $details = new DoExpressCheckoutPaymentRequestDetailsType();
-        $details->setToken($responseDetails->getToken())->setPayerID($responseDetails->getPayerInfo()->getPayerID())->setPaymentDetails($responseDetails->getPaymentDetails());
-        return $req->setDoExpressCheckoutPaymentRequest($this->initiateRequest(new DoExpressCheckoutPaymentRequestType($details)));
+        return $req->setCreateBillingAgreementRequest($this->initiateRequest(new CreateBillingAgreementRequestType($token)));
     }
     /**
      * @param DoExpressCheckoutPaymentResponseType $response
+     * @param PaymentDetailsType $paymentDetails
      * @return DoReferenceTransactionReq
      */
-    public function getDoReferenceTransactionRequest(DoExpressCheckoutPaymentResponseType $response)
+    public function getDoReferenceTransactionRequest($billingAgreementId, PaymentDetailsType $paymentDetails)
     {
-        $responseDetails = $response->getDoExpressCheckoutPaymentResponseDetails();
         $req = new DoReferenceTransactionReq();
         $details = new DoReferenceTransactionRequestDetailsType();
-        $details->setReferenceID($responseDetails->getBillingAgreementID())->setPaymentAction(PaymentActionCodeType::VALUE_SALE);
+        $details->setReferenceID($billingAgreementId)->setPaymentAction(PaymentActionCodeType::VALUE_SALE)->setPaymentDetails($paymentDetails);
         return $req->setDoReferenceTransactionRequest($this->initiateRequest(new DoReferenceTransactionRequestType($details)));
     }
     /**

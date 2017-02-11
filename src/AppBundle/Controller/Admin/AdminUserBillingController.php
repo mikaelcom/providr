@@ -108,7 +108,7 @@ class AdminUserBillingController extends AdminUserController
                  */
                 if ($response === true) {
                     return $this->redirectToRoute('admin_user_billing_upgrade_succeeded', array(
-                        'plan' => $plan,
+                        'plan' => (int) $plan,
                         'method' => $upgradePlan->getBillingMethod(),
                         'periodicity' => $upgradePlan->getBillingPeriodicity(),
                     ));
@@ -119,7 +119,7 @@ class AdminUserBillingController extends AdminUserController
             } catch (AbstractPaymentException $e) {
                 $this->addFlash($e->getErrorKey(), $e->getErrorMessage());
                 return $this->redirectToRoute('admin_user_billing_upgrade_failed', array(
-                    'plan' => $plan,
+                    'plan' => (int) $plan,
                     'method' => $upgradePlan->getBillingMethod(),
                     'periodicity' => $upgradePlan->getBillingPeriodicity(),
                     'error' => $e->getErrorKey(),
@@ -137,7 +137,7 @@ class AdminUserBillingController extends AdminUserController
     public function viewUserBillingUpgradeSucceededAction($plan, $method, $periodicity)
     {
         return $this->render('AppBundle:Admin:User/billing_upgrade_succeeded.html.twig', array(
-            'plan' => $plan,
+            'plan' => (int) $plan,
             'method' => $method,
             'periodicity' => $periodicity,
         ));
@@ -154,7 +154,7 @@ class AdminUserBillingController extends AdminUserController
     public function viewUserBillingUpgradeFailedAction($plan, $method, $periodicity, $error, Request $request)
     {
         return $this->render('AppBundle:Admin:User/billing_upgrade_failed.html.twig', array(
-            'plan' => $plan,
+            'plan' => (int) $plan,
             'method' => $method,
             'periodicity' => $periodicity,
             'error_messages' => $request->getSession()->getFlashBag()->get($error),
@@ -166,32 +166,33 @@ class AdminUserBillingController extends AdminUserController
      */
     public function viewConfirmPayPalPaymentAction($plan, $method, $periodicity, Request $request)
     {
-        $token = $request->get('token');
-        $errorMessage = '';
+        $errorMessages = array();
         try {
+            $token = $request->get('token');
+            /** @var User $user */
+            $user = $this->getUser();
             if (!empty($token)) {
                 /** @var PayPalPayment $paymentService */
                 $paymentService = $this->getPaymentServiceForMethod($method);
-                return $this->render('AppBundle:Admin:User/billing_upgrade_confirmpaypalpayment.html.twig', array(
-                    'plan' => $plan,
+                $paymentService->confirmExpressCheckoutDetailsForBillingAgreement($token);
+                return $this->redirectToRoute('admin_user_billing_upgrade_succeeded', array(
+                    'plan' => (int) $plan,
                     'method' => $method,
                     'periodicity' => $periodicity,
-                    'details' => $paymentService->getExpressCheckoutDetailsForBillingAgreement($token),
                 ));
             } else {
-                throw new \Exception(sprintf('Token is missing, please go back'));
+                throw new \Exception('Token is missing, please go back');
             }
         } catch (AbstractPaymentException $e) {
-            $errorMessage = $e->getErrorMessage();
+            $errorMessages[] = $e->getErrorMessage();
         } catch (\Exception $e) {
-            $errorMessage = $e->getMessage();
+            $errorMessages[] = $e->getMessage();
         }
         return $this->render('AppBundle:Admin:User/billing_upgrade_failed.html.twig', array(
-            'plan' => $plan,
+            'plan' => (int) $plan,
             'method' => $method,
             'periodicity' => $periodicity,
-            'error_message' => $errorMessage,
-            'details' => $paymentService->getExpressCheckoutDetailsForBillingAgreement($token),
+            'error_messages' => $errorMessages,
         ));
     }
     /**
@@ -206,8 +207,8 @@ class AdminUserBillingController extends AdminUserController
         $em = $this->getDoctrine()->getManager();
         $em->persist($user);
         $em->flush();
-        return $this->render('AppBundle:Admin:User/billing_upgrade_cancelpaypalpayment.html.twig', array(
-            'plan' => $plan,
+        return $this->render('AppBundle:Admin:User/billing_upgrade_canceledpaypalpayment.html.twig', array(
+            'plan' => (int) $plan,
             'method' => $method,
             'periodicity' => $periodicity,
         ));
