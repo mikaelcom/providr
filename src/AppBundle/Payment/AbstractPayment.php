@@ -6,6 +6,7 @@ use AppBundle\Entity\User;
 use AppBundle\Entity\UpgradePlan;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Request;
+use AppBundle\Controller\Admin\AbstractAdminController;
 
 abstract class AbstractPayment
 {
@@ -38,11 +39,12 @@ abstract class AbstractPayment
      * @param User $user
      * @return string
      */
-    final public function getPaymentForm(User $user = null)
+    final public function getPaymentForm(User $user = null, AbstractAdminController $controller)
     {
         return $this->manager->getTemplating()->render($this->getPaymentFormTpl(), array(
             'user' => $user,
             'settings' => $this->manager->getPaymentSettings(),
+            '_ctrl' => $controller,
         ));
     }
     /**

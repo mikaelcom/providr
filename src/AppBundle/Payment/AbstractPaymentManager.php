@@ -4,6 +4,8 @@ namespace AppBundle\Payment;
 
 use Symfony\Component\DependencyInjection\Container;
 use Symfony\Bridge\Twig\TwigEngine;
+use Symfony\Component\Routing\Router;
+use Monolog\Logger;
 
 abstract class AbstractPaymentManager
 {
@@ -43,6 +45,20 @@ abstract class AbstractPaymentManager
     public function getTemplating()
     {
         return $this->container->get('templating');
+    }
+    /**
+     * @return Router
+     */
+    public function getRouting()
+    {
+        return $this->container->get('router');
+    }
+    /**
+     * @return Logger
+     */
+    public function getLogging()
+    {
+        return $this->container->get('logger');
     }
     /**
      * @param string $name

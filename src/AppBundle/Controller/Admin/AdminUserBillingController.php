@@ -13,6 +13,7 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use AppBundle\Entity\UpgradePlan;
 use Symfony\Component\HttpFoundation\Response;
 use AppBundle\Payment\Exception\AbstractPaymentException;
+use AppBundle\Payment\PayPal\PayPalPayment;
 
 /**
  * @Route("/admin/user/billing")
@@ -78,7 +79,7 @@ class AdminUserBillingController extends AdminUserController
      */
     public function getPaymentForm($method)
     {
-        return $this->getPaymentServiceForMethod($method)->getPaymentForm($this->getUser());
+        return $this->getPaymentServiceForMethod($method)->getPaymentForm($this->getUser(), $this);
     }
     /**
      * @Route("/upgrade/{plan}/update", name="admin_user_billing_upgrade_update", requirements={"plan":"\d+"})
@@ -91,7 +92,9 @@ class AdminUserBillingController extends AdminUserController
         if ($form->isSubmitted() && $form->isValid()) {
             /** @var UpgradePlan $upgradePlan */
             $upgradePlan = $form->getData();
-            $upgradePlan->setUser($this->getUser());
+            /** @var User $user */
+            $user = $this->getUser();
+            $upgradePlan->setUser($user);
             try {
                 $response = $this->getPaymentServiceForMethod($upgradePlan->getBillingMethod())->proceedSubscription($upgradePlan);
                 /**
@@ -157,6 +160,61 @@ class AdminUserBillingController extends AdminUserController
             'error_messages' => $request->getSession()->getFlashBag()->get($error),
         ));
     }
+    /**
+     * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/confirmpaypalpayment", name="admin_user_billing_upgrade_confirmpaypalpayment", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]+"})
+     * @Method({"GET"})
+     */
+    public function viewConfirmPayPalPaymentAction($plan, $method, $periodicity, Request $request)
+    {
+        $token = $request->get('token');
+        $errorMessage = '';
+        try {
+            if (!empty($token)) {
+                /** @var PayPalPayment $paymentService */
+                $paymentService = $this->getPaymentServiceForMethod($method);
+                return $this->render('AppBundle:Admin:User/billing_upgrade_confirmpaypalpayment.html.twig', array(
+                    'plan' => $plan,
+                    'method' => $method,
+                    'periodicity' => $periodicity,
+                    'details' => $paymentService->getExpressCheckoutDetailsForBillingAgreement($token),
+                ));
+            } else {
+                throw new \Exception(sprintf('Token is missing, please go back'));
+            }
+        } catch (AbstractPaymentException $e) {
+            $errorMessage = $e->getErrorMessage();
+        } catch (\Exception $e) {
+            $errorMessage = $e->getMessage();
+        }
+        return $this->render('AppBundle:Admin:User/billing_upgrade_failed.html.twig', array(
+            'plan' => $plan,
+            'method' => $method,
+            'periodicity' => $periodicity,
+            'error_message' => $errorMessage,
+            'details' => $paymentService->getExpressCheckoutDetailsForBillingAgreement($token),
+        ));
+    }
+    /**
+     * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/cancelpaypalpayment", name="admin_user_billing_upgrade_cancelpaypalpayment", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]+"})
+     * @Method({"GET"})
+     */
+    public function viewCancelPayPalPaymentAction($plan, $method, $periodicity)
+    {
+        /** @var User $user */
+        $user = $this->getUser();
+        $user->setBillingPlan(User::PLAN_PUBLIC)->setBillingMethod(null)->setBillingPeriodicity(null);
+        $em = $this->getDoctrine()->getManager();
+        $em->persist($user);
+        $em->flush();
+        return $this->render('AppBundle:Admin:User/billing_upgrade_cancelpaypalpayment.html.twig', array(
+            'plan' => $plan,
+            'method' => $method,
+            'periodicity' => $periodicity,
+        ));
+    }
+    /**
+     * @return \Symfony\Component\Form\FormInterface
+     */
     protected function getBillingForm()
     {
         $user = $this->getUser();

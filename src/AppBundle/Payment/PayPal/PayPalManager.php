@@ -26,6 +26,8 @@ use PayPal\StructType\DoReferenceTransactionReq;
 use PayPal\StructType\DoReferenceTransactionRequestType;
 use PayPal\StructType\DoExpressCheckoutPaymentResponseType;
 use PayPal\StructType\DoReferenceTransactionRequestDetailsType;
+use WsdlToPhp\PackageBase\AbstractSoapClientBase;
+use PayPal\ClassMap;
 
 class PayPalManager extends AbstractPaymentManager
 {
@@ -38,28 +40,28 @@ class PayPalManager extends AbstractPaymentManager
      */
     public function getCreateCaller()
     {
-        return $this->initiateCaller(new Create());
+        return $this->initiateCaller(Create::class);
     }
     /**
      * @return _Do
      */
     public function getDoCaller()
     {
-        return $this->initiateCaller(new _Do());
+        return $this->initiateCaller(_Do::class);
     }
     /**
      * @return Get
      */
     public function getGetCaller()
     {
-        return $this->initiateCaller(new Get());
+        return $this->initiateCaller(Get::class);
     }
     /**
      * @return Set
      */
     public function getSetCaller()
     {
-        return $this->initiateCaller(new Set());
+        return $this->initiateCaller(Set::class);
     }
     /**
      * @param GetExpressCheckoutDetailsResponseType $response
@@ -116,13 +118,17 @@ class PayPalManager extends AbstractPaymentManager
      * @param Set|_Do|Create|Get $caller
      * @return Set|_Do|Create|Get
      */
-    protected function initiateCaller($caller)
+    protected function initiateCaller($callerClass)
     {
+        $caller = new $callerClass(array(
+            AbstractSoapClientBase::WSDL_CLASSMAP => ClassMap::get(),
+            AbstractSoapClientBase::WSDL_URL => $this->getSetting('wsdlUrl'),
+        ));
         $credentials = new CustomSecurityHeaderType();
         $userIdPassword = new UserIdPasswordType();
         $userIdPassword->setPassword($this->getSetting('password'))->setSignature($this->getSetting('signature'))->setUsername($this->getSetting('username'));
         $credentials->setCredentials($userIdPassword);
-        return $caller->setSoapHeaderRequesterCredentials($credentials);
+        return $caller->setSoapHeaderRequesterCredentials($credentials)->setLocation($this->getSetting('endpoint'));
     }
     /**
      * @param AbstractRequestType $request
@@ -130,6 +136,19 @@ class PayPalManager extends AbstractPaymentManager
      */
     protected function initiateRequest(AbstractRequestType $request)
     {
-        return $request->setVersion($this->getSetting('version'))->setDetailLevel(DetailLevelCodeType::VALUE_RETURN_ALL);
+        return $request->setVersion($this->getSetting('version'))->setDetailLevel(array(
+            DetailLevelCodeType::VALUE_RETURN_ALL,
+        ));
+    }
+    /**
+     * @param AbstractSoapClientBase $caller
+     * @param string $method
+     */
+    public function logSoap(AbstractSoapClientBase $caller, $method)
+    {
+        $this->getLogging()->info(sprintf("############## %s:%s START ##############", get_class($caller), $method));
+        $this->getLogging()->info(sprintf('Request: %s', $caller->getLastRequest()));
+        $this->getLogging()->info(sprintf('Response: %s', $caller->getLastResponse()));
+        $this->getLogging()->info(sprintf("############## %s:%s END ##############", get_class($caller), $method));
     }
 }

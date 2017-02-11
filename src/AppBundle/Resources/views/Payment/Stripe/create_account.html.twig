@@ -34,4 +34,5 @@
         <input type="hidden" data-stripe="address_line1" value="{{ user.billingAddress }}" data-ng-model="ctrl.stripe.address_line1" data-ng-init="ctrl.stripe.address_line1='{{ user.billingAddress }}'" />
         <input type="hidden" data-stripe="address_country" value="{{ user.billingCountry }}" data-ng-model="ctrl.stripe.address_country" data-ng-init="ctrl.stripe.address_country='{{ user.billingCountry }}'" />
     {% endif %}
+    <em class="text-navy">Your credit card informations are not sent to our server nor stored on our server. They are only securely sent to <a href="https://stripe.com" target="_blank">Stripe.com</a>.</em>
 </div>

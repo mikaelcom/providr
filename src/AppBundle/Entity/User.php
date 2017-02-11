@@ -277,18 +277,20 @@ class User extends FOSUSer
     }
     /**
      * @param int $plan
+     * @param int $factor
      * @return int
      */
-    public function getPlanFee($plan)
+    public function getPlanFee($plan, $factor = null)
     {
         $plan = self::planIsValid($plan) ? $plan : $this->billingPlan;
+        $fee = 0;
         switch ($plan) {
             case self::PLAN_PUBLIC:
-                return self::PLAN_PUBLIC_FEE;
+                $fee = self::PLAN_PUBLIC_FEE;
             case self::PLAN_PRIVATE:
-                return self::PLAN_PRIVATE_FEE;
+                $fee = self::PLAN_PRIVATE_FEE;
         }
-        return null;
+        return $fee * ($factor ? $factor : 1);
     }
     /**
      * Set metaTitle

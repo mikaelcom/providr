@@ -15,6 +15,14 @@ class UpgradePlan
      */
     const PLAN_PUBLIC = 'public_projects';
     /**
+     * @var string
+     */
+    const PERIODICITY_MONTHLY = 'monthly';
+    /**
+     * @var string
+     */
+    const PERIODICITY_YEARLY = 'yearly';
+    /**
      * @var User
      */
     protected $user;
@@ -46,6 +54,32 @@ class UpgradePlan
         return User::getPlanValue($this->getBillingPlan());
     }
     /**
+     * @return the $amount
+     */
+    public function getAmount()
+    {
+        return $this->getUser()->getPlanFee($this->getBillingPlan(), $this->getPeriodicityFactor());
+    }
+    /**
+     * @param string $periodicity
+     * @return number
+     */
+    public function getPeriodicityFactor($periodicity = null)
+    {
+        $periodicity = $periodicity ? $periodicity : $this->getBillingPeriodicity();
+        $factor = 1;
+        switch ($periodicity) {
+            case self::PERIODICITY_MONTHLY:
+                $factor = 1;
+                break;
+            case self::PERIODICITY_YEARLY:
+                $factor = 12;
+                break;
+        }
+        return $factor;
+    }
+    /**
+     /**
      * @return the $billingMethod
      */
     public function getBillingMethod()

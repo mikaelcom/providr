@@ -9,7 +9,6 @@
          * visible methods
          */
         vm.canUpgrade = canUpgrade;
-        vm.errorMessage = '';
         vm.submitPayment = submitPayment;
         /**
          * PUBLIC properties
@@ -17,6 +16,7 @@
         // general properties
         vm.billingPeriodicity = angular.element('#form_billingPeriodicity option:first').val();
         vm.billingMethod = angular.element('#form_billingMethod option:first').val();
+        vm.errorMessage = '';
         vm.submitted = false;
         // Stripe specific properties
         vm.stripe = {
@@ -33,6 +33,9 @@
         /**
          * PRIVATE methods
          */
+        function getForm() {
+            return vm.upgradeForm.$$element.get(0);
+        }
         // Stripe payment submission 
         function submitStripPayment() {
             Stripe.setPublishableKey(vm.stripe.key);
@@ -54,15 +57,14 @@
                 } else {
                     // Get the token ID:
                     var token = response.id;
-                    var form = vm.upgradeForm.$$element.get(0);
                     // Insert the token into the form so it gets submitted to the server:
                     var tokenField = document.createElement('input');
                     tokenField.setAttribute('type', 'hidden');
                     tokenField.setAttribute('value', token);
                     tokenField.setAttribute('name', 'form[paymentToken]');
-                    form.appendChild(tokenField);
+                    getForm().appendChild(tokenField);
                     // Submit the form:
-                    form.submit();
+                    getForm().submit();
                 }
             }
         }
@@ -94,6 +96,7 @@
                     submitStripPayment();
                     break;
                 case 'paypal':
+                    getForm().submit();
                     break;
             }
         }
