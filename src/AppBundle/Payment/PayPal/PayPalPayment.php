@@ -87,9 +87,11 @@ class PayPalPayment extends AbstractPayment
         /** @var PaymentDetailsType $paymentDetails */
         $paymentDetails = $details->getGetExpressCheckoutDetailsResponseDetails()->getPaymentDetails();
         $paymentDetails = array_shift($paymentDetails);
-        $paymentDetails->setShipToAddress(null)->setNotifyURL($this->getManager()->getRouting()->generate('payment_ipn_action', array(
-            'type' => 'paypal'
-        ), Router::ABSOLUTE_URL));
+        $paymentDetails->setShipToAddress(null);
+        $ipnUrl = $this->getIpnUrl();
+        if (!empty($ipnUrl)) {
+            $paymentDetails->setNotifyURL($ipnUrl);
+        }
         $do = $this->getManager()->getDoCaller();
         $req = $this->getManager()->getDoReferenceTransactionRequest($billingAgreementId, $paymentDetails);
         // send request
@@ -160,7 +162,7 @@ class PayPalPayment extends AbstractPayment
         } else {
             throw new PaymentException($set->getLastErrorForMethod(sprintf('%s::%s', get_class($set), 'setSetExpressCheckoutRequestDetails'))->getMessage());
         }
-        return new RedirectResponse(sprintf($this->getCheckoutUrl(), $token));
+        return new RedirectResponse($this->getCheckoutUrl($token)));
     }
     /**
      * {@inheritDoc}
@@ -185,11 +187,19 @@ class PayPalPayment extends AbstractPayment
         return $this->getSetting('version');
     }
     /**
+     * @param string $token
      * @return string
      */
-    public function getCheckoutUrl()
+    public function getCheckoutUrl($token)
     {
-        return $this->getSetting('checkoutUrl');
+        return sprintf($this->getSetting('checkoutUrl'), $token);
+    }
+    /**
+     * @return string
+     */
+    public function getIpnUrl()
+    {
+        return $this->getSetting('ipnUrl');
     }
     /**
      * @return PayPalManager
