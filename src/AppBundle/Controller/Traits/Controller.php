@@ -124,4 +124,21 @@ trait Controller
     {
         return $this->get('providr.wsdl_file');
     }
+    /**
+     * @param Object|array $entity
+     */
+    protected function persistAndFlush($entity)
+    {
+        $em = $this->getDoctrine()->getManager();
+        $entities = array();
+        if (is_array($entity)) {
+            $entities = $entity;
+        } else {
+            $entities = array($entity);
+        }
+        foreach ($entities as $entity) {
+            $em->persist($entity);
+        }
+        $em->flush();
+    }
 }

@@ -23,6 +23,7 @@ use PayPal\EnumType\LandingPageType;
 use PayPal\EnumType\AckCodeType;
 use PayPal\EnumType\BillingCodeType;
 use PayPal\EnumType\MerchantPullPaymentCodeType;
+use AppBundle\Entity\User;
 
 class PayPalPayment extends AbstractPayment
 {
@@ -56,7 +57,7 @@ class PayPalPayment extends AbstractPayment
      * @throws PaymentException
      * @return string Billing Agreement ID
      */
-    public function confirmExpressCheckoutDetailsForBillingAgreement($token)
+    public function confirmExpressCheckoutDetailsForBillingAgreement($token, User $user)
     {
         // main vars
         $details = $this->getExpressCheckoutDetailsForBillingAgreement($token);
@@ -70,6 +71,7 @@ class PayPalPayment extends AbstractPayment
                 throw new PayPayExpressChekoutAckErrorException($result->getErrors());
             } else {
                 $this->initiateBillingAgreementPayments($result->getBillingAgreementID(), $details);
+                $user->setBillingPlanToken($result->getBillingAgreementID());
             }
         } else {
             throw new PaymentException($create->getLastErrorForMethod(sprintf('%s::%s', get_class($create), 'CreateBillingAgreement'))->getMessage());
@@ -122,19 +124,19 @@ class PayPalPayment extends AbstractPayment
         $params = array(
             'method' => $upgradePlan->getBillingMethod(),
             'periodicity' => $upgradePlan->getBillingPeriodicity(),
-            'plan' => $upgradePlan->getBillingPlan()
+            'plan' => $upgradePlan->getBillingPlan(),
         );
         $cancelUrl = $this->getManager()->getRouting()->generate('admin_user_billing_upgrade_cancelpaypalpayment', $params, Router::ABSOLUTE_URL);
         $returnUrl = $this->getManager()->getRouting()->generate('admin_user_billing_upgrade_confirmpaypalpayment', $params, Router::ABSOLUTE_URL);
         // configure checkout
         $details = new SetExpressCheckoutRequestDetailsType();
         $paymentDetails = new PaymentDetailsType();
-        $paymentDetails->setItemTotal(new BasicAmountType(CurrencyCodeType::VALUE_EUR, '0'))->setPaymentAction(PaymentActionCodeType::VALUE_SALE);
+        $paymentDetails->setItemTotal(new BasicAmountType(CurrencyCodeType::VALUE_EUR, '0'))->setPaymentAction(PaymentActionCodeType::VALUE_SALE)->setNotifyURL($this->getIpnUrl());
         $paymentDetails = array(
-            $paymentDetails
+            $paymentDetails,
         );
         $billingAgreements = array(
-            new BillingAgreementDetailsType(BillingCodeType::VALUE_MERCHANT_INITIATED_BILLING_SINGLE_AGREEMENT, $upgradePlan->getPlan(), MerchantPullPaymentCodeType::VALUE_ANY)
+            new BillingAgreementDetailsType(BillingCodeType::VALUE_MERCHANT_INITIATED_BILLING_SINGLE_AGREEMENT, $upgradePlan->getPlan(), MerchantPullPaymentCodeType::VALUE_ANY),
         );
         $details->setBillingAgreementDetails($billingAgreements)
             ->setCancelURL($cancelUrl)
@@ -166,14 +168,16 @@ class PayPalPayment extends AbstractPayment
      * @see \AppBundle\Payment\AbstractPayment::handleIpnEvent()
      */
     protected function handleIpnEvent(Request $request)
-    {}
+    {
+        error_log(print_r($request->request->all(), true));
+    }
     /**
      * @return string[]
      */
     public function dumpSettings()
     {
         return array(
-            'version' => $this->getVersion()
+            'version' => $this->getVersion(),
         );
     }
     /**

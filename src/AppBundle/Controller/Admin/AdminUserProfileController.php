@@ -40,9 +40,7 @@ class AdminUserProfileController extends AdminUserController
         $form = $this->getUpdateProfileForm();
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $em = $this->getDoctrine()->getManager();
-            $em->persist($form->getData());
-            $em->flush();
+            $this->persistAndFlush($form->getData());
             $this->addFlash('success', 'user.profile.updated');
             return $this->redirectToRoute('admin_user_profile');
         } else {

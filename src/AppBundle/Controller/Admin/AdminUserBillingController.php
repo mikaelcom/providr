@@ -39,9 +39,7 @@ class AdminUserBillingController extends AdminUserController
         $form = $this->getBillingForm();
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $em = $this->getDoctrine()->getManager();
-            $em->persist($form->getData());
-            $em->flush();
+            $this->persistAndFlush($form->getData());
             $this->addFlash('success', 'user.billing.updated');
             return $this->redirectToRoute('admin_user_billing');
         } else {
@@ -100,9 +98,7 @@ class AdminUserBillingController extends AdminUserController
                 /**
                  * update user as data may have been updated
                  */
-                $em = $this->getDoctrine()->getManager();
-                $em->persist($upgradePlan->getUser());
-                $em->flush();
+                $this->persistAndFlush($upgradePlan->getUser());
                 /**
                  * Handle response
                  */
@@ -174,7 +170,9 @@ class AdminUserBillingController extends AdminUserController
             if (!empty($token)) {
                 /** @var PayPalPayment $paymentService */
                 $paymentService = $this->getPaymentServiceForMethod($method);
-                $paymentService->confirmExpressCheckoutDetailsForBillingAgreement($token);
+                $paymentService->confirmExpressCheckoutDetailsForBillingAgreement($token, $user);
+                // update user in case of updates
+                $this->persistAndFlush($user);
                 return $this->redirectToRoute('admin_user_billing_upgrade_succeeded', array(
                     'plan' => (int) $plan,
                     'method' => $method,
@@ -204,9 +202,7 @@ class AdminUserBillingController extends AdminUserController
         /** @var User $user */
         $user = $this->getUser();
         $user->setBillingPlan(User::PLAN_PUBLIC)->setBillingMethod(null)->setBillingPeriodicity(null);
-        $em = $this->getDoctrine()->getManager();
-        $em->persist($user);
-        $em->flush();
+        $this->persistAndFlush($user);
         return $this->render('AppBundle:Admin:User/billing_upgrade_canceledpaypalpayment.html.twig', array(
             'plan' => (int) $plan,
             'method' => $method,
