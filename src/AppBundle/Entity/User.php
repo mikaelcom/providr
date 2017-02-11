@@ -120,6 +120,11 @@ class User extends FOSUSer
      */
     private $stripeCustomerId;
     /**
+     * @var string $payPalCustomerId
+     * @ORM\Column(type="string", nullable=true, options={"default":""})
+     */
+    private $payPalCustomerId;
+    /**
      * used for form
      * @var string $currentPassword
      */
@@ -761,5 +766,26 @@ class User extends FOSUSer
     public function getBillingPlanToken()
     {
         return $this->billingPlanToken;
+    }
+    /**
+     * Set payPalCustomerId
+     *
+     * @param string $payPalCustomerId
+     *
+     * @return User
+     */
+    public function setPayPalCustomerId($payPalCustomerId)
+    {
+        $this->payPalCustomerId = $payPalCustomerId;
+        return $this;
+    }
+    /**
+     * Get payPalCustomerId
+     *
+     * @return string
+     */
+    public function getPayPalCustomerId()
+    {
+        return $this->payPalCustomerId;
     }
 }

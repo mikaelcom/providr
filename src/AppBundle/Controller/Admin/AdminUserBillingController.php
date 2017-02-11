@@ -170,7 +170,7 @@ class AdminUserBillingController extends AdminUserController
             if (!empty($token)) {
                 /** @var PayPalPayment $paymentService */
                 $paymentService = $this->getPaymentServiceForMethod($method);
-                $paymentService->confirmExpressCheckoutDetailsForBillingAgreement($token, $user);
+                $paymentService->confirmExpressCheckoutDetailsForBillingAgreement($token, $user, $user->getPlanValue($plan));
                 // update user in case of updates
                 $this->persistAndFlush($user);
                 return $this->redirectToRoute('admin_user_billing_upgrade_succeeded', array(

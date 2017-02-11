@@ -44,6 +44,12 @@ services:
         arguments: ['@service_container']
         tags:
             - { name: "kernel.event_listener", event: "stripe.event", method: "onStripeEvent" }
+    # paypal listener
+    providr.paypal_listener:
+        class: AppBundle\EventListener\Payment\PayPalListener
+        arguments: ['@service_container']
+        tags:
+            - { name: "kernel.event_listener", event: "paypal.event", method: "onPayPalEvent" }
     # global payment listener
     providr.payment_listener:
         class: AppBundle\EventListener\Payment\PaymentListener

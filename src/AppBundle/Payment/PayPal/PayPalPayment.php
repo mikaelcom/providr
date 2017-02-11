@@ -24,6 +24,7 @@ use PayPal\EnumType\AckCodeType;
 use PayPal\EnumType\BillingCodeType;
 use PayPal\EnumType\MerchantPullPaymentCodeType;
 use AppBundle\Entity\User;
+use AppBundle\Event\Payment\PayPalEvent;
 
 class PayPalPayment extends AbstractPayment
 {
@@ -53,11 +54,13 @@ class PayPalPayment extends AbstractPayment
     }
     /**
      * @param string $token
+     * @param User $user
+     * @param string $plan
      * @throws PayPayExpressChekoutAckErrorException
      * @throws PaymentException
      * @return string Billing Agreement ID
      */
-    public function confirmExpressCheckoutDetailsForBillingAgreement($token, User $user)
+    public function confirmExpressCheckoutDetailsForBillingAgreement($token, User $user, $plan)
     {
         // main vars
         $details = $this->getExpressCheckoutDetailsForBillingAgreement($token);
@@ -70,8 +73,8 @@ class PayPalPayment extends AbstractPayment
             if ($result->getAck() === AckCodeType::VALUE_FAILURE || $result->getAck() === AckCodeType::VALUE_FAILURE_WITH_WARNING) {
                 throw new PayPayExpressChekoutAckErrorException($result->getErrors());
             } else {
-                $this->initiateBillingAgreementPayments($result->getBillingAgreementID(), $details);
-                $user->setBillingPlanToken($result->getBillingAgreementID());
+                $this->initiateBillingAgreementPayments($result->getBillingAgreementID(), $details, $plan);
+                $user->setBillingPlanToken($result->getBillingAgreementID())->setPayPalCustomerId($details->getGetExpressCheckoutDetailsResponseDetails()->getPayerInfo()->getPayerID());
             }
         } else {
             throw new PaymentException($create->getLastErrorForMethod(sprintf('%s::%s', get_class($create), 'CreateBillingAgreement'))->getMessage());
@@ -80,16 +83,19 @@ class PayPalPayment extends AbstractPayment
     /**
      * @param string $billingAgreementId
      * @param GetExpressCheckoutDetailsResponseType $details
+     * @param string $plan
      * @throws PayPayExpressChekoutAckErrorException
      * @throws PaymentException
      */
-    protected function initiateBillingAgreementPayments($billingAgreementId, GetExpressCheckoutDetailsResponseType $details)
+    protected function initiateBillingAgreementPayments($billingAgreementId, GetExpressCheckoutDetailsResponseType $details, $plan)
     {
         // main vars
         /** @var PaymentDetailsType $paymentDetails */
         $paymentDetails = $details->getGetExpressCheckoutDetailsResponseDetails()->getPaymentDetails();
         $paymentDetails = array_shift($paymentDetails);
-        $paymentDetails->setShipToAddress(null)->setNotifyURL($this->getIpnUrl());
+        $paymentDetails->setShipToAddress(null)->setNotifyURL($this->getIpnUrl())->setCustom(json_encode(array(
+            'plan' => $plan,
+        )));
         $do = $this->getManager()->getDoCaller();
         $req = $this->getManager()->getDoReferenceTransactionRequest($billingAgreementId, $paymentDetails);
         // send request
@@ -169,7 +175,12 @@ class PayPalPayment extends AbstractPayment
      */
     protected function handleIpnEvent(Request $request)
     {
-        error_log(print_r($request->request->all(), true));
+        $eventData = $request->request->all();
+        if (is_array($eventData) && !empty($eventData)) {
+            $this->dispatchEvent(PayPalEvent::NAME, new PayPalEvent($eventData));
+        } else {
+            throw new \InvalidArgumentException(sprintf('Invalid event data: %s', print_r($eventData, true)));
+        }
     }
     /**
      * @return string[]

@@ -155,7 +155,7 @@ class StripeEvent extends AbstractPaymentEvent
     }
     /**
      * {@inheritDoc}
-     * @see \AppBundle\Event\Payment\AbstractPaymentEvent::getInvoiceToken()
+     * @see \AppBundle\Event\Payment\AbstractPaymentEvent::getInvoiceTitle()
      */
     public function getInvoiceTitle()
     {
@@ -163,7 +163,7 @@ class StripeEvent extends AbstractPaymentEvent
     }
     /**
      * {@inheritDoc}
-     * @see \AppBundle\Event\Payment\AbstractPaymentEvent::getInvoiceToken()
+     * @see \AppBundle\Event\Payment\AbstractPaymentEvent::getMethod()
      */
     public function getMethod()
     {
@@ -171,7 +171,7 @@ class StripeEvent extends AbstractPaymentEvent
     }
     /**
      * {@inheritDoc}
-     * @see \AppBundle\Event\Payment\AbstractPaymentEvent::getInvoiceToken()
+     * @see \AppBundle\Event\Payment\AbstractPaymentEvent::getSubscriptionToken()
      */
     public function getSubscriptionToken()
     {
