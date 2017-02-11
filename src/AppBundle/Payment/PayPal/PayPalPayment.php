@@ -87,11 +87,7 @@ class PayPalPayment extends AbstractPayment
         /** @var PaymentDetailsType $paymentDetails */
         $paymentDetails = $details->getGetExpressCheckoutDetailsResponseDetails()->getPaymentDetails();
         $paymentDetails = array_shift($paymentDetails);
-        $paymentDetails->setShipToAddress(null);
-        $ipnUrl = $this->getIpnUrl();
-        if (!empty($ipnUrl)) {
-            $paymentDetails->setNotifyURL($ipnUrl);
-        }
+        $paymentDetails->setShipToAddress(null)->setNotifyURL($this->getIpnUrl());
         $do = $this->getManager()->getDoCaller();
         $req = $this->getManager()->getDoReferenceTransactionRequest($billingAgreementId, $paymentDetails);
         // send request
@@ -153,6 +149,7 @@ class PayPalPayment extends AbstractPayment
         $result = $set->SetExpressCheckout($req);
         $this->getManager()->logSoap($set, 'SetExpressCheckout');
         // handle response
+        $token = '';
         if ($result instanceof SetExpressCheckoutResponseType) {
             if ($result->getAck() === AckCodeType::VALUE_FAILURE || $result->getAck() === AckCodeType::VALUE_FAILURE_WITH_WARNING) {
                 throw new PayPayExpressChekoutAckErrorException($result->getErrors());
@@ -162,7 +159,7 @@ class PayPalPayment extends AbstractPayment
         } else {
             throw new PaymentException($set->getLastErrorForMethod(sprintf('%s::%s', get_class($set), 'setSetExpressCheckoutRequestDetails'))->getMessage());
         }
-        return new RedirectResponse($this->getCheckoutUrl($token)));
+        return new RedirectResponse($this->getCheckoutUrl($token));
     }
     /**
      * {@inheritDoc}
