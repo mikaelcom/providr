@@ -89,7 +89,16 @@ class PayPalPayment extends AbstractPayment
         $paymentDetails = array_shift($paymentDetails);
         $paymentDetails->setShipToAddress(null);
         $do = $this->getManager()->getDoCaller();
-        $req = $this->getManager()->getDoReferenceTransactionRequest($billingAgreementId, $paymentDetails);
+        $req = $this->getManager()
+            ->getDoReferenceTransactionRequest($billingAgreementId, $paymentDetails)
+            ->getDoReferenceTransactionRequest()
+            ->getDoReferenceTransactionRequestDetails()
+            ->getPaymentDetails()
+            ->setNotifyURL($this->getManager()
+            ->getRouting()
+            ->generate('payment_ipn_action', array(
+            'type' => 'paypal',
+        ), Router::ABSOLUTE_URL));
         // send request
         $result = $do->DoReferenceTransaction($req);
         $this->getManager()->logSoap($do, 'DoReferenceTransaction');
