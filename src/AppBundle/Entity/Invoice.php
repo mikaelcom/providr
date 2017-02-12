@@ -81,23 +81,11 @@ class Invoice extends Entity
      */
     private $token;
     /**
-     * @var int $paymentToken
-     *
-     * @ORM\Column(type="string", nullable=true)
-     */
-    private $paymentToken;
-    /**
      * @var int $paymentMethod
      *
      * @ORM\Column(type="string")
      */
     private $paymentMethod;
-    /**
-     * @var int $recurringToken
-     *
-     * @ORM\Column(type="string", nullable=true)
-     */
-    private $recurringToken;
     /**
      * @return bool
      */
@@ -225,48 +213,6 @@ class Invoice extends Entity
     public function getStatus()
     {
         return $this->status;
-    }
-    /**
-     * Set paymentToken
-     *
-     * @param string $paymentToken
-     *
-     * @return Invoice
-     */
-    public function setPaymentToken($paymentToken)
-    {
-        $this->paymentToken = $paymentToken;
-        return $this;
-    }
-    /**
-     * Get paymentToken
-     *
-     * @return string
-     */
-    public function getPaymentToken()
-    {
-        return $this->paymentToken;
-    }
-    /**
-     * Set recurringToken
-     *
-     * @param string $recurringToken
-     *
-     * @return Invoice
-     */
-    public function setRecurringToken($recurringToken)
-    {
-        $this->recurringToken = $recurringToken;
-        return $this;
-    }
-    /**
-     * Get recurringToken
-     *
-     * @return string
-     */
-    public function getRecurringToken()
-    {
-        return $this->recurringToken;
     }
     /**
      * Set toDelete

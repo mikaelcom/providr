@@ -99,6 +99,7 @@ class PayPalEvent extends AbstractPaymentEvent
     {
         switch ($this->getType()) {
             case self::PAYPAL_SUBSCRIPTION_PAYMENT:
+            case self::PAYPAL_EXPRESS_CHECKOUT:
                 return json_decode($this->event['custom'], false)->plan;
                 break;
         }

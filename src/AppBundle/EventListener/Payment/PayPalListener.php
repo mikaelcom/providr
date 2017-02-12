@@ -42,4 +42,14 @@ class PayPalListener extends PaymentListener
         $this->dispatchPlanSubscribed($event);
         $this->dispatchInvoicePaid($event);
     }
+    /**
+     * https://developer.paypal.com/webapps/developer/docs/classic/ipn/integration-guide/IPNandPDTVariables/#ipn-transaction-types
+     * 	Payment received for a single item; source is Express Checkout
+     * @param PayPalEvent $event
+     */
+    protected function onPayPalEventExpressCheckout(PayPalEvent $event)
+    {
+        $this->dispatchPlanSubscribed($event);
+        $this->dispatchInvoicePaid($event);
+    }
 }
