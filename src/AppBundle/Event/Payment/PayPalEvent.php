@@ -111,7 +111,7 @@ class PayPalEvent extends AbstractPaymentEvent
     public function getUserIdentificationFields()
     {
         return array(
-            'payPalCustomerId' => $this->getCustomerId()
+            'payPalCustomerId' => $this->getCustomerId(),
         );
     }
     /**

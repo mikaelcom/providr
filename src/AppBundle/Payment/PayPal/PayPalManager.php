@@ -3,12 +3,15 @@
 namespace AppBundle\Payment\PayPal;
 
 use AppBundle\Payment\AbstractPaymentManager;
+use AppBundle\Entity\UpgradePlan;
 use PayPal\ServiceType\Set;
 use PayPal\ServiceType\Create;
 use PayPal\ServiceType\_Do;
 use PayPal\ServiceType\Get;
 use PayPal\EnumType\DetailLevelCodeType;
 use PayPal\EnumType\PaymentActionCodeType;
+use PayPal\EnumType\BillingPeriodType;
+use PayPal\EnumType\FailedPaymentActionType;
 use PayPal\StructType\PaymentDetailsType;
 use PayPal\StructType\CustomSecurityHeaderType;
 use PayPal\StructType\UserIdPasswordType;
@@ -17,12 +20,17 @@ use PayPal\StructType\SetExpressCheckoutRequestType;
 use PayPal\StructType\AbstractRequestType;
 use PayPal\StructType\GetExpressCheckoutDetailsReq;
 use PayPal\StructType\GetExpressCheckoutDetailsRequestType;
-use PayPal\StructType\CreateBillingAgreementReq;
-use PayPal\StructType\CreateBillingAgreementRequestType;
-use PayPal\StructType\DoReferenceTransactionReq;
-use PayPal\StructType\DoReferenceTransactionRequestType;
-use PayPal\StructType\DoExpressCheckoutPaymentResponseType;
-use PayPal\StructType\DoReferenceTransactionRequestDetailsType;
+use PayPal\StructType\CreateRecurringPaymentsProfileReq;
+use PayPal\StructType\CreateRecurringPaymentsProfileRequestType;
+use PayPal\StructType\CreateRecurringPaymentsProfileRequestDetailsType;
+use PayPal\StructType\RecurringPaymentsProfileDetailsType;
+use PayPal\StructType\ScheduleDetailsType;
+use PayPal\StructType\BillingPeriodDetailsType;
+use PayPal\StructType\ActivationDetailsType;
+use PayPal\StructType\DoExpressCheckoutPaymentReq;
+use PayPal\StructType\DoExpressCheckoutPaymentRequestType;
+use PayPal\StructType\DoExpressCheckoutPaymentRequestDetailsType;
+use PayPal\StructType\GetExpressCheckoutDetailsResponseType;
 use WsdlToPhp\PackageBase\AbstractSoapClientBase;
 use PayPal\ClassMap;
 
@@ -32,6 +40,13 @@ class PayPalManager extends AbstractPaymentManager
      * @var string
      */
     const METHOD = 'paypal';
+    /**
+     * @return string
+     */
+    public function getIpnUrl()
+    {
+        return $this->getSetting('ipnUrl');
+    }
     /**
      * @return Create
      */
@@ -61,25 +76,31 @@ class PayPalManager extends AbstractPaymentManager
         return $this->initiateCaller(Set::class);
     }
     /**
-     * @param string $token
-     * @return CreateBillingAgreementReq
+     * @param GetExpressCheckoutDetailsResponseType $details
+     * @param UpgradePlan $plan
+     * @return CreateRecurringPaymentsProfileReq
      */
-    public function getCreateBillingAgreementRequest($token)
+    public function getCreateRecurringPaymentsProfileRequest(GetExpressCheckoutDetailsResponseType $details, UpgradePlan $plan)
     {
-        $req = new CreateBillingAgreementReq();
-        return $req->setCreateBillingAgreementRequest($this->initiateRequest(new CreateBillingAgreementRequestType($token)));
+        $req = new CreateRecurringPaymentsProfileReq();
+        $profileDetails = new CreateRecurringPaymentsProfileRequestDetailsType();
+        $scheduleDetails = new ScheduleDetailsType();
+        $scheduleDetails->setDescription($plan->getDescription())->setPaymentPeriod($this->getBillingPeriodDetails($details, $plan))->setActivationDetails(new ActivationDetailsType(clone $this->getPaymentDetails($details, $plan)->getOrderTotal(), FailedPaymentActionType::VALUE_CONTINUE_ON_FAILURE));
+        $profileDetails->setRecurringPaymentsProfileDetails($this->getRecurringPaymentsProfileDetails($plan))->setScheduleDetails($scheduleDetails)->setToken($plan->getPaymentToken());
+        return $req->setCreateRecurringPaymentsProfileRequest($this->initiateRequest(new CreateRecurringPaymentsProfileRequestType($profileDetails)));
     }
     /**
-     * @param DoExpressCheckoutPaymentResponseType $response
-     * @param PaymentDetailsType $paymentDetails
-     * @return DoReferenceTransactionReq
+     * @param GetExpressCheckoutDetailsResponseType $details
+     * @param UpgradePlan $plan
+     * @return DoExpressCheckoutPaymentReq
      */
-    public function getDoReferenceTransactionRequest($billingAgreementId, PaymentDetailsType $paymentDetails)
+    public function getDoExpressCheckoutPaymentRequest(GetExpressCheckoutDetailsResponseType $details, UpgradePlan $plan)
     {
-        $req = new DoReferenceTransactionReq();
-        $details = new DoReferenceTransactionRequestDetailsType();
-        $details->setReferenceID($billingAgreementId)->setPaymentAction(PaymentActionCodeType::VALUE_SALE)->setPaymentDetails($paymentDetails);
-        return $req->setDoReferenceTransactionRequest($this->initiateRequest(new DoReferenceTransactionRequestType($details)));
+        $req = new DoExpressCheckoutPaymentReq();
+        $paymentDetails = new DoExpressCheckoutPaymentRequestDetailsType(PaymentActionCodeType::VALUE_SALE, $plan->getPaymentToken(), $plan->getUser()->getPayPalCustomerId(), null, null, array(
+            $this->getPaymentDetails($details, $plan),
+        ));
+        return $req->setDoExpressCheckoutPaymentRequest($this->initiateRequest(new DoExpressCheckoutPaymentRequestType($paymentDetails)));
     }
     /**
      * @param $token
@@ -134,5 +155,55 @@ class PayPalManager extends AbstractPaymentManager
         $this->getLogging()->info(sprintf('Request: %s', $caller->getLastRequest()));
         $this->getLogging()->info(sprintf('Response: %s', $caller->getLastResponse()));
         $this->getLogging()->info(sprintf("############## %s:%s END ##############", get_class($caller), $method));
+    }
+    /**
+     * @param PaymentDetailsType $details
+     * @param UpgradePlan $plan
+     * @return BillingPeriodDetailsType
+     */
+    protected function getBillingPeriodDetails(GetExpressCheckoutDetailsResponseType $details, UpgradePlan $plan)
+    {
+        $period = '';
+        switch ($plan->getBillingPeriodicity()) {
+            case UpgradePlan::PERIODICITY_MONTHLY:
+                $period = BillingPeriodType::VALUE_MONTH;
+                break;
+            case UpgradePlan::PERIODICITY_YEARLY:
+                $period = BillingPeriodType::VALUE_YEAR;
+                break;
+        }
+        return new BillingPeriodDetailsType($period, 1, clone $this->getPaymentDetails($details, $plan)->getOrderTotal());
+    }
+    /**
+     * @param UpgradePlan $plan
+     * @return RecurringPaymentsProfileDetailsType
+     */
+    protected function getRecurringPaymentsProfileDetails(UpgradePlan $plan)
+    {
+        $date = new \DateTime();
+        switch ($plan->getBillingPeriodicity()) {
+            case UpgradePlan::PERIODICITY_MONTHLY:
+                $date->add(new \DateInterval('P1M'));
+                break;
+            case UpgradePlan::PERIODICITY_YEARLY:
+                $date->add(new \DateInterval('P1M'));
+                break;
+        }
+        return new RecurringPaymentsProfileDetailsType($date->format(\DateTime::ISO8601));
+    }
+    /**
+     * @param GetExpressCheckoutDetailsResponseType $details
+     * @param UpgradePlan $plan
+     * @return PaymentDetailsType
+     */
+    protected function getPaymentDetails(GetExpressCheckoutDetailsResponseType $details, UpgradePlan $plan)
+    {
+        /** @var PaymentDetailsType $paymentDetails */
+        $paymentDetails = $details->getGetExpressCheckoutDetailsResponseDetails()->getPaymentDetails();
+        $paymentDetails = array_shift($paymentDetails);
+        $paymentDetails->setShipToAddress(null)->setNotifyURL($this->getIpnUrl())->setCustom(json_encode(array(
+            'plan' => $plan->getUser()->getPlanValue($plan->getBillingPlan()),
+        )));
+        return clone $paymentDetails;
     }
 }

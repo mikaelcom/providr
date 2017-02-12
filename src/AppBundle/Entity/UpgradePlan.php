@@ -79,6 +79,13 @@ class UpgradePlan
         return $factor;
     }
     /**
+     * @return string
+     */
+    public function getDescription()
+    {
+        return $this->getPlan();
+    }
+    /**
      /**
      * @return the $billingMethod
      */

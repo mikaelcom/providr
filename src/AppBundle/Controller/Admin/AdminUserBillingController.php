@@ -158,35 +158,54 @@ class AdminUserBillingController extends AdminUserController
     }
     /**
      * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/confirmpaypalpayment", name="admin_user_billing_upgrade_confirmpaypalpayment", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]+"})
-     * @Method({"GET"})
+     * @Method({"GET","POST"})
      */
     public function viewConfirmPayPalPaymentAction($plan, $method, $periodicity, Request $request)
     {
         $errorMessages = array();
         try {
-            $token = $request->get('token');
             /** @var User $user */
             $user = $this->getUser();
-            if (!empty($token)) {
+            $upgradePlan = new UpgradePlan();
+            $upgradePlan->setBillingMethod($method)->setBillingPeriodicity($periodicity)->setBillingPlan($plan);
+            $token = $request->get('token');
+            $payerId = $request->get('PayerID');
+            // store user paypal id, set payment token
+            if (!empty($token) && !empty($payerId)) {
+                $user->setPayPalCustomerId($payerId);
+                $this->persistAndFlush($user);
+                $upgradePlan->setPaymentToken($token);
+            }
+            // create form
+            $form = $this->getConfirmPayPalForm($upgradePlan);
+            $form->handleRequest($request);
+            if ($form->isSubmitted() && $form->isValid()) {
+                /** @var UpgradePlan $upgradePlan */
+                $upgradePlan = $form->getData();
+                $upgradePlan->setUser($user);
                 /** @var PayPalPayment $paymentService */
                 $paymentService = $this->getPaymentServiceForMethod($method);
-                $paymentService->confirmExpressCheckoutDetailsForBillingAgreement($token, $user, $user->getPlanValue($plan));
-                // update user in case of updates
+                $paymentService->confirmExpressCheckoutDetails($upgradePlan);
+                // update user
                 $this->persistAndFlush($user);
                 return $this->redirectToRoute('admin_user_billing_upgrade_succeeded', array(
                     'plan' => (int) $plan,
                     'method' => $method,
                     'periodicity' => $periodicity,
                 ));
-            } else {
-                throw new \Exception('Token is missing, please go back');
             }
+            return $this->render('AppBundle:Admin:User/billing_upgrade_confirm_paypal_payment.html.twig', array(
+                'plan' => (int) $plan,
+                'method' => $method,
+                'periodicity' => $periodicity,
+                'form' => $form->createView(),
+            ));
         } catch (AbstractPaymentException $e) {
             $errorMessages[] = $e->getErrorMessage();
         } catch (\Exception $e) {
             $errorMessages[] = $e->getMessage();
         }
-        return $this->render('AppBundle:Admin:User/billing_upgrade_failed.html.twig', array(
+        return $this->voidUserUpradePlan()->render('AppBundle:Admin:User/billing_upgrade_failed.html.twig', array(
             'plan' => (int) $plan,
             'method' => $method,
             'periodicity' => $periodicity,
@@ -199,11 +218,7 @@ class AdminUserBillingController extends AdminUserController
      */
     public function viewCancelPayPalPaymentAction($plan, $method, $periodicity)
     {
-        /** @var User $user */
-        $user = $this->getUser();
-        $user->setBillingPlan(User::PLAN_PUBLIC)->setBillingMethod(null)->setBillingPeriodicity(null);
-        $this->persistAndFlush($user);
-        return $this->render('AppBundle:Admin:User/billing_upgrade_canceledpaypalpayment.html.twig', array(
+        return $this->voidUserUpradePlan()->render('AppBundle:Admin:User/billing_upgrade_canceledpaypalpayment.html.twig', array(
             'plan' => (int) $plan,
             'method' => $method,
             'periodicity' => $periodicity,
@@ -265,6 +280,10 @@ class AdminUserBillingController extends AdminUserController
         ));
         return $form->getForm();
     }
+    /**
+     * @param int $plan
+     * @return FormInterface
+     */
     protected function getUpgradeForm($plan)
     {
         $form = $this->createFormBuilder(new UpgradePlan(), array(
@@ -306,5 +325,32 @@ class AdminUserBillingController extends AdminUserController
             },
         ));
         return $form->getForm();
+    }
+    /**
+     * @param UpgradePlan $plan
+     * @return FormInterface
+     */
+    protected function getConfirmPayPalForm(UpgradePlan $plan)
+    {
+        $form = $this->createFormBuilder($plan, array(
+            'csrf_protection' => true,
+            'translation_domain' => 'UserBilling',
+        ))
+            ->add('paymentToken', HiddenType::class)
+            ->add('billingPlan', HiddenType::class)
+            ->add('billingMethod', HiddenType::class)
+            ->add('billingPeriodicity', HiddenType::class);
+        return $form->getForm();
+    }
+    /**
+     * @return AdminUserBillingController
+     */
+    protected function voidUserUpradePlan()
+    {
+        $this->persistAndFlush($this->getUser()
+            ->setBillingPlan(User::PLAN_PUBLIC)
+            ->setBillingMethod(null)
+            ->setBillingPeriodicity(null));
+        return $this;
     }
 }
