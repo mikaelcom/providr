@@ -4,8 +4,13 @@ namespace AppBundle\Payment\Exception;
 
 use PayPal\StructType\ErrorType;
 
-class PayPayExpressChekoutAckErrorException extends AbstractPaymentException
+class PayPalExpressChekoutAckErrorException extends AbstractPaymentException
 {
+    /**
+     * https://developer.paypal.com/docs/classic/express-checkout/ht_ec_fundingfailure10486
+     * @var int
+     */
+    const REDIRECT_TO_PAYPAL_ON_ERROR_CODE = '10486';
     /**
      * @var ErrorType[]
      */
@@ -34,5 +39,19 @@ class PayPayExpressChekoutAckErrorException extends AbstractPaymentException
             }
             return '';
         }, $this->errors));
+    }
+    /**
+     * @return boolean
+     */
+    public function mustRedirectToPayPal()
+    {
+        $mustRedirectToPayPal = false;
+        foreach ($this->errors as $error) {
+            if ($error instanceof ErrorType && (string) $error->getErrorCode() === self::REDIRECT_TO_PAYPAL_ON_ERROR_CODE) {
+                $mustRedirectToPayPal = true;
+                break;
+            }
+        }
+        return $mustRedirectToPayPal;
     }
 }

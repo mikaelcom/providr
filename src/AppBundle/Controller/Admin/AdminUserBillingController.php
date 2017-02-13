@@ -5,16 +5,18 @@ namespace AppBundle\Controller\Admin;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
 use Symfony\Component\HttpFoundation\Request;
-use AppBundle\Entity\User;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\CountryType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use AppBundle\Entity\User;
 use AppBundle\Entity\UpgradePlan;
-use Symfony\Component\HttpFoundation\Response;
-use AppBundle\Payment\Exception\AbstractPaymentException;
-use AppBundle\Payment\PayPal\PayPalPayment;
 use AppBundle\Entity\Invoice;
+use AppBundle\Payment\Exception\AbstractPaymentException;
+use AppBundle\Payment\Exception\PayPalExpressChekoutAckErrorException;
+use AppBundle\Payment\PayPal\PayPalPayment;
 
 /**
  * @Route("/admin/user/billing")
@@ -164,13 +166,15 @@ class AdminUserBillingController extends AdminUserController
     public function viewConfirmPayPalPaymentAction($plan, $method, $periodicity, Request $request)
     {
         $errorMessages = array();
+        /** @var PayPalPayment $paymentService */
+        $paymentService = $this->getPaymentServiceForMethod($method);
+        $token = $request->get('token');
+        $payerId = $request->get('PayerID');
+        /** @var User $user */
+        $user = $this->getUser();
+        $upgradePlan = new UpgradePlan();
+        $upgradePlan->setBillingMethod($method)->setBillingPeriodicity($periodicity)->setBillingPlan($plan)->setUser($user);
         try {
-            /** @var User $user */
-            $user = $this->getUser();
-            $upgradePlan = new UpgradePlan();
-            $upgradePlan->setBillingMethod($method)->setBillingPeriodicity($periodicity)->setBillingPlan($plan)->setUser($user);
-            $token = $request->get('token');
-            $payerId = $request->get('PayerID');
             // store user paypal id, set payment token
             if (!empty($token) && !empty($payerId)) {
                 // update user PayPal customer id
@@ -197,8 +201,6 @@ class AdminUserBillingController extends AdminUserController
                 /** @var UpgradePlan $upgradePlan */
                 $upgradePlan = $form->getData();
                 $upgradePlan->setUser($user);
-                /** @var PayPalPayment $paymentService */
-                $paymentService = $this->getPaymentServiceForMethod($method);
                 $paymentService->confirmExpressCheckoutDetails($upgradePlan);
                 // update user
                 $this->persistAndFlush($user);
@@ -214,6 +216,11 @@ class AdminUserBillingController extends AdminUserController
                 'periodicity' => $periodicity,
                 'form' => $form->createView(),
             ));
+        } catch (PayPalExpressChekoutAckErrorException $e) {
+            if($e->mustRedirectToPayPal()) {
+                return new RedirectResponse($paymentService->getExpressCheckoutDetails($token));
+            }
+            $errorMessages[] = $e->getErrorMessage();
         } catch (AbstractPaymentException $e) {
             $errorMessages[] = $e->getErrorMessage();
         } catch (\Exception $e) {

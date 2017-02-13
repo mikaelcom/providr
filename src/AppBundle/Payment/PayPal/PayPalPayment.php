@@ -5,7 +5,7 @@ namespace AppBundle\Payment\PayPal;
 use AppBundle\Payment\AbstractPayment;
 use AppBundle\Entity\UpgradePlan;
 use AppBundle\Payment\Exception\PaymentException;
-use AppBundle\Payment\Exception\PayPayExpressChekoutAckErrorException;
+use AppBundle\Payment\Exception\PayPalExpressChekoutAckErrorException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Routing\Router;
@@ -29,7 +29,7 @@ class PayPalPayment extends AbstractPayment
 {
     /**
      * @param string $token
-     * @throws PayPayExpressChekoutAckErrorException
+     * @throws PayPalExpressChekoutAckErrorException
      * @throws PaymentException
      * @return GetExpressCheckoutDetailsResponseType
      */
@@ -43,7 +43,7 @@ class PayPalPayment extends AbstractPayment
         $this->getManager()->logSoap($get, 'GetExpressCheckoutDetails');
         if ($result instanceof GetExpressCheckoutDetailsResponseType) {
             if ($result->getAck() === AckCodeType::VALUE_FAILURE || $result->getAck() === AckCodeType::VALUE_FAILURE_WITH_WARNING) {
-                throw new PayPayExpressChekoutAckErrorException($result->getErrors());
+                throw new PayPalExpressChekoutAckErrorException($result->getErrors());
             } else {
                 return $result;
             }
@@ -54,7 +54,7 @@ class PayPalPayment extends AbstractPayment
     /**
      * Called after customer confirmed on providr.IO, back from PayPal login/billing agreement, when the customer accepts the plan
      * @param UpgradePlan $plan
-     * @throws PayPayExpressChekoutAckErrorException
+     * @throws PayPalExpressChekoutAckErrorException
      * @throws PaymentException
      */
     public function confirmExpressCheckoutDetails(UpgradePlan $plan)
@@ -69,7 +69,7 @@ class PayPalPayment extends AbstractPayment
         $this->getManager()->logSoap($do, 'DoExpressCheckoutPayment');
         if ($result instanceof DoExpressCheckoutPaymentResponseType) {
             if ($result->getAck() === AckCodeType::VALUE_FAILURE || $result->getAck() === AckCodeType::VALUE_FAILURE_WITH_WARNING) {
-                throw new PayPayExpressChekoutAckErrorException($result->getErrors());
+                throw new PayPalExpressChekoutAckErrorException($result->getErrors());
             } else {
                 $this->createRecurringPaymentsProfile($details, $plan);
             }
@@ -81,7 +81,7 @@ class PayPalPayment extends AbstractPayment
     /**
      * @param GetExpressCheckoutDetailsResponseType $details
      * @param UpgradePlan $plan
-     * @throws PayPayExpressChekoutAckErrorException
+     * @throws PayPalExpressChekoutAckErrorException
      * @throws PaymentException
      * @return PayPalPayment
      */
@@ -95,7 +95,7 @@ class PayPalPayment extends AbstractPayment
         $this->getManager()->logSoap($create, 'CreateRecurringPaymentsProfile');
         if ($result instanceof CreateRecurringPaymentsProfileResponseType) {
             if ($result->getAck() === AckCodeType::VALUE_FAILURE || $result->getAck() === AckCodeType::VALUE_FAILURE_WITH_WARNING) {
-                throw new PayPayExpressChekoutAckErrorException($result->getErrors());
+                throw new PayPalExpressChekoutAckErrorException($result->getErrors());
             }
             $plan->getUser()->setBillingPlanToken($result->getCreateRecurringPaymentsProfileResponseDetails()->getProfileID());
         } else {
@@ -156,7 +156,7 @@ class PayPalPayment extends AbstractPayment
         $token = '';
         if ($result instanceof SetExpressCheckoutResponseType) {
             if ($result->getAck() === AckCodeType::VALUE_FAILURE || $result->getAck() === AckCodeType::VALUE_FAILURE_WITH_WARNING) {
-                throw new PayPayExpressChekoutAckErrorException($result->getErrors());
+                throw new PayPalExpressChekoutAckErrorException($result->getErrors());
             } else {
                 $token = $result->getToken();
             }
