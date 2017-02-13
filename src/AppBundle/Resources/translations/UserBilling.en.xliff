@@ -2,6 +2,24 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
     <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
         <body>
+            <!-- Generics -->
+            <trans-unit id="save">
+                <source>save</source>
+                <target>Save changes</target>
+            </trans-unit>
+            <trans-unit id="cancel">
+                <source>cancel</source>
+                <target>Cancel</target>
+            </trans-unit>
+            <trans-unit id="delete">
+                <source>delete</source>
+                <target>Delete</target>
+            </trans-unit>
+            <!-- Billing -->
+            <trans-unit id="billing.edit.title">
+                <source>billing.edit.title</source>
+                <target>Edit your billing informations</target>
+            </trans-unit>
             <trans-unit id="billing.address.label">
                 <source>billing.address.label</source>
                 <target>Address</target>
@@ -57,6 +75,57 @@
             <trans-unit id="billing.periodicity.yearly.cost">
                 <source>billing.periodicity.yearly.cost</source>
                 <target>%price%€ / year</target>
+            </trans-unit>
+            <!-- Plan -->
+            <trans-unit id="plan.edit.title">
+                <source>plan.edit.title</source>
+                <target>Choose your plan</target>
+            </trans-unit>
+            <!-- Public plan -->
+            <trans-unit id="plan.public.title">
+                <source>plan.public.title</source>
+                <target>Public (default)</target>
+            </trans-unit>
+            <trans-unit id="plan.public.fee">
+                <source>plan.public.fee</source>
+                <target>Free</target>
+            </trans-unit>
+            <trans-unit id="plan.public.description">
+                <source>plan.public.description</source>
+                <target>Only public projects. Features usage is limited.</target>
+            </trans-unit>
+            <trans-unit id="plan.public.current">
+                <source>plan.public.current</source>
+                <target>Current plan</target>
+            </trans-unit>
+            <trans-unit id="plan.public.change">
+                <source>plan.public.change</source>
+                <target>Return to Public plan</target>
+            </trans-unit>
+            <!-- Private plan -->
+            <trans-unit id="plan.private.title">
+                <source>plan.private.title</source>
+                <target>Personal</target>
+            </trans-unit>
+            <trans-unit id="plan.private.fee">
+                <source>plan.private.fee</source>
+                <target>5€/month</target>
+            </trans-unit>
+            <trans-unit id="plan.private.description">
+                <source>plan.private.description</source>
+                <target>Create your private projects on Providr.IO and invite collaborators to join you in unlimited features usage.</target>
+            </trans-unit>
+            <trans-unit id="plan.private.current">
+                <source>plan.private.current</source>
+                <target>Current plan</target>
+            </trans-unit>
+            <trans-unit id="plan.private.change">
+                <source>plan.private.change</source>
+                <target>Upgrade your account</target>
+            </trans-unit>
+            <trans-unit id="plan.private.informations">
+                <source>plan.private.informations</source>
+                <target>Please fill your billing informations above first</target>
             </trans-unit>
         </body>
     </file>

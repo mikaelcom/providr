@@ -1,5 +1,7 @@
 {% extends 'AppBundle:Layouts:admin.base.html.twig' %}
 
+{% trans_default_domain 'UserBilling' %}
+
 {% block content %}
     <div class="row  border-bottom white-bg dashboard-header">
         <div class="col-xs-12">
@@ -11,7 +13,7 @@
             <div class="col-xs-12">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
-                        <h3>Edit your billing informations</h3>
+                        <h3>{{ 'billing.edit.title'|trans }}</h3>
                     </div>
                     <div class="ibox-content">
                         {% include 'AppBundle:Parts:form_errors.html.twig' with {form:billing_form} %}
@@ -46,8 +48,8 @@
                             </div>
                             <div class="form-group">
                                 <div class="col-sm-4 col-sm-offset-2">
-                                    <button class="btn btn-white" type="reset">Cancel</button>
-                                    <button class="btn btn-primary" type="submit">Save changes</button>
+                                    <button class="btn btn-white" type="reset">{{ 'cancel'|trans }}</button>
+                                    <button class="btn btn-primary" type="submit">{{ 'save'|trans }}</button>
                                 </div>
                             </div>
                         </form>
@@ -59,23 +61,23 @@
             <div class="col-xs-12">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
-                        <h3>Choose your plan</h3>
+                        <h3>{{ 'plan.edit.title'|trans }}</h3>
                     </div>
                     <div class="ibox-content">
                         <div class="col-xs-12 col-md-4 col-md-offset-2">
                             <div class="panel panel-default">
                                 <div class="panel-heading">
-                                    <h4>Public (default)</h4>
+                                    <h4>{{ 'plan.public.title'|trans }}</h4>
                                 </div>
                                 <div class="panel-body">
-                                    <h3>Free</h3>
-                                    <p>Only public projects. Features usage is limited.</p>
+                                    <h3>{{ 'plan.public.fee'|trans }}</h3>
+                                    <p>{{ 'plan.public.description'|trans }}</p>
                                 </div>
                                 <div class="panel-footer text-center">
                                     {% if user.isPublicPlan() %}
-                                        <a class="btn btn-default" disabled="disabled">Current plan</a>
+                                        <a class="btn btn-default" disabled="disabled">{{ 'plan.public.current'|trans }}</a>
                                     {% else %}
-                                        <a href="{{ _ctrl.getUrl('user_billing_upgrade', {plan:constant('AppBundle\\Entity\\User::PLAN_PUBLIC')}) }}" class="btn btn-primary">Upgrade your account</a>
+                                        <a href="{{ _ctrl.getUrl('user_billing_upgrade', {plan:constant('AppBundle\\Entity\\User::PLAN_PUBLIC')}) }}" class="btn btn-primary">{{ 'plan.public.change'|trans }}</a>
                                     {% endif %}
                                 </div>
                             </div>
@@ -83,22 +85,22 @@
                         <div class="col-xs-12 col-md-4">
                             <div class="panel panel-default">
                                 <div class="panel-heading">
-                                    <h4>Personnal</h4>
+                                    <h4>{{ 'plan.private.title'|trans }}</h4>
                                 </div>
                                 <div class="panel-body">
-                                    <h3>5€/month</h3>
-                                    <p>Create your private projects on Providr.IO and invite collaborators to join you in unlimited features usage.</p>
+                                    <h3>{{ 'plan.private.fee'|trans }}</h3>
+                                    <p>{{ 'plan.private.description'|trans }}</p>
                                 </div>
                                 <div class="panel-footer text-center">
                                     {% if user.isBillingAddressComplete() %}
                                         {% if user.isPublicPlan() %}
-                                            <a href="{{ _ctrl.getUrl('user_billing_upgrade', {plan:constant('AppBundle\\Entity\\User::PLAN_PRIVATE')}) }}" class="btn btn-primary">Upgrade your account</a>
+                                            <a href="{{ _ctrl.getUrl('user_billing_upgrade', {plan:constant('AppBundle\\Entity\\User::PLAN_PRIVATE')}) }}" class="btn btn-primary">{{ 'plan.private.change'|trans }}</a>
                                         {% else %}
-                                            <a class="btn btn-default" disabled="disabled">Current plan</a>
+                                            <a class="btn btn-default" disabled="disabled">{{ 'plan.private.current'|trans }}</a>
                                         {% endif %}
                                     {% else %}
                                         <a href="#" class="btn btn-default text-navy">
-                                            <strong>Please fill your billing informations above first</strong>
+                                            <strong>{{ 'plan.private.informations'|trans }}</strong>
                                         </a>
                                     {% endif %}
                                 </div>
