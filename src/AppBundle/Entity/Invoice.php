@@ -74,18 +74,25 @@ class Invoice extends Entity
      */
     private $status = self::STATUS_CREATED;
     /**
-     * External payment platform id
-     * @var int $token
+     * External payment platform invoice id
+     * @var string $token
      *
-     * @ORM\Column(type="string")
+     * @ORM\Column(type="string", nullable=true)
      */
     private $token;
     /**
-     * @var int $paymentMethod
+     * @var string $paymentMethod
      *
      * @ORM\Column(type="string")
      */
     private $paymentMethod;
+    /**
+     * PayPal transaction token
+     * @var string $payPalToken
+     *
+     * @ORM\Column(type="string", nullable=true)
+     */
+    private $payPalToken;
     /**
      * @return bool
      */
@@ -339,5 +346,26 @@ class Invoice extends Entity
     public function getPaymentMethod()
     {
         return $this->paymentMethod;
+    }
+    /**
+     * Set payPalToken
+     *
+     * @param string $payPalToken
+     *
+     * @return Invoice
+     */
+    public function setPayPalToken($payPalToken)
+    {
+        $this->payPalToken = $payPalToken;
+        return $this;
+    }
+    /**
+     * Get payPalToken
+     *
+     * @return string
+     */
+    public function getPayPalToken()
+    {
+        return $this->payPalToken;
     }
 }

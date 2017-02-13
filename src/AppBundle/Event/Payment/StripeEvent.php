@@ -123,6 +123,16 @@ class StripeEvent extends AbstractPaymentEvent
     }
     /**
      * {@inheritDoc}
+     * @see \AppBundle\Event\Payment\AbstractPaymentEvent::getInvoiceIdentificationFields()
+     */
+    public function getInvoiceIdentificationFields()
+    {
+        return array(
+            'token' => $this->getInvoiceToken(),
+        );
+    }
+    /**
+     * {@inheritDoc}
      * @see \AppBundle\Event\Payment\AbstractPaymentEvent::isPaid()
      */
     public function isPaid()

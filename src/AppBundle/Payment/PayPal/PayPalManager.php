@@ -33,6 +33,7 @@ use PayPal\StructType\DoExpressCheckoutPaymentRequestDetailsType;
 use PayPal\StructType\GetExpressCheckoutDetailsResponseType;
 use WsdlToPhp\PackageBase\AbstractSoapClientBase;
 use PayPal\ClassMap;
+use AppBundle\Event\Payment\PayPalEvent;
 
 class PayPalManager extends AbstractPaymentManager
 {
@@ -186,7 +187,7 @@ class PayPalManager extends AbstractPaymentManager
                 $date->add(new \DateInterval('P1M'));
                 break;
             case UpgradePlan::PERIODICITY_YEARLY:
-                $date->add(new \DateInterval('P1M'));
+                $date->add(new \DateInterval('P1Y'));
                 break;
         }
         return new RecurringPaymentsProfileDetailsType($date->format(\DateTime::ISO8601));
@@ -202,7 +203,8 @@ class PayPalManager extends AbstractPaymentManager
         $paymentDetails = $details->getGetExpressCheckoutDetailsResponseDetails()->getPaymentDetails();
         $paymentDetails = array_shift($paymentDetails);
         $paymentDetails->setShipToAddress(null)->setNotifyURL($this->getIpnUrl())->setCustom(json_encode(array(
-            'plan' => $plan->getUser()->getPlanValue($plan->getBillingPlan()),
+            PayPalEvent::PLAN_TOKEN_KEY => $plan->getUser()->getPlanValue($plan->getBillingPlan()),
+            PayPalEvent::PAYMENT_TOKEN_KEY => $plan->getPaymentToken(),
         )));
         return clone $paymentDetails;
     }

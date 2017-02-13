@@ -59,6 +59,18 @@ class PayPalEvent extends AbstractPaymentEvent
      */
     const PAYPAL_RECURRING_PAYMENT_FAILED = 'recurring_payment_failed';
     /**
+     * @var string
+     */
+    const SUBSCRIPTION_TOKEN_KEY = 'payPalSubscriptionToken';
+    /**
+     * @var string
+     */
+    const PAYMENT_TOKEN_KEY = 'payPalPaymentToken';
+    /**
+     * @var string
+     */
+    const PLAN_TOKEN_KEY = 'payPalPlanToken';
+    /**
      * @var string[]
      */
     private $event;
@@ -74,14 +86,14 @@ class PayPalEvent extends AbstractPaymentEvent
      */
     public function getType()
     {
-        return $this->event['txn_type'];
+        return $this->getValue('txn_type');
     }
     /**
      * @return string
      */
     public function getCustomerId()
     {
-        return $this->event['payer_id'];
+        return $this->getValue('payer_id');
     }
     /**
      * {@inheritDoc}
@@ -89,7 +101,7 @@ class PayPalEvent extends AbstractPaymentEvent
      */
     public function getAmount()
     {
-        return (int) $this->event['mc_gross'] * 100;
+        return (int) $this->getValue('mc_gross', 0) * 100;
     }
     /**
      * {@inheritDoc}
@@ -100,10 +112,10 @@ class PayPalEvent extends AbstractPaymentEvent
         switch ($this->getType()) {
             case self::PAYPAL_SUBSCRIPTION_PAYMENT:
             case self::PAYPAL_EXPRESS_CHECKOUT:
-                return json_decode($this->event['custom'], false)->plan;
+                return $this->getCustomValue(self::PLAN_TOKEN_KEY);
                 break;
         }
-        return $this->event['custom'];
+        return $this->getValue('custom');
     }
     /**
      * {@inheritDoc}
@@ -117,11 +129,21 @@ class PayPalEvent extends AbstractPaymentEvent
     }
     /**
      * {@inheritDoc}
+     * @see \AppBundle\Event\Payment\AbstractPaymentEvent::getInvoiceIdentificationFields()
+     */
+    public function getInvoiceIdentificationFields()
+    {
+        return array(
+            'payPalToken' => $this->getPaymentToken(),
+        );
+    }
+    /**
+     * {@inheritDoc}
      * @see \AppBundle\Event\Payment\AbstractPaymentEvent::isPaid()
      */
     public function isPaid()
     {
-        return $this->event['payment_status'] === PaymentStatusCodeType::VALUE_COMPLETED;
+        return $this->getValue('payment_status') === PaymentStatusCodeType::VALUE_COMPLETED;
     }
     /**
      * {@inheritDoc}
@@ -129,7 +151,15 @@ class PayPalEvent extends AbstractPaymentEvent
      */
     public function getInvoiceToken()
     {
-        return $this->event['txn_id'];
+        return $this->getValue('txn_id');
+    }
+    /**
+     * {@inheritDoc}
+     * @see \AppBundle\Event\Payment\AbstractPaymentEvent::getInvoiceToken()
+     */
+    public function getPaymentToken()
+    {
+        return $this->getCustomValue(self::PAYMENT_TOKEN_KEY);
     }
     /**
      * {@inheritDoc}
@@ -153,6 +183,60 @@ class PayPalEvent extends AbstractPaymentEvent
      */
     public function getSubscriptionToken()
     {
-        return $this->event['mp_id'];
+        $token = null;
+        switch ($this->getType()) {
+            case self::PAYPAL_SUBSCRIPTION_PAYMENT:
+                $token = $this->getValue('mp_id');
+                break;
+            case self::PAYPAL_EXPRESS_CHECKOUT:
+                return $this->getCustomValue(self::SUBSCRIPTION_TOKEN_KEY);
+                break;
+        }
+        return $token;
+    }
+    /**
+     * @param sring $key
+     * @param mixed $value
+     * @return PayPalEvent
+     */
+    protected function setCustomValue($key, $value)
+    {
+        $custom = json_decode($this->getValue('custom', 'null'), false);
+        if (is_object($custom)) {
+            $custom->{$key} = $value;
+        } else {
+            $custom = array(
+                $key => $value,
+            );
+        }
+        $this->event['custom'] = json_encode($custom);
+        return $this;
+    }
+    /**
+     * @param string $token
+     * @return PayPalEvent
+     */
+    public function setSubscriptionToken($token)
+    {
+        return $this->setCustomValue(self::SUBSCRIPTION_TOKEN_KEY, $token);
+    }
+    /**
+     * @param string $key
+     * @param string $fallback
+     * @return string
+     */
+    protected function getValue($key, $fallback = null)
+    {
+        return array_key_exists($key, $this->event) ? $this->event[$key] : $fallback;
+    }
+    /**
+     * @param string $key
+     * @param string $fallback
+     * @return string
+     */
+    protected function getCustomValue($key, $fallback = null)
+    {
+        $custom = json_decode($this->getValue('custom', 'null'), false);
+        return is_object($custom) && isset($custom->{$key}) ? $custom->{$key} : $fallback;
     }
 }

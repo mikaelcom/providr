@@ -46,6 +46,17 @@ class StripeEventTest extends AbstractPaymentEventTest
     /**
      *
      */
+    public function testGetInvoiceIdentificationFields()
+    {
+        $customerFields = array(
+            'token' => 'in_19fyiWB3ccCMeUb2kCcPIfEx',
+        );
+        $this->assertSame($customerFields, $this->getEvent('event.invoice.payment_succeeded.json')->getInvoiceIdentificationFields());
+        $this->assertSame($customerFields, $this->getEvent('event.invoice.created.json')->getInvoiceIdentificationFields());
+    }
+    /**
+     *
+     */
     public function testGetPlan()
     {
         $this->assertSame(UpgradePlan::PLAN_PRIVATE, $this->getEvent('event.invoice.payment_succeeded.json')->getPlan());

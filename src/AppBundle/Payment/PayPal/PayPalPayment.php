@@ -52,6 +52,7 @@ class PayPalPayment extends AbstractPayment
         }
     }
     /**
+     * Called after customer confirmed on providr.IO, back from PayPal login/billing agreement, when the customer accepts the plan
      * @param UpgradePlan $plan
      * @throws PayPayExpressChekoutAckErrorException
      * @throws PaymentException
@@ -111,6 +112,7 @@ class PayPalPayment extends AbstractPayment
         return 'AppBundle:Payment:PayPal/login_with_paypal.html.twig';
     }
     /**
+     * Called when customer confirms it wants to upgrade and pay with PayPal
      * {@inheritDoc}
      * @see \AppBundle\Payment\AbstractPayment::proceedSubscriptionUsingUpgradePlan()
      */
@@ -173,7 +175,7 @@ class PayPalPayment extends AbstractPayment
         if (is_array($eventData) && !empty($eventData)) {
             $this->dispatchEvent(PayPalEvent::NAME, new PayPalEvent($eventData));
         } else {
-            throw new \InvalidArgumentException(sprintf('Invalid event data: %s', print_r($eventData, true)));
+            throw new \InvalidArgumentException(sprintf('Invalid event data: %s', json_encode($eventData, true)));
         }
     }
     /**

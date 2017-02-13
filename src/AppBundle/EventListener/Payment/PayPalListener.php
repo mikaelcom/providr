@@ -3,6 +3,8 @@
 namespace AppBundle\EventListener\Payment;
 
 use AppBundle\Event\Payment\PayPalEvent;
+use AppBundle\Entity\User;
+use AppBundle\Entity\Invoice;
 
 class PayPalListener extends PaymentListener
 {
@@ -49,6 +51,24 @@ class PayPalListener extends PaymentListener
      */
     protected function onPayPalEventExpressCheckout(PayPalEvent $event)
     {
+        // if the event concerns a subscription, we have to hack the event in order to conserve a generic behaviour in the PaymentListener methods,
+        // this is why if the payment is paid and the plan is defined and the payPalPaymentToken is defined and match an invoice
+        // (previously created during the subscription process), then we can be confident and establish that this completed payment concerns the subscription,
+        // so we can define the subscription token with the subscription token stored in the user account
+        if ($event->isPaid() && !empty($paymentToken = $event->getPaymentToken()) && !empty($plan = $event->getPlan())) {
+            $user = $this->getUserRepository()->findOneByPayPalCustomerId($event->getCustomerId());
+            if ($user instanceof User && $user->getBillingPlanToken()) {
+                // ensure invoice exists as it should have been created during the subscription process
+                $invoice = $this->getInvoiceRepository()->findOneBy(array(
+                    'user' => $user,
+                    'payPalToken' => $paymentToken,
+                    'plan' => $plan,
+                ));
+                if ($invoice instanceof Invoice) {
+                    $event->setSubscriptionToken($user->getBillingPlanToken());
+                }
+            }
+        }
         $this->dispatchPlanSubscribed($event);
         $this->dispatchInvoicePaid($event);
     }

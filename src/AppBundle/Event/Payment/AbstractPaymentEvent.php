@@ -43,4 +43,8 @@ abstract class AbstractPaymentEvent extends Event
      * @return array[id] => 2 or array[stripeCustomerId] => cus_9zyfQC4f3gkCgh
      */
     abstract public function getUserIdentificationFields();
+    /**
+     * @return array[id] => 2 or array[payPalToken] => EC-53353556GV2817248
+     */
+    abstract public function getInvoiceIdentificationFields();
 }

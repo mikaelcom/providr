@@ -14,6 +14,7 @@ use AppBundle\Entity\UpgradePlan;
 use Symfony\Component\HttpFoundation\Response;
 use AppBundle\Payment\Exception\AbstractPaymentException;
 use AppBundle\Payment\PayPal\PayPalPayment;
+use AppBundle\Entity\Invoice;
 
 /**
  * @Route("/admin/user/billing")
@@ -167,13 +168,26 @@ class AdminUserBillingController extends AdminUserController
             /** @var User $user */
             $user = $this->getUser();
             $upgradePlan = new UpgradePlan();
-            $upgradePlan->setBillingMethod($method)->setBillingPeriodicity($periodicity)->setBillingPlan($plan);
+            $upgradePlan->setBillingMethod($method)->setBillingPeriodicity($periodicity)->setBillingPlan($plan)->setUser($user);
             $token = $request->get('token');
             $payerId = $request->get('PayerID');
             // store user paypal id, set payment token
             if (!empty($token) && !empty($payerId)) {
+                // update user PayPal customer id
                 $user->setPayPalCustomerId($payerId);
-                $this->persistAndFlush($user);
+                // create invoice associated to this token
+                // upgrade plan, amount is multipled by 100 as we only store 6055 for 60.552
+                $invoice = new Invoice();
+                $invoice->setAmount((int) $upgradePlan->getAmount() * 100)
+                    ->setPaymentMethod($method)
+                    ->setPayPalToken($token)
+                    ->setPlan($user->getPlanValue($plan))
+                    ->setTitle($upgradePlan->getDescription())
+                    ->setUser($user);
+                $this->persistAndFlush(array(
+                    $user,
+                    $invoice,
+                ));
                 $upgradePlan->setPaymentToken($token);
             }
             // create form

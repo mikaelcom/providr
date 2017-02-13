@@ -17,16 +17,14 @@ class PayPalEventTest extends AbstractPaymentEventTest
      */
     public function testIsPaid()
     {
-        $this->assertTrue($this->getEvent('event.invoice.payment_succeeded.json')->isPaid());
-        $this->assertTrue($this->getEvent('event.charge.succeeded.json')->isPaid());
+        $this->assertTrue($this->getEvent('event.express_checkout.completed.json')->isPaid());
     }
     /**
      *
      */
     public function testGetAmount()
     {
-        $this->assertSame(500, $this->getEvent('event.invoice.payment_succeeded.json')->getAmount());
-        $this->assertSame(500, $this->getEvent('event.charge.succeeded.json')->getAmount());
+        $this->assertSame(6000, $this->getEvent('event.express_checkout.completed.json')->getAmount());
     }
     /**
      *
@@ -34,54 +32,70 @@ class PayPalEventTest extends AbstractPaymentEventTest
     public function testGetUserIdentificationFields()
     {
         $customerFields = array(
-            'stripeCustomerId' => 'cus_9zyfQC4f3gkCgh',
+            'payPalCustomerId' => '4PXXP33VJPHMN',
         );
-        $this->assertSame($customerFields, $this->getEvent('event.invoice.payment_succeeded.json')->getUserIdentificationFields());
-        $this->assertSame($customerFields, $this->getEvent('event.invoice.created.json')->getUserIdentificationFields());
-        $this->assertSame($customerFields, $this->getEvent('event.charge.succeeded.json')->getUserIdentificationFields());
-        $this->assertSame($customerFields, $this->getEvent('event.customer.subscription.created.json')->getUserIdentificationFields());
-        $this->assertSame($customerFields, $this->getEvent('event.customer.subscription.deleted.json')->getUserIdentificationFields());
+        $this->assertSame($customerFields, $this->getEvent('event.express_checkout.completed.json')->getUserIdentificationFields());
+    }
+    /**
+     *
+     */
+    public function testGetInvoiceIdentificationFields()
+    {
+        $customerFields = array(
+            'payPalToken' => 'EC-2Y561436EV9708402',
+        );
+        $this->assertSame($customerFields, $this->getEvent('event.express_checkout.completed.json')->getInvoiceIdentificationFields());
     }
     /**
      *
      */
     public function testGetPlan()
     {
-        $this->assertSame(UpgradePlan::PLAN_PRIVATE, $this->getEvent('event.invoice.payment_succeeded.json')->getPlan());
-        $this->assertSame(UpgradePlan::PLAN_PRIVATE, $this->getEvent('event.customer.subscription.created.json')->getPlan());
-        $this->assertSame(UpgradePlan::PLAN_PRIVATE, $this->getEvent('event.customer.subscription.deleted.json')->getPlan());
+        $this->assertSame(UpgradePlan::PLAN_PRIVATE, $this->getEvent('event.express_checkout.completed.json')->getPlan());
     }
     /**
      *
      */
     public function testGetInvoiceToken()
     {
-        $this->assertSame('in_19fyiWB3ccCMeUb2kCcPIfEx', $this->getEvent('event.invoice.payment_succeeded.json')->getInvoiceToken());
-        $this->assertSame('in_19fyiWB3ccCMeUb2kCcPIfEx', $this->getEvent('event.invoice.created.json')->getInvoiceToken());
+        $this->assertSame('65W21196T7643545H', $this->getEvent('event.express_checkout.completed.json')->getInvoiceToken());
     }
     /**
      *
      */
     public function testGetInvoiceTitle()
     {
-        $this->assertSame(PayPalEvent::INVOICE_TITLE, $this->getEvent('event.invoice.payment_succeeded.json')->getInvoiceTitle());
-        $this->assertSame(PayPalEvent::INVOICE_TITLE, $this->getEvent('event.invoice.created.json')->getInvoiceTitle());
+        $this->assertSame(PayPalEvent::INVOICE_TITLE, $this->getEvent('event.express_checkout.completed.json')->getInvoiceTitle());
     }
     /**
      *
      */
     public function testGetSubscriptionToken()
     {
-        $this->assertSame('sub_9zyfiwGIUGTyiR', $this->getEvent('event.customer.subscription.created.json')->getSubscriptionToken());
-        $this->assertSame('sub_9zyfiwGIUGTyiR', $this->getEvent('event.invoice.payment_succeeded.json')->getSubscriptionToken());
+        $this->assertSame('I-YD80WTJNB9YX', $this->getEvent('event.express_checkout.completed.json')->getSubscriptionToken());
     }
     /**
      *
      */
     public function testGetMethod()
     {
-        $this->assertSame(PayPalManager::METHOD, $this->getEvent('event.invoice.payment_succeeded.json')->getMethod());
-        $this->assertSame(PayPalManager::METHOD, $this->getEvent('event.invoice.created.json')->getMethod());
+        $this->assertSame(PayPalManager::METHOD, $this->getEvent('event.express_checkout.completed.json')->getMethod());
+    }
+    /**
+     *
+     */
+    public function testGetCustomValue()
+    {
+        $this->assertNull($this->getEvent('event.express_checkout.empty_custom.json')->getPlan());
+        $this->assertNull($this->getEvent('event.express_checkout.empty_custom.json')->getSubscriptionToken());
+    }
+    /**
+     *
+     */
+    public function testSetSubscripionToken()
+    {
+        $this->assertSame('I-1234567890', $this->getEvent('event.express_checkout.empty_custom.json')->setSubscriptionToken('I-1234567890')->getSubscriptionToken());
+        $this->assertSame('I-0987654321', $this->getEvent('event.express_checkout.completed.json')->setSubscriptionToken('I-0987654321')->getSubscriptionToken());
     }
     /**
      * @param string $eventResource
@@ -89,6 +103,6 @@ class PayPalEventTest extends AbstractPaymentEventTest
      */
     public function getEvent($eventResource)
     {
-        return new PayPalEvent(require $this->getResourceContent($eventResource));
+        return new PayPalEvent(json_decode($this->getResourceContent($eventResource), true));
     }
 }
