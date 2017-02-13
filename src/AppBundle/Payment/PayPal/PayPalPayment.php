@@ -138,9 +138,13 @@ class PayPalPayment extends AbstractPayment
         );
         $billingAgreements = array(
             new BillingAgreementDetailsType(BillingCodeType::VALUE_RECURRING_PAYMENTS, $upgradePlan->getDescription(), MerchantPullPaymentCodeType::VALUE_INSTANT_ONLY),
-            //new BillingAgreementDetailsType(BillingCodeType::VALUE_MERCHANT_INITIATED_BILLING_SINGLE_AGREEMENT, $upgradePlan->getPlan(), MerchantPullPaymentCodeType::VALUE_INSTANT_ONLY)
         );
         $details->setBillingAgreementDetails($billingAgreements)
+            ->setBrandName('Providr.IO')
+            ->setCpp_cart_border_color('1ab394')
+            ->setCpp_header_back_color('1ab394')
+            ->setCpp_header_border_color('1ab394')
+            ->setCpp_payflow_color('1ab394')
             ->setCancelURL($cancelUrl)
             ->setLandingPage(LandingPageType::VALUE_LOGIN)
             ->setNoShipping('1')

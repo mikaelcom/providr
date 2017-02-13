@@ -83,7 +83,7 @@ class UpgradePlan
      */
     public function getDescription()
     {
-        return $this->getPlan();
+        return 'Providr.IO subscription plan';
     }
     /**
      /**

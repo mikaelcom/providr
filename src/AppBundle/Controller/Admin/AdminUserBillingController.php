@@ -217,7 +217,7 @@ class AdminUserBillingController extends AdminUserController
                 'form' => $form->createView(),
             ));
         } catch (PayPalExpressChekoutAckErrorException $e) {
-            if($e->mustRedirectToPayPal()) {
+            if ($e->mustRedirectToPayPal()) {
                 return new RedirectResponse($paymentService->getExpressCheckoutDetails($token));
             }
             $errorMessages[] = $e->getErrorMessage();
