@@ -239,7 +239,7 @@ class AdminUserBillingController extends AdminUserController
      */
     public function viewCancelPayPalPaymentAction($plan, $method, $periodicity)
     {
-        return $this->voidUserUpradePlan()->render('AppBundle:Admin:User/billing_upgrade_canceledpaypalpayment.html.twig', array(
+        return $this->voidUserUpradePlan()->render('AppBundle:Admin:User/billing_upgrade_canceled_paypal_payment.html.twig', array(
             'plan' => (int) $plan,
             'method' => $method,
             'periodicity' => $periodicity,

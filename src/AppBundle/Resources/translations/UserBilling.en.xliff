@@ -15,6 +15,10 @@
                 <source>delete</source>
                 <target>Delete</target>
             </trans-unit>
+            <trans-unit id="proceed">
+                <source>proceed</source>
+                <target>Proceed</target>
+            </trans-unit>
             <!-- Billing -->
             <trans-unit id="billing.edit.title">
                 <source>billing.edit.title</source>
@@ -126,6 +130,64 @@
             <trans-unit id="plan.private.informations">
                 <source>plan.private.informations</source>
                 <target>Please fill your billing informations above first</target>
+            </trans-unit>
+            <!-- Upgrade -->
+            <trans-unit id="upgrade.title">
+                <source>upgrade.title</source>
+                <target>Upgrade your plan to </target>
+            </trans-unit>
+            <trans-unit id="upgrade.submit">
+                <source>upgrade.submit</source>
+                <target>Upgrade your plan</target>
+            </trans-unit>
+            <trans-unit id="upgrade.sumup.title">
+                <source>upgrade.sumup.title</source>
+                <target>Sumup</target>
+            </trans-unit>
+            <trans-unit id="upgrade.cost.title">
+                <source>upgrade.cost.title</source>
+                <target>Cost duration</target>
+            </trans-unit>
+            <trans-unit id="upgrade.payment_method.title">
+                <source>upgrade.payment_method.title</source>
+                <target>Payment method</target>
+            </trans-unit>
+            <trans-unit id="upgrade.charged.title">
+                <source>upgrade.charged.title</source>
+                <target>Charge today</target>
+            </trans-unit>
+            <trans-unit id="upgrade.next_payment.title">
+                <source>upgrade.next_payment.title</source>
+                <target>Your next payment will be executed on </target>
+            </trans-unit>
+            <trans-unit id="upgrade.error.title">
+                <source>upgrade.error.title</source>
+                <target>An error occurred</target>
+            </trans-unit>
+            <!-- PayPal -->
+            <trans-unit id="upgrade.paypal.confirmation.title">
+                <source>upgrade.paypal.confirmation.title</source>
+                <target>Confirm your PayPal payment for the account plan </target>
+            </trans-unit>
+            <trans-unit id="upgrade.paypal.confirmation">
+                <source>upgrade.paypal.confirmation</source>
+                <target>PayPal payment confirmation</target>
+            </trans-unit>
+            <trans-unit id="upgrade.paypal.cancellation.title">
+                <source>upgrade.paypal.cancellation.title</source>
+                <target>Confirm your PayPal payment for the account plan </target>
+            </trans-unit>
+            <trans-unit id="upgrade.paypal.cancellation.note">
+                <source>upgrade.paypal.cancellation.note</source>
+                <target>You have cancelled your payment on PayPal, no charge has been executed nor any recurring payment has been created.</target>
+            </trans-unit>
+            <trans-unit id="upgrade.paypal.cancellation.restart.note">
+                <source>upgrade.paypal.cancellation.restart.note</source>
+                <target>If you wish to restart the payment, please go back to the </target>
+            </trans-unit>
+            <trans-unit id="upgrade.paypal.cancellation.restart.link">
+                <source>upgrade.paypal.cancellation.restart.link</source>
+                <target>upgrade page</target>
             </trans-unit>
         </body>
     </file>

@@ -13,11 +13,11 @@
             <div class="col-xs-12">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
-                        <h3>Upgrade your plan to <span class="text-navy">{{ user.getPlanTranslation(plan)|trans }}</span></h3>
+                        <h3>{{ 'upgrade.paypal.cancellation.title'|trans }}<span class="text-navy">{{ user.getPlanTranslation(plan)|trans }}</span></h3>
                     </div>
                     <div class="ibox-content">
-                        <div class="alert alert-danger">You have cancelled your payment on PayPal.</div>
-                        <div class="alert alert-info">If you wish to restart the payment, please go back to the <a href="{{ _ctrl.getUrl('user_billing_upgrade', {plan:plan}) }}"><strong>upgrade page</strong></a>.</div>
+                        <div class="alert alert-danger">{{ 'upgrade.paypal.cancellation.note'|trans }}</div>
+                        <div class="alert alert-info">{{ 'upgrade.paypal.cancellation.restart.note'|trans }}<a href="{{ _ctrl.getUrl('user_billing_upgrade', {plan:plan}) }}"><strong>{{ 'upgrade.paypal.cancellation.restart.link'|trans }}</strong></a>.</div>
                     </div>
                 </div>
             </div>
