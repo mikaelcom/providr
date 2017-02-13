@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
+        <body>
+            <!-- Generics -->
+            <trans-unit id="save">
+                <source>save</source>
+                <target>Save changes</target>
+            </trans-unit>
+            <trans-unit id="cancel">
+                <source>cancel</source>
+                <target>Cancel</target>
+            </trans-unit>
+            <trans-unit id="delete">
+                <source>delete</source>
+                <target>Delete</target>
+            </trans-unit>
+            <!-- Profile -->
+            <trans-unit id="profile.edit.title">
+                <source>profile.edit.title</source>
+                <target>Edit your profile</target>
+            </trans-unit>
+            <trans-unit id="profile.username.label">
+                <source>profile.username.label</source>
+                <target>Username</target>
+            </trans-unit>
+            <trans-unit id="profile.email.label">
+                <source>profile.email.label</source>
+                <target>Email</target>
+            </trans-unit>
+            <trans-unit id="profile.name.label">
+                <source>profile.name.label</source>
+                <target>Full Name</target>
+            </trans-unit>
+            <trans-unit id="profile.name.note">
+                <source>profile.name.note</source>
+                <target>Used in emails (mainly technical) and admin interfaces.</target>
+            </trans-unit>
+            <trans-unit id="profile.optin.label">
+                <source>profile.optin.label</source>
+                <target>Newsletter subscription</target>
+            </trans-unit>
+            <trans-unit id="profile.optin.sublabel">
+                <source>profile.optin.sublabel</source>
+                <target>Yes, I want to receive the newsletter.</target>
+            </trans-unit>
+            <trans-unit id="profile.optin.note">
+                <source>profile.optin.note</source>
+                <target>Very few communications</target>
+            </trans-unit>
+            <!-- Password -->
+            <trans-unit id="password.edit.title">
+                <source>password.edit.title</source>
+                <target>Change your password</target>
+            </trans-unit>
+            <trans-unit id="password.current_password.label">
+                <source>password.current_password.label</source>
+                <target>Current password</target>
+            </trans-unit>
+            <trans-unit id="password.new_password.label">
+                <source>password.new_password.label</source>
+                <target>New password</target>
+            </trans-unit>
+            <trans-unit id="password.confirm_password.label">
+                <source>password.confirm_password.label</source>
+                <target>Confirm new password</target>
+            </trans-unit>
+            <!-- Delete -->
+            <trans-unit id="delete.edit.title">
+                <source>delete.edit.title</source>
+                <target>Delete your account</target>
+            </trans-unit>
+            <trans-unit id="delete.current_password.label">
+                <source>delete.current_password.label</source>
+                <target>Current password</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

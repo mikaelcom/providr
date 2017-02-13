@@ -37,7 +37,7 @@ class AdminUserProfileController extends AdminUserController
      */
     public function updateUserProfileAction(Request $request)
     {
-        $form = $this->getUpdateProfileForm();
+        $form = $this->getUpdateProfileForm(true);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $this->persistAndFlush($form->getData());
@@ -106,23 +106,56 @@ class AdminUserProfileController extends AdminUserController
     /**
      * @return FormInterface
      */
-    protected function getUpdateProfileForm()
+    protected function getUpdateProfileForm($onSave = false)
     {
         $form = $this->createFormBuilder($this->getUser(), array(
             'csrf_protection' => true,
+            'translation_domain' => 'User',
         ))
             ->add('email', EmailType::class, array(
             'required' => false,
             'error_bubbling' => true,
+            'label_format' => 'profile.email.label',
+            'label_attr' => array(
+                'class' => 'col-sm-2 control-label',
+            ),
+            'attr' => array(
+                'class' => 'form-control',
+            ),
         ))
             ->add('name', TextType::class, array(
             'required' => false,
             'error_bubbling' => true,
+            'label_format' => 'profile.name.label',
+            'label_attr' => array(
+                'class' => 'col-sm-2 control-label',
+            ),
+            'attr' => array(
+                'class' => 'form-control',
+            ),
         ))
             ->add('optin', CheckboxType::class, array(
             'required' => false,
             'error_bubbling' => true,
+            'label_format' => 'profile.optin.label',
+            'label_attr' => array(
+                'class' => 'ontrol-label',
+            ),
         ));
+        if (!$onSave) {
+            $form->add('username', TextType::class, array(
+                'required' => false,
+                'label_format' => 'profile.username.label',
+                'label_attr' => array(
+                    'class' => 'col-sm-2 control-label',
+                ),
+                'attr' => array(
+                    'class' => 'form-control',
+                    'disabled' => 'disabled',
+                    'readonly' => 'readonly',
+                ),
+            ));
+        }
         return $form->getForm();
     }
     /**
@@ -133,14 +166,40 @@ class AdminUserProfileController extends AdminUserController
         $user = $this->getUser();
         $form = $this->createFormBuilder($user, array(
             'csrf_protection' => true,
+            'translation_domain' => 'User',
         ))->add('currentPassword', PasswordType::class, array(
             'constraints' => new UserPassword(),
             'error_bubbling' => true,
             'invalid_message' => 'error.current_password.mismatch',
+            'label_format' => 'password.current_password.label',
+            'label_attr' => array(
+                'class' => 'col-sm-2 control-label',
+            ),
+            'attr' => array(
+                'class' => 'form-control',
+            ),
         ))->add('plainPassword', RepeatedType::class, array(
             'type' => PasswordType::class,
             'error_bubbling' => true,
             'invalid_message' => 'error.repeated_password.mismatch',
+            'first_options' => array(
+                'label_format' => 'password.new_password.label',
+                'label_attr' => array(
+                    'class' => 'col-sm-2 control-label',
+                ),
+                'attr' => array(
+                    'class' => 'form-control',
+                ),
+            ),
+            'second_options' => array(
+                'label_format' => 'password.confirm_password.label',
+                'label_attr' => array(
+                    'class' => 'col-sm-2 control-label',
+                ),
+                'attr' => array(
+                    'class' => 'form-control',
+                ),
+            ),
         ));
         return $form->getForm();
     }
@@ -152,10 +211,18 @@ class AdminUserProfileController extends AdminUserController
         $user = $this->getUser();
         $form = $this->createFormBuilder($user, array(
             'csrf_protection' => true,
+            'translation_domain' => 'User',
         ))->add('currentPassword', PasswordType::class, array(
             'constraints' => new UserPassword(),
             'error_bubbling' => true,
             'invalid_message' => 'error.current_password.mismatch',
+            'label_format' => 'delete.current_password.label',
+            'label_attr' => array(
+                'class' => 'col-sm-2 control-label',
+            ),
+            'attr' => array(
+                'class' => 'form-control',
+            ),
         ));
         return $form->getForm();
     }
