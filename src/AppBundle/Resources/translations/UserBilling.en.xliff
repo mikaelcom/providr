@@ -54,11 +54,11 @@
             </trans-unit>
             <trans-unit id="billing.method.paypal">
                 <source>billing.method.paypal</source>
-                <target>PayPal account</target>
+                <target>Pay with your PayPal account</target>
             </trans-unit>
             <trans-unit id="billing.method.stripe">
                 <source>billing.method.stripe</source>
-                <target>Credit card</target>
+                <target>Pay with your credit card</target>
             </trans-unit>
             <trans-unit id="billing.periodicity.label">
                 <source>billing.periodicity.label</source>
@@ -66,11 +66,11 @@
             </trans-unit>
             <trans-unit id="billing.periodicity.monthly">
                 <source>billing.periodicity.monthly</source>
-                <target>Monthly</target>
+                <target>Pay once a month</target>
             </trans-unit>
             <trans-unit id="billing.periodicity.yearly">
                 <source>billing.periodicity.yearly</source>
-                <target>Yearly</target>
+                <target>Pay once a year</target>
             </trans-unit>
             <trans-unit id="billing.periodicity.monthly.cost">
                 <source>billing.periodicity.monthly.cost</source>
@@ -188,6 +188,31 @@
             <trans-unit id="upgrade.paypal.cancellation.restart.link">
                 <source>upgrade.paypal.cancellation.restart.link</source>
                 <target>upgrade page</target>
+            </trans-unit>
+            <!-- Stripe -->
+            <trans-unit id="upgrade.stripe.number">
+                <source>upgrade.stripe.number</source>
+                <target>Number</target>
+            </trans-unit>
+            <trans-unit id="upgrade.stripe.expiration">
+                <source>upgrade.stripe.expiration</source>
+                <target>Expiration</target>
+            </trans-unit>
+            <trans-unit id="upgrade.stripe.expiration.month">
+                <source>upgrade.stripe.expiration.month</source>
+                <target>MM</target>
+            </trans-unit>
+            <trans-unit id="upgrade.stripe.expiration.year">
+                <source>upgrade.stripe.expiration.year</source>
+                <target>YY</target>
+            </trans-unit>
+            <trans-unit id="upgrade.stripe.security">
+                <source>upgrade.stripe.security</source>
+                <target>Security code</target>
+            </trans-unit>
+            <trans-unit id="upgrade.stripe.note">
+                <source>upgrade.stripe.note</source>
+                <target>Your credit card informations are not sent to our server nor stored on our server. They are only securely sent to </target>
             </trans-unit>
         </body>
     </file>

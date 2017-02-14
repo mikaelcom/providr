@@ -320,7 +320,7 @@ class AdminUserBillingController extends AdminUserController
             'invalid_message' => 'error.billing_method.required',
             'label_format' => 'billing.method.label',
             'label_attr' => array(
-                'class' => 'col-sm-2 control-label',
+                'class' => 'col-xs-4 control-label text-left',
             ),
             'attr' => array(
                 'class' => 'form-control',
@@ -334,9 +334,6 @@ class AdminUserBillingController extends AdminUserController
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_periodicity.required',
             'label_format' => 'billing.periodicity.label',
-            'label_attr' => array(
-                'class' => 'col-sm-2 control-label',
-            ),
             'attr' => array(
                 'class' => 'form-control',
             ),
