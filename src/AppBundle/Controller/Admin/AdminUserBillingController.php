@@ -361,12 +361,24 @@ class AdminUserBillingController extends AdminUserController
         return $form->getForm();
     }
     /**
+     * Return to plan user had
      * @return AdminUserBillingController
      */
     protected function voidUserUpradePlan()
     {
+        /** @var User $user */
+        $user = $this->getUser();
+        $plan = $user->getBillingPlan();
+        switch ($plan) {
+            case User::PLAN_PUBLIC:
+                $revertToPlan = User::PLAN_PRIVATE;
+                break;
+            case User::PLAN_PRIVATE:
+                $revertToPlan = User::PLAN_PUBLIC;
+                break;
+        }
         $this->persistAndFlush($this->getUser()
-            ->setBillingPlan(User::PLAN_PUBLIC)
+            ->setBillingPlan($revertToPlan)
             ->setBillingMethod(null)
             ->setBillingPeriodicity(null));
         return $this;
