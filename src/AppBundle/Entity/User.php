@@ -292,8 +292,10 @@ class User extends FOSUSer
         switch ($plan) {
             case self::PLAN_PUBLIC:
                 $fee = self::PLAN_PUBLIC_FEE;
+                break;
             case self::PLAN_PRIVATE:
                 $fee = self::PLAN_PRIVATE_FEE;
+                break;
         }
         return $fee * ($factor ? $factor : 1);
     }
