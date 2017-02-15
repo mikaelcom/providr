@@ -47,6 +47,13 @@ class UpgradePlan
      */
     protected $paymentToken;
     /**
+     * @return boolean
+     */
+    public function isFree()
+    {
+        return $this->getAmount() === 0;
+    }
+    /**
      * @return string
      */
     public function getPlan()
