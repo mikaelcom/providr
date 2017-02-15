@@ -109,7 +109,7 @@
             <!-- Private plan -->
             <trans-unit id="plan.private.title">
                 <source>plan.private.title</source>
-                <target>Personal</target>
+                <target>Private</target>
             </trans-unit>
             <trans-unit id="plan.private.fee">
                 <source>plan.private.fee</source>
@@ -151,6 +151,14 @@
             <trans-unit id="upgrade.payment_method.title">
                 <source>upgrade.payment_method.title</source>
                 <target>Payment method</target>
+            </trans-unit>
+            <trans-unit id="upgrade.payment.failed.restart.note">
+                <source>upgrade.payment.failed.restart.note</source>
+                <target>If you wish to restart the payment, please go back to the </target>
+            </trans-unit>
+            <trans-unit id="upgrade.payment.failed.restart.link">
+                <source>upgrade.payment.failed.restart.link</source>
+                <target>upgrade page</target>
             </trans-unit>
             <trans-unit id="upgrade.charged.title">
                 <source>upgrade.charged.title</source>

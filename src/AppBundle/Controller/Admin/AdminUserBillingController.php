@@ -117,7 +117,7 @@ class AdminUserBillingController extends AdminUserController
                 return new Response($response);
             } catch (AbstractPaymentException $e) {
                 $this->addFlash($e->getErrorKey(), $e->getErrorMessage());
-                return $this->redirectToRoute('admin_user_billing_upgrade_failed', array(
+                return $this->voidUserUpradePlan()->redirectToRoute('admin_user_billing_upgrade_failed', array(
                     'plan' => (int) $plan,
                     'method' => $upgradePlan->getBillingMethod(),
                     'periodicity' => $upgradePlan->getBillingPeriodicity(),

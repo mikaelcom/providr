@@ -18,9 +18,10 @@
                     <div class="ibox-content">
                         <div class="alert alert-danger">
                             {% for message in error_messages %}
-                                <div>{{ message }}<div>
+                                <div>{{ message }}</div>
                             {% endfor %}
                         </div>
+                        <div class="alert alert-info">{{ 'upgrade.payment.failed.restart.note'|trans }}<a href="{{ _ctrl.getUrl('user_billing_upgrade', {plan:plan}) }}"><strong>{{ 'upgrade.payment.failed.restart.link'|trans }}</strong></a>.</div>
                     </div>
                 </div>
             </div>
