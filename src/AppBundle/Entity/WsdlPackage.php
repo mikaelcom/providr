@@ -84,7 +84,7 @@ class WsdlPackage
      * @var int $downloadCount
      * @ORM\Column(type="integer", nullable=true, options={"default":0})
      */
-    private $downloadCount;
+    private $downloadCount = 0;
     /**
      * @ORM\PrePersist
      */
