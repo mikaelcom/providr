@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
+        <body>
+            <trans-unit id="welcome.user">
+                <source>welcome.user</source>
+                <target>Welcome %username%</target>
+            </trans-unit>
+            <trans-unit id="welcome.note">
+                <source>welcome.note</source>
+                <target>The dashboard area is under construction, it will available in the next weeks.</target>
+            </trans-unit>
+            <!--  no project -->
+            <trans-unit id="welcome.noproject.note">
+                <source>welcome.noproject.note</source>
+                <target>Meanwhile, you can start by </target>
+            </trans-unit>
+            <trans-unit id="welcome.noproject.link">
+                <source>welcome.noproject.link</source>
+                <target>creating your first project</target>
+            </trans-unit>
+            <!--  projects -->
+            <trans-unit id="welcome.project.note">
+                <source>welcome.noproject.note</source>
+                <target>Meanwhile, you can go to </target>
+            </trans-unit>
+            <trans-unit id="welcome.project.link">
+                <source>welcome.noproject.link</source>
+                <target>your projects</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
