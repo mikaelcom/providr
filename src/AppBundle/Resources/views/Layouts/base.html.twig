@@ -45,7 +45,7 @@
             {% endblock footer %}
         </div>
         {#<script type="text/javascript" src="//s7.addthis.com/js/300/addthis_widget.js#pubid=ra-58408e48894ee62d"></script>#}
-        {% javascripts '@front_javascripts' filter='uglifyjs2' %}
+        {% javascripts '@front_javascripts' %}
             <script src="{{ asset_url }}?{{ product_version }}"></script>
         {% endjavascripts %}
     </body>

@@ -158,6 +158,16 @@ class Wsdl
         return $this->getMode() === self::MODE_PUBLIC;
     }
     /**
+     * @return int[]
+     */
+    public static function getAvailableModes()
+    {
+        return array(
+            self::MODE_PUBLIC,
+            self::MODE_PRIVATE,
+        );
+    }
+    /**
      * Constructor
      */
     public function __construct()

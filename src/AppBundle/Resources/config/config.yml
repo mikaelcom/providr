@@ -83,9 +83,10 @@ assetic:
                 - 'bundles/app/js/admin.js'
                 - 'bundles/app/js/admin_angular.js'
                 - 'bundles/app/js/admin_billing.js'
+                - 'bundles/app/js/admin_project.js'
                 
     debug:          '%kernel.debug%'
     use_controller: '%kernel.debug%'
     filters:
         cssrewrite: ~
-        uglifyjs2: ~
+        # uglifyjs2: ~
