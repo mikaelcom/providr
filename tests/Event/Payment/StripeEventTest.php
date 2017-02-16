@@ -1,6 +1,6 @@
 <?php
 
-namespace Event\Payment;
+namespace Tests\Event\Payment;
 
 use AppBundle\Event\Payment\StripeEvent;
 use Stripe\Event;
@@ -48,11 +48,12 @@ class StripeEventTest extends AbstractPaymentEventTest
      */
     public function testGetInvoiceIdentificationFields()
     {
-        $customerFields = array(
+        $invoiceFields = array(
             'token' => 'in_19fyiWB3ccCMeUb2kCcPIfEx',
+            'paymentMethod' => StripeManager::METHOD,
         );
-        $this->assertSame($customerFields, $this->getEvent('event.invoice.payment_succeeded.json')->getInvoiceIdentificationFields());
-        $this->assertSame($customerFields, $this->getEvent('event.invoice.created.json')->getInvoiceIdentificationFields());
+        $this->assertSame($invoiceFields, $this->getEvent('event.invoice.payment_succeeded.json')->getInvoiceIdentificationFields());
+        $this->assertSame($invoiceFields, $this->getEvent('event.invoice.created.json')->getInvoiceIdentificationFields());
     }
     /**
      *

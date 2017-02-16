@@ -1,6 +1,6 @@
 <?php
 
-namespace Entity;
+namespace Tests\Entity;
 
 use Tests\TestCase;
 use AppBundle\Entity\UpgradePlan;

@@ -264,6 +264,13 @@ class User extends FOSUSer
         return $this->isPublicPlan() || ($this->isPrivatePlan() && $this->billingPlanIsActive && $this->billingPlanIsPaid);
     }
     /**
+     * @return boolean
+     */
+    public function canCreatePrivateProject()
+    {
+        return $this->isPrivatePlan() && $this->canUsePlan();
+    }
+    /**
      * @return string
      */
     public function getPlanTranslation($plan = null)

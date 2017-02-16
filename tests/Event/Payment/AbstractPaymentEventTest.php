@@ -1,6 +1,6 @@
 <?php
 
-namespace Event\Payment;
+namespace Tests\Event\Payment;
 
 use Tests\TestCase;
 

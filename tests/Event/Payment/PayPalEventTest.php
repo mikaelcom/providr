@@ -1,6 +1,6 @@
 <?php
 
-namespace Event\Payment;
+namespace Tests\Event\Payment;
 
 use AppBundle\Event\Payment\PayPalEvent;
 use AppBundle\Entity\UpgradePlan;
@@ -43,6 +43,7 @@ class PayPalEventTest extends AbstractPaymentEventTest
     {
         $customerFields = array(
             'payPalToken' => 'EC-2Y561436EV9708402',
+            'paymentMethod' => PayPalManager::METHOD,
         );
         $this->assertSame($customerFields, $this->getEvent('event.express_checkout.completed.json')->getInvoiceIdentificationFields());
     }
