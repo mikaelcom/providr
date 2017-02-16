@@ -53,9 +53,16 @@ abstract class AbstractPayment
      */
     final public function proceedSubscription(UpgradePlan $upgradePlan, $note = null)
     {
-        $upgradePlan->getUser()->setBillingMethod($upgradePlan->getBillingMethod())->setBillingPeriodicity($upgradePlan->getBillingPeriodicity())->setBillingPlan($upgradePlan->getBillingPlan());
+        // new subscription ([up|down]grade) means new payment (or payment cancel) which needs to be confirmed newly so we reset all required informations
+        $upgradePlan->getUser()
+            ->setBillingMethod($upgradePlan->getBillingMethod())
+            ->setBillingPeriodicity($upgradePlan->getBillingPeriodicity())
+            ->setBillingPlan($upgradePlan->getBillingPlan())
+            ->setBillingPlanIsPaid(false)
+            ->setBillingPlanIsActive(false);
         if ($upgradePlan->isFree()) {
             $status = $this->cancelSubscriptionUsingUpgradePlan($upgradePlan, $note = null);
+            // no more payment so nor more payment method and periodicity, everything else has already been resetted
             $upgradePlan->getUser()->setBillingMethod(null)->setBillingPeriodicity(null);
             return $status;
         } else {

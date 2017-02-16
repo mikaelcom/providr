@@ -4,14 +4,17 @@ namespace AppBundle\Payment\PayPal;
 
 use AppBundle\Payment\AbstractPaymentManager;
 use AppBundle\Entity\UpgradePlan;
+use AppBundle\Event\Payment\PayPalEvent;
 use PayPal\ServiceType\Set;
 use PayPal\ServiceType\Create;
 use PayPal\ServiceType\_Do;
 use PayPal\ServiceType\Get;
+use PayPal\ServiceType\Manage;
 use PayPal\EnumType\DetailLevelCodeType;
 use PayPal\EnumType\PaymentActionCodeType;
 use PayPal\EnumType\BillingPeriodType;
 use PayPal\EnumType\FailedPaymentActionType;
+use PayPal\EnumType\StatusChangeActionType;
 use PayPal\StructType\PaymentDetailsType;
 use PayPal\StructType\CustomSecurityHeaderType;
 use PayPal\StructType\UserIdPasswordType;
@@ -31,16 +34,11 @@ use PayPal\StructType\DoExpressCheckoutPaymentReq;
 use PayPal\StructType\DoExpressCheckoutPaymentRequestType;
 use PayPal\StructType\DoExpressCheckoutPaymentRequestDetailsType;
 use PayPal\StructType\GetExpressCheckoutDetailsResponseType;
-use WsdlToPhp\PackageBase\AbstractSoapClientBase;
-use PayPal\ClassMap;
-use AppBundle\Event\Payment\PayPalEvent;
-use PayPal\ServiceType\Manage;
 use PayPal\StructType\ManageRecurringPaymentsProfileStatusReq;
 use PayPal\StructType\ManageRecurringPaymentsProfileStatusRequestType;
 use PayPal\StructType\ManageRecurringPaymentsProfileStatusRequestDetailsType;
-use PayPal\EnumType\RecurringPaymentsProfileStatusType;
-use PayPal\EnumType\RecurringFlagType;
-use PayPal\EnumType\StatusChangeActionType;
+use WsdlToPhp\PackageBase\AbstractSoapClientBase;
+use PayPal\ClassMap;
 
 class PayPalManager extends AbstractPaymentManager
 {
