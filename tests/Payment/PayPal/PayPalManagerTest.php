@@ -8,6 +8,7 @@ use PayPal\ServiceType\Set;
 use PayPal\ServiceType\_Do;
 use PayPal\ServiceType\Create;
 use PayPal\ServiceType\Get;
+use PayPal\ServiceType\Manage;
 
 class PayPalManagerTest extends TestCase
 {
@@ -55,5 +56,13 @@ class PayPalManagerTest extends TestCase
     {
         $caller = $this->paypalManager->getGetCaller();
         $this->assertInstanceOf(Get::class, $caller);
+    }
+    /**
+     *
+     */
+    public function testManageCaller()
+    {
+        $caller = $this->paypalManager->getManageCaller();
+        $this->assertInstanceOf(Manage::class, $caller);
     }
 }

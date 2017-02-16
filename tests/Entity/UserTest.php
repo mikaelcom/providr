@@ -29,6 +29,6 @@ class UserTest extends TestCase
      */
     protected function getSection()
     {
-        return 'user';
+        return 'entity';
     }
 }

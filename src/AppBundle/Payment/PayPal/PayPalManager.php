@@ -34,6 +34,13 @@ use PayPal\StructType\GetExpressCheckoutDetailsResponseType;
 use WsdlToPhp\PackageBase\AbstractSoapClientBase;
 use PayPal\ClassMap;
 use AppBundle\Event\Payment\PayPalEvent;
+use PayPal\ServiceType\Manage;
+use PayPal\StructType\ManageRecurringPaymentsProfileStatusReq;
+use PayPal\StructType\ManageRecurringPaymentsProfileStatusRequestType;
+use PayPal\StructType\ManageRecurringPaymentsProfileStatusRequestDetailsType;
+use PayPal\EnumType\RecurringPaymentsProfileStatusType;
+use PayPal\EnumType\RecurringFlagType;
+use PayPal\EnumType\StatusChangeActionType;
 
 class PayPalManager extends AbstractPaymentManager
 {
@@ -75,6 +82,13 @@ class PayPalManager extends AbstractPaymentManager
     public function getSetCaller()
     {
         return $this->initiateCaller(Set::class);
+    }
+    /**
+     * @return Manage
+     */
+    public function getManageCaller()
+    {
+        return $this->initiateCaller(Manage::class);
     }
     /**
      * @param GetExpressCheckoutDetailsResponseType $details
@@ -119,6 +133,18 @@ class PayPalManager extends AbstractPaymentManager
     {
         $req = new SetExpressCheckoutReq();
         return $req->setSetExpressCheckoutRequest($this->initiateRequest(new SetExpressCheckoutRequestType()));
+    }
+    /**
+     * @param string $profileId
+     * @param string $note
+     * @param string $action
+     * @return ManageRecurringPaymentsProfileStatusReq
+     */
+    public function getManageRecurringProfileRequest($profileId, $note = null, $action = StatusChangeActionType::VALUE_SUSPEND)
+    {
+        $req = new ManageRecurringPaymentsProfileStatusReq();
+        $details = new ManageRecurringPaymentsProfileStatusRequestDetailsType($profileId, $action, $note);
+        return $req->setManageRecurringPaymentsProfileStatusRequest($this->initiateRequest(new ManageRecurringPaymentsProfileStatusRequestType($details)));
     }
     /**
      * @param Set|_Do|Create|Get $caller

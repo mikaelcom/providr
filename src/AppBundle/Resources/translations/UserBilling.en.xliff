@@ -222,6 +222,21 @@
                 <source>upgrade.stripe.note</source>
                 <target>Your credit card informations are not sent to our server nor stored on our server. They are only securely sent to </target>
             </trans-unit>
+            <!-- Free plan -->
+            <trans-unit id="upgrade.free.confirmation">
+                <source>upgrade.free.confirmation</source>
+                <target>Return to free Plan confirmation</target>
+            </trans-unit>
+            <trans-unit id="upgrade.free.note">
+                <source>upgrade.free.note</source>
+                <target><![CDATA[
+                <ul>
+                    <li><strong class="text-navy">No more payment: </strong>Recurring payment subscription is cancelled/deleted</li>
+                    <li><strong class="text-navy">No more access to private projects: </strong>make sure you download any private-generated package before you downgrade</li>
+                    <li><strong class="text-navy">Only public projects: </strong> immediately after you downgrade, you'll only be able to create public projects</li>
+                </ul>
+                ]]></target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

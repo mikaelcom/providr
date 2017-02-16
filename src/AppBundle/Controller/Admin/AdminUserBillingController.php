@@ -58,7 +58,7 @@ class AdminUserBillingController extends AdminUserController
     {
         return $this->render('AppBundle:Admin:User/billing_upgrade.html.twig', array(
             'plan' => (int) $plan,
-            'upgrade_form' => $upragdeForm ? $upragdeForm : $this->getUpgradeForm($plan)->createView(),
+            'upgrade_form' => $upragdeForm ? $upragdeForm : $this->getUpgradeForm((int) $plan)->createView(),
             'methods' => $this->getParameter('payment.methods'),
             'periodicities' => $this->getParameter('payment.periodicities'),
             'periodicities_factor' => $this->getParameter('payment.periodicities_factor'),
@@ -88,14 +88,13 @@ class AdminUserBillingController extends AdminUserController
      */
     public function updateUserBillingUpgradeAction($plan, Request $request)
     {
-        $form = $this->getUpgradeForm($plan);
+        $form = $this->getUpgradeForm((int) $plan);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             /** @var UpgradePlan $upgradePlan */
             $upgradePlan = $form->getData();
             /** @var User $user */
             $user = $this->getUser();
-            $upgradePlan->setUser($user);
             try {
                 $response = $this->getPaymentServiceForMethod($upgradePlan->getBillingMethod())->proceedSubscription($upgradePlan);
                 /**
@@ -130,7 +129,7 @@ class AdminUserBillingController extends AdminUserController
         }
     }
     /**
-     * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/success", name="admin_user_billing_upgrade_succeeded", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]+"})
+     * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/success", name="admin_user_billing_upgrade_succeeded", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]*"})
      * @Method({"GET"})
      */
     public function viewUserBillingUpgradeSucceededAction($plan, $method, $periodicity)
@@ -142,7 +141,7 @@ class AdminUserBillingController extends AdminUserController
         ));
     }
     /**
-     * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/error/{error}", name="admin_user_billing_upgrade_failed", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]+","error":"[a-zA-Z0-1_\-]+"})
+     * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/error/{error}", name="admin_user_billing_upgrade_failed", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]*","error":"[a-zA-Z0-1_\-]+"})
      * @Method({"GET"})
      * @param string $plan
      * @param string $method
@@ -160,7 +159,7 @@ class AdminUserBillingController extends AdminUserController
         ));
     }
     /**
-     * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/confirmpaypalpayment", name="admin_user_billing_upgrade_confirmpaypalpayment", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]+"})
+     * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/confirmpaypalpayment", name="admin_user_billing_upgrade_confirmpaypalpayment", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]*"})
      * @Method({"GET","POST"})
      */
     public function viewConfirmPayPalPaymentAction($plan, $method, $periodicity, Request $request)
@@ -234,7 +233,7 @@ class AdminUserBillingController extends AdminUserController
         ));
     }
     /**
-     * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/cancelpaypalpayment", name="admin_user_billing_upgrade_cancelpaypalpayment", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]+"})
+     * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/cancelpaypalpayment", name="admin_user_billing_upgrade_cancelpaypalpayment", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]*"})
      * @Method({"GET"})
      */
     public function viewCancelPayPalPaymentAction($plan, $method, $periodicity)
@@ -307,41 +306,45 @@ class AdminUserBillingController extends AdminUserController
      */
     protected function getUpgradeForm($plan)
     {
-        $form = $this->createFormBuilder(new UpgradePlan(), array(
+        $upgradePlan = new UpgradePlan();
+        $upgradePlan->setBillingPlan($plan)->setUser($this->getUser());
+        $form = $this->createFormBuilder($upgradePlan, array(
             'csrf_protection' => true,
             'translation_domain' => 'UserBilling',
-        ))
-            ->add('paymentToken', HiddenType::class)
-            ->add('billingPlan', HiddenType::class, array(
+        ))->add('paymentToken', HiddenType::class)->add('billingPlan', HiddenType::class, array(
             'data' => $plan,
-        ))
-            ->add('billingMethod', ChoiceType::class, array(
-            'error_bubbling' => true,
-            'invalid_message' => 'error.billing_method.required',
-            'label_format' => 'billing.method.label',
-            'label_attr' => array(
-                'class' => 'col-xs-4 control-label text-left',
-            ),
-            'attr' => array(
-                'class' => 'form-control',
-            ),
-            'choices' => $this->getParameter('payment.methods'),
-            'choice_label' => function ($choice) {
-                return sprintf('billing.method.%s', $choice);
-            },
-        ))
-            ->add('billingPeriodicity', ChoiceType::class, array(
-            'error_bubbling' => true,
-            'invalid_message' => 'error.billing_periodicity.required',
-            'label_format' => 'billing.periodicity.label',
-            'attr' => array(
-                'class' => 'form-control',
-            ),
-            'choices' => $this->getParameter('payment.periodicities'),
-            'choice_label' => function ($choice) {
-                return sprintf('billing.periodicity.%s', $choice);
-            },
         ));
+        if ($upgradePlan->isFree()) {
+            $upgradePlan->setBillingMethod($upgradePlan->getUser()->getBillingMethod())->setBillingPeriodicity(null);
+            $form->add('billingMethod', HiddenType::class)->add('billingPeriodicity', HiddenType::class);
+        } else {
+            $form->add('billingMethod', ChoiceType::class, array(
+                'error_bubbling' => true,
+                'invalid_message' => 'error.billing_method.required',
+                'label_format' => 'billing.method.label',
+                'label_attr' => array(
+                    'class' => 'col-xs-4 control-label text-left',
+                ),
+                'attr' => array(
+                    'class' => 'form-control',
+                ),
+                'choices' => $this->getParameter('payment.methods'),
+                'choice_label' => function ($choice) {
+                    return sprintf('billing.method.%s', $choice);
+                },
+            ))->add('billingPeriodicity', ChoiceType::class, array(
+                'error_bubbling' => true,
+                'invalid_message' => 'error.billing_periodicity.required',
+                'label_format' => 'billing.periodicity.label',
+                'attr' => array(
+                    'class' => 'form-control',
+                ),
+                'choices' => $this->getParameter('payment.periodicities'),
+                'choice_label' => function ($choice) {
+                    return sprintf('billing.periodicity.%s', $choice);
+                },
+            ));
+        }
         return $form->getForm();
     }
     /**

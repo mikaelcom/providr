@@ -24,6 +24,7 @@ use PayPal\EnumType\AckCodeType;
 use PayPal\EnumType\BillingCodeType;
 use PayPal\EnumType\MerchantPullPaymentCodeType;
 use AppBundle\Event\Payment\PayPalEvent;
+use PayPal\StructType\ManageRecurringPaymentsProfileStatusResponseType;
 
 class PayPalPayment extends AbstractPayment
 {
@@ -85,7 +86,7 @@ class PayPalPayment extends AbstractPayment
      * @throws PaymentException
      * @return PayPalPayment
      */
-    protected function createRecurringPaymentsProfile(GetExpressCheckoutDetailsResponseType $details, UpgradePlan $plan)
+    private function createRecurringPaymentsProfile(GetExpressCheckoutDetailsResponseType $details, UpgradePlan $plan)
     {
         // main vars
         $create = $this->getManager()->getCreateCaller();
@@ -168,6 +169,28 @@ class PayPalPayment extends AbstractPayment
             throw new PaymentException($set->getLastErrorForMethod(sprintf('%s::%s', get_class($set), 'setSetExpressCheckoutRequestDetails'))->getMessage());
         }
         return new RedirectResponse($this->getCheckoutUrl($token));
+    }
+    /**
+     * {@inheritDoc}
+     * @see \AppBundle\Payment\AbstractPayment::cancelSubscriptionUsingUpgradePlan()
+     */
+    protected function cancelSubscriptionUsingUpgradePlan(UpgradePlan $upgradePlan, $note = null)
+    {
+        // main vars
+        $manage = $this->getManager()->getManageCaller();
+        $req = $this->getManager()->getManageRecurringProfileRequest($upgradePlan->getUser()->getBillingPlanToken(), $note);
+        // send request
+        $result = $manage->ManageRecurringPaymentsProfileStatus($req);
+        $this->getManager()->logSoap($manage, 'ManageRecurringPaymentsProfileStatus');
+        // handle response
+        if ($result instanceof ManageRecurringPaymentsProfileStatusResponseType) {
+            if ($result->getAck() === AckCodeType::VALUE_FAILURE || $result->getAck() === AckCodeType::VALUE_FAILURE_WITH_WARNING) {
+                throw new PayPalExpressChekoutAckErrorException($result->getErrors());
+            }
+        } else {
+            throw new PaymentException($manage->getLastErrorForMethod(sprintf('%s::%s', get_class($manage), 'ManageRecurringPaymentsProfileStatus'))->getMessage());
+        }
+        return true;
     }
     /**
      * {@inheritDoc}

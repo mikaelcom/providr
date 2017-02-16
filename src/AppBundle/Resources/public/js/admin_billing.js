@@ -37,7 +37,7 @@
             return vm.upgradeForm.$$element.get(0);
         }
         // Stripe payment submission 
-        function submitStripPayment() {
+        function submitStripePayment() {
             Stripe.setPublishableKey(vm.stripe.key);
             Stripe.card.createToken({
                 number: vm.stripe.number,
@@ -81,8 +81,6 @@
                 case 'stripe':
                     methodCanUpgrade = stripeMethodCanUpgrade();
                     break;
-                case 'paypal':
-                    break;
             }
             return methodCanUpgrade && angular.isDefined(vm.billingMethod) && vm.billingMethod !== null && angular.isDefined(vm.billingPeriodicity) && vm.billingPeriodicity !== null;
         }
@@ -93,9 +91,9 @@
             vm.submitted = true;
             switch (vm.billingMethod) {
                 case 'stripe':
-                    submitStripPayment();
+                    submitStripePayment();
                     break;
-                case 'paypal':
+                default:
                     getForm().submit();
                     break;
             }

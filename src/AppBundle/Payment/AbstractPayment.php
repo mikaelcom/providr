@@ -51,10 +51,16 @@ abstract class AbstractPayment
      * @param UpgradePlan $upgradePlan
      * @return mixed
      */
-    final public function proceedSubscription(UpgradePlan $upgradePlan)
+    final public function proceedSubscription(UpgradePlan $upgradePlan, $note = null)
     {
         $upgradePlan->getUser()->setBillingMethod($upgradePlan->getBillingMethod())->setBillingPeriodicity($upgradePlan->getBillingPeriodicity())->setBillingPlan($upgradePlan->getBillingPlan());
-        return $this->proceedSubscriptionUsingUpgradePlan($upgradePlan);
+        if ($upgradePlan->isFree()) {
+            $status = $this->cancelSubscriptionUsingUpgradePlan($upgradePlan, $note = null);
+            $upgradePlan->getUser()->setBillingMethod(null)->setBillingPeriodicity(null);
+            return $status;
+        } else {
+            return $this->proceedSubscriptionUsingUpgradePlan($upgradePlan);
+        }
     }
     /**
      * @param mixed $event
@@ -73,6 +79,12 @@ abstract class AbstractPayment
      * @return bool|Response
      */
     abstract protected function proceedSubscriptionUsingUpgradePlan(UpgradePlan $upgradePlan);
+    /**
+     * @param UpgradePlan $upgradePlan
+     * @param string $note
+     * @return bool|Response
+     */
+    abstract protected function cancelSubscriptionUsingUpgradePlan(UpgradePlan $upgradePlan, $note = null);
     /**
      * @param Request $request
      * @return bool|Response

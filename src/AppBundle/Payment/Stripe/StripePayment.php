@@ -33,6 +33,15 @@ class StripePayment extends AbstractPayment
         return $this->subscribeToPlan($upgradePlan);
     }
     /**
+     * In this case, we have to cancel the subscription plan for the user
+     * {@inheritDoc}
+     * @see \AppBundle\Payment\AbstractPayment::cancelSubscriptionUsingUpgradePlan()
+     */
+    protected function cancelSubscriptionUsingUpgradePlan(UpgradePlan $upgradePlan, $note = null)
+    {
+        return $this->unsubscribeFromPlan($upgradePlan);
+    }
+    /**
      * {@inheritDoc}
      * @see \AppBundle\Payment\AbstractPayment::handleIpnEvent()
      */
@@ -77,12 +86,11 @@ class StripePayment extends AbstractPayment
         return $user->getStripeCustomerId();
     }
     /**
-     *
      * @param UpgradePlan $upgradePlan
      * @throws StripeSubscriptionException|StripeCustomerCreationException
      * @return boolean
      */
-    protected function subscribeToPlan(UpgradePlan $upgradePlan)
+    private function subscribeToPlan(UpgradePlan $upgradePlan)
     {
         // check that user has a Stripe account, if not create it
         $this->setApiKey()->checkUserStripeAccount($upgradePlan->getUser(), $upgradePlan->getPaymentToken());
@@ -98,9 +106,26 @@ class StripePayment extends AbstractPayment
         }
     }
     /**
+     *
+     * @param UpgradePlan $upgradePlan
+     * @throws StripeSubscriptionException|StripeCustomerCreationException
+     * @return boolean
+     */
+    private function unsubscribeFromPlan(UpgradePlan $upgradePlan)
+    {
+        $this->setApiKey();
+        $subscription = Subscription::retrieve($upgradePlan->getUser()->getBillingPlanToken());
+        if ($subscription instanceof Subscription) {
+            $subscription->cancel();
+            return true;
+        } else {
+            throw new StripeSubscriptionException($subscription);
+        }
+    }
+    /**
      * @return StripePayment
      */
-    protected function setApiKey()
+    private function setApiKey()
     {
         $this->getManager()->initApi();
         return $this;
