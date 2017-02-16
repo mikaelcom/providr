@@ -98,6 +98,14 @@ class PayPalEventTest extends AbstractPaymentEventTest
         $this->assertSame('I-0987654321', $this->getEvent('event.express_checkout.completed.json')->setSubscriptionToken('I-0987654321')->getSubscriptionToken());
     }
     /**
+     *
+     */
+    public function testIsPayPalIpnEventForProvidrPayment()
+    {
+        $this->assertTrue($this->getEvent('event.express_checkout.completed.json')->isPayPalIpnEventForProvidrPayment());
+        $this->assertFalse($this->getEvent('event.express_checkout.empty_custom.json')->isPayPalIpnEventForProvidrPayment());
+    }
+    /**
      * @param string $eventResource
      * @return PayPalEvent
      */

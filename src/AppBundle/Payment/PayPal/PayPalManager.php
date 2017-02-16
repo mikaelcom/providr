@@ -205,6 +205,7 @@ class PayPalManager extends AbstractPaymentManager
         $paymentDetails->setShipToAddress(null)->setNotifyURL($this->getIpnUrl())->setCustom(json_encode(array(
             PayPalEvent::PLAN_TOKEN_KEY => $plan->getUser()->getPlanValue($plan->getBillingPlan()),
             PayPalEvent::PAYMENT_TOKEN_KEY => $plan->getPaymentToken(),
+            PayPalEvent::PROVIDR_PAYPAL_IPN_EVENT => true,
         )));
         return clone $paymentDetails;
     }

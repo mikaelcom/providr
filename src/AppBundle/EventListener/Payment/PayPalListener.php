@@ -17,7 +17,7 @@ class PayPalListener extends PaymentListener
         $pieces = explode('_', ucwords($type, '_'));
         array_unshift($pieces, 'onPayPalEvent');
         $method = implode('', $pieces);
-        if (method_exists($this, $method)) {
+        if (method_exists($this, $method) && $event->isPayPalIpnEventForProvidrPayment()) {
             $this->logDebug(sprintf('PayPal Payment: event handled "%s" with method "%s"', $type, $method));
             return $this->$method($event);
         } else {

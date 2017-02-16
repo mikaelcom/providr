@@ -71,6 +71,10 @@ class PayPalEvent extends AbstractPaymentEvent
      */
     const PLAN_TOKEN_KEY = 'payPalPlanToken';
     /**
+     * @var string
+     */
+    const PROVIDR_PAYPAL_IPN_EVENT = 'payPalProvidrIpnEvent';
+    /**
      * @var string[]
      */
     private $event;
@@ -80,6 +84,14 @@ class PayPalEvent extends AbstractPaymentEvent
     public function __construct(array $event)
     {
         $this->event = $event;
+    }
+    /**
+     * Check if the ipn event is for Providr (could be for wsdltophp.com or any other platform)
+     * @return boolean
+     */
+    public function isPayPalIpnEventForProvidrPayment()
+    {
+        return $this->getCustomValue(self::PROVIDR_PAYPAL_IPN_EVENT, false) === true;
     }
     /**
      * @return string
