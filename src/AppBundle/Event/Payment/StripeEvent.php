@@ -129,6 +129,7 @@ class StripeEvent extends AbstractPaymentEvent
     {
         return array(
             'token' => $this->getInvoiceToken(),
+            'paymentMethod' => StripeManager::METHOD,
         );
     }
     /**

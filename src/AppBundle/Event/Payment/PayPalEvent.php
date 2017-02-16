@@ -147,6 +147,7 @@ class PayPalEvent extends AbstractPaymentEvent
     {
         return array(
             'payPalToken' => $this->getPaymentToken(),
+            'paymentMethod' => PayPalManager::METHOD,
         );
     }
     /**
