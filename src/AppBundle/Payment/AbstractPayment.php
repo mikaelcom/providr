@@ -59,14 +59,14 @@ abstract class AbstractPayment
             ->setBillingPeriodicity($upgradePlan->getBillingPeriodicity())
             ->setBillingPlan($upgradePlan->getBillingPlan())
             ->setBillingPlanIsPaid(false)
-            ->setBillingPlanIsActive(false)
-            ->setBillingPlanToken(null);
+            ->setBillingPlanIsActive(false);
         if ($upgradePlan->isFree()) {
             $status = $this->cancelSubscriptionUsingUpgradePlan($upgradePlan, $note = null);
             // no more payment so nor more payment method and periodicity, everything else has already been resetted
-            $upgradePlan->getUser()->setBillingMethod(null)->setBillingPeriodicity(null);
+            $upgradePlan->getUser()->setBillingMethod(null)->setBillingPeriodicity(null)->setBillingPlanToken(null);
             return $status;
         } else {
+            $upgradePlan->getUser()->setBillingPlanToken(null);
             return $this->proceedSubscriptionUsingUpgradePlan($upgradePlan);
         }
     }
