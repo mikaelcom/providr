@@ -2,6 +2,8 @@
 
 namespace AppBundle\Entity;
 
+use Symfony\Component\Validator\Constraints as Assert;
+
 /**
  *
  */
@@ -12,6 +14,8 @@ class ProjectCreation extends VersionCreation
      */
     public $updateDetection = false;
     /**
+     * @Assert\NotBlank()
+     * @Assert\NotNull()
      * @var bool
      */
     public $mode = Wsdl::MODE_PUBLIC;

@@ -43,6 +43,8 @@ class AdminProjectController extends AdminController
      */
     protected function getNewProjectForm()
     {
+        /** @var User $user */
+        $user = $this->getUser();
         $form = $this->createFormBuilder(new ProjectCreation(), array(
             'csrf_protection' => true,
             'translation_domain' => 'Project',
@@ -76,6 +78,11 @@ class AdminProjectController extends AdminController
             'choice_label' => function ($choice) {
                 return sprintf('project.mode.%s.label', $choice);
             },
+            'choice_attr' => function ($val) use ($user) {
+                return array(
+                    'data-can-create' => (string) $user->canCreateProjectInMode($val) ? 1 : 0,
+                );
+            },
         ))
             ->add('updateDetection', CheckboxType::class, array(
             'required' => false,
@@ -99,6 +106,7 @@ class AdminProjectController extends AdminController
             'attr' => array(
                 'class' => 'form-control editor codemirror newProject requireFromGroup-1-newProject',
                 'placeholder' => 'project.content.placeholder',
+                'data-mode' => 'application/xml',
             ),
         ))
             ->add('file', FileType::class, array(
@@ -112,6 +120,20 @@ class AdminProjectController extends AdminController
         ));
         $this->addOptionsToForm($form);
         return $form->getForm();
+    }
+    /**
+     * @param string|int $mode
+     * @return string
+     */
+    public function getLinkForProjectInMode($mode)
+    {
+        $url = '';
+        switch ((int) $mode) {
+            case Wsdl::MODE_PRIVATE:
+                $url = $this->getUrl('user_billing');
+                break;
+        }
+        return $url;
     }
     /**
      * @Route("/new/", name="admin_new_project")

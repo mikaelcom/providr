@@ -17,7 +17,7 @@
                     </div>
                     <div class="ibox-content">
                         {% include 'AppBundle:Parts:form_errors.html.twig' with {form:form} %}
-                        <form method="post" class="form-horizontal wizard steps" action="{{ url('admin_new_project') }}" enctype="multipart/form-data">
+                        <form method="post" class="form-horizontal wizard steps" action="{{ url('admin_new_project') }}" enctype="multipart/form-data" id="new_project" name="ctrl.newProject">
                             {{ form_widget(form._token) }}
                             <h1>{{ 'project.generalities.title'|trans }}</h1>
                             <fieldset>
@@ -32,7 +32,17 @@
                                 <div class="form-group">
                                     {{ form_label(form.mode) }}
                                     <div class="col-sm-10">
-                                        {{ form_widget(form.mode, {attr:{'data-ng-model':'ctrl.mode'}}) }}
+                                        {{ form_widget(form.mode, {attr:{'data-ng-model':'ctrl.mode','data-ng-change':'ctrl.onModeChanged()'}}) }}
+                                        {% for mode in form.mode.vars.choices %}
+                                            <div data-ng-if="ctrl.mode=='{{ mode.value }}'">
+                                                <span class="text-navy help-block m-b-none">{{ ('project.mode.'~mode.value~'.note')|trans }}</span>
+                                                {% if not(user.canCreateProjectInMode(mode.value)) and _ctrl.getLinkForProjectInMode(mode.value) != '' %}
+                                                    <a href="{{ _ctrl.getLinkForProjectInMode(mode.value) }}">
+                                                        <strong class="text-danger">{{ ('project.mode.'~mode.value~'.cantcreate.link')|trans }}</strong>
+                                                    </a>
+                                                {% endif %}
+                                            </div>
+                                        {% endfor %}
                                     </div>
                                 </div>
                             </fieldset>
@@ -51,7 +61,7 @@
                                     <div class="hr-line-dashed"></div>
                                     <div class="form-group">
                                         <h3>{{ form_label(form.content) }}</h3>
-                                        {{ form_widget(form.content, {attr:{class:'form-control editor codemirror newProject requireFromGroup-1-newProject','data-mode':'application/xml'}, id:'content'}) }}
+                                        {{ form_widget(form.content, {id:'content'}) }}
                                         <span class="help-block m-b-none">{{ 'project.content.note'|trans }}</span>
                                     </div>
                                     <div class="hr-line-dashed"></div>
@@ -64,7 +74,7 @@
                             </fieldset>
                             <h1>{{ 'project.options.title'|trans }}</h1>
                             <fieldset>
-                                <h2>Packages configuration&nbsp;-&nbsp;<small class="text-navy">the options can be seen at the generator <a href="https://github.com/WsdlToPhp/PackageGenerator/blob/2.x/README.md#options" target="_blank">readme</a>.</small></h2>
+                                <h2>{{ 'project.configuration.title'|trans|raw }}</h2>
                                 {% for name,config in options %}
                                     {% set fieldName = _ctrl.getOptionField(name) %}
                                     <div class="form-group">

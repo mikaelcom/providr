@@ -1,7 +1,12 @@
+{% trans_default_domain 'Project' %}
+
 {% for project in _ctrl.getProjects() %}
     <tr>
         <td class="project-title">
-            <a href="{{ url('admin_view_project', {id:project.id}) }}">{{ project.name }}</a><br />
+            <a href="{{ url('admin_view_project', {id:project.id}) }}">
+                {% if project.isPrivate() %}<i class="fa fa-lock text-warning" data-toggle="tooltip" data-placement="right" title="{{ 'project.mode.1.note'|trans }}"></i>{% endif %}
+                <span>{{ project.name }}</span>
+            </a><br />
             <small>Created {{ project.createdAt | date }}</small>
         </td>
         <td class="project-completion">

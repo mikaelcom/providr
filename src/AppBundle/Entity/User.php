@@ -270,6 +270,19 @@ class User extends FOSUSer
     {
         return $this->isPrivatePlan() && $this->canUsePlan();
     }
+    public function canCreateProjectInMode($mode)
+    {
+        $can = false;
+        switch ((int) $mode) {
+            case Wsdl::MODE_PRIVATE:
+                $can = $this->canCreatePrivateProject();
+                break;
+            case Wsdl::MODE_PUBLIC:
+                $can = true;
+                break;
+        }
+        return $can;
+    }
     /**
      * @return string
      */

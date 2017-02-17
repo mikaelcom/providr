@@ -22,7 +22,7 @@
             <!-- Billing -->
             <trans-unit id="billing.edit.title">
                 <source>billing.edit.title</source>
-                <target>Edit your billing informations</target>
+                <target>Billing informations</target>
             </trans-unit>
             <trans-unit id="billing.address.label">
                 <source>billing.address.label</source>
@@ -83,7 +83,7 @@
             <!-- Plan -->
             <trans-unit id="plan.edit.title">
                 <source>plan.edit.title</source>
-                <target>Choose your plan</target>
+                <target>Plan</target>
             </trans-unit>
             <!-- Public plan -->
             <trans-unit id="plan.public.title">

@@ -1,5 +1,5 @@
 (function() {
-    angular.module('providr', []).controller('BillingController', ['$scope', BillingController]);
+    angular.module('providr').controller('BillingController', ['$scope', BillingController]);
     /**
      * Billing parts
      */
@@ -18,6 +18,7 @@
         vm.billingMethod = angular.element('#form_billingMethod option:first').val();
         vm.errorMessage = '';
         vm.submitted = false;
+        vm.mode = angular.element('#form_mode option:first').val();
         // Stripe specific properties
         vm.stripe = {
             key: '',

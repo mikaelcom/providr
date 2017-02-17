@@ -58,11 +58,23 @@
             </trans-unit>
             <trans-unit id="project.mode.0.label">
                 <source>project.mode.0.label</source>
-                <target>Public: anyone can see the generated project</target>
+                <target>Public</target>
+            </trans-unit>
+            <trans-unit id="project.mode.0.note">
+                <source>project.mode.0.note</source>
+                <target>Anyone can see the generated project</target>
             </trans-unit>
             <trans-unit id="project.mode.1.label">
                 <source>project.mode.1.label</source>
-                <target>Private: only you and your collaborators can see the generated project</target>
+                <target>Private</target>
+            </trans-unit>
+            <trans-unit id="project.mode.1.note">
+                <source>project.mode.1.note</source>
+                <target>Only you and your collaborators can see the generated project</target>
+            </trans-unit>
+            <trans-unit id="project.mode.1.cantcreate.link">
+                <source>project.mode.1.cantcreate.link</source>
+                <target>You must upgrade your account first to be table to create private projects</target>
             </trans-unit>
             <trans-unit id="project.uri.label">
                 <source>project.uri.label</source>
@@ -109,6 +121,10 @@
                     <li>The WSDL schemas may be contained by the ZIP archive at any directory level according to the import/include tags defined in the WSDL</li>
                     <li>The schemas files extension MUST be ".xsd", ".xml" ".wsdl", any other file will be discarded</li>
                 </ul>]]></target>
+            </trans-unit>
+            <trans-unit id="project.configuration.title">
+                <source>project.configuration.title</source>
+                <target><![CDATA[Packages configuration - <small class="text-navy">the options can be seen at the generator <a href="https://github.com/WsdlToPhp/PackageGenerator/blob/2.x/README.md#options" target="_blank">readme</a>.</small>]]></target>
             </trans-unit>
         </body>
     </file>
