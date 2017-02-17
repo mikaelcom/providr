@@ -37,8 +37,8 @@
                                             <div data-ng-if="ctrl.mode=='{{ mode.value }}'">
                                                 <span class="text-navy help-block m-b-none">{{ ('project.mode.'~mode.value~'.note')|trans }}</span>
                                                 {% if not(user.canCreateProjectInMode(mode.value)) and _ctrl.getLinkForProjectInMode(mode.value) != '' %}
-                                                    <a href="{{ _ctrl.getLinkForProjectInMode(mode.value) }}">
-                                                        <strong class="text-danger">{{ ('project.mode.'~mode.value~'.cantcreate.link')|trans }}</strong>
+                                                    <br /><a href="{{ _ctrl.getLinkForProjectInMode(mode.value) }}" class="btn btn-danger">
+                                                        <strong>{{ ('project.mode.'~mode.value~'.cantcreate.link')|trans }}</strong>
                                                     </a>
                                                 {% endif %}
                                             </div>

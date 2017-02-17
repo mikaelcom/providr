@@ -74,7 +74,7 @@
             </trans-unit>
             <trans-unit id="project.mode.1.cantcreate.link">
                 <source>project.mode.1.cantcreate.link</source>
-                <target>You must upgrade your account first to be table to create private projects</target>
+                <target>You must upgrade your account first to be able to create private projects</target>
             </trans-unit>
             <trans-unit id="project.uri.label">
                 <source>project.uri.label</source>
