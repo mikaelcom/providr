@@ -17,6 +17,14 @@ use Symfony\Component\HttpFoundation\Request;
 class StripePayment extends AbstractPayment
 {
     /**
+     * @var string
+     */
+    const MONTHLY_PAID_PRIVATE_PLAN = 'private_plan_monthly';
+    /**
+     * @var string
+     */
+    const YEARLY_PAID_PRIVATE_PLAN = 'private_plan_yearly';
+    /**
      * {@inheritDoc}
      * @see \AppBundle\Payment\AbstractPayment::getPaymentFormTpl()
      */
@@ -96,7 +104,7 @@ class StripePayment extends AbstractPayment
         $this->setApiKey()->checkUserStripeAccount($upgradePlan->getUser(), $upgradePlan->getPaymentToken());
         $subscription = Subscription::create(array(
             'customer' => $upgradePlan->getUser()->getStripeCustomerId(),
-            'plan' => $upgradePlan->getPlan(),
+            'plan' => self::getStripePlan($upgradePlan),
         ));
         if ($subscription instanceof Subscription) {
             $upgradePlan->getUser()->setBillingPlanToken($subscription->id);
@@ -129,6 +137,29 @@ class StripePayment extends AbstractPayment
     {
         $this->getManager()->initApi();
         return $this;
+    }
+    /**
+     * @param UpgradePlan $plan
+     * @return string
+     */
+    public static function getStripePlan(UpgradePlan $plan)
+    {
+        $stripePlan = '';
+        switch ((int) $plan->getBillingPlan()) {
+            case User::PLAN_PRIVATE:
+                switch ($plan->getBillingPeriodicity()) {
+                    case UpgradePlan::PERIODICITY_MONTHLY:
+                        $stripePlan = self::MONTHLY_PAID_PRIVATE_PLAN;
+                        break;
+                    case UpgradePlan::PERIODICITY_YEARLY:
+                        $stripePlan = self::YEARLY_PAID_PRIVATE_PLAN;
+                        break;
+                }
+                break;
+            case User::PLAN_PUBLIC:
+                break;
+        }
+        return $stripePlan;
     }
     /**
      * @return StripeManager

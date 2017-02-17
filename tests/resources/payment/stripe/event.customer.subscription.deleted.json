@@ -24,7 +24,7 @@
             "object": "subscription_item",
             "created": 1485381252,
             "plan": {
-              "id": "private_projects",
+              "id": "private_plan_monthly",
               "object": "plan",
               "amount": 500,
               "created": 1485128230,
@@ -47,7 +47,7 @@
       "livemode": false,
       "metadata": {},
       "plan": {
-        "id": "private_projects",
+        "id": "private_plan_monthly",
         "object": "plan",
         "amount": 500,
         "created": 1485128230,

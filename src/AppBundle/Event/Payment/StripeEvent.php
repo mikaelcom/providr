@@ -4,6 +4,8 @@ namespace AppBundle\Event\Payment;
 
 use Stripe\Event as EventStripe;
 use AppBundle\Payment\Stripe\StripeManager;
+use AppBundle\Payment\Stripe\StripePayment;
+use AppBundle\Entity\UpgradePlan;
 
 class StripeEvent extends AbstractPaymentEvent
 {
@@ -107,6 +109,12 @@ class StripeEvent extends AbstractPaymentEvent
             case self::STRIPE_CUSTOMER_SUBSCRIPTION_CREATED:
             case self::STRIPE_CUSTOMER_SUBSCRIPTION_DELETED:
                 $plan = $this->event->data->object->plan->id;
+                break;
+        }
+        switch($plan) {
+            case StripePayment::MONTHLY_PAID_PRIVATE_PLAN:
+            case StripePayment::YEARLY_PAID_PRIVATE_PLAN:
+                $plan = UpgradePlan::PLAN_PRIVATE;
                 break;
         }
         return $plan;

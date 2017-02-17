@@ -37,7 +37,7 @@
               "end": 1488059652
             },
             "plan": {
-              "id": "private_projects",
+              "id": "private_plan_monthly",
               "object": "plan",
               "amount": 500,
               "created": 1485128230,

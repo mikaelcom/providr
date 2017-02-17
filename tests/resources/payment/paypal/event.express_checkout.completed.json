@@ -9,7 +9,7 @@
 	"first_name": "test",
 	"mc_fee": 2.29,
 	"notify_version": 3.8,
-	"custom": "{\"payPalPlanToken\":\"private_projects\",\"payPalPaymentToken\":\"EC-2Y561436EV9708402\",\"payPalSubscriptionToken\":\"I-YD80WTJNB9YX\",\"payPalProvidrIpnEvent\":true}",
+	"custom": "{\"payPalPlanToken\":\"private_plan\",\"payPalPaymentToken\":\"EC-2Y561436EV9708402\",\"payPalSubscriptionToken\":\"I-YD80WTJNB9YX\",\"payPalProvidrIpnEvent\":true}",
 	"payer_status": "verified",
 	"business": "contact-facilitator@providr.io",
 	"quantity": 1,

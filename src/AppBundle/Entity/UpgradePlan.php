@@ -8,12 +8,12 @@ class UpgradePlan
      * Plan for private projects
      * @var string
      */
-    const PLAN_PRIVATE = 'private_projects';
+    const PLAN_PRIVATE = 'private_plan';
     /**
      * Plan for public projects
      * @var string
      */
-    const PLAN_PUBLIC = 'public_projects';
+    const PLAN_PUBLIC = 'public_plan';
     /**
      * @var string
      */
