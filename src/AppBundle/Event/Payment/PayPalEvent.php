@@ -121,13 +121,14 @@ class PayPalEvent extends AbstractPaymentEvent
      */
     public function getPlan()
     {
+        $plan = $this->getValue('custom');
         switch ($this->getType()) {
             case self::PAYPAL_SUBSCRIPTION_PAYMENT:
             case self::PAYPAL_EXPRESS_CHECKOUT:
-                return $this->getCustomValue(self::PLAN_TOKEN_KEY);
+                $plan = $this->getCustomValue(self::PLAN_TOKEN_KEY);
                 break;
         }
-        return $this->getValue('custom');
+        return $plan;
     }
     /**
      * {@inheritDoc}
@@ -198,11 +199,8 @@ class PayPalEvent extends AbstractPaymentEvent
     {
         $token = null;
         switch ($this->getType()) {
-            case self::PAYPAL_SUBSCRIPTION_PAYMENT:
-                $token = $this->getValue('mp_id');
-                break;
             case self::PAYPAL_EXPRESS_CHECKOUT:
-                return $this->getCustomValue(self::SUBSCRIPTION_TOKEN_KEY);
+                $token = $this->getCustomValue(self::SUBSCRIPTION_TOKEN_KEY);
                 break;
         }
         return $token;
