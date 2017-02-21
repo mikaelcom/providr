@@ -27,3 +27,4 @@ web/css
 !/web/wsdls/.htaccess
 /web/uploads/*
 !/web/uploads/.htaccess
+code-coverage/
