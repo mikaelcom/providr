@@ -59,6 +59,11 @@ class PayPalEvent extends AbstractPaymentEvent
      */
     const PAYPAL_RECURRING_PAYMENT_FAILED = 'recurring_payment_failed';
     /**
+     * Recurring payment profile has been created
+     * @var string
+     */
+    const PAYPAL_RECURRING_PAYMENT_PROFILE_CREATED = 'recurring_payment_profile_created';
+    /**
      * @var string
      */
     const SUBSCRIPTION_TOKEN_KEY = 'payPalSubscriptionToken';
@@ -157,7 +162,13 @@ class PayPalEvent extends AbstractPaymentEvent
      */
     public function isPaid()
     {
-        return $this->getValue('payment_status') === PaymentStatusCodeType::VALUE_COMPLETED;
+        $key = 'payment_status';
+        switch ($this->getType()) {
+            case self::PAYPAL_RECURRING_PAYMENT_PROFILE_CREATED:
+                $key = 'initial_payment_status';
+                break;
+        }
+        return $this->getValue($key) === PaymentStatusCodeType::VALUE_COMPLETED;
     }
     /**
      * {@inheritDoc}
@@ -165,7 +176,13 @@ class PayPalEvent extends AbstractPaymentEvent
      */
     public function getInvoiceToken()
     {
-        return $this->getValue('txn_id');
+        $key = 'txn_id';
+        switch ($this->getType()) {
+            case self::PAYPAL_RECURRING_PAYMENT_PROFILE_CREATED:
+                $key = 'initial_payment_txn_id';
+                break;
+        }
+        return $this->getValue($key);
     }
     /**
      * {@inheritDoc}
@@ -201,6 +218,9 @@ class PayPalEvent extends AbstractPaymentEvent
         switch ($this->getType()) {
             case self::PAYPAL_EXPRESS_CHECKOUT:
                 $token = $this->getCustomValue(self::SUBSCRIPTION_TOKEN_KEY);
+                break;
+            case self::PAYPAL_RECURRING_PAYMENT_PROFILE_CREATED:
+                return $this->getValue('recurring_payment_id');
                 break;
         }
         return $token;
