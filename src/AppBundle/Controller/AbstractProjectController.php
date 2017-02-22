@@ -8,6 +8,7 @@ use Symfony\Component\HttpFoundation\Request;
 use AppBundle\Entity\Wsdl;
 use AppBundle\Entity\WsdlVersion;
 use AppBundle\Entity\WsdlPackage;
+use AppBundle\Security\Voter\ProjectVoter;
 
 abstract class AbstractProjectController extends Controller
 {
@@ -152,5 +153,13 @@ abstract class AbstractProjectController extends Controller
     {
         $this->wsdlPackage = $wsdlPackage;
         return $this;
+    }
+    /**
+     * @param Wsdl $wsdl
+     * @return boolean
+     */
+    public function canAccessPrivateProject(Wsdl $wsdl)
+    {
+        return $this->isGranted(ProjectVoter::ACCESS_PRIVATE_PROJECT, $wsdl);
     }
 }

@@ -111,7 +111,7 @@ class StripeEvent extends AbstractPaymentEvent
                 $plan = $this->event->data->object->plan->id;
                 break;
         }
-        switch($plan) {
+        switch ($plan) {
             case StripePayment::MONTHLY_PAID_PRIVATE_PLAN:
             case StripePayment::YEARLY_PAID_PRIVATE_PLAN:
                 $plan = UpgradePlan::PLAN_PRIVATE;

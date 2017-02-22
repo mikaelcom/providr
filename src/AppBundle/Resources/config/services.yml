@@ -21,16 +21,19 @@ services:
         arguments: ['@service_container']
     # security voters
     providr.admin_voter:
-        class: AppBundle\Security\AdminVoter
+        class: AppBundle\Security\Voter\AdminVoter
         tags:
             - { name: security.voter }
-        # small performance boost
         public: false
     providr.public_voter:
-        class: AppBundle\Security\FrontVoter
+        class: AppBundle\Security\Voter\FrontVoter
         tags:
             - { name: security.voter }
-        # small performance boost
+        public: false
+    providr.project_voter:
+        class: AppBundle\Security\Voter\ProjectVoter
+        tags:
+            - { name: security.voter }
         public: false
     # emails
     providr.emailer:
