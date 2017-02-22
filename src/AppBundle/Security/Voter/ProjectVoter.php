@@ -46,6 +46,9 @@ class ProjectVoter extends AbstractProjectVoter
      */
     private function voteOnAccessPrivateProject(User $user = null, Wsdl $wsdl)
     {
+        if ($wsdl->isPublic()) {
+            return true;
+        }
         if (!$user instanceof User) {
             return false;
         }

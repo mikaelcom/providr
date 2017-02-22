@@ -183,6 +183,7 @@ class AdminController extends AbstractAdminController
      */
     protected function renderProject(Request $request, Wsdl $wsdl, WsdlVersion $version = null, WsdlPackage $package = null, $dirname = '', $filename = '', array $args = array())
     {
+        $this->canAccessPrivateProject($wsdl, true);
         $entityDeleteForm = $entityVersionDeleteForm = $entityPackageDeleteForm = null;
         if ($wsdl->canBeDeleted()) {
             $entityDeleteForm = $this->getDeleteForm($request, $wsdl->getId(), $this->getUrl('delete_project', array(

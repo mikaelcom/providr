@@ -72,6 +72,10 @@
                 <source>project.mode.1.note</source>
                 <target>Only you and your collaborators can see the generated project</target>
             </trans-unit>
+            <trans-unit id="project.mode.1.note.denied">
+                <source>project.mode.1.note.denied</source>
+                <target>You're currently using the Public plan which blocks you from accessing this private project</target>
+            </trans-unit>
             <trans-unit id="project.mode.1.cantcreate.link">
                 <source>project.mode.1.cantcreate.link</source>
                 <target>You must upgrade your account first to be able to create private projects</target>

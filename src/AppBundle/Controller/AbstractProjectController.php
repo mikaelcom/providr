@@ -158,8 +158,11 @@ abstract class AbstractProjectController extends Controller
      * @param Wsdl $wsdl
      * @return boolean
      */
-    public function canAccessPrivateProject(Wsdl $wsdl)
+    public function canAccessPrivateProject(Wsdl $wsdl, $denyAccessException = false)
     {
+        if ($denyAccessException) {
+            $this->denyAccessUnlessGranted(ProjectVoter::ACCESS_PRIVATE_PROJECT, $wsdl);
+        }
         return $this->isGranted(ProjectVoter::ACCESS_PRIVATE_PROJECT, $wsdl);
     }
 }
