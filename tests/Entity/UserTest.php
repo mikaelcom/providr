@@ -31,11 +31,11 @@ class UserTest extends TestCase
     {
         $user = new User();
         $user->setBillingPlan(User::PLAN_PRIVATE)->setBillingPlanIsPaid(false)->setBillingPlanIsActive(false);
-        $this->assertFalse($user->canCreatePrivateProject());
+        $this->assertFalse($user->canHavePrivateProject());
         $user->setBillingPlanIsPaid(true)->setBillingPlanIsActive(true);
-        $this->assertTrue($user->canCreatePrivateProject());
+        $this->assertTrue($user->canHavePrivateProject());
         $user->setBillingPlan(User::PLAN_PUBLIC);
-        $this->assertFalse($user->canCreatePrivateProject());
+        $this->assertFalse($user->canHavePrivateProject());
     }
     /**
      *
