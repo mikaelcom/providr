@@ -45,7 +45,7 @@ class AdminUserProfileController extends AdminUserController
             return $this->redirectToRoute('admin_user_profile');
         } else {
             $this->addFlash('error', 'user.profile.notupdated');
-            return $this->viewUserProfileAction($form);
+            return $this->viewUserProfileAction($form, null, null, $request);
         }
     }
     /**
@@ -66,14 +66,12 @@ class AdminUserProfileController extends AdminUserController
             /**
              * persist
              */
-            $em = $this->getDoctrine()->getManager();
-            $em->persist($user);
-            $em->flush();
+            $this->persistAndFlush($user);
             $this->addFlash('success', 'user.profile.updated');
             return $this->redirectToRoute('admin_user_profile');
         } else {
             $this->addFlash('error', 'user.profile.notupdated');
-            return $this->viewUserProfileAction(null, $form);
+            return $this->viewUserProfileAction(null, $form, null, $request);
         }
     }
     /**
@@ -93,9 +91,7 @@ class AdminUserProfileController extends AdminUserController
             /**
              * persist
              */
-            $em = $this->getDoctrine()->getManager();
-            $em->persist($user);
-            $em->flush();
+            $this->persistAndFlush($user);
             $this->addFlash('success', 'user.profile.deleted');
             return $this->redirectToRoute('fos_user_security_logout');
         } else {
