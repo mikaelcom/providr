@@ -16,6 +16,7 @@
                         <h3>{{ 'upgrade.title'|trans }}<span class="text-navy">{{ user.getPlanTranslation(plan)|trans }}</span></h3>
                     </div>
                     <div class="ibox-content">
+                        <p>{{ ('upgrade.'~plan~'.succeeded.note')|trans({'%projects_url%':_ctrl.getUrl('projects'), '%method%':method, '%plan%':user.getPlanTranslation(plan)|trans})|raw }}</p>
                     </div>
                 </div>
             </div>

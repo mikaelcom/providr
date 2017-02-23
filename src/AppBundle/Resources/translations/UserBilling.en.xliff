@@ -237,6 +237,23 @@
                 </ul>
                 ]]></target>
             </trans-unit>
+            <!-- Upgrade succeeded -->
+            <trans-unit id="upgrade.1.succeeded.note">
+                <source>upgrade.1.succeeded.note</source>
+                <target><![CDATA[
+                    The payment process has been completed successfully using <strong class="text-navy">%method%</strong>.<br />
+                    You should already be able to create a new <strong class="text-navy">%plan%</strong> project from your <a href="%projects_url%"><strong>projects</strong></a> page.<br /><br />
+                    If you can't create a <strong class="text-navy">%plan%</strong> project, we're just waiting for the payment to be completed in order to activate your <strong class="text-navy">%plan%</strong> plan which should only take a few more seconds.<br/>
+                    If you don't receive any confirmation email from <strong class="text-navy">%method%</strong> nor from us soon, please contact us at <a href="mailto:support@providr.io"><strong>support@providr.io</strong></a>.<br />
+                ]]></target>
+            </trans-unit>
+            <trans-unit id="upgrade.0.succeeded.note">
+                <source>upgrade.0.succeeded.note</source>
+                <target><![CDATA[
+                    The process has been completed successfully using <strong class="text-navy">%method%</strong>.<br />
+                    You can return to your <a href="%projects_url%"><strong>projects</strong></a> page.<br /><br />
+                ]]></target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

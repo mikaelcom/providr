@@ -27,7 +27,7 @@
                                 </div>
                                 <div class="panel-footer text-center">
                                     {% if user.isPublicPlan() %}
-                                        <a class="btn btn-default" disabled="disabled">{{ 'plan.public.current'|trans }}</a>
+                                        <span class="label label-default">{{ 'plan.public.current'|trans }}</span>
                                     {% else %}
                                         <a href="{{ _ctrl.getUrl('user_billing_upgrade', {plan:constant('AppBundle\\Entity\\User::PLAN_PUBLIC')}) }}" class="btn btn-primary">{{ 'plan.public.change'|trans }}</a>
                                     {% endif %}
@@ -48,7 +48,7 @@
                                         {% if user.isPublicPlan() %}
                                             <a href="{{ _ctrl.getUrl('user_billing_upgrade', {plan:constant('AppBundle\\Entity\\User::PLAN_PRIVATE')}) }}" class="btn btn-primary">{{ 'plan.private.change'|trans }}</a>
                                         {% else %}
-                                            <a class="btn btn-default" disabled="disabled">{{ 'plan.private.current'|trans }}</a>
+                                            <span class="label label-default">{{ 'plan.private.current'|trans }}</span>
                                         {% endif %}
                                     {% else %}
                                         <a href="#" class="btn btn-default text-navy">
