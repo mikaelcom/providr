@@ -27,9 +27,7 @@ class FrontVoteController extends FrontController
         $form->handleRequest($request);
         if ($form->isSubmitted()) {
             if ($form->isValid()) {
-                $em = $this->getDoctrine()->getManager();
-                $em->persist($form->getData());
-                $em->flush();
+                $this->persistAndFlush($form->getData());
                 return new JsonResponse(new JsonResponseEntity($this->getVoteRepository()->getVotesPerFeature()));
             } else {
                 return new JsonResponse(new JsonResponseEntity('An error occurred', true), Response::HTTP_BAD_REQUEST);
