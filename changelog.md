@@ -1,5 +1,8 @@
 # Releases
 
+## 1.0.15 - 2017-02-25
+- Update wsdltophp/packagegenerator release to 2.5.1
+
 ## 1.0.14 - 2017-02-03
 - On new wsdl version, associate this version to the new version, otherwise the new package still uses the previous version
 
