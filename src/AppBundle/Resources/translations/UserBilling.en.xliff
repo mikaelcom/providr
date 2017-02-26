@@ -96,7 +96,7 @@
             </trans-unit>
             <trans-unit id="plan.public.description">
                 <source>plan.public.description</source>
-                <target>Only public projects. Features usage is limited.</target>
+                <target>Only public projects. Limited features.</target>
             </trans-unit>
             <trans-unit id="plan.public.current">
                 <source>plan.public.current</source>
@@ -220,7 +220,7 @@
             </trans-unit>
             <trans-unit id="upgrade.stripe.note">
                 <source>upgrade.stripe.note</source>
-                <target>Your credit card informations are not sent to our server nor stored on our server. They are only securely sent to </target>
+                <target>Your credit card information are not sent to our server nor stored on our server. They are only securely sent to </target>
             </trans-unit>
             <!-- Free plan -->
             <trans-unit id="upgrade.free.confirmation">
