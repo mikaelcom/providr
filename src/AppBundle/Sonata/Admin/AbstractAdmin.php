@@ -6,7 +6,7 @@ use Sonata\AdminBundle\Admin\AbstractAdmin as SonataAbstractAdmin;
 
 abstract class AbstractAdmin extends SonataAbstractAdmin
 {
-    const MAX_PER_PAGE = 15;
+    const MAX_PER_PAGE = 10;
     protected $datagridValues = array(
         '_page' => 1,
         '_per_page' => self::MAX_PER_PAGE,
