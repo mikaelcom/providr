@@ -74,6 +74,11 @@
                 <source>delete.current_password.label</source>
                 <target>Current password</target>
             </trans-unit>
+            <!-- Actions -->
+            <trans-unit id="user.logout">
+                <source>user.logout</source>
+                <target>Log out</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>
