@@ -55,6 +55,16 @@ class Email extends Entity
      */
     private $sent;
     /**
+     * @return string
+     */
+    public function __toString()
+    {
+        return implode(' - ', array(
+            $this->getRecipient(),
+            $this->getSubject(),
+        ));
+    }
+    /**
      * Get id
      *
      * @return integer

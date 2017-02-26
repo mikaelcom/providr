@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
+        <body>
+            <!-- Globals -->
+            <trans-unit id="entities">
+                <source>entities</source>
+                <target>Entities</target>
+            </trans-unit>
+            <trans-unit id="entities.action">
+                <source>entities.action</source>
+                <target>Actions</target>
+            </trans-unit>
+            <trans-unit id="Dashboard">
+                <source>Dashboard</source>
+                <target>Dashboard</target>
+            </trans-unit>
+            <trans-unit id="User">
+                <source>User</source>
+                <target>User</target>
+            </trans-unit>
+            <trans-unit id="entity.createdAt">
+                <source>entity.createdAt</source>
+                <target>Created At</target>
+            </trans-unit>
+            <!-- Email -->
+            <trans-unit id="Email List">
+                <source>Email List</source>
+                <target>Email List</target>
+            </trans-unit>
+            <trans-unit id="Email Create">
+                <source>Email Create</source>
+                <target>Create new Email</target>
+            </trans-unit>
+            <trans-unit id="entity.email">
+                <source>entity.email</source>
+                <target>Email</target>
+            </trans-unit>
+            <trans-unit id="entity.email.new">
+                <source>entity.email.new</source>
+                <target>New email</target>
+            </trans-unit>
+            <trans-unit id="entity.email.edit">
+                <source>entity.email.edit</source>
+                <target>Edit email</target>
+            </trans-unit>
+            <trans-unit id="entity.email.user">
+                <source>entity.email.user</source>
+                <target>User</target>
+            </trans-unit>
+            <trans-unit id="entity.email.recipient">
+                <source>entity.email.recipient</source>
+                <target>Recipient</target>
+            </trans-unit>
+            <trans-unit id="entity.email.content">
+                <source>entity.email.content</source>
+                <target>Body</target>
+            </trans-unit>
+            <trans-unit id="entity.email.subject">
+                <source>entity.email.subject</source>
+                <target>Subject</target>
+            </trans-unit>
+            <trans-unit id="entity.email.sent">
+                <source>entity.email.sent</source>
+                <target>Sent</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
