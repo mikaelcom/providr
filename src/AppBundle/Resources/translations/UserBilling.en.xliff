@@ -220,7 +220,7 @@
             </trans-unit>
             <trans-unit id="upgrade.stripe.note">
                 <source>upgrade.stripe.note</source>
-                <target>Your credit card information are not sent to our server nor stored on our server. They are only securely sent to </target>
+                <target>Your credit card information are not sent or stored on our servers. They are only securely sent to </target>
             </trans-unit>
             <!-- Free plan -->
             <trans-unit id="upgrade.free.confirmation">
