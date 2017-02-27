@@ -127,10 +127,6 @@
                 <source>plan.private.change</source>
                 <target>Upgrade your account</target>
             </trans-unit>
-            <trans-unit id="plan.private.informations">
-                <source>plan.private.informations</source>
-                <target>Please fill your billing informations above first</target>
-            </trans-unit>
             <!-- Upgrade -->
             <trans-unit id="upgrade.title">
                 <source>upgrade.title</source>

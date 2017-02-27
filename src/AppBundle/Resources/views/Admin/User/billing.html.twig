@@ -44,16 +44,10 @@
                                     <p>{{ 'plan.private.description'|trans|raw }}</p>
                                 </div>
                                 <div class="panel-footer text-center">
-                                    {% if user.isBillingAddressComplete() %}
-                                        {% if user.isPublicPlan() %}
-                                            <a href="{{ _ctrl.getUrl('user_billing_upgrade', {plan:constant('AppBundle\\Entity\\User::PLAN_PRIVATE')}) }}" class="btn btn-primary">{{ 'plan.private.change'|trans }}</a>
-                                        {% else %}
-                                            <span class="btn btn-default disabled">{{ 'plan.private.current'|trans }}</span>
-                                        {% endif %}
+                                    {% if user.isPublicPlan() %}
+                                        <a href="{{ _ctrl.getUrl('user_billing_upgrade', {plan:constant('AppBundle\\Entity\\User::PLAN_PRIVATE')}) }}" class="btn btn-primary">{{ 'plan.private.change'|trans }}</a>
                                     {% else %}
-                                        <a href="#" class="btn btn-default text-navy">
-                                            <strong>{{ 'plan.private.informations'|trans }}</strong>
-                                        </a>
+                                        <span class="btn btn-default disabled">{{ 'plan.private.current'|trans }}</span>
                                     {% endif %}
                                 </div>
                             </div>
