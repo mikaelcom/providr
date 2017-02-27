@@ -65,25 +65,7 @@ class UpgradePlan
      */
     public function getAmount()
     {
-        return $this->getUser()->getPlanFee($this->getBillingPlan(), $this->getPeriodicityFactor());
-    }
-    /**
-     * @param string $periodicity
-     * @return number
-     */
-    public function getPeriodicityFactor($periodicity = null)
-    {
-        $periodicity = $periodicity ? $periodicity : $this->getBillingPeriodicity();
-        $factor = 1;
-        switch ($periodicity) {
-            case self::PERIODICITY_MONTHLY:
-                $factor = 1;
-                break;
-            case self::PERIODICITY_YEARLY:
-                $factor = 12;
-                break;
-        }
-        return $factor;
+        return $this->getUser()->getPlanFee($this->getBillingPlan(), $this->getBillingPeriodicity());
     }
     /**
      * @return string

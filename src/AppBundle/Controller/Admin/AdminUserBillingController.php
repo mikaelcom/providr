@@ -72,7 +72,7 @@ class AdminUserBillingController extends AdminUserController
     {
         $periodicities = $this->getParameter('payment.periodicities');
         $periodicitiesFactor = $this->getParameter('payment.periodicities_factor');
-        return new \DateTime(sprintf('today + %s month', $periodicitiesFactor[array_search($periodicity, $periodicities)]));
+        return new \DateTime(sprintf('now + %s month', $periodicitiesFactor[array_search($periodicity, $periodicities)]));
     }
     /**
      * @param string $method
@@ -93,9 +93,8 @@ class AdminUserBillingController extends AdminUserController
         if ($form->isSubmitted() && $form->isValid()) {
             /** @var UpgradePlan $upgradePlan */
             $upgradePlan = $form->getData();
-            /** @var User $user */
-            $user = $this->getUser();
             try {
+                $upgradePlan->getUser()->setBillingPlanEndAt($this->getNextPaymentDate($upgradePlan->getBillingPeriodicity()));
                 $response = $this->getPaymentServiceForMethod($upgradePlan->getBillingMethod())->proceedSubscription($upgradePlan);
                 /**
                  * update user as data may have been updated
@@ -380,10 +379,10 @@ class AdminUserBillingController extends AdminUserController
                 $revertToPlan = User::PLAN_PUBLIC;
                 break;
         }
-        $this->persistAndFlush($this->getUser()
-            ->setBillingPlan($revertToPlan)
+        $this->persistAndFlush($user->setBillingPlan($revertToPlan)
             ->setBillingMethod(null)
-            ->setBillingPeriodicity(null));
+            ->setBillingPeriodicity(null)
+            ->setBillingPlanEndAt(null));
         return $this;
     }
 }

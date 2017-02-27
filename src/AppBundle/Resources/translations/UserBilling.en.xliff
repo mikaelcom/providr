@@ -96,7 +96,7 @@
             </trans-unit>
             <trans-unit id="plan.public.description">
                 <source>plan.public.description</source>
-                <target>Only public projects. Limited features.</target>
+                <target><![CDATA[Only public projects.<br />Limited features.]]></target>
             </trans-unit>
             <trans-unit id="plan.public.current">
                 <source>plan.public.current</source>
@@ -117,7 +117,7 @@
             </trans-unit>
             <trans-unit id="plan.private.description">
                 <source>plan.private.description</source>
-                <target>Create your private projects on Providr.IO and invite collaborators to join you in unlimited features usage.</target>
+                <target><![CDATA[Create your private projects on Providr.IO.<br />Invite collaborators to join you in unlimited features usage.]]></target>
             </trans-unit>
             <trans-unit id="plan.private.current">
                 <source>plan.private.current</source>
@@ -181,6 +181,17 @@
                 <source>upgrade.paypal.confirmation</source>
                 <target>PayPal payment confirmation</target>
             </trans-unit>
+            <trans-unit id="upgrade.paypal.confirmation.note">
+                <source>upgrade.paypal.confirmation.note</source>
+                <target><![CDATA[
+                    By clicking the <strong class="text-navy">Proceed</strong> button, you agree to:
+                    <ul>
+                        <li>Be charged <strong class="text-navy">%periodicity%</strong> on your PayPal account</li>
+                        <li><strong class="text-navy">Not cancel</strong> the subscription plan on PayPal</li>
+                        <li>Cancel your subscription from the <strong class="text-navy">Plan / Billing</strong> section</li> 
+                    </ul>
+                ]]></target>
+            </trans-unit>
             <trans-unit id="upgrade.paypal.cancellation.title">
                 <source>upgrade.paypal.cancellation.title</source>
                 <target>Confirm your PayPal payment for the account plan </target>
@@ -220,7 +231,9 @@
             </trans-unit>
             <trans-unit id="upgrade.stripe.note">
                 <source>upgrade.stripe.note</source>
-                <target>Your credit card information are not sent or stored on our servers. They are only securely sent to </target>
+                <target><![CDATA[<ul><li>Your credit card information are <strong class="text-navy">not sent or stored on our servers</strong>.</li>
+                <li>They are only <strong class="text-navy">securely sent to the payment solution <a href="https://stripe.com" target="_blank">Stripe</a></strong>.</li>
+                <li>By clicking the <strong class="text-navy">Upgrade your plan</strong> button, the payment and the subscription will be executed immediately.</li></ul>]]></target>
             </trans-unit>
             <!-- Free plan -->
             <trans-unit id="upgrade.free.confirmation">

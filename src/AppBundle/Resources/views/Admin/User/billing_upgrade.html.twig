@@ -30,7 +30,7 @@
                                                 </div>
                                                 <div class="col-xs-6">
                                                     {% for index,periodicity in periodicities %}
-                                                        <div class="h2 text-navy {{periodicity}}" data-ng-if="ctrl.billingPeriodicity=='{{ periodicity }}'">{{ ('billing.periodicity.'~periodicity~'.cost')|trans({'%price%':user.getPlanFee(plan, periodicities_factor[index])}) }}</div>
+                                                        <div class="h2 text-navy {{periodicity}}" data-ng-if="ctrl.billingPeriodicity=='{{ periodicity }}'">{{ ('billing.periodicity.'~periodicity~'.cost')|trans({'%price%':user.getPlanFee(plan, periodicity)}) }}</div>
                                                     {% endfor %}
                                                 </div>
                                             </div>
@@ -43,7 +43,7 @@
                                                 <h4>{{ 'upgrade.charged.title'|trans }}</h4>
                                                 {% for index,periodicity in periodicities %}
                                                     <div data-ng-if="ctrl.billingPeriodicity=='{{ periodicity }}'">
-                                                        <strong class="h1 {{periodicity}}">{{ user.getPlanFee(plan, periodicities_factor[index]) }}&euro;</strong>
+                                                        <strong class="h1 {{periodicity}}">{{ user.getPlanFee(plan, periodicity) }}&euro;</strong>
                                                         <div>{{ 'upgrade.next_payment.title'|trans }}<strong>{{ _ctrl.getNextPaymentDate(periodicity)|date('Y-m-d') }}</strong></div>
                                                     </div>
                                                 {% endfor %}
@@ -52,7 +52,6 @@
                                                 <h4>{{ 'upgrade.error.title'|trans }}</h4>
                                                 <span data-ng-bind="ctrl.errorMessage"></span>
                                             </div>
-                                            <div class="hr-line-dashed"></div>
                                             <div class="method-form">
                                                 {% for index,method in methods %}
                                                     <div data-ng-if="ctrl.billingMethod=='{{ method }}'">

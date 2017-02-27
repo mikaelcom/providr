@@ -2,7 +2,7 @@
 
 <div class="col-xs-12">
     <div class="col-xs-12 text-center">
-        <a href="https://stripe.com" target="_blank" class="powered-by-stripe"></a>
+        <span class="cards-logo"></span>
     </div>
     <div class="form-group">
         <label class="control-label col-xs-12 col-md-3" for="cc_number">{{ 'upgrade.stripe.number'|trans }}</label>
@@ -36,5 +36,5 @@
         <input type="hidden" data-stripe="address_line1" value="{{ user.billingAddress }}" data-ng-model="ctrl.stripe.address_line1" data-ng-init="ctrl.stripe.address_line1='{{ user.billingAddress }}'" />
         <input type="hidden" data-stripe="address_country" value="{{ user.billingCountry }}" data-ng-model="ctrl.stripe.address_country" data-ng-init="ctrl.stripe.address_country='{{ user.billingCountry }}'" />
     {% endif %}
-    <em class="text-navy">{{ 'upgrade.stripe.note'|trans }}<a href="https://stripe.com" target="_blank">Stripe.com</a>.</em>
+    <span>{{ 'upgrade.stripe.note'|trans|raw }}</span>
 </div>

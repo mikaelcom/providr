@@ -29,6 +29,7 @@ trait Controller
         $parameters['_upperID'] = static::getUpperID();
         $parameters['_bodyClass'] = static::getBodyCssClass();
         $parameters['_ctrl'] = $this;
+        $parameters['_currentDate'] = new \DateTime();
         if ($this->getUser() instanceof User) {
             $parameters['_currentUserID'] = $this->getUser()->getId();
             $parameters['currentUser'] = $this->getUser();

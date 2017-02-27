@@ -37,11 +37,12 @@ body[class*="view_project_package_options"] .project-content.tab-options dd:not(
     margin-bottom: 15px;
 }
 
-.powered-by-stripe {
-    background-image: url(../images/payment/powered_by_stripe.svg);
+.cards-logo {
+    background-image: url(../images/payment/cards.png);
     background-color: transparent;
     background-position: center center;
     background-repeat: no-repeat;
+    background-size: contain;
     display: block;
     height: 50px;
     margin: 0 auto 10px;
@@ -55,4 +56,8 @@ body[class*="view_project_package_options"] .project-content.tab-options dd:not(
     display: block;
     height: 50px;
     margin: 0 auto 10px;
+}
+
+body.admin_user_billing_upgrade .method-form ul {
+    padding-left: 20px;
 }

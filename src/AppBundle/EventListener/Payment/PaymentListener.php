@@ -22,17 +22,6 @@ class PaymentListener extends AbstractPaymentListener
     /**
      * @param AbstractPaymentEvent $event
      */
-    public function onSubscriptionDeleted(AbstractPaymentEvent $event)
-    {
-        $user = $this->getEventUser($event);
-        if ($user instanceof User) {
-            $user->setBillingPlanIsActive(false);
-            $this->persistAndFlush($user);
-        }
-    }
-    /**
-     * @param AbstractPaymentEvent $event
-     */
     public function onInvoiceCreated(AbstractPaymentEvent $event)
     {
         $this->createOnceOrFindInvoice($event);
@@ -52,7 +41,7 @@ class PaymentListener extends AbstractPaymentListener
                 }
                 $subscription = $event->getSubscriptionToken();
                 if (!empty($subscription) && $subscription === $user->getBillingPlanToken()) {
-                    $user->setBillingPlanIsActive(true)->setBillingPlanIsPaid(true);
+                    $user->setBillingPlanIsPaid(true);
                 }
                 $this->persistAndFlush(array(
                     $invoice,

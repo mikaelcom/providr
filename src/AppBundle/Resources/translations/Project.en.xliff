@@ -15,6 +15,14 @@
                 <source>delete</source>
                 <target>Delete</target>
             </trans-unit>
+            <trans-unit id="view">
+                <source>view</source>
+                <target>View</target>
+            </trans-unit>
+            <trans-unit id="upgrade">
+                <source>upgrade</source>
+                <target>Upgrade</target>
+            </trans-unit>
             <!-- Project -->
             <trans-unit id="project.title">
                 <source>project.title</source>
@@ -80,6 +88,10 @@
                 <source>project.mode.1.cantcreate.link</source>
                 <target>You must upgrade your account first to be able to create private projects</target>
             </trans-unit>
+            <trans-unit id="project.mode.1.expectingpayment.link">
+                <source>project.mode.1.expectingpayment.link</source>
+                <target>The payment has not been confirmed yet. You must wait until then.</target>
+            </trans-unit>
             <trans-unit id="project.uri.label">
                 <source>project.uri.label</source>
                 <target>URL</target>
@@ -129,6 +141,15 @@
             <trans-unit id="project.configuration.title">
                 <source>project.configuration.title</source>
                 <target><![CDATA[Packages configuration - <small class="text-navy">the options can be seen at the generator <a href="https://github.com/WsdlToPhp/PackageGenerator/blob/2.x/README.md#options" target="_blank">readme</a>.</small>]]></target>
+            </trans-unit>
+            <!-- Display project -->
+            <trans-unit id="project.createdAt">
+                <source>project.createdAt</source>
+                <target>Created %date%</target>
+            </trans-unit>
+            <trans-unit id="project.versions.packages">
+                <source>project.versions.packages</source>
+                <target>Versions: %versions%, Packages: %packages%</target>
             </trans-unit>
         </body>
     </file>

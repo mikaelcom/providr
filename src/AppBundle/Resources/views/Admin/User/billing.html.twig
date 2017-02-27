@@ -23,11 +23,11 @@
                                 </div>
                                 <div class="panel-body">
                                     <h3>{{ 'plan.public.fee'|trans }}</h3>
-                                    <p>{{ 'plan.public.description'|trans }}</p>
+                                    <p>{{ 'plan.public.description'|trans|raw }}</p>
                                 </div>
                                 <div class="panel-footer text-center">
                                     {% if user.isPublicPlan() %}
-                                        <span class="label label-default">{{ 'plan.public.current'|trans }}</span>
+                                        <span class="btn btn-default disabled">{{ 'plan.public.current'|trans }}</span>
                                     {% else %}
                                         <a href="{{ _ctrl.getUrl('user_billing_upgrade', {plan:constant('AppBundle\\Entity\\User::PLAN_PUBLIC')}) }}" class="btn btn-primary">{{ 'plan.public.change'|trans }}</a>
                                     {% endif %}
@@ -41,14 +41,14 @@
                                 </div>
                                 <div class="panel-body">
                                     <h3>{{ 'plan.private.fee'|trans }}</h3>
-                                    <p>{{ 'plan.private.description'|trans }}</p>
+                                    <p>{{ 'plan.private.description'|trans|raw }}</p>
                                 </div>
                                 <div class="panel-footer text-center">
                                     {% if user.isBillingAddressComplete() %}
                                         {% if user.isPublicPlan() %}
                                             <a href="{{ _ctrl.getUrl('user_billing_upgrade', {plan:constant('AppBundle\\Entity\\User::PLAN_PRIVATE')}) }}" class="btn btn-primary">{{ 'plan.private.change'|trans }}</a>
                                         {% else %}
-                                            <span class="label label-default">{{ 'plan.private.current'|trans }}</span>
+                                            <span class="btn btn-default disabled">{{ 'plan.private.current'|trans }}</span>
                                         {% endif %}
                                     {% else %}
                                         <a href="#" class="btn btn-default text-navy">

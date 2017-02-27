@@ -59,4 +59,3 @@ services:
             - { name: "kernel.event_listener", event: "payment.invoice.paid", method: "onInvoicePaid" }
             - { name: "kernel.event_listener", event: "payment.invoice.unpaid", method: "onInvoiceUnPaid" }
             - { name: "kernel.event_listener", event: "payment.subscription.created", method: "onSubscriptionCreated" }
-            - { name: "kernel.event_listener", event: "payment.subscription.deleted", method: "onSubscriptionDeleted" }

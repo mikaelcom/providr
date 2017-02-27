@@ -41,6 +41,11 @@ class User extends FOSUSer
      */
     const PLAN_PRIVATE_FEE = 5;
     /**
+     * private plan factor for yearly subscription (one month discount)
+     * @var integer
+     */
+    const PLAN_PRIVATE_YEARLY_FACTOR = 11;
+    /**
      * @var int $id
      * @ORM\Column(type="integer")
      * @ORM\Id
@@ -94,11 +99,6 @@ class User extends FOSUSer
      */
     private $billingPlan = self::PLAN_PUBLIC;
     /**
-     * @var string $billingPlanIsActive
-     * @ORM\Column(type="boolean", options={"default":0})
-     */
-    private $billingPlanIsActive = false;
-    /**
      * @var string $billingPlanIsPaid
      * @ORM\Column(type="boolean", options={"default":0})
      */
@@ -109,6 +109,11 @@ class User extends FOSUSer
      * @ORM\Column(type="string", nullable=true)
      */
     private $billingPlanToken = false;
+    /**
+     * @var string $billingEndAt
+     * @ORM\Column(type="datetime", nullable=true, options={"default":null})
+     */
+    private $billingPlanEndAt;
     /**
      * @var string $billingPeriodicity
      * @ORM\Column(type="string", nullable=true, options={"default":"","length"=20})
@@ -261,7 +266,7 @@ class User extends FOSUSer
      */
     public function canUsePlan()
     {
-        return $this->isPublicPlan() || ($this->isPrivatePlan() && $this->billingPlanIsActive && $this->billingPlanIsPaid);
+        return $this->isPublicPlan() || ($this->isPrivatePlan() && $this->billingPlanIsPaid && $this->billingPlanEndAt > new \DateTime());
     }
     /**
      * @return boolean
@@ -288,6 +293,29 @@ class User extends FOSUSer
         return $can;
     }
     /**
+     * @return boolean
+     */
+    public function privatePlanIsWaitingPaymentConfirmation()
+    {
+        return $this->billingPlanIsPaid === false;
+    }
+    /**
+     * @return boolean
+     */
+    public function paymentConfirmationIsExpectedForMode($mode)
+    {
+        $is = false;
+        switch ((int) $mode) {
+            case Wsdl::MODE_PRIVATE:
+                $is = $this->privatePlanIsWaitingPaymentConfirmation();
+                break;
+            case Wsdl::MODE_PUBLIC:
+                $is = false;
+                break;
+        }
+        return $is;
+    }
+    /**
      * @return string
      */
     public function getPlanTranslation($plan = null)
@@ -309,10 +337,11 @@ class User extends FOSUSer
      * @param int $factor
      * @return int
      */
-    public function getPlanFee($plan, $factor = null)
+    public function getPlanFee($plan, $periodicity = null)
     {
         $plan = self::planIsValid($plan) ? $plan : $this->billingPlan;
         $fee = 0;
+        $factor = 1;
         switch ($plan) {
             case self::PLAN_PUBLIC:
                 $fee = self::PLAN_PUBLIC_FEE;
@@ -321,7 +350,10 @@ class User extends FOSUSer
                 $fee = self::PLAN_PRIVATE_FEE;
                 break;
         }
-        return $fee * ($factor ? $factor : 1);
+        if ($periodicity === UpgradePlan::PERIODICITY_YEARLY) {
+            $factor = self::PLAN_PRIVATE_YEARLY_FACTOR;
+        }
+        return $fee * $factor;
     }
     /**
      * Set metaTitle
@@ -701,27 +733,6 @@ class User extends FOSUSer
         return $this->stripeCustomerId;
     }
     /**
-     * Set billingPlanIsActive
-     *
-     * @param boolean $billingPlanIsActive
-     *
-     * @return User
-     */
-    public function setBillingPlanIsActive($billingPlanIsActive)
-    {
-        $this->billingPlanIsActive = $billingPlanIsActive;
-        return $this;
-    }
-    /**
-     * Get billingPlanIsActive
-     *
-     * @return boolean
-     */
-    public function getBillingPlanIsActive()
-    {
-        return $this->billingPlanIsActive;
-    }
-    /**
      * Set billingPlanIsPaid
      *
      * @param boolean $billingPlanIsPaid
@@ -813,5 +824,26 @@ class User extends FOSUSer
     public function getPayPalCustomerId()
     {
         return $this->payPalCustomerId;
+    }
+    /**
+     * Set billingPlanEndAt
+     *
+     * @param \DateTime $billingPlanEndAt
+     *
+     * @return User
+     */
+    public function setBillingPlanEndAt($billingPlanEndAt)
+    {
+        $this->billingPlanEndAt = $billingPlanEndAt;
+        return $this;
+    }
+    /**
+     * Get billingPlanEndAt
+     *
+     * @return \DateTime
+     */
+    public function getBillingPlanEndAt()
+    {
+        return $this->billingPlanEndAt;
     }
 }

@@ -38,7 +38,7 @@
                                                 <span class="text-navy help-block m-b-none">{{ ('project.mode.'~mode.value~'.note')|trans }}</span>
                                                 {% if not(user.canCreateProjectInMode(mode.value)) and _ctrl.getLinkForProjectInMode(mode.value) != '' %}
                                                     <br /><a href="{{ _ctrl.getLinkForProjectInMode(mode.value) }}" class="btn btn-danger">
-                                                        <strong>{{ ('project.mode.'~mode.value~'.cantcreate.link')|trans }}</strong>
+                                                        <strong>{{ ('project.mode.'~mode.value~'.'~(user.paymentConfirmationIsExpectedForMode(mode.value) ? 'expectingpayment' : 'cantcreate')~'.link')|trans }}</strong>
                                                     </a>
                                                 {% endif %}
                                             </div>
