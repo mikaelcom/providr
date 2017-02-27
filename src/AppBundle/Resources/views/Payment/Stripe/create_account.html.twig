@@ -28,7 +28,7 @@
             </div>
         </div>
         <input type="hidden" data-ng-model="ctrl.stripe.key" data-ng-init="ctrl.stripe.key='{{ settings.publishable_key }}'" />
-        {% if user is defined %}
+        {% if user is defined and user.isBillingAddressComplete() %}
             <input type="hidden" data-stripe="address_city" value="{{ user.billingCity }}" data-ng-model="ctrl.stripe.address_city" data-ng-init="ctrl.stripe.address_city='{{ user.billingCity }}'" />
             <input type="hidden" data-stripe="address_zip" value="{{ user.billingZip }}" data-ng-model="ctrl.stripe.address_zip" data-ng-init="ctrl.stripe.address_zip='{{ user.billingZip }}'" />
             <input type="hidden" data-stripe="address_line1" value="{{ user.billingAddress }}" data-ng-model="ctrl.stripe.address_line1" data-ng-init="ctrl.stripe.address_line1='{{ user.billingAddress }}'" />
