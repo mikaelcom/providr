@@ -34,7 +34,7 @@
                                                     {% endfor %}
                                                 </div>
                                             </div>
-                                            <div class="form-group">
+                                            <div class="form-group hidden">
                                                 <div class="col-xs-12">
                                                     {{ form_widget(upgrade_form.billingMethod, {attr:{'data-ng-model':'ctrl.billingMethod'}}) }}
                                                 </div>
@@ -52,11 +52,19 @@
                                                 <h4>{{ 'upgrade.error.title'|trans }}</h4>
                                                 <span data-ng-bind="ctrl.errorMessage"></span>
                                             </div>
-                                            <div class="method-form">
+                                            <div class="method-form row">
                                                 {% for index,method in methods %}
-                                                    <div data-ng-if="ctrl.billingMethod=='{{ method }}'">
-                                                        {{ _ctrl.getPaymentForm(method)|raw }}
+                                                    <div class="col-xs-12 col-sm-6 payment-method-selection" data-ng-click="ctrl.billingMethod='{{ method }}'">
+                                                        <div class="panel panel-{{ '{{ ctrl.billingMethod == \''~method~'\'? \'primary\' : \'default\' }}' }}">
+                                                            <div class="panel-body">
+                                                                <input type="radio" ng-model="ctrl.billingMethod" value="{{ method }}" />
+                                                                <span class="{{ method }}-logo"></span>
+                                                            </div>
+                                                        </div>
                                                     </div>
+                                                {% endfor %}
+                                                {% for index,method in methods %}
+                                                    {{ _ctrl.getPaymentForm(method)|raw }}
                                                 {% endfor %}
                                             </div>
                                         </div>

@@ -37,7 +37,7 @@ body[class*="view_project_package_options"] .project-content.tab-options dd:not(
     margin-bottom: 15px;
 }
 
-.cards-logo {
+.stripe-logo {
     background-image: url(../images/payment/cards.png);
     background-color: transparent;
     background-position: center center;
@@ -48,11 +48,12 @@ body[class*="view_project_package_options"] .project-content.tab-options dd:not(
     margin: 0 auto 10px;
 }
 
-.powered-by-paypal {
+.paypal-logo {
     background-image: url(https://www.paypalobjects.com/webstatic/en_US/i/buttons/PP_logo_h_200x51.png);
     background-color: transparent;
     background-position: center center;
     background-repeat: no-repeat;
+    background-size: contain;
     display: block;
     height: 50px;
     margin: 0 auto 10px;
@@ -60,4 +61,13 @@ body[class*="view_project_package_options"] .project-content.tab-options dd:not(
 
 body.admin_user_billing_upgrade .method-form ul {
     padding-left: 20px;
+}
+
+.payment-method-selection {
+    text-align: center;
+    cursor: pointer;
+}
+
+.payment-method-selection .panel-body {
+    padding: 5px;
 }
