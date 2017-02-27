@@ -96,7 +96,7 @@
             </trans-unit>
             <trans-unit id="plan.public.description">
                 <source>plan.public.description</source>
-                <target><![CDATA[Only public projects.<br />Limited features.]]></target>
+                <target><![CDATA[Public projects only.<br />Limited features.]]></target>
             </trans-unit>
             <trans-unit id="plan.public.current">
                 <source>plan.public.current</source>
