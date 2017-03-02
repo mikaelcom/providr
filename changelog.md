@@ -1,5 +1,8 @@
 # Releases
 
+## 1.1.0 - 2017-02-03
+- Implement private plan paid with Stripe and PayPal
+
 ## 1.0.15 - 2017-02-25
 - Update wsdltophp/packagegenerator release to 2.5.1
 
