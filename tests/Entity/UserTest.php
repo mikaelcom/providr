@@ -31,9 +31,9 @@ class UserTest extends TestCase
     public function testCanCreatePrivateProject()
     {
         $user = new User();
-        $user->setBillingPlan(User::PLAN_PRIVATE)->setBillingPlanIsPaid(false)->setBillingPlanIsActive(false);
+        $user->setBillingPlan(User::PLAN_PRIVATE)->setBillingPlanIsPaid(false);
         $this->assertFalse($user->canHavePrivateProject());
-        $user->setBillingPlanIsPaid(true)->setBillingPlanIsActive(true);
+        $user->setBillingPlanIsPaid(true);
         $this->assertFalse($user->canHavePrivateProject());
         $user->setBillingPlanEndAt(new \DateTime('now + 1 second'));
         $this->assertTrue($user->canHavePrivateProject());
@@ -46,9 +46,9 @@ class UserTest extends TestCase
     public function testCanCreatePrivateProjectInMode()
     {
         $user = new User();
-        $user->setBillingPlan(User::PLAN_PRIVATE)->setBillingPlanIsPaid(false)->setBillingPlanIsActive(false);
+        $user->setBillingPlan(User::PLAN_PRIVATE)->setBillingPlanIsPaid(false);
         $this->assertFalse($user->canCreateProjectInMode(Wsdl::MODE_PRIVATE));
-        $user->setBillingPlanIsPaid(true)->setBillingPlanIsActive(true);
+        $user->setBillingPlanIsPaid(true);
         $this->assertFalse($user->canCreateProjectInMode(Wsdl::MODE_PRIVATE));
         $user->setBillingPlanEndAt(new \DateTime('now + 1 second'));
         $this->assertTrue($user->canCreateProjectInMode(Wsdl::MODE_PRIVATE));
@@ -61,9 +61,9 @@ class UserTest extends TestCase
     public function testCanCreatePublicProjectInMode()
     {
         $user = new User();
-        $user->setBillingPlan(User::PLAN_PRIVATE)->setBillingPlanIsPaid(false)->setBillingPlanIsActive(false);
+        $user->setBillingPlan(User::PLAN_PRIVATE)->setBillingPlanIsPaid(false);
         $this->assertTrue($user->canCreateProjectInMode(Wsdl::MODE_PUBLIC));
-        $user->setBillingPlanIsPaid(true)->setBillingPlanIsActive(true);
+        $user->setBillingPlanIsPaid(true);
         $this->assertTrue($user->canCreateProjectInMode(Wsdl::MODE_PUBLIC));
         $user->setBillingPlan(User::PLAN_PUBLIC);
         $this->assertTrue($user->canCreateProjectInMode(Wsdl::MODE_PUBLIC));

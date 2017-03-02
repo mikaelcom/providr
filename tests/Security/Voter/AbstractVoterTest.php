@@ -53,7 +53,7 @@ abstract class AbstractVoterTest extends TestCase
         // the firewall context (defaults to the firewall name)
         $firewall = 'main';
         $user = new User();
-        $user->setBillingPlan($plan)->setBillingPlanIsPaid($planPaid)->setBillingPlanIsActive($planActive);
+        $user->setBillingPlan($plan)->setBillingPlanIsPaid($planPaid)->setBillingPlanEndAt($planActive ? new \DateTime('now + 5 minute') : new \DateTime('now - 5 minute'));
         if ($anonymous) {
             $token = new AnonymousToken('secret', $user);
         } else {

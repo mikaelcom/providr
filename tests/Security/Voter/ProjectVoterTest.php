@@ -18,7 +18,7 @@ class ProjectVoterTest extends AbstractVoterTest
         $wsdl = new Wsdl();
         $wsdl->setMode(Wsdl::MODE_PRIVATE);
         $user = new User();
-        $user->setBillingPlanIsPaid(true)->setBillingPlanIsActive(true)->setBillingPlan(User::PLAN_PRIVATE);
+        $user->setBillingPlanIsPaid(true)->setBillingPlan(User::PLAN_PRIVATE);
         $wsdl->setUser($user);
         $this->assertFalse($this->isGranted(ProjectVoter::ACCESS_PRIVATE_PROJECT, $wsdl));
     }
@@ -31,7 +31,7 @@ class ProjectVoterTest extends AbstractVoterTest
         $wsdl = new Wsdl();
         $wsdl->setMode(Wsdl::MODE_PRIVATE);
         $user = new User();
-        $user->setBillingPlanIsPaid(true)->setBillingPlanIsActive(true)->setBillingPlan(User::PLAN_PRIVATE);
+        $user->setBillingPlanIsPaid(true)->setBillingPlan(User::PLAN_PRIVATE);
         $wsdl->setUser($user);
         $this->assertFalse($this->isGranted(ProjectVoter::ACCESS_PRIVATE_PROJECT, $wsdl));
     }
@@ -41,7 +41,7 @@ class ProjectVoterTest extends AbstractVoterTest
     public function testAccessPrivateProjectForLoggedInUserUsingPrivatePlanOwningProjectIsDenied()
     {
         $user = $this->logInWithPrivatePlan();
-        $user->setBillingPlanIsPaid(false)->setBillingPlanIsActive(false);
+        $user->setBillingPlanIsPaid(false);
         $wsdl = new Wsdl();
         $wsdl->setMode(Wsdl::MODE_PRIVATE);
         $wsdl->setUser($user);
