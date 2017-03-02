@@ -1,5 +1,8 @@
 # Releases
 
+## 1.1.1 - 2017-02-03
+- Minor User::privatePlanIsWaitingPaymentConfirmation fix
+
 ## 1.1.0 - 2017-02-03
 - Implement private plan paid with Stripe and PayPal
 
