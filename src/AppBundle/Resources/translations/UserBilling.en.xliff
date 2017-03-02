@@ -241,8 +241,8 @@
                 <target><![CDATA[
                 <ul>
                     <li><strong class="text-navy">No more payment: </strong>recurring payment subscription is cancelled/deleted</li>
-                    <li><strong class="text-navy">No more access to private projects: </strong>make sure you download any private-generated package before you downgrade</li>
-                    <li><strong class="text-navy">Only public projects: </strong> immediately after you downgrade, you'll only be able to create public projects</li>
+                    <li><strong class="text-navy">No more access to private projects: </strong>make sure you download any private-generated package before the end of the private plan (<strong class="text-navy">%date%</strong>)</li>
+                    <li><strong class="text-navy">Only public projects: </strong> you can create private projects until the end of the private plan (<strong class="text-navy">%date%</strong>), after you'll only be able to create public projects</li>
                 </ul>
                 ]]></target>
             </trans-unit>
