@@ -21,16 +21,19 @@ services:
         arguments: ['@service_container']
     # security voters
     providr.admin_voter:
-        class: AppBundle\Security\AdminVoter
+        class: AppBundle\Security\Voter\AdminVoter
         tags:
             - { name: security.voter }
-        # small performance boost
         public: false
     providr.public_voter:
-        class: AppBundle\Security\FrontVoter
+        class: AppBundle\Security\Voter\FrontVoter
         tags:
             - { name: security.voter }
-        # small performance boost
+        public: false
+    providr.project_voter:
+        class: AppBundle\Security\Voter\ProjectVoter
+        tags:
+            - { name: security.voter }
         public: false
     # emails
     providr.emailer:
@@ -51,3 +54,23 @@ services:
     providr.sitemap:
         class: AppBundle\Sitemap\Generator
         arguments: ['@service_container']
+    # payment settings
+    providr.payment_settings:
+        class: AppBundle\Payment\PaymentSettings
+        arguments: ['%payment%']
+    # paypal manager
+    providr.paypal_manager:
+        class: AppBundle\Payment\PayPal\PayPalManager
+        arguments: ['@providr.payment_settings','paypal','@service_container']
+    # paypal payment
+    providr.paypal_payment:
+        class: AppBundle\Payment\PayPal\PayPalPayment
+        arguments: ['@providr.paypal_manager']
+    # stripe manager
+    providr.stripe_manager:
+        class: AppBundle\Payment\Stripe\StripeManager
+        arguments: ['@providr.payment_settings','stripe','@service_container']
+    # stripe payment
+    providr.stripe_payment:
+        class: AppBundle\Payment\Stripe\StripePayment
+        arguments: ['@providr.stripe_manager']

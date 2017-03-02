@@ -21,8 +21,32 @@ class User extends FOSUSer
 {
     use Traits\SeoIndexable, Traits\Timestampable, Traits\ArrayUtility;
     /**
+     * free default plan
+     * @var integer
+     */
+    const PLAN_PUBLIC = 0;
+    /**
+     * free default plan fee
+     * @var integer
+     */
+    const PLAN_PUBLIC_FEE = 0;
+    /**
+     * private plan
+     * @var integer
+     */
+    const PLAN_PRIVATE = 1;
+    /**
+     * private plan fee
+     * @var integer
+     */
+    const PLAN_PRIVATE_FEE = 5;
+    /**
+     * private plan factor for yearly subscription (one month discount)
+     * @var integer
+     */
+    const PLAN_PRIVATE_YEARLY_FACTOR = 11;
+    /**
      * @var int $id
-     *
      * @ORM\Column(type="integer")
      * @ORM\Id
      * @ORM\GeneratedValue(strategy="AUTO")
@@ -36,16 +60,75 @@ class User extends FOSUSer
     protected $email;
     /**
      * @var boolean $optin
-     *
      * @ORM\Column(type="boolean", nullable=true, options={"default":0})
      */
     private $optin;
     /**
      * @var string $name
-     *
      * @ORM\Column(type="string", nullable=true, options={"default":""})
      */
     private $name;
+    /**
+     * @var string $billingAddress
+     * @ORM\Column(type="string", nullable=true, options={"default":""})
+     */
+    private $billingAddress;
+    /**
+     * @var string $billingZip
+     * @ORM\Column(type="string", nullable=true, options={"default":""})
+     */
+    private $billingZip;
+    /**
+     * @var string $billingCity
+     * @ORM\Column(type="string", nullable=true, options={"default":""})
+     */
+    private $billingCity;
+    /**
+     * @var string $billingCountry
+     * @ORM\Column(type="string", nullable=true, options={"default":"","length"=5})
+     */
+    private $billingCountry;
+    /**
+     * @var string $billingMethod
+     * @ORM\Column(type="string", nullable=true, options={"default":"","length"=20})
+     */
+    private $billingMethod;
+    /**
+     * @var string $billingPlan
+     * @ORM\Column(type="integer", options={"default":0})
+     */
+    private $billingPlan = self::PLAN_PUBLIC;
+    /**
+     * @var string $billingPlanIsPaid
+     * @ORM\Column(type="boolean", options={"default":0})
+     */
+    private $billingPlanIsPaid = false;
+    /**
+     * Extenal platform subscription id
+     * @var string $billingPlanToken
+     * @ORM\Column(type="string", nullable=true)
+     */
+    private $billingPlanToken = false;
+    /**
+     * @var string $billingEndAt
+     * @ORM\Column(type="datetime", nullable=true, options={"default":null})
+     */
+    private $billingPlanEndAt;
+    /**
+     * @var string $billingPeriodicity
+     * @ORM\Column(type="string", nullable=true, options={"default":"","length"=20})
+     */
+    private $billingPeriodicity;
+    /**
+     * @var string $stripeCustomerId
+     * @ORM\Column(type="string", nullable=true, options={"default":""})
+     */
+    private $stripeCustomerId;
+    /**
+     * @var string $payPalCustomerId
+     * @ORM\Column(type="string", nullable=true, options={"default":""})
+     */
+    private $payPalCustomerId;
     /**
      * used for form
      * @var string $currentPassword
@@ -53,18 +136,22 @@ class User extends FOSUSer
     public $currentPassword;
     /**
      * @var ArrayCollection $wsdls
-     *
      * @ORM\OneToMany(targetEntity="\AppBundle\Entity\Wsdl", mappedBy="user")
      * @ORM\OrderBy({"name" = "ASC"})
      */
     private $wsdls;
     /**
      * @var ArrayCollection $emails
-     *
      * @ORM\OneToMany(targetEntity="\AppBundle\Entity\Email", mappedBy="user")
      * @ORM\OrderBy({"sent" = "DESC"})
      */
     private $emails;
+    /**
+     * @var ArrayCollection $invoices
+     * @ORM\OneToMany(targetEntity="\AppBundle\Entity\Invoice", mappedBy="user")
+     * @ORM\OrderBy({"createdAt" = "DESC"})
+     */
+    private $invoices;
     /**
      * User constructor
      */
@@ -73,6 +160,7 @@ class User extends FOSUSer
         parent::__construct();
         $this->wsdls = new ArrayCollection();
         $this->emails = new ArrayCollection();
+        $this->invoices = new ArrayCollection();
     }
     /**
      * @ORM\PrePersist
@@ -112,6 +200,160 @@ class User extends FOSUSer
     public function getGravatarUrl()
     {
         return sprintf('https://www.gravatar.com/avatar/%s', md5(trim(strtolower($this->email))));
+    }
+    /**
+     * @return boolean
+     */
+    public function isBillingAddressComplete()
+    {
+        return !empty($this->billingAddress) && !empty($this->billingCity) && !empty($this->billingCountry) && !empty($this->billingZip);
+    }
+    /**
+     * @return int[]
+     */
+    public static function getAvailablePlans()
+    {
+        return array(
+            self::PLAN_PUBLIC,
+            self::PLAN_PRIVATE,
+        );
+    }
+    /**
+     * @param int $plan
+     * @return boolean
+     */
+    public static function planIsValid($plan)
+    {
+        return in_array($plan, self::getAvailablePlans(), true);
+    }
+    /**
+     * @param string|int $plan
+     * @return int|string
+     */
+    public static function getPlanValue($plan)
+    {
+        $value = null;
+        if (UpgradePlan::PLAN_PUBLIC === $plan) {
+            $value = self::PLAN_PUBLIC;
+        }
+        if (UpgradePlan::PLAN_PRIVATE === $plan) {
+            $value = self::PLAN_PRIVATE;
+        }
+        if (self::PLAN_PUBLIC === (int) $plan) {
+            $value = UpgradePlan::PLAN_PUBLIC;
+        }
+        if (self::PLAN_PRIVATE === (int) $plan) {
+            $value = UpgradePlan::PLAN_PRIVATE;
+        }
+        return $value;
+    }
+    /**
+     * @return boolean
+     */
+    public function isPublicPlan()
+    {
+        return $this->billingPlan === self::PLAN_PUBLIC;
+    }
+    /**
+     * @return boolean
+     */
+    public function isPrivatePlan()
+    {
+        return $this->billingPlan === self::PLAN_PRIVATE;
+    }
+    /**
+     * @return boolean
+     */
+    public function canUsePlan()
+    {
+        return $this->isPublicPlan() || ($this->isPrivatePlan() && $this->billingPlanIsPaid && $this->billingPlanEndAt > new \DateTime());
+    }
+    /**
+     * @return boolean
+     */
+    public function canHavePrivateProject()
+    {
+        return $this->isPrivatePlan() && $this->canUsePlan();
+    }
+    /**
+     * @param string $mode
+     * @return boolean
+     */
+    public function canCreateProjectInMode($mode)
+    {
+        $can = false;
+        switch ((int) $mode) {
+            case Wsdl::MODE_PRIVATE:
+                $can = $this->canHavePrivateProject();
+                break;
+            case Wsdl::MODE_PUBLIC:
+                $can = true;
+                break;
+        }
+        return $can;
+    }
+    /**
+     * @return boolean
+     */
+    public function privatePlanIsWaitingPaymentConfirmation()
+    {
+        return $this->billingPlanIsPaid === false;
+    }
+    /**
+     * @return boolean
+     */
+    public function paymentConfirmationIsExpectedForMode($mode)
+    {
+        $is = false;
+        switch ((int) $mode) {
+            case Wsdl::MODE_PRIVATE:
+                $is = $this->privatePlanIsWaitingPaymentConfirmation();
+                break;
+            case Wsdl::MODE_PUBLIC:
+                $is = false;
+                break;
+        }
+        return $is;
+    }
+    /**
+     * @return string
+     */
+    public function getPlanTranslation($plan = null)
+    {
+        $plan = self::planIsValid($plan) ? $plan : $this->billingPlan;
+        $translation = '';
+        switch ($plan) {
+            case self::PLAN_PUBLIC:
+                $translation = 'billing.plan.public';
+                break;
+            case self::PLAN_PRIVATE:
+                $translation = 'billing.plan.private';
+                break;
+        }
+        return $translation;
+    }
+    /**
+     * @param int $plan
+     * @param int $factor
+     * @return int
+     */
+    public function getPlanFee($plan, $periodicity = null)
+    {
+        $plan = self::planIsValid($plan) ? $plan : $this->billingPlan;
+        $fee = 0;
+        $factor = 1;
+        switch ($plan) {
+            case self::PLAN_PUBLIC:
+                $fee = self::PLAN_PUBLIC_FEE;
+                break;
+            case self::PLAN_PRIVATE:
+                $fee = self::PLAN_PRIVATE_FEE;
+                break;
+        }
+        if ($periodicity === UpgradePlan::PERIODICITY_YEARLY) {
+            $factor = self::PLAN_PRIVATE_YEARLY_FACTOR;
+        }
+        return $fee * $factor;
     }
     /**
      * Set metaTitle
@@ -321,5 +563,287 @@ class User extends FOSUSer
     public function getEmails()
     {
         return $this->emails;
+    }
+    /**
+     * Set billingAddress
+     *
+     * @param string $billingAddress
+     *
+     * @return User
+     */
+    public function setBillingAddress($billingAddress)
+    {
+        $this->billingAddress = $billingAddress;
+        return $this;
+    }
+    /**
+     * Get billingAddress
+     *
+     * @return string
+     */
+    public function getBillingAddress()
+    {
+        return $this->billingAddress;
+    }
+    /**
+     * Set billingZip
+     *
+     * @param string $billingZip
+     *
+     * @return User
+     */
+    public function setBillingZip($billingZip)
+    {
+        $this->billingZip = $billingZip;
+        return $this;
+    }
+    /**
+     * Get billingZip
+     *
+     * @return string
+     */
+    public function getBillingZip()
+    {
+        return $this->billingZip;
+    }
+    /**
+     * Set billingCity
+     *
+     * @param string $billingCity
+     *
+     * @return User
+     */
+    public function setBillingCity($billingCity)
+    {
+        $this->billingCity = $billingCity;
+        return $this;
+    }
+    /**
+     * Get billingCity
+     *
+     * @return string
+     */
+    public function getBillingCity()
+    {
+        return $this->billingCity;
+    }
+    /**
+     * Set billingCountry
+     *
+     * @param string $billingCountry
+     *
+     * @return User
+     */
+    public function setBillingCountry($billingCountry)
+    {
+        $this->billingCountry = $billingCountry;
+        return $this;
+    }
+    /**
+     * Get billingCountry
+     *
+     * @return string
+     */
+    public function getBillingCountry()
+    {
+        return $this->billingCountry;
+    }
+    /**
+     * Set billingMethod
+     *
+     * @param string $billingMethod
+     *
+     * @return User
+     */
+    public function setBillingMethod($billingMethod)
+    {
+        $this->billingMethod = $billingMethod;
+        return $this;
+    }
+    /**
+     * Get billingMethod
+     *
+     * @return string
+     */
+    public function getBillingMethod()
+    {
+        return $this->billingMethod;
+    }
+    /**
+     * Set billingPlan
+     *
+     * @param integer $billingPlan
+     *
+     * @return User
+     */
+    public function setBillingPlan($billingPlan)
+    {
+        $this->billingPlan = $billingPlan;
+        return $this;
+    }
+    /**
+     * Get billingPlan
+     *
+     * @return integer
+     */
+    public function getBillingPlan()
+    {
+        return $this->billingPlan;
+    }
+    /**
+     * Set billingPeriodicity
+     *
+     * @param string $billingPeriodicity
+     *
+     * @return User
+     */
+    public function setBillingPeriodicity($billingPeriodicity)
+    {
+        $this->billingPeriodicity = $billingPeriodicity;
+        return $this;
+    }
+    /**
+     * Get billingPeriodicity
+     *
+     * @return string
+     */
+    public function getBillingPeriodicity()
+    {
+        return $this->billingPeriodicity;
+    }
+    /**
+     * Set stripeCustomerId
+     *
+     * @param string $stripeCustomerId
+     *
+     * @return User
+     */
+    public function setStripeCustomerId($stripeCustomerId)
+    {
+        $this->stripeCustomerId = $stripeCustomerId;
+        return $this;
+    }
+    /**
+     * Get stripeCustomerId
+     *
+     * @return string
+     */
+    public function getStripeCustomerId()
+    {
+        return $this->stripeCustomerId;
+    }
+    /**
+     * Set billingPlanIsPaid
+     *
+     * @param boolean $billingPlanIsPaid
+     *
+     * @return User
+     */
+    public function setBillingPlanIsPaid($billingPlanIsPaid)
+    {
+        $this->billingPlanIsPaid = $billingPlanIsPaid;
+        return $this;
+    }
+    /**
+     * Get billingPlanIsPaid
+     *
+     * @return boolean
+     */
+    public function getBillingPlanIsPaid()
+    {
+        return $this->billingPlanIsPaid;
+    }
+    /**
+     * Add invoice
+     *
+     * @param \AppBundle\Entity\Invoice $invoice
+     *
+     * @return User
+     */
+    public function addInvoice(\AppBundle\Entity\Invoice $invoice)
+    {
+        $this->invoices[] = $invoice;
+        return $this;
+    }
+    /**
+     * Remove invoice
+     *
+     * @param \AppBundle\Entity\Invoice $invoice
+     */
+    public function removeInvoice(\AppBundle\Entity\Invoice $invoice)
+    {
+        $this->invoices->removeElement($invoice);
+    }
+    /**
+     * Get invoices
+     *
+     * @return \Doctrine\Common\Collections\Collection
+     */
+    public function getInvoices()
+    {
+        return $this->invoices;
+    }
+    /**
+     * Set billingPlanToken
+     *
+     * @param string $billingPlanToken
+     *
+     * @return User
+     */
+    public function setBillingPlanToken($billingPlanToken)
+    {
+        $this->billingPlanToken = $billingPlanToken;
+        return $this;
+    }
+    /**
+     * Get billingPlanToken
+     *
+     * @return string
+     */
+    public function getBillingPlanToken()
+    {
+        return $this->billingPlanToken;
+    }
+    /**
+     * Set payPalCustomerId
+     *
+     * @param string $payPalCustomerId
+     *
+     * @return User
+     */
+    public function setPayPalCustomerId($payPalCustomerId)
+    {
+        $this->payPalCustomerId = $payPalCustomerId;
+        return $this;
+    }
+    /**
+     * Get payPalCustomerId
+     *
+     * @return string
+     */
+    public function getPayPalCustomerId()
+    {
+        return $this->payPalCustomerId;
+    }
+    /**
+     * Set billingPlanEndAt
+     *
+     * @param \DateTime $billingPlanEndAt
+     *
+     * @return User
+     */
+    public function setBillingPlanEndAt($billingPlanEndAt)
+    {
+        $this->billingPlanEndAt = $billingPlanEndAt;
+        return $this;
+    }
+    /**
+     * Get billingPlanEndAt
+     *
+     * @return \DateTime
+     */
+    public function getBillingPlanEndAt()
+    {
+        return $this->billingPlanEndAt;
     }
 }

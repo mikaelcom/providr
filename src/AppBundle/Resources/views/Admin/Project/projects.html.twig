@@ -24,7 +24,7 @@
                         <table class="table table-hover">
                             <tbody>
                                 {% if _ctrl.getProjects().count %}
-                                    {% include 'AppBundle:Admin:Project/projects-list.html.twig' %}
+                                    {% include 'AppBundle:Admin:Project/projects_list.html.twig' %}
                                 {% else %}
                                     <tr>
                                         <td class="text-center">No project created yet, start by <a class="btn btn-primary btn-xs" href="{{ url('admin_new_project') }}">creating a new project</a></td>

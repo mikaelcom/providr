@@ -25,6 +25,11 @@ parameters:
         - http://xping.pubsub.com/ping/
         - http://www.blogpeople.net/servlet/weblogUpdates
 
+    # Payment methods
+    payment.methods: ['stripe','paypal']
+    payment.periodicities: ['monthly','yearly']
+    payment.periodicities_factor: [1,12]
+
 twig:
     globals:
         ga_tracking:     '%ga.id%'

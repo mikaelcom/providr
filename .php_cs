@@ -2,8 +2,8 @@
 
 $finder = PhpCsFixer\Finder::create()
     ->exclude('vendor')
-    ->exclude('tests')
-    ->in(__DIR__ . '/src');
+    ->in(__DIR__ . '/src')
+    ->in(__DIR__ . '/tests');
 
 return PhpCsFixer\Config::create()
 	->setUsingCache(false)

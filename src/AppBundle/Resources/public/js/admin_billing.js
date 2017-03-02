@@ -1,0 +1,103 @@
+(function() {
+    angular.module('providr').controller('BillingController', ['$scope', BillingController]);
+    /**
+     * Billing parts
+     */
+    function BillingController($scope) {
+        var vm = this;
+        /**
+         * visible methods
+         */
+        vm.canUpgrade = canUpgrade;
+        vm.submitPayment = submitPayment;
+        /**
+         * PUBLIC properties
+         */
+        // general properties
+        vm.billingPeriodicity = angular.element('#form_billingPeriodicity option:first').val();
+        vm.billingMethod = angular.element('#form_billingMethod option:first').val();
+        vm.errorMessage = '';
+        vm.submitted = false;
+        vm.mode = angular.element('#form_mode option:first').val();
+        // Stripe specific properties
+        vm.stripe = {
+            key: '',
+            number: '',
+            exp_month: '',
+            exp_year: '',
+            cvc: '',
+            address_city: '',
+            address_country: '',
+            address_line1: '',
+            address_country: ''
+        };
+        /**
+         * PRIVATE methods
+         */
+        function getForm() {
+            return vm.upgradeForm.$$element.get(0);
+        }
+        // Stripe payment submission 
+        function submitStripePayment() {
+            Stripe.setPublishableKey(vm.stripe.key);
+            Stripe.card.createToken({
+                number: vm.stripe.number,
+                cvc: vm.stripe.cvc,
+                exp_month: vm.stripe.exp_month,
+                exp_year: vm.stripe.exp_year,
+                address_zip: vm.stripe.address_zip,
+                address_city: vm.stripe.address_city,
+                address_country: vm.stripe.address_country,
+                address_line1: vm.stripe.address_line1
+            }, stripeResponseHandler);
+            function stripeResponseHandler(status, response) {
+                if (response.error) {
+                    vm.errorMessage = response.error.message;
+                    vm.submitted = false;
+                    $scope.$apply();
+                } else {
+                    // Get the token ID:
+                    var token = response.id;
+                    // Insert the token into the form so it gets submitted to the server:
+                    var tokenField = document.createElement('input');
+                    tokenField.setAttribute('type', 'hidden');
+                    tokenField.setAttribute('value', token);
+                    tokenField.setAttribute('name', 'form[paymentToken]');
+                    getForm().appendChild(tokenField);
+                    // Submit the form:
+                    getForm().submit();
+                }
+            }
+        }
+        function stripeMethodCanUpgrade() {
+            return Stripe.card.validateCardNumber(vm.stripe.number) && Stripe.card.validateExpiry(vm.stripe.exp_month, vm.stripe.exp_year) && Stripe.card.validateCVC(vm.stripe.cvc);
+        }
+        /**
+         * PUBLIC methods
+         */
+        // Method used to enable upgrade button
+        function canUpgrade() {
+            var methodCanUpgrade = true;
+            switch (vm.billingMethod) {
+                case 'stripe':
+                    methodCanUpgrade = stripeMethodCanUpgrade();
+                    break;
+            }
+            return methodCanUpgrade && angular.isDefined(vm.billingMethod) && vm.billingMethod !== null && angular.isDefined(vm.billingPeriodicity) && vm.billingPeriodicity !== null;
+        }
+        // generic payment method dispathing call to the right method
+        function submitPayment(event) {
+            event.preventDefault();
+            vm.errorMessage = '';
+            vm.submitted = true;
+            switch (vm.billingMethod) {
+                case 'stripe':
+                    submitStripePayment();
+                    break;
+                default:
+                    getForm().submit();
+                    break;
+            }
+        }
+    }
+})();

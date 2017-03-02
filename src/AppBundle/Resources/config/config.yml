@@ -2,9 +2,11 @@ imports:
     - { resource: "@AppBundle/Resources/config/listeners.yml" }
     - { resource: "@AppBundle/Resources/config/parameters.yml" }
     - { resource: "@AppBundle/Resources/config/services.yml" }
+    - { resource: "@AppBundle/Resources/config/sonata_services.yml" }
     - { resource: "@AppBundle/Resources/config/pagination.yml" }
 
 fos_user:
+    firewall_name: main
     registration:
         confirmation:
             enabled: false
@@ -15,6 +17,8 @@ fos_user:
          mailer: providr.user_emailer
 twig:
     exception_controller:  providr.exception_controller:showExceptionAction
+    form_themes:
+        - 'SonataCoreBundle:Form:datepicker.html.twig'
 
 assetic:
     assets:
@@ -79,9 +83,15 @@ assetic:
                 - 'assets/vendor/codemirror/mode/markdown/markdown.js'
                 - 'assets/vendor/codemirror/mode/clike/clike.js'
                 - 'assets/vendor/clipboard/dist/clipboard.min.js'
+                - 'assets/vendor/angular/angular.min.js'
+                - 'bundles/app/js/admin_angular.js'
+                - 'bundles/app/js/admin_billing.js'
+                - 'bundles/app/js/admin_project.js'
                 - 'bundles/app/js/admin.js'
                 
     debug:          '%kernel.debug%'
     use_controller: '%kernel.debug%'
     filters:
         cssrewrite: ~
+        # uglifyjs2: ~
+

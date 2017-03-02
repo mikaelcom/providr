@@ -8,11 +8,10 @@ use EmailChecker\Constraints as EmailCheckerAssert;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * @ORM\Entity
+ * @ORM\Entity(repositoryClass="AppBundle\Repository\VoteRepository")
  * @ORM\Table(name="vote")
  * @ORM\HasLifecycleCallbacks()
  * @UniqueEntity(fields={"type","email"})
- * @ORM\Entity(repositoryClass="AppBundle\Repository\VoteRepository")
  */
 class Vote extends Entity
 {

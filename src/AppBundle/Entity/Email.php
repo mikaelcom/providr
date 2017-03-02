@@ -7,10 +7,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 use EmailChecker\Constraints as EmailCheckerAssert;
 
 /**
- * @ORM\Entity
+ * @ORM\Entity(repositoryClass="AppBundle\Repository\EmailRepository")
  * @ORM\Table(name="email")
  * @ORM\HasLifecycleCallbacks()
- * @ORM\Entity(repositoryClass="AppBundle\Repository\EmailRepository")
  */
 class Email extends Entity
 {
@@ -32,7 +31,7 @@ class Email extends Entity
     /**
      * @var string $recipient
      *
-     * @ORM\Column(type="string", nullable=false)
+     * @ORM\Column(type="string")
      * @Assert\Email()
      * @EmailCheckerAssert\NotThrowawayEmail
      */
@@ -40,13 +39,13 @@ class Email extends Entity
     /**
      * @var string $subject
      *
-     * @ORM\Column(type="string", nullable=false)
+     * @ORM\Column(type="string")
      */
     private $subject;
     /**
      * @var string $content
      *
-     * @ORM\Column(type="text", nullable=false)
+     * @ORM\Column(type="text")
      */
     private $content;
     /**
@@ -55,6 +54,16 @@ class Email extends Entity
      * @ORM\Column(type="datetime", nullable=true, options={"default":null})
      */
     private $sent;
+    /**
+     * @return string
+     */
+    public function __toString()
+    {
+        return implode(' - ', array(
+            $this->getRecipient(),
+            $this->getSubject(),
+        ));
+    }
     /**
      * Get id
      *

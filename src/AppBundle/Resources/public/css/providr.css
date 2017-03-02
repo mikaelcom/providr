@@ -16,6 +16,10 @@
     color: #676a6c;
 }
 
+.homepage.landing-page .navbar-default:not(.navbar-scroll) {
+    background-color: #202020;
+}
+
 .landing-page .navbar-default .navbar-nav>.active>a:hover {
     color: #1ab394;
 }

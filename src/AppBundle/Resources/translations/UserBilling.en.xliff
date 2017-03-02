@@ -1,0 +1,268 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
+        <body>
+            <!-- Generics -->
+            <trans-unit id="save">
+                <source>save</source>
+                <target>Save changes</target>
+            </trans-unit>
+            <trans-unit id="cancel">
+                <source>cancel</source>
+                <target>Cancel</target>
+            </trans-unit>
+            <trans-unit id="delete">
+                <source>delete</source>
+                <target>Delete</target>
+            </trans-unit>
+            <trans-unit id="proceed">
+                <source>proceed</source>
+                <target>Proceed</target>
+            </trans-unit>
+            <!-- Billing -->
+            <trans-unit id="billing.edit.title">
+                <source>billing.edit.title</source>
+                <target>Billing informations</target>
+            </trans-unit>
+            <trans-unit id="billing.address.label">
+                <source>billing.address.label</source>
+                <target>Address</target>
+            </trans-unit>
+            <trans-unit id="billing.zip.label">
+                <source>billing.zip.label</source>
+                <target>Zip code</target>
+            </trans-unit>
+            <trans-unit id="billing.city.label">
+                <source>billing.city.label</source>
+                <target>City</target>
+            </trans-unit>
+            <trans-unit id="billing.country.label">
+                <source>billing.country.label</source>
+                <target>Country</target>
+            </trans-unit>
+            <trans-unit id="billing.plan.public">
+                <source>billing.plan.public</source>
+                <target>Public</target>
+            </trans-unit>
+            <trans-unit id="billing.plan.private">
+                <source>billing.plan.private</source>
+                <target>Private</target>
+            </trans-unit>
+            <trans-unit id="billing.method.label">
+                <source>billing.method.label</source>
+                <target>Payment method</target>
+            </trans-unit>
+            <trans-unit id="billing.method.paypal">
+                <source>billing.method.paypal</source>
+                <target>Pay with your PayPal account</target>
+            </trans-unit>
+            <trans-unit id="billing.method.stripe">
+                <source>billing.method.stripe</source>
+                <target>Pay with your credit card</target>
+            </trans-unit>
+            <trans-unit id="billing.periodicity.label">
+                <source>billing.periodicity.label</source>
+                <target>Periodicity</target>
+            </trans-unit>
+            <trans-unit id="billing.periodicity.monthly">
+                <source>billing.periodicity.monthly</source>
+                <target>Pay once a month</target>
+            </trans-unit>
+            <trans-unit id="billing.periodicity.yearly">
+                <source>billing.periodicity.yearly</source>
+                <target>Pay once a year</target>
+            </trans-unit>
+            <trans-unit id="billing.periodicity.monthly.cost">
+                <source>billing.periodicity.monthly.cost</source>
+                <target>%price%€ / month</target>
+            </trans-unit>
+            <trans-unit id="billing.periodicity.yearly.cost">
+                <source>billing.periodicity.yearly.cost</source>
+                <target>%price%€ / year</target>
+            </trans-unit>
+            <!-- Plan -->
+            <trans-unit id="plan.edit.title">
+                <source>plan.edit.title</source>
+                <target>Plan</target>
+            </trans-unit>
+            <!-- Public plan -->
+            <trans-unit id="plan.public.title">
+                <source>plan.public.title</source>
+                <target>Public (default)</target>
+            </trans-unit>
+            <trans-unit id="plan.public.fee">
+                <source>plan.public.fee</source>
+                <target>Free</target>
+            </trans-unit>
+            <trans-unit id="plan.public.description">
+                <source>plan.public.description</source>
+                <target><![CDATA[Public projects only.<br />Limited features.]]></target>
+            </trans-unit>
+            <trans-unit id="plan.public.current">
+                <source>plan.public.current</source>
+                <target>Current plan</target>
+            </trans-unit>
+            <trans-unit id="plan.public.change">
+                <source>plan.public.change</source>
+                <target>Return to Public plan</target>
+            </trans-unit>
+            <!-- Private plan -->
+            <trans-unit id="plan.private.title">
+                <source>plan.private.title</source>
+                <target>Private</target>
+            </trans-unit>
+            <trans-unit id="plan.private.fee">
+                <source>plan.private.fee</source>
+                <target>5€/month</target>
+            </trans-unit>
+            <trans-unit id="plan.private.description">
+                <source>plan.private.description</source>
+                <target><![CDATA[Create your private projects on Providr.IO.<br />Invite collaborators to join you in unlimited features usage.]]></target>
+            </trans-unit>
+            <trans-unit id="plan.private.current">
+                <source>plan.private.current</source>
+                <target>Current plan</target>
+            </trans-unit>
+            <trans-unit id="plan.private.change">
+                <source>plan.private.change</source>
+                <target>Upgrade your account</target>
+            </trans-unit>
+            <!-- Upgrade -->
+            <trans-unit id="upgrade.title">
+                <source>upgrade.title</source>
+                <target>Upgrade your plan to </target>
+            </trans-unit>
+            <trans-unit id="upgrade.submit">
+                <source>upgrade.submit</source>
+                <target>Upgrade your plan</target>
+            </trans-unit>
+            <trans-unit id="upgrade.sumup.title">
+                <source>upgrade.sumup.title</source>
+                <target>Sumup</target>
+            </trans-unit>
+            <trans-unit id="upgrade.cost.title">
+                <source>upgrade.cost.title</source>
+                <target>Cost duration</target>
+            </trans-unit>
+            <trans-unit id="upgrade.payment_method.title">
+                <source>upgrade.payment_method.title</source>
+                <target>Payment method</target>
+            </trans-unit>
+            <trans-unit id="upgrade.payment.failed.restart.note">
+                <source>upgrade.payment.failed.restart.note</source>
+                <target>If you wish to restart the payment, please go back to the </target>
+            </trans-unit>
+            <trans-unit id="upgrade.payment.failed.restart.link">
+                <source>upgrade.payment.failed.restart.link</source>
+                <target>upgrade page</target>
+            </trans-unit>
+            <trans-unit id="upgrade.charged.title">
+                <source>upgrade.charged.title</source>
+                <target>Charge today</target>
+            </trans-unit>
+            <trans-unit id="upgrade.next_payment.title">
+                <source>upgrade.next_payment.title</source>
+                <target>Your next payment will be executed on </target>
+            </trans-unit>
+            <trans-unit id="upgrade.error.title">
+                <source>upgrade.error.title</source>
+                <target>An error occurred</target>
+            </trans-unit>
+            <!-- PayPal -->
+            <trans-unit id="upgrade.paypal.confirmation.title">
+                <source>upgrade.paypal.confirmation.title</source>
+                <target>Confirm your PayPal payment for the account plan </target>
+            </trans-unit>
+            <trans-unit id="upgrade.paypal.confirmation">
+                <source>upgrade.paypal.confirmation</source>
+                <target>PayPal payment confirmation</target>
+            </trans-unit>
+            <trans-unit id="upgrade.paypal.confirmation.note">
+                <source>upgrade.paypal.confirmation.note</source>
+                <target><![CDATA[
+                    By clicking the <strong class="text-navy">Proceed</strong> button, you agree to:
+                    <ul>
+                        <li>Be charged <strong class="text-navy">%periodicity%</strong> on your PayPal account</li>
+                        <li><strong class="text-navy">Not cancel</strong> the subscription plan on PayPal</li>
+                        <li>Cancel your subscription from the <strong class="text-navy">Plan / Billing</strong> section</li> 
+                    </ul>
+                ]]></target>
+            </trans-unit>
+            <trans-unit id="upgrade.paypal.cancellation.title">
+                <source>upgrade.paypal.cancellation.title</source>
+                <target>Confirm your PayPal payment for the account plan </target>
+            </trans-unit>
+            <trans-unit id="upgrade.paypal.cancellation.note">
+                <source>upgrade.paypal.cancellation.note</source>
+                <target>You have cancelled your payment on PayPal, no charge has been executed nor any recurring payment has been created.</target>
+            </trans-unit>
+            <trans-unit id="upgrade.paypal.cancellation.restart.note">
+                <source>upgrade.paypal.cancellation.restart.note</source>
+                <target>If you wish to restart the payment, please go back to the </target>
+            </trans-unit>
+            <trans-unit id="upgrade.paypal.cancellation.restart.link">
+                <source>upgrade.paypal.cancellation.restart.link</source>
+                <target>upgrade page</target>
+            </trans-unit>
+            <!-- Stripe -->
+            <trans-unit id="upgrade.stripe.number">
+                <source>upgrade.stripe.number</source>
+                <target>Number</target>
+            </trans-unit>
+            <trans-unit id="upgrade.stripe.expiration">
+                <source>upgrade.stripe.expiration</source>
+                <target>Expiration</target>
+            </trans-unit>
+            <trans-unit id="upgrade.stripe.expiration.month">
+                <source>upgrade.stripe.expiration.month</source>
+                <target>MM</target>
+            </trans-unit>
+            <trans-unit id="upgrade.stripe.expiration.year">
+                <source>upgrade.stripe.expiration.year</source>
+                <target>YY</target>
+            </trans-unit>
+            <trans-unit id="upgrade.stripe.security">
+                <source>upgrade.stripe.security</source>
+                <target>Security code</target>
+            </trans-unit>
+            <trans-unit id="upgrade.stripe.note">
+                <source>upgrade.stripe.note</source>
+                <target><![CDATA[<ul><li>Your credit card information are <strong class="text-navy">not sent or stored on our servers</strong>.</li>
+                <li>They are only <strong class="text-navy">securely sent to the payment solution <a href="https://stripe.com" target="_blank">Stripe</a></strong>.</li>
+                <li>By clicking the <strong class="text-navy">Upgrade your plan</strong> button, the payment and the subscription will be executed immediately.</li></ul>]]></target>
+            </trans-unit>
+            <!-- Free plan -->
+            <trans-unit id="upgrade.free.confirmation">
+                <source>upgrade.free.confirmation</source>
+                <target>Return to free Plan confirmation</target>
+            </trans-unit>
+            <trans-unit id="upgrade.free.note">
+                <source>upgrade.free.note</source>
+                <target><![CDATA[
+                <ul>
+                    <li><strong class="text-navy">No more payment: </strong>recurring payment subscription is cancelled/deleted</li>
+                    <li><strong class="text-navy">No more access to private projects: </strong>make sure you download any private-generated package before you downgrade</li>
+                    <li><strong class="text-navy">Only public projects: </strong> immediately after you downgrade, you'll only be able to create public projects</li>
+                </ul>
+                ]]></target>
+            </trans-unit>
+            <!-- Upgrade succeeded -->
+            <trans-unit id="upgrade.1.succeeded.note">
+                <source>upgrade.1.succeeded.note</source>
+                <target><![CDATA[
+                    The payment process has been completed successfully using <strong class="text-navy">%method%</strong>.<br />
+                    You should already be able to create a new <strong class="text-navy">%plan%</strong> project from your <a href="%projects_url%"><strong>projects</strong></a> page.<br /><br />
+                    If you can't create a <strong class="text-navy">%plan%</strong> project, we're just waiting for the payment to be completed in order to activate your <strong class="text-navy">%plan%</strong> plan which should only take a few more seconds.<br/>
+                    If you don't receive any confirmation email from <strong class="text-navy">%method%</strong> nor from us soon, please contact us at <a href="mailto:support@providr.io"><strong>support@providr.io</strong></a>.<br />
+                ]]></target>
+            </trans-unit>
+            <trans-unit id="upgrade.0.succeeded.note">
+                <source>upgrade.0.succeeded.note</source>
+                <target><![CDATA[
+                    The process has been completed successfully using <strong class="text-navy">%method%</strong>.<br />
+                    You can return to your <a href="%projects_url%"><strong>projects</strong></a> page.<br /><br />
+                ]]></target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

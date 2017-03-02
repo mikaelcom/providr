@@ -1,0 +1,40 @@
+{% trans_default_domain 'Project' %}
+
+{% for project in _ctrl.getProjects() %}
+    {% set canAccessProject = (project.isPrivate() and _ctrl.canAccessPrivateProject(project)) or project.isPublic() %}
+    {% set projectUrl = canAccessProject ? url('admin_view_project', {id:project.id}) : '#' %}
+    <tr class="{{ canAccessProject ? 'granted' : 'denied' }}">
+        <td class="project-title">
+            <a href="{{ projectUrl }}">
+                {% if project.isPrivate() %}
+                    {% if canAccessProject %}
+                        {% set textClass = 'warning' %}
+                        {% set noteKey = 'project.mode.1.note' %}
+                        {% set icon = 'fa-lock' %}
+                    {% else %}
+                        {% set textClass = 'danger' %}
+                        {% set noteKey = 'project.mode.1.note.denied' %}
+                        {% set icon = 'fa-ban' %}
+                    {% endif %}
+                    <i class="fa {{ icon }} text-{{ textClass }}" data-toggle="tooltip" data-placement="right" title="{{ noteKey|trans }}"></i>
+                {% endif %}
+                <span>{{ project.name }}</span>
+            </a><br />
+            <small>{{ 'project.createdAt'|trans({'%date%':project.createdAt | date}) }}</small>
+        </td>
+        <td class="project-completion">
+            <small>{{ 'project.versions.packages'|trans({'%versions%':project.versions.count,'%packages%':project.packages.count}) }}</small>
+        </td>
+        <td class="project-actions">
+            {% if canAccessProject %}
+                <a href="{{ projectUrl }}" class="btn btn-white btn-sm">
+                    <i class="fa fa-folder"></i> {{ 'view'|trans }}
+                </a>
+            {% else %}
+                <a href="{{ _ctrl.getUrl('user_billing') }}" class="btn btn-primary btn-xs">
+                    <i class="fa fa-play"></i> {{ 'upgrade'|trans }}
+                </a>
+            {% endif %}
+        </td>
+    </tr>
+{% endfor %}

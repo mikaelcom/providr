@@ -1,0 +1,156 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
+        <body>
+            <!-- Generics -->
+            <trans-unit id="save">
+                <source>save</source>
+                <target>Save changes</target>
+            </trans-unit>
+            <trans-unit id="cancel">
+                <source>cancel</source>
+                <target>Cancel</target>
+            </trans-unit>
+            <trans-unit id="delete">
+                <source>delete</source>
+                <target>Delete</target>
+            </trans-unit>
+            <trans-unit id="view">
+                <source>view</source>
+                <target>View</target>
+            </trans-unit>
+            <trans-unit id="upgrade">
+                <source>upgrade</source>
+                <target>Upgrade</target>
+            </trans-unit>
+            <!-- Project -->
+            <trans-unit id="project.title">
+                <source>project.title</source>
+                <target>Project</target>
+            </trans-unit>
+            <trans-unit id="project.new.title">
+                <source>project.new.title</source>
+                <target>Create a new project</target>
+            </trans-unit>
+            <trans-unit id="project.generalities.title">
+                <source>project.generalities.title</source>
+                <target>General</target>
+            </trans-unit>
+            <trans-unit id="project.wsdl.title">
+                <source>project.wsdl.title</source>
+                <target>WSDL content</target>
+            </trans-unit>
+            <trans-unit id="project.solutions.title">
+                <source>project.solutions.title</source>
+                <target>Choose one way among the following solutions</target>
+            </trans-unit>
+            <trans-unit id="project.options.title">
+                <source>project.options.title</source>
+                <target>Options</target>
+            </trans-unit>
+            <trans-unit id="project.name.label">
+                <source>project.name.label</source>
+                <target>Name</target>
+            </trans-unit>
+            <trans-unit id="project.name.note">
+                <source>project.name.note</source>
+                <target>Give your project a significant name which will help you identify it later easily.</target>
+            </trans-unit>
+            <trans-unit id="project.name.placeholder">
+                <source>project.name.placeholder</source>
+                <target>Ex: php-ebay</target>
+            </trans-unit>
+            <trans-unit id="project.mode.label">
+                <source>project.mode.label</source>
+                <target>Public / Private</target>
+            </trans-unit>
+            <trans-unit id="project.mode.0.label">
+                <source>project.mode.0.label</source>
+                <target>Public</target>
+            </trans-unit>
+            <trans-unit id="project.mode.0.note">
+                <source>project.mode.0.note</source>
+                <target>Anyone can see the generated project</target>
+            </trans-unit>
+            <trans-unit id="project.mode.1.label">
+                <source>project.mode.1.label</source>
+                <target>Private</target>
+            </trans-unit>
+            <trans-unit id="project.mode.1.note">
+                <source>project.mode.1.note</source>
+                <target>Only you and your collaborators can see the generated project</target>
+            </trans-unit>
+            <trans-unit id="project.mode.1.note.denied">
+                <source>project.mode.1.note.denied</source>
+                <target>You're currently using the Public plan which blocks you from accessing this private project</target>
+            </trans-unit>
+            <trans-unit id="project.mode.1.cantcreate.link">
+                <source>project.mode.1.cantcreate.link</source>
+                <target>You must upgrade your account first to be able to create private projects</target>
+            </trans-unit>
+            <trans-unit id="project.mode.1.expectingpayment.link">
+                <source>project.mode.1.expectingpayment.link</source>
+                <target>The payment has not been confirmed yet. You must wait until then.</target>
+            </trans-unit>
+            <trans-unit id="project.uri.label">
+                <source>project.uri.label</source>
+                <target>URL</target>
+            </trans-unit>
+            <trans-unit id="project.uri.note">
+                <source>project.uri.note</source>
+                <target>Ensure that the URL is reachable from public network. If you don't have a URL, use the content field below.</target>
+            </trans-unit>
+            <trans-unit id="project.uri.placeholder">
+                <source>project.uri.placeholder</source>
+                <target>http://developer.ebay.com/webservices/latest/ebaysvc.wsdl</target>
+            </trans-unit>
+            <trans-unit id="project.update.detection.label">
+                <source>project.update.detection.label</source>
+                <target>Automatically check WSDL updates, create a new version and notify me by email.</target>
+            </trans-unit>
+            <trans-unit id="project.update.detection.note">
+                <source>project.update.detection.note</source>
+                <target><![CDATA[<u>If the WSDL url changes for each version, don't enable the update as we won't be able to detect any changes on the concerned version.</u><br />Each WSDL version is saved on the platform with its original content as well as its generated packages. You can then generate new packages for both previous and new versions.]]></target>
+            </trans-unit>
+            <trans-unit id="project.content.label">
+                <source>project.content.label</source>
+                <target>Content</target>
+            </trans-unit>
+            <trans-unit id="project.content.note">
+                <source>project.content.note</source>
+                <target>Use this field to paste the content of you WSDL if you don't have a URL. If you prefer you can also upload a file below.</target>
+            </trans-unit>
+            <trans-unit id="project.content.placeholder">
+                <source>project.content.placeholder</source>
+                <target><![CDATA[<?xml version="1.0" encoding="utf-8" ?><wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">...</wsdl:definitions>]]></target>
+            </trans-unit>
+            <trans-unit id="project.file.label">
+                <source>project.file.label</source>
+                <target>File</target>
+            </trans-unit>
+            <trans-unit id="project.file.note">
+                <source>project.file.note</source>
+                <target><![CDATA[Use this field if you want to upload a WSDL or a ZIP archive containing your Web service files. The ZIP archive requirements are:
+                <ul>
+                    <li>The WSDL file MUST be placed at the root directory of the ZIP archive</li>
+                    <li>The WSDL file MUST be named <strong>xml.wsdl</strong></li>
+                    <li>The WSDL schemas may be contained by the ZIP archive at any directory level according to the import/include tags defined in the WSDL</li>
+                    <li>The schemas files extension MUST be ".xsd", ".xml" ".wsdl", any other file will be discarded</li>
+                </ul>]]></target>
+            </trans-unit>
+            <trans-unit id="project.configuration.title">
+                <source>project.configuration.title</source>
+                <target><![CDATA[Packages configuration - <small class="text-navy">the options can be seen at the generator <a href="https://github.com/WsdlToPhp/PackageGenerator/blob/2.x/README.md#options" target="_blank">readme</a>.</small>]]></target>
+            </trans-unit>
+            <!-- Display project -->
+            <trans-unit id="project.createdAt">
+                <source>project.createdAt</source>
+                <target>Created %date%</target>
+            </trans-unit>
+            <trans-unit id="project.versions.packages">
+                <source>project.versions.packages</source>
+                <target>Versions: %versions%, Packages: %packages%</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

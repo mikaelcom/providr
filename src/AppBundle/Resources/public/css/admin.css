@@ -36,3 +36,38 @@ body[class*="_view_project"] .project-content .ibox-content.file-content {
 body[class*="view_project_package_options"] .project-content.tab-options dd:not(:last-child ) {
     margin-bottom: 15px;
 }
+
+.stripe-logo {
+    background-image: url(../images/payment/cards.png);
+    background-color: transparent;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    display: block;
+    height: 50px;
+    margin: 0 auto 10px;
+}
+
+.paypal-logo {
+    background-image: url(https://www.paypalobjects.com/webstatic/en_US/i/buttons/PP_logo_h_200x51.png);
+    background-color: transparent;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    display: block;
+    height: 50px;
+    margin: 0 auto 10px;
+}
+
+body.admin_user_billing_upgrade .method-form ul {
+    padding-left: 20px;
+}
+
+.payment-method-selection {
+    text-align: center;
+    cursor: pointer;
+}
+
+.payment-method-selection .panel-body {
+    padding: 5px;
+}

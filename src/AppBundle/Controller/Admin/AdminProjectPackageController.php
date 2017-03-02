@@ -72,9 +72,7 @@ class AdminProjectPackageController extends AdminController
             $packageCreation = $form->getData();
             if ($packageCreation instanceof PackageCreation) {
                 // Wsdl Package
-                $em = $this->getDoctrine()->getManager();
-                $em->persist($packageCreation->hydrateWsdlPackage($version));
-                $em->flush();
+                $this->persistAndFlush($packageCreation->hydrateWsdlPackage($version));
             }
             return $this->redirectToRoute('admin_view_project_version', array(
                 'id' => $request->attributes->getInt('id'),
