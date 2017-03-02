@@ -8,9 +8,9 @@
             <h2>{{ 'welcome.user'|trans({'%username%':_ctrl.getUserFullName()}) }}</h2>
             <p>{{ 'welcome.note'|trans }}</p>
             {% if user.getWsdls().count == 0 %}
-                <p>{{ 'welcome.noproject.note'|trans }}<a href="{{ url('admin_new_project') }}" class="btn btn-xs btn-primary">{{ 'welcome.noproject.link'|trans }}</a>
+                <p>{{ 'welcome.noproject.note'|trans }}<a href="{{ _ctrl.getUrl('new_project') }}" class="btn btn-xs btn-primary">{{ 'welcome.noproject.link'|trans }}</a>
             {% else %}
-                <p>{{ 'welcome.noproject.note'|trans }}<a href="{{ url('admin_projects') }}" class="btn btn-xs btn-primary">{{ 'welcome.noproject.link'|trans }}</a>
+                <p>{{ 'welcome.project.note'|trans }}<a href="{{ _ctrl.getUrl('projects') }}" class="btn btn-xs btn-primary">{{ 'welcome.project.link'|trans }}</a>
             {% endif %}
         </div>
     </div>

@@ -21,11 +21,11 @@
             </trans-unit>
             <!--  projects -->
             <trans-unit id="welcome.project.note">
-                <source>welcome.noproject.note</source>
+                <source>welcome.project.note</source>
                 <target>Meanwhile, you can go to </target>
             </trans-unit>
             <trans-unit id="welcome.project.link">
-                <source>welcome.noproject.link</source>
+                <source>welcome.project.link</source>
                 <target>your projects</target>
             </trans-unit>
         </body>
