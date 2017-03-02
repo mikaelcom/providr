@@ -297,7 +297,7 @@ class User extends FOSUSer
      */
     public function privatePlanIsWaitingPaymentConfirmation()
     {
-        return $this->billingPlanIsPaid === false;
+        return $this->isPrivatePlan() && $this->billingPlanIsPaid === false;
     }
     /**
      * @return boolean
