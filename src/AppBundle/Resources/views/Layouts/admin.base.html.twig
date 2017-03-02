@@ -41,6 +41,7 @@
                 {% include 'AppBundle:Parts:admin.footer.html.twig' %}
             </div>
         </div>
+        <script type="text/javascript" src="https://js.stripe.com/v2/"></script>
         {% javascripts '@admin_javascripts' %}
             <script src="{{ asset_url }}?{{ product_version }}"></script>
         {% endjavascripts %}

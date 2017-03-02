@@ -29,6 +29,7 @@ trait Controller
         $parameters['_upperID'] = static::getUpperID();
         $parameters['_bodyClass'] = static::getBodyCssClass();
         $parameters['_ctrl'] = $this;
+        $parameters['_currentDate'] = new \DateTime();
         if ($this->getUser() instanceof User) {
             $parameters['_currentUserID'] = $this->getUser()->getId();
             $parameters['currentUser'] = $this->getUser();
@@ -123,5 +124,22 @@ trait Controller
     public function getWsdlFile()
     {
         return $this->get('providr.wsdl_file');
+    }
+    /**
+     * @param Object|array $entity
+     */
+    protected function persistAndFlush($entity)
+    {
+        $em = $this->getDoctrine()->getManager();
+        $entities = array();
+        if (is_array($entity)) {
+            $entities = $entity;
+        } else {
+            $entities = array($entity);
+        }
+        foreach ($entities as $entity) {
+            $em->persist($entity);
+        }
+        $em->flush();
     }
 }

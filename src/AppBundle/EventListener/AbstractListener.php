@@ -9,10 +9,13 @@ use AppBundle\Exception\UndefinedPropertyException;
 use AppBundle\Repository\WsdlPackageRepository;
 use AppBundle\Repository\WsdlVersionRepository;
 use AppBundle\Repository\WsdlRepository;
+use AppBundle\Repository\UserRepository;
 use Symfony\Component\DependencyInjection\Container;
 use AppBundle\Email\Emailer;
 use AppBundle\Email\UserEmailer;
 use AppBundle\Ping\Pingomatic;
+use AppBundle\Repository\InvoiceRepository;
+use Monolog\Logger;
 
 abstract class AbstractListener
 {
@@ -39,6 +42,13 @@ abstract class AbstractListener
         $this->file = $file;
     }
     /**
+     * @return InvoiceRepository
+     */
+    protected function getInvoiceRepository()
+    {
+        return $this->getRepository('AppBundle:Invoice');
+    }
+    /**
      * @return AbstractContainerAwareFile
      */
     protected function getFile()
@@ -60,6 +70,13 @@ abstract class AbstractListener
         return $this->getRepository('AppBundle:WsdlVersion');
     }
     /**
+     * @return UserRepository
+     */
+    protected function getUserRepository()
+    {
+        return $this->getRepository('AppBundle:User');
+    }
+    /**
      * @return WsdlRepository
      */
     protected function getWsdlRepository()
@@ -75,6 +92,23 @@ abstract class AbstractListener
             throw new UndefinedPropertyException('You MUST inject as first parameter to this listener the @doctrine service');
         }
         return $this->registry->getRepository($name);
+    }
+    /**
+     * @param Object|array $entity
+     */
+    protected function persistAndFlush($entity)
+    {
+        $em = $this->registry->getManager();
+        $entities = array();
+        if (is_array($entity)) {
+            $entities = $entity;
+        } else {
+            $entities = array($entity);
+        }
+        foreach ($entities as $entity) {
+            $em->persist($entity);
+        }
+        $em->flush();
     }
     /**
      * @return Emailer
@@ -117,5 +151,20 @@ abstract class AbstractListener
     protected function getDoctrine()
     {
         return $this->container->get('doctrine');
+    }
+    /**
+     * @return Logger
+     */
+    protected function getLogger()
+    {
+        return $this->container->get('logger');
+    }
+    /**
+     * @param string $name
+     * @param string $event
+     */
+    protected function dispatchEvent($name, $event)
+    {
+        return $this->container->get('event_dispatcher')->dispatch($name, $event);
     }
 }

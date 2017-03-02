@@ -1,9 +1,14 @@
 {% extends 'AppBundle:Project:project_content.html.twig' %}
 
+{% trans_default_domain 'Project' %}
+
 {% block project_head %}
     <div class="row border-bottom white-bg page-heading">
         <div class="col-xs-12">
-            <h2>{{ entity.displayName() }}</h2>
+            <h2>
+                {% if entity.isPrivate() %}<i class="fa fa-lock text-warning" data-toggle="tooltip" data-placement="right" title="{{ 'project.mode.1.note'|trans }}"></i>{% endif %}
+                <span>{{ entity.displayName() }}</span>
+            </h2>
             <ol class="breadcrumb">
                 <li>
                     <a href="{{ _ctrl.getUrl('projects') }}">Projects</a>

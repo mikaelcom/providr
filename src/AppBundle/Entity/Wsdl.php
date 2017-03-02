@@ -7,10 +7,9 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Criteria;
 
 /**
- * @ORM\Entity
+ * @ORM\Entity(repositoryClass="AppBundle\Repository\WsdlRepository")
  * @ORM\Table(name="wsdl")
  * @ORM\HasLifecycleCallbacks()
- * @ORM\Entity(repositoryClass="AppBundle\Repository\WsdlRepository")
  */
 class Wsdl
 {
@@ -157,6 +156,23 @@ class Wsdl
     public function isPublic()
     {
         return $this->getMode() === self::MODE_PUBLIC;
+    }
+    /**
+     * @return boolean
+     */
+    public function isPrivate()
+    {
+        return $this->getMode() === self::MODE_PRIVATE;
+    }
+    /**
+     * @return int[]
+     */
+    public static function getAvailableModes()
+    {
+        return array(
+            self::MODE_PUBLIC,
+            self::MODE_PRIVATE,
+        );
     }
     /**
      * Constructor

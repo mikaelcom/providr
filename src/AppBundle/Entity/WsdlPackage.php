@@ -5,10 +5,9 @@ namespace AppBundle\Entity;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * @ORM\Entity
+ * @ORM\Entity(repositoryClass="AppBundle\Repository\WsdlPackageRepository")
  * @ORM\Table(name="wsdlPackage")
  * @ORM\HasLifecycleCallbacks()
- * @ORM\Entity(repositoryClass="AppBundle\Repository\WsdlPackageRepository")
  */
 class WsdlPackage
 {
@@ -85,7 +84,7 @@ class WsdlPackage
      * @var int $downloadCount
      * @ORM\Column(type="integer", nullable=true, options={"default":0})
      */
-    private $downloadCount;
+    private $downloadCount = 0;
     /**
      * @ORM\PrePersist
      */
@@ -149,6 +148,9 @@ class WsdlPackage
         }
         return $class;
     }
+    /**
+     * @return string
+     */
     public function getStateTranslation()
     {
         $translation = '';
