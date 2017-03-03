@@ -197,6 +197,13 @@ class User extends FOSUSer
     /**
      * @return string
      */
+    public function __toString()
+    {
+        return $this->getFullName();
+    }
+    /**
+     * @return string
+     */
     public function getGravatarUrl()
     {
         return sprintf('https://www.gravatar.com/avatar/%s', md5(trim(strtolower($this->email))));

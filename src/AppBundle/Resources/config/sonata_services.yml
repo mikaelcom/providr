@@ -9,3 +9,13 @@ services:
             - ~
         calls:
             - [setTranslationDomain, [SonataAdminBundle]]
+    providr.admin.user:
+        class: AppBundle\Sonata\Admin\UserAdmin
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: 'entities', label: 'entity.user', label_catalogue: 'SonataAdminBundle' }
+        arguments:
+            - ~
+            - AppBundle\Entity\User
+            - ~
+        calls:
+            - [setTranslationDomain, [SonataAdminBundle]]

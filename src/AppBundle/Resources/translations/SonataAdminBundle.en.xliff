@@ -23,6 +23,14 @@
                 <source>entity.createdAt</source>
                 <target>Created At</target>
             </trans-unit>
+            <trans-unit id="entity.email">
+                <source>entity.email</source>
+                <target>Email</target>
+            </trans-unit>
+            <trans-unit id="entity.user">
+                <source>entity.user</source>
+                <target>User</target>
+            </trans-unit>
             <!-- Email -->
             <trans-unit id="Email List">
                 <source>Email List</source>
@@ -31,10 +39,6 @@
             <trans-unit id="Email Create">
                 <source>Email Create</source>
                 <target>Create new Email</target>
-            </trans-unit>
-            <trans-unit id="entity.email">
-                <source>entity.email</source>
-                <target>Email</target>
             </trans-unit>
             <trans-unit id="entity.email.new">
                 <source>entity.email.new</source>
@@ -63,6 +67,87 @@
             <trans-unit id="entity.email.sent">
                 <source>entity.email.sent</source>
                 <target>Sent</target>
+            </trans-unit>
+            <!-- User -->
+            <trans-unit id="User List">
+                <source>User List</source>
+                <target>User List</target>
+            </trans-unit>
+            <trans-unit id="User Create">
+                <source>User Create</source>
+                <target>Create new User</target>
+            </trans-unit>
+            <trans-unit id="entity.user.new">
+                <source>entity.user.new</source>
+                <target>New user</target>
+            </trans-unit>
+            <trans-unit id="entity.user.edit">
+                <source>entity.user.edit</source>
+                <target>Edit user</target>
+            </trans-unit>
+            <trans-unit id="entity.user.email">
+                <source>entity.user.email</source>
+                <target>Email</target>
+            </trans-unit>
+            <trans-unit id="entity.user.name">
+                <source>entity.user.name</source>
+                <target>Full name</target>
+            </trans-unit>
+            <trans-unit id="entity.user.lastlogin">
+                <source>entity.user.lastlogin</source>
+                <target>Last login</target>
+            </trans-unit>
+            <trans-unit id="entity.user.optin">
+                <source>entity.user.optin</source>
+                <target>Optin</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.address">
+                <source>entity.user.billing.address</source>
+                <target>Billing address</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.zip">
+                <source>entity.user.billing.zip</source>
+                <target>Billing zipCode</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.city">
+                <source>entity.user.billing.city</source>
+                <target>Billing city</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.country">
+                <source>entity.user.billing.country</source>
+                <target>Billing country</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.method">
+                <source>entity.user.billing.method</source>
+                <target>Billing method</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.plan">
+                <source>entity.user.billing.plan</source>
+                <target>Billing plan</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.plan.paid">
+                <source>entity.user.billing.plan.paid</source>
+                <target>Plan paid</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.plan.token">
+                <source>entity.user.billing.plan.token</source>
+                <target>Plan token</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.plan.end">
+                <source>entity.user.billing.plan.end</source>
+                <target>Plan end at</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.plan.periodicity">
+                <source>entity.user.billing.plan.periodicity</source>
+                <target>Plan periodicity</target>
+            </trans-unit>
+            <trans-unit id="entity.user.stripe.customerid">
+                <source>entity.user.stripe.customerid</source>
+                <target>Stripe customer ID</target>
+            </trans-unit>
+            <trans-unit id="entity.user.paypal.customerid">
+                <source>entity.user.paypal.customerid</source>
+                <target>PayPal customer ID</target>
             </trans-unit>
         </body>
     </file>
