@@ -102,6 +102,10 @@ class Wsdl
     {
         return $this->name;
     }
+    public function __toString()
+    {
+        return $this->displayName();
+    }
     /**
      * @return NULL|WsdlVersion
      */

@@ -31,6 +31,10 @@
                 <source>entity.user</source>
                 <target>User</target>
             </trans-unit>
+            <trans-unit id="entity.wsdl">
+                <source>entity.wsdl</source>
+                <target>Wsdl</target>
+            </trans-unit>
             <!-- Email -->
             <trans-unit id="Email List">
                 <source>Email List</source>
@@ -148,6 +152,51 @@
             <trans-unit id="entity.user.paypal.customerid">
                 <source>entity.user.paypal.customerid</source>
                 <target>PayPal customer ID</target>
+            </trans-unit>
+            <!-- Wsdl -->
+            <trans-unit id="Wsdl List">
+                <source>Wsdl List</source>
+                <target>Wsdl List</target>
+            </trans-unit>
+            <trans-unit id="Wsdl Create">
+                <source>Wsdl Create</source>
+                <target>Create new Wsdl</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.new">
+                <source>entity.wsdl.new</source>
+                <target>New wsdl</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.edit">
+                <source>entity.wsdl.edit</source>
+                <target>Edit wsdl</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.name">
+                <source>entity.wsdl.name</source>
+                <target>Name</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.uri">
+                <source>entity.wsdl.uri</source>
+                <target>Url</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.content">
+                <source>entity.wsdl.content</source>
+                <target>Content</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.user">
+                <source>entity.wsdl.user</source>
+                <target>User</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.updatedetection">
+                <source>entity.wsdl.updatedetection</source>
+                <target>Update detection</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.file">
+                <source>entity.wsdl.file</source>
+                <target>File</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.mode">
+                <source>entity.wsdl.mode</source>
+                <target>Mode</target>
             </trans-unit>
         </body>
     </file>
