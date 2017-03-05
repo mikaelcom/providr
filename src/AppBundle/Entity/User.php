@@ -106,9 +106,9 @@ class User extends FOSUSer
     /**
      * Extenal platform subscription id
      * @var string $billingPlanToken
-     * @ORM\Column(type="string", nullable=true)
+     * @ORM\Column(type="string", nullable=true, options={"default":""})
      */
-    private $billingPlanToken = false;
+    private $billingPlanToken;
     /**
      * @var string $billingEndAt
      * @ORM\Column(type="datetime", nullable=true, options={"default":null})
