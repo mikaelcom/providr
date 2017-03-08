@@ -26,7 +26,7 @@ class EmailAdmin extends AbstractAdmin
         ))
             ->add('sent', 'sonata_type_datetime_picker', array(
             'label' => 'entity.email.sent',
-                'required' => false,
+            'required' => false,
         ))
             ->add('subject', TextType::class, array(
             'label' => 'entity.email.subject',
@@ -41,11 +41,18 @@ class EmailAdmin extends AbstractAdmin
     }
     protected function configureDatagridFilters(DatagridMapper $datagridMapper)
     {
-        $datagridMapper->add('user');
+        $datagridMapper->add('user', null, array(
+            'label' => 'entity.email.user',
+        ));
     }
     protected function configureListFields(ListMapper $listMapper)
     {
-        $listMapper->add('user')
+        $listMapper->add('user', null, array(
+            'label' => 'entity.email.user',
+            'route' => array(
+                'name' => 'show',
+            ),
+        ))
             ->add('recipient', null, array(
             'label' => 'entity.email.recipient',
         ))
@@ -81,6 +88,9 @@ class EmailAdmin extends AbstractAdmin
         ))
             ->add('user', null, array(
             'label' => 'entity.email.user',
+            'route' => array(
+                'name' => 'show',
+            ),
         ))
             ->add('sent', null, array(
             'label' => 'entity.email.sent',

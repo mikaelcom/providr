@@ -23,6 +23,30 @@
                 <source>entity.createdAt</source>
                 <target>Created At</target>
             </trans-unit>
+            <trans-unit id="entity.email">
+                <source>entity.email</source>
+                <target>Email</target>
+            </trans-unit>
+            <trans-unit id="entity.user">
+                <source>entity.user</source>
+                <target>User</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl">
+                <source>entity.wsdl</source>
+                <target>Wsdl</target>
+            </trans-unit>
+            <trans-unit id="entity.version">
+                <source>entity.version</source>
+                <target>Version</target>
+            </trans-unit>
+            <trans-unit id="entity.package">
+                <source>entity.package</source>
+                <target>Package</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice">
+                <source>entity.invoice</source>
+                <target>Invoice</target>
+            </trans-unit>
             <!-- Email -->
             <trans-unit id="Email List">
                 <source>Email List</source>
@@ -31,10 +55,6 @@
             <trans-unit id="Email Create">
                 <source>Email Create</source>
                 <target>Create new Email</target>
-            </trans-unit>
-            <trans-unit id="entity.email">
-                <source>entity.email</source>
-                <target>Email</target>
             </trans-unit>
             <trans-unit id="entity.email.new">
                 <source>entity.email.new</source>
@@ -63,6 +83,279 @@
             <trans-unit id="entity.email.sent">
                 <source>entity.email.sent</source>
                 <target>Sent</target>
+            </trans-unit>
+            <!-- User -->
+            <trans-unit id="User List">
+                <source>User List</source>
+                <target>User List</target>
+            </trans-unit>
+            <trans-unit id="User Create">
+                <source>User Create</source>
+                <target>Create new User</target>
+            </trans-unit>
+            <trans-unit id="entity.user.new">
+                <source>entity.user.new</source>
+                <target>New user</target>
+            </trans-unit>
+            <trans-unit id="entity.user.edit">
+                <source>entity.user.edit</source>
+                <target>Edit user</target>
+            </trans-unit>
+            <trans-unit id="entity.user.email">
+                <source>entity.user.email</source>
+                <target>Email</target>
+            </trans-unit>
+            <trans-unit id="entity.user.name">
+                <source>entity.user.name</source>
+                <target>Full name</target>
+            </trans-unit>
+            <trans-unit id="entity.user.username">
+                <source>entity.user.username</source>
+                <target>Username</target>
+            </trans-unit>
+            <trans-unit id="entity.user.lastlogin">
+                <source>entity.user.lastlogin</source>
+                <target>Last login</target>
+            </trans-unit>
+            <trans-unit id="entity.user.optin">
+                <source>entity.user.optin</source>
+                <target>Optin</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.address">
+                <source>entity.user.billing.address</source>
+                <target>Billing address</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.zip">
+                <source>entity.user.billing.zip</source>
+                <target>Billing zipCode</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.city">
+                <source>entity.user.billing.city</source>
+                <target>Billing city</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.country">
+                <source>entity.user.billing.country</source>
+                <target>Billing country</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.method">
+                <source>entity.user.billing.method</source>
+                <target>Billing method</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.plan">
+                <source>entity.user.billing.plan</source>
+                <target>Billing plan</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.plan.paid">
+                <source>entity.user.billing.plan.paid</source>
+                <target>Plan paid</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.plan.token">
+                <source>entity.user.billing.plan.token</source>
+                <target>Plan token</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.plan.end">
+                <source>entity.user.billing.plan.end</source>
+                <target>Plan end at</target>
+            </trans-unit>
+            <trans-unit id="entity.user.billing.plan.periodicity">
+                <source>entity.user.billing.plan.periodicity</source>
+                <target>Plan periodicity</target>
+            </trans-unit>
+            <trans-unit id="entity.user.stripe.customerid">
+                <source>entity.user.stripe.customerid</source>
+                <target>Stripe customer ID</target>
+            </trans-unit>
+            <trans-unit id="entity.user.paypal.customerid">
+                <source>entity.user.paypal.customerid</source>
+                <target>PayPal customer ID</target>
+            </trans-unit>
+            <!-- Wsdl -->
+            <trans-unit id="Wsdl List">
+                <source>Wsdl List</source>
+                <target>Wsdl List</target>
+            </trans-unit>
+            <trans-unit id="Wsdl Create">
+                <source>Wsdl Create</source>
+                <target>Create new Wsdl</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.new">
+                <source>entity.wsdl.new</source>
+                <target>New wsdl</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.edit">
+                <source>entity.wsdl.edit</source>
+                <target>Edit wsdl</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.name">
+                <source>entity.wsdl.name</source>
+                <target>Name</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.uri">
+                <source>entity.wsdl.uri</source>
+                <target>Url</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.content">
+                <source>entity.wsdl.content</source>
+                <target>Content</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.user">
+                <source>entity.wsdl.user</source>
+                <target>User</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.updatedetection">
+                <source>entity.wsdl.updatedetection</source>
+                <target>Update detection</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.file">
+                <source>entity.wsdl.file</source>
+                <target>File</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.mode">
+                <source>entity.wsdl.mode</source>
+                <target>Private</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.wsdl">
+                <source>entity.wsdl.wsdl</source>
+                <target>Wsdl</target>
+            </trans-unit>
+            <!-- WsdlVersion -->
+            <trans-unit id="Wsdl Version List">
+                <source>Wsdl Version List</source>
+                <target>Wsdl Version List</target>
+            </trans-unit>
+            <trans-unit id="Wsdl Version Create">
+                <source>Wsdl Version Create</source>
+                <target>Create new Wsdl Version</target>
+            </trans-unit>
+            <trans-unit id="entity.version.new">
+                <source>entity.version.new</source>
+                <target>New wsdl version</target>
+            </trans-unit>
+            <trans-unit id="entity.version.edit">
+                <source>entity.version.edit</source>
+                <target>Edit wsdl version</target>
+            </trans-unit>
+            <!-- WsdlPackage -->
+            <trans-unit id="Wsdl Package List">
+                <source>Wsdl Package List</source>
+                <target>Wsdl Package List</target>
+            </trans-unit>
+            <trans-unit id="Wsdl Package Create">
+                <source>Wsdl Package Create</source>
+                <target>Create new Wsdl Package</target>
+            </trans-unit>
+            <trans-unit id="entity.package.new">
+                <source>entity.package.new</source>
+                <target>New wsdl package</target>
+            </trans-unit>
+            <trans-unit id="entity.package.edit">
+                <source>entity.package.edit</source>
+                <target>Edit wsdl package</target>
+            </trans-unit>
+            <trans-unit id="entity.package.name">
+                <source>entity.package.name</source>
+                <target>Name</target>
+            </trans-unit>
+            <trans-unit id="entity.package.state">
+                <source>entity.package.state</source>
+                <target>State</target>
+            </trans-unit>
+            <trans-unit id="entity.package.trace">
+                <source>entity.package.trace</source>
+                <target>Error trace</target>
+            </trans-unit>
+            <trans-unit id="entity.package.generation.started.at">
+                <source>entity.package.generation.started.at</source>
+                <target>Started</target>
+            </trans-unit>
+            <trans-unit id="entity.package.generation.ended.at">
+                <source>entity.package.generation.ended.at</source>
+                <target>Ended</target>
+            </trans-unit>
+            <trans-unit id="entity.package.generation.duration">
+                <source>entity.package.generation.duration</source>
+                <target>Duration</target>
+            </trans-unit>
+            <trans-unit id="entity.package.generated.files">
+                <source>entity.package.generated.files</source>
+                <target>Files</target>
+            </trans-unit>
+            <trans-unit id="entity.package.generated.folders">
+                <source>entity.package.generated.folders</source>
+                <target>Folders</target>
+            </trans-unit>
+            <trans-unit id="entity.package.generated.lines">
+                <source>entity.package.generated.lines</source>
+                <target>Lines</target>
+            </trans-unit>
+            <trans-unit id="entity.package.generated.size">
+                <source>entity.package.generated.size</source>
+                <target>Size</target>
+            </trans-unit>
+            <trans-unit id="entity.package.version">
+                <source>entity.package.version</source>
+                <target>Version</target>
+            </trans-unit>
+            <trans-unit id="entity.package.download.count">
+                <source>entity.package.download.count</source>
+                <target>Downloads</target>
+            </trans-unit>
+            <!-- Invoice -->
+            <trans-unit id="Invoice List">
+                <source>Invoice List</source>
+                <target>Invoice List</target>
+            </trans-unit>
+            <trans-unit id="Invoice Create">
+                <source>Invoice Create</source>
+                <target>Create new Invoice</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.new">
+                <source>entity.invoice.new</source>
+                <target>New invoice</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.edit">
+                <source>entity.invoice.edit</source>
+                <target>Edit invoice</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.title">
+                <source>entity.invoice.title</source>
+                <target>Title</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.description">
+                <source>entity.invoice.description</source>
+                <target>Description</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.amount">
+                <source>entity.invoice.amount</source>
+                <target>Amount</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.amount.placeholder">
+                <source>entity.invoice.amount.placeholder</source>
+                <target>fill 5500 for 55.00 €</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.status">
+                <source>entity.invoice.status</source>
+                <target>Status</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.token">
+                <source>entity.invoice.token</source>
+                <target>Token</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.payment.method">
+                <source>entity.invoice.payment.method</source>
+                <target>Method</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.paypal.token">
+                <source>entity.invoice.paypal.token</source>
+                <target>PayPal</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.plan">
+                <source>entity.invoice.plan</source>
+                <target>Plan</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.user">
+                <source>entity.invoice.user</source>
+                <target>User</target>
             </trans-unit>
         </body>
     </file>

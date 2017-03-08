@@ -68,6 +68,10 @@ class WsdlVersion
     {
         return $this->name;
     }
+    public function __toString()
+    {
+        return $this->displayName();
+    }
     /**
      * @return WsdlPackage
      */
