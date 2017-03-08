@@ -35,6 +35,14 @@
                 <source>entity.wsdl</source>
                 <target>Wsdl</target>
             </trans-unit>
+            <trans-unit id="entity.version">
+                <source>entity.version</source>
+                <target>Version</target>
+            </trans-unit>
+            <trans-unit id="entity.package">
+                <source>entity.package</source>
+                <target>Package</target>
+            </trans-unit>
             <!-- Email -->
             <trans-unit id="Email List">
                 <source>Email List</source>
@@ -196,7 +204,93 @@
             </trans-unit>
             <trans-unit id="entity.wsdl.mode">
                 <source>entity.wsdl.mode</source>
-                <target>Mode</target>
+                <target>Private</target>
+            </trans-unit>
+            <trans-unit id="entity.wsdl.wsdl">
+                <source>entity.wsdl.wsdl</source>
+                <target>Wsdl</target>
+            </trans-unit>
+            <!-- WsdlVersion -->
+            <trans-unit id="Wsdl Version List">
+                <source>Wsdl Version List</source>
+                <target>Wsdl Version List</target>
+            </trans-unit>
+            <trans-unit id="Wsdl Version Create">
+                <source>Wsdl Version Create</source>
+                <target>Create new Wsdl Version</target>
+            </trans-unit>
+            <trans-unit id="entity.version.new">
+                <source>entity.version.new</source>
+                <target>New wsdl version</target>
+            </trans-unit>
+            <trans-unit id="entity.version.edit">
+                <source>entity.version.edit</source>
+                <target>Edit wsdl version</target>
+            </trans-unit>
+            <!-- WsdlPackage -->
+            <trans-unit id="Wsdl Package List">
+                <source>Wsdl Package List</source>
+                <target>Wsdl Package List</target>
+            </trans-unit>
+            <trans-unit id="Wsdl Package Create">
+                <source>Wsdl Package Create</source>
+                <target>Create new Wsdl Package</target>
+            </trans-unit>
+            <trans-unit id="entity.package.new">
+                <source>entity.package.new</source>
+                <target>New wsdl package</target>
+            </trans-unit>
+            <trans-unit id="entity.package.edit">
+                <source>entity.package.edit</source>
+                <target>Edit wsdl package</target>
+            </trans-unit>
+            <trans-unit id="entity.package.name">
+                <source>entity.package.name</source>
+                <target>Name</target>
+            </trans-unit>
+            <trans-unit id="entity.package.state">
+                <source>entity.package.state</source>
+                <target>State</target>
+            </trans-unit>
+            <trans-unit id="entity.package.trace">
+                <source>entity.package.trace</source>
+                <target>Error trace</target>
+            </trans-unit>
+            <trans-unit id="entity.package.generation.started.at">
+                <source>entity.package.generation.started.at</source>
+                <target>Started</target>
+            </trans-unit>
+            <trans-unit id="entity.package.generation.ended.at">
+                <source>entity.package.generation.ended.at</source>
+                <target>Ended</target>
+            </trans-unit>
+            <trans-unit id="entity.package.generation.duration">
+                <source>entity.package.generation.duration</source>
+                <target>Duration</target>
+            </trans-unit>
+            <trans-unit id="entity.package.generated.files">
+                <source>entity.package.generated.files</source>
+                <target>Files</target>
+            </trans-unit>
+            <trans-unit id="entity.package.generated.folders">
+                <source>entity.package.generated.folders</source>
+                <target>Folders</target>
+            </trans-unit>
+            <trans-unit id="entity.package.generated.lines">
+                <source>entity.package.generated.lines</source>
+                <target>Lines</target>
+            </trans-unit>
+            <trans-unit id="entity.package.generated.size">
+                <source>entity.package.generated.size</source>
+                <target>Size</target>
+            </trans-unit>
+            <trans-unit id="entity.package.version">
+                <source>entity.package.version</source>
+                <target>Version</target>
+            </trans-unit>
+            <trans-unit id="entity.package.download.count">
+                <source>entity.package.download.count</source>
+                <target>Downloads</target>
             </trans-unit>
         </body>
     </file>

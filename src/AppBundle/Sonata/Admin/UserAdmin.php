@@ -103,14 +103,50 @@ class UserAdmin extends AbstractAdmin
     public function configureShowFields(ShowMapper $showMapper)
     {
         $showMapper->with('entity.user')
-            ->add('createdAt', null, array(
-            'label' => 'entity.createdAt',
-        ))
             ->add('name', null, array(
             'label' => 'entity.user.name',
         ))
             ->add('email', null, array(
             'label' => 'entity.user.email',
+        ))
+            ->add('optin', null, array(
+            'label' => 'entity.user.optin',
+        ))
+            ->add('billingAddress', null, array(
+            'label' => 'entity.user.billing.address',
+        ))
+            ->add('billingZip', null, array(
+            'label' => 'entity.user.billing.zip',
+        ))
+            ->add('billingCity', null, array(
+            'label' => 'entity.user.billing.city',
+        ))
+            ->add('billingCountry', null, array(
+            'label' => 'entity.user.billing.country',
+        ))
+            ->add('billingMethod', null, array(
+            'label' => 'entity.user.billing.method',
+        ))
+            ->add('billingPlan', null, array(
+            'label' => 'entity.user.billing.plan',
+        ))
+            ->add('billingPlanIsPaid', null, array(
+            'label' => 'entity.user.billing.plan.paid',
+        ))
+            ->add('billingPlanToken', null, array(
+            'label' => 'entity.user.billing.plan.token',
+        ))
+            ->add('billingPlanEndAt', null, array(
+            'label' => 'entity.user.billing.plan.end',
+        ))
+            ->add('billingPeriodicity', null, array(
+            'label' => 'entity.user.billing.plan.periodicity',
+        ))
+            ->add('stripeCustomerId', null, array(
+            'label' => 'entity.user.stripe.customerid',
+        ))
+            ->add('payPalCustomerId', null, array(
+            'label' => 'entity.user.paypal.customerid',
         ))
             ->end();
     }

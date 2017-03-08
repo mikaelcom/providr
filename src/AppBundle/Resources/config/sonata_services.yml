@@ -29,3 +29,23 @@ services:
             - ~
         calls:
             - [setTranslationDomain, [SonataAdminBundle]]
+    providr.admin.version:
+        class: AppBundle\Sonata\Admin\WsdlVersionAdmin
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: 'entities', label: 'entity.version', label_catalogue: 'SonataAdminBundle' }
+        arguments:
+            - ~
+            - AppBundle\Entity\WsdlVersion
+            - ~
+        calls:
+            - [setTranslationDomain, [SonataAdminBundle]]
+    providr.admin.package:
+        class: AppBundle\Sonata\Admin\WsdlPackageAdmin
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: 'entities', label: 'entity.package', label_catalogue: 'SonataAdminBundle' }
+        arguments:
+            - ~
+            - AppBundle\Entity\WsdlPackage
+            - ~
+        calls:
+            - [setTranslationDomain, [SonataAdminBundle]]
