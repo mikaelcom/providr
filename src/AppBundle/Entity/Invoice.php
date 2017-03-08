@@ -107,6 +107,10 @@ class Invoice extends Entity
     {
         return $this->status === self::STATUS_PAID;
     }
+    public function __toString()
+    {
+        return $this->title;
+    }
     /**
      * Get id
      *

@@ -68,6 +68,8 @@ class UserAdmin extends AbstractAdmin
     {
         $datagridMapper->add('email', null, array(
             'label' => 'entity.user.email',
+        ))->add('optin', null, array(
+            'label' => 'entity.user.optin',
         ))->add('stripeCustomerId', null, array(
             'label' => 'entity.user.stripe.customerid',
         ))->add('payPalCustomerId', null, array(
@@ -76,7 +78,9 @@ class UserAdmin extends AbstractAdmin
     }
     protected function configureListFields(ListMapper $listMapper)
     {
-        $listMapper->add('name', null, array(
+        $listMapper->add('username', null, array(
+            'label' => 'entity.user.username',
+        ))->add('name', null, array(
             'label' => 'entity.user.name',
         ))
             ->add('email', null, array(
@@ -90,6 +94,10 @@ class UserAdmin extends AbstractAdmin
         ))
             ->add('lastLogin', null, array(
             'label' => 'entity.user.lastlogin',
+        ))
+            ->add('stripeCustomerId', null, array(
+            'label' => 'entity.user.stripe.customerid',
+            'template' => 'AppBundle:Sonata:CRUD/list_stripe_customer.html.twig',
         ))
             ->add('_action', 'actions', array(
             'actions' => array(
@@ -144,6 +152,7 @@ class UserAdmin extends AbstractAdmin
         ))
             ->add('stripeCustomerId', null, array(
             'label' => 'entity.user.stripe.customerid',
+            'template' => 'AppBundle:Sonata:CRUD/show_stripe_customer.html.twig',
         ))
             ->add('payPalCustomerId', null, array(
             'label' => 'entity.user.paypal.customerid',

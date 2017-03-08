@@ -1,0 +1,5 @@
+{% if 'stripe' == object.paymentMethod %}
+    {% include 'AppBundle:Sonata:CRUD/list_stripe_invoice.html.twig' %}
+{% else %}
+    {% include 'SonataAdminBundle:CRUD:base_list_field.html.twig' %}
+{% endif %}

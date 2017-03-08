@@ -49,3 +49,13 @@ services:
             - ~
         calls:
             - [setTranslationDomain, [SonataAdminBundle]]
+    providr.admin.invoice:
+        class: AppBundle\Sonata\Admin\InvoiceAdmin
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: 'entities', label: 'entity.invoice', label_catalogue: 'SonataAdminBundle' }
+        arguments:
+            - ~
+            - AppBundle\Entity\Invoice
+            - ~
+        calls:
+            - [setTranslationDomain, [SonataAdminBundle]]

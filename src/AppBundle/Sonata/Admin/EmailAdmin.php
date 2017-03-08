@@ -47,7 +47,12 @@ class EmailAdmin extends AbstractAdmin
     }
     protected function configureListFields(ListMapper $listMapper)
     {
-        $listMapper->add('user')
+        $listMapper->add('user', null, array(
+            'label' => 'entity.email.user',
+            'route' => array(
+                'name' => 'show',
+            ),
+        ))
             ->add('recipient', null, array(
             'label' => 'entity.email.recipient',
         ))
@@ -83,6 +88,9 @@ class EmailAdmin extends AbstractAdmin
         ))
             ->add('user', null, array(
             'label' => 'entity.email.user',
+            'route' => array(
+                'name' => 'show',
+            ),
         ))
             ->add('sent', null, array(
             'label' => 'entity.email.sent',

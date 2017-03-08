@@ -43,6 +43,10 @@
                 <source>entity.package</source>
                 <target>Package</target>
             </trans-unit>
+            <trans-unit id="entity.invoice">
+                <source>entity.invoice</source>
+                <target>Invoice</target>
+            </trans-unit>
             <!-- Email -->
             <trans-unit id="Email List">
                 <source>Email List</source>
@@ -104,6 +108,10 @@
             <trans-unit id="entity.user.name">
                 <source>entity.user.name</source>
                 <target>Full name</target>
+            </trans-unit>
+            <trans-unit id="entity.user.username">
+                <source>entity.user.username</source>
+                <target>Username</target>
             </trans-unit>
             <trans-unit id="entity.user.lastlogin">
                 <source>entity.user.lastlogin</source>
@@ -291,6 +299,63 @@
             <trans-unit id="entity.package.download.count">
                 <source>entity.package.download.count</source>
                 <target>Downloads</target>
+            </trans-unit>
+            <!-- Invoice -->
+            <trans-unit id="Invoice List">
+                <source>Invoice List</source>
+                <target>Invoice List</target>
+            </trans-unit>
+            <trans-unit id="Invoice Create">
+                <source>Invoice Create</source>
+                <target>Create new Invoice</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.new">
+                <source>entity.invoice.new</source>
+                <target>New invoice</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.edit">
+                <source>entity.invoice.edit</source>
+                <target>Edit invoice</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.title">
+                <source>entity.invoice.title</source>
+                <target>Title</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.description">
+                <source>entity.invoice.description</source>
+                <target>Description</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.amount">
+                <source>entity.invoice.amount</source>
+                <target>Amount</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.amount.placeholder">
+                <source>entity.invoice.amount.placeholder</source>
+                <target>fill 5500 for 55.00 €</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.status">
+                <source>entity.invoice.status</source>
+                <target>Status</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.token">
+                <source>entity.invoice.token</source>
+                <target>Token</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.payment.method">
+                <source>entity.invoice.payment.method</source>
+                <target>Method</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.paypal.token">
+                <source>entity.invoice.paypal.token</source>
+                <target>PayPal</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.plan">
+                <source>entity.invoice.plan</source>
+                <target>Plan</target>
+            </trans-unit>
+            <trans-unit id="entity.invoice.user">
+                <source>entity.invoice.user</source>
+                <target>User</target>
             </trans-unit>
         </body>
     </file>
