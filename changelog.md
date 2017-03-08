@@ -1,5 +1,8 @@
 # Releases
 
+## 1.2.0 - 2017-03-08
+- Implement new Provider admin interfaces, update some package dependencies
+
 ## 1.1.1 - 2017-02-03
 - Minor User::privatePlanIsWaitingPaymentConfirmation fix
 
