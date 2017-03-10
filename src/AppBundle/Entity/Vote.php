@@ -41,6 +41,13 @@ class Vote extends Entity
      * @EmailCheckerAssert\NotThrowawayEmail
      */
     protected $email;
+    public function __toString()
+    {
+        return implode(' - ', array(
+            $this->type,
+            $this->email,
+        ));
+    }
     /**
      * Get id
      *
