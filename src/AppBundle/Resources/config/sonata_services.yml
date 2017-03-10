@@ -59,3 +59,13 @@ services:
             - ~
         calls:
             - [setTranslationDomain, [SonataAdminBundle]]
+    providr.admin.vote:
+        class: AppBundle\Sonata\Admin\VoteAdmin
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: 'entities', label: 'entity.vote', label_catalogue: 'SonataAdminBundle' }
+        arguments:
+            - ~
+            - AppBundle\Entity\Vote
+            - ~
+        calls:
+            - [setTranslationDomain, [SonataAdminBundle]]

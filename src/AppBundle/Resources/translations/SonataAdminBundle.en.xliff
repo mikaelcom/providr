@@ -47,6 +47,10 @@
                 <source>entity.invoice</source>
                 <target>Invoice</target>
             </trans-unit>
+            <trans-unit id="entity.vote">
+                <source>entity.vote</source>
+                <target>Vote</target>
+            </trans-unit>
             <!-- Email -->
             <trans-unit id="Email List">
                 <source>Email List</source>
@@ -356,6 +360,35 @@
             <trans-unit id="entity.invoice.user">
                 <source>entity.invoice.user</source>
                 <target>User</target>
+            </trans-unit>
+            <!-- Vote -->
+            <trans-unit id="Vote List">
+                <source>Vote List</source>
+                <target>Vote List</target>
+            </trans-unit>
+            <trans-unit id="Vote Create">
+                <source>Vote Create</source>
+                <target>Create new Vote</target>
+            </trans-unit>
+            <trans-unit id="entity.vote.new">
+                <source>entity.vote.new</source>
+                <target>New vote</target>
+            </trans-unit>
+            <trans-unit id="entity.vote.edit">
+                <source>entity.vote.edit</source>
+                <target>Edit vote</target>
+            </trans-unit>
+            <trans-unit id="entity.vote.type">
+                <source>entity.vote.type</source>
+                <target>Type</target>
+            </trans-unit>
+            <trans-unit id="entity.vote.value">
+                <source>entity.vote.value</source>
+                <target>Value</target>
+            </trans-unit>
+            <trans-unit id="entity.vote.email">
+                <source>entity.vote.email</source>
+                <target>Email</target>
             </trans-unit>
         </body>
     </file>
