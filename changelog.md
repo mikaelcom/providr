@@ -1,5 +1,8 @@
 # Releases
 
+## 1.2.1 - 2017-03-10
+- Implement Vote admin interface
+
 ## 1.2.0 - 2017-03-08
 - Implement new Provider admin interfaces, update some package dependencies
 
