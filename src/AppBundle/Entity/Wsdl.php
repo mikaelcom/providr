@@ -30,49 +30,49 @@ class Wsdl
      * @ORM\Id
      * @ORM\GeneratedValue(strategy="AUTO")
      */
-    private $id;
+    protected $id;
     /**
      * @var string $name
      * @ORM\Column(type="string", length=100)
      */
-    private $name;
+    protected $name;
     /**
      * @var string $uri
      * @ORM\Column(type="string", length=1024, nullable=true)
      */
-    private $uri;
+    protected $uri;
     /**
      * @var string $contentMd5
      * @ORM\Column(type="text", nullable=true)
      */
-    private $content;
+    protected $content;
     /**
      * @var string $file
      * @ORM\Column(type="text", nullable=true)
      */
-    private $file;
+    protected $file;
     /**
      * @var int $mode
      * @ORM\Column(type="integer", options={"default":0})
      */
-    private $mode = self::MODE_PUBLIC;
+    protected $mode = self::MODE_PUBLIC;
     /**
      * @var bool $updateDetection
      * @ORM\Column(type="boolean")
      */
-    private $updateDetection;
+    protected $updateDetection;
     /**
      * @var User $user
      * @ORM\ManyToOne(inversedBy="wsdls", targetEntity="\AppBundle\Entity\User")
      * @ORM\JoinColumn(name="userId", referencedColumnName="id", onDelete="cascade")
      */
-    private $user;
+    protected $user;
     /**
      * @var ArrayCollection $versions
      * @ORM\OneToMany(targetEntity="\AppBundle\Entity\WsdlVersion", mappedBy="wsdl")
      * @ORM\OrderBy({"createdAt" = "DESC"})
      */
-    private $versions;
+    protected $versions;
     /**
      * @ORM\PrePersist
      */
