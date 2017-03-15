@@ -86,7 +86,7 @@ class WsdlPackageFile extends AbstractFile
      */
     public function getTypeHierarchyPath()
     {
-        return $this->getFilePath('typehierarchy.json');
+        return sprintf('%s/../typehierarchy-%s.json', $this->getPackageDir(), $this->package->getId());
     }
     /**
      * @param string $path
@@ -203,6 +203,13 @@ class WsdlPackageFile extends AbstractFile
     public function isTutorialFileCreated()
     {
         return realpath($this->getTutorialPath()) !== false;
+    }
+    /**
+     * @return boolean
+     */
+    public function isTypeHierarchyFileCreated()
+    {
+        return realpath($this->getTypeHierarchyPath()) !== false;
     }
     /**
      * @return boolean
