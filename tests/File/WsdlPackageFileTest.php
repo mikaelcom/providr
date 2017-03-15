@@ -66,6 +66,13 @@ class WsdlPackageFileTest extends TestCase
     /**
      *
      */
+    public function testIsTypeHierarchyFileCreatedPath()
+    {
+        $this->assertTrue($this->getPackageFile($this->getPackage())->isTypeHierarchyFileCreated());
+    }
+    /**
+     *
+     */
     public function testGetComposerPathErrorException()
     {
         $package = $this->getPackage()->setId(2);
@@ -78,5 +85,13 @@ class WsdlPackageFileTest extends TestCase
     {
         $package = $this->getPackage()->setId(2);
         $this->assertIsReadable($this->getPackageFile($package)->getTypeHierarchyPath());
+    }
+    /**
+     *
+     */
+    public function testIsTypeHierarchyFileCreatedPathError()
+    {
+        $package = $this->getPackage()->setId(2);
+        $this->assertFalse($this->getPackageFile($package)->isTypeHierarchyFileCreated());
     }
 }
