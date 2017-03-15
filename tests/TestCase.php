@@ -14,7 +14,7 @@ abstract class TestCase extends WebTestCase
     public function setUp()
     {
         self::bootKernel(array(
-            'environment' => 'dev',
+            'environment' => 'test',
             'debug' => true,
         ));
         $this->container = static::$kernel->getContainer();
