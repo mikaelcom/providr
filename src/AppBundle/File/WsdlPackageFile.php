@@ -81,6 +81,14 @@ class WsdlPackageFile extends AbstractFile
         return sprintf('%s/composer.json', $this->getPackageDir());
     }
     /**
+     * composer.json file path
+     * @return string
+     */
+    public function getTypeHierarchyPath()
+    {
+        return $this->getFilePath('typehierarchy.json');
+    }
+    /**
      * @param string $path
      * @return \Symfony\Component\Finder\Finder|\Symfony\Component\Finder\SplFileInfo[]
      */
