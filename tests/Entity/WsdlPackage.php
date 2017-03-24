@@ -11,4 +11,11 @@ class WsdlPackage extends WsdlPackageEntity
         $this->id = $id;
         return $this;
     }
+    public function setOptionsValue($name, $value)
+    {
+        $options = $this->getOptions();
+        $options[$name] = $value;
+        $this->setOptions($options);
+        return $this;
+    }
 }
