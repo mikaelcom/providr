@@ -1,0 +1,78 @@
+<?php
+
+namespace StructType;
+
+use \WsdlToPhp\PackageBase\AbstractStructBase;
+
+/**
+ * This class stands for GoogleAddPersonsListResponse StructType
+ * @subpackage Structs
+ */
+class GoogleAddPersonsListResponse extends AbstractStructBase
+{
+    /**
+     * The GoogleAddPersonsListResult
+     * Meta informations extracted from the WSDL
+     * - minOccurs: 0
+     * - nillable: true
+     * @var \ArrayType\ArrayOfAddPersonRequest
+     */
+    public $GoogleAddPersonsListResult;
+    /**
+     * Constructor method for GoogleAddPersonsListResponse
+     * @uses GoogleAddPersonsListResponse::setGoogleAddPersonsListResult()
+     * @param \ArrayType\ArrayOfAddPersonRequest $googleAddPersonsListResult
+     */
+    public function __construct(\ArrayType\ArrayOfAddPersonRequest $googleAddPersonsListResult = null)
+    {
+        $this
+            ->setGoogleAddPersonsListResult($googleAddPersonsListResult);
+    }
+    /**
+     * Get GoogleAddPersonsListResult value
+     * An additional test has been added (isset) before returning the property value as
+     * this property may have been unset before, due to the fact that this property is
+     * removable from the request (nillable=true+minOccurs=0)
+     * @return \ArrayType\ArrayOfAddPersonRequest|null
+     */
+    public function getGoogleAddPersonsListResult()
+    {
+        return isset($this->GoogleAddPersonsListResult) ? $this->GoogleAddPersonsListResult : null;
+    }
+    /**
+     * Set GoogleAddPersonsListResult value
+     * This property is removable from request (nillable=true+minOccurs=0), therefore
+     * if the value assigned to this property is null, it is removed from this object
+     * @param \ArrayType\ArrayOfAddPersonRequest $googleAddPersonsListResult
+     * @return \StructType\GoogleAddPersonsListResponse
+     */
+    public function setGoogleAddPersonsListResult(\ArrayType\ArrayOfAddPersonRequest $googleAddPersonsListResult = null)
+    {
+        if (is_null($googleAddPersonsListResult) || (is_array($googleAddPersonsListResult) && empty($googleAddPersonsListResult))) {
+            unset($this->GoogleAddPersonsListResult);
+        } else {
+            $this->GoogleAddPersonsListResult = $googleAddPersonsListResult;
+        }
+        return $this;
+    }
+    /**
+     * Method called when an object has been exported with var_export() functions
+     * It allows to return an object instantiated with the values
+     * @see AbstractStructBase::__set_state()
+     * @uses AbstractStructBase::__set_state()
+     * @param array $array the exported values
+     * @return \StructType\GoogleAddPersonsListResponse
+     */
+    public static function __set_state(array $array)
+    {
+        return parent::__set_state($array);
+    }
+    /**
+     * Method returning the class name
+     * @return string __CLASS__
+     */
+    public function __toString()
+    {
+        return __CLASS__;
+    }
+}
