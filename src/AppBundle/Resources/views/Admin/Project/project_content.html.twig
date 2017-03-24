@@ -36,12 +36,12 @@
 {% endblock project_head %}
 
 {% block project_left_content %}
-    {% set fullWidth = isFile %}
+    {% set fullWidth = isFile or tab in ['execution','documentation'] %}
     {{ parent() }}
 {% endblock project_left_content %}
 
 {% block project_right_content %}
-    {% if isDir %}
+    {% if isDir and not(tab in ['execution','documentation']) %}
         {% include 'AppBundle:Admin:Project/project_content_infos.html.twig' %}
     {% endif %}
 {% endblock project_right_content %}
