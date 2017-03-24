@@ -87,6 +87,7 @@ assetic:
                 - 'bundles/app/js/admin_angular.js'
                 - 'bundles/app/js/admin_billing.js'
                 - 'bundles/app/js/admin_project.js'
+                - 'bundles/app/js/admin_execution.js'
                 - 'bundles/app/js/admin.js'
                 
     debug:          '%kernel.debug%'
