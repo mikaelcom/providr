@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions name="Service" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:tns="http://tempuri.org/" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:i0="http://pcmiler.alk.com/APIs/v1.0" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata">
+    <wsp:Policy wsu:Id="BasicHttpBinding_IService1_policy">
+        <wsp:ExactlyOne>
+            <wsp:All>
+                <sp:TransportBinding xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+                    <wsp:Policy>
+                        <sp:TransportToken>
+                            <wsp:Policy>
+                                <sp:HttpsToken RequireClientCertificate="false" />
+                            </wsp:Policy>
+                        </sp:TransportToken>
+                        <sp:AlgorithmSuite>
+                            <wsp:Policy>
+                                <sp:Basic256 />
+                            </wsp:Policy>
+                        </sp:AlgorithmSuite>
+                        <sp:Layout>
+                            <wsp:Policy>
+                                <sp:Strict />
+                            </wsp:Policy>
+                        </sp:Layout>
+                    </wsp:Policy>
+                </sp:TransportBinding>
+            </wsp:All>
+        </wsp:ExactlyOne>
+    </wsp:Policy>
+    <wsdl:import namespace="http://pcmiler.alk.com/APIs/v1.0" location="http://pcmiler.alk.com/APIs/SOAP/v1.0/Service.svc?wsdl=wsdl0" />
+    <wsdl:types />
+    <wsdl:binding name="BasicHttpBinding_IService" type="i0:IService">
+        <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+        <wsdl:operation name="AboutService">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/AboutService" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="ProcessGeocode">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/ProcessGeocode" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="ProcessReverseGeocode">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/ProcessReverseGeocode" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="ProcessRadiusSearch">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/ProcessRadiusSearch" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="ProcessStates">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/ProcessStates" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetAvoidFavor">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/GetAvoidFavor" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="SetAvoidFavor">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/SetAvoidFavor" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetCustomPlaces">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/GetCustomPlaces" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="SetCustomPlaces">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/SetCustomPlaces" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetRoadSpeeds">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/GetRoadSpeeds" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="SetRoadSpeeds">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/SetRoadSpeeds" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetETAOutOfRouteReport">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/GetETAOutOfRouteReport" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="ReduceTrip">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/ReduceTrip" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetReports">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/GetReports" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetReportsLegacy">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/GetReportsLegacy" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="CreateRouteSyncMessage">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/CreateRouteSyncMessage" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GenerateDriveTimePolygon">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/GenerateDriveTimePolygon" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetPoisAlongRoute">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/GetPoisAlongRoute" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="ProcessMap">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/ProcessMap" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="ImportAvoidFavorSet">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/ImportAvoidFavorSet" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetAvoidFavorSets">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/GetAvoidFavorSets" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetWeatherAlerts">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/GetWeatherAlerts" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="GetRouteMatrix">
+            <soap:operation soapAction="http://pcmiler.alk.com/APIs/v1.0/IService/GetRouteMatrix" style="document" />
+            <wsdl:input>
+                <soap:header message="i0:AuthHeader" part="Header" use="literal" />
+                <soap:body use="literal" />
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" />
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:service name="Service">
+        <wsdl:port name="BasicHttpBinding_IService" binding="tns:BasicHttpBinding_IService">
+            <soap:address location="http://pcmiler.alk.com/APIs/SOAP/v1.0/Service.svc" />
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>
