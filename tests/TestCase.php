@@ -20,7 +20,7 @@ abstract class TestCase extends WebTestCase
     {
         self::bootKernel(array(
             'environment' => 'test',
-            'debug' => true
+            'debug' => true,
         ));
         $this->container = static::$kernel->getContainer();
     }
@@ -56,7 +56,7 @@ abstract class TestCase extends WebTestCase
             Options::STRUCTS_FOLDER => 'StructType',
             Options::SERVICES_FOLDER => 'ServiceType',
             Options::ARRAYS_FOLDER => 'ArrayType',
-            Options::ENUMS_FOLDER => 'EnumType'
+            Options::ENUMS_FOLDER => 'EnumType',
         ));
     }
     /**

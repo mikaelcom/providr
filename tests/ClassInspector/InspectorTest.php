@@ -10,6 +10,7 @@ use TokenReflection\ReflectionClass;
 use AppBundle\ClassInspector\Inspector;
 use AppBundle\Generator\Options;
 use AppBundle\ClassInspector\Operation;
+use AppBundle\ClassInspector\SoapHeader;
 
 class InspectorTest extends TestCase
 {
@@ -52,7 +53,7 @@ class InspectorTest extends TestCase
         $ins = new Inspector($this->getCapturePackageFile());
         $this->assertContainsOnlyInstancesOf(ReflectionClass::class, $ins->getServiceClasses());
     }
-    public function testGetCaptureServicesMethods()
+    public function testGetCaptureServicesOperations()
     {
         $ins = new Inspector($this->getCapturePackageFile());
         $methods = array_map(function (Operation $operation) {
@@ -64,10 +65,10 @@ class InspectorTest extends TestCase
             'manageQueue',
             'notifyCaptureResult',
             'notifyFault',
-            'queryJob'
+            'queryJob',
         ), $methods);
     }
-    public function testGetHbsdestekServicesMethods()
+    public function testGetHbsdestekServicesOperations()
     {
         $ins = new Inspector($this->getHbsdestekPackageFile());
         $methods = array_map(function (Operation $operation) {
@@ -155,10 +156,10 @@ class InspectorTest extends TestCase
             'WebSitesiSil',
             'WebSitesiSorgulaByUrl',
             'WebSitesiUstUrlGetir',
-            'YetkiAl'
+            'YetkiAl',
         ), $methods);
     }
-    public function testGetPcMilerServicesMethods()
+    public function testGetPcMilerServicesOperations()
     {
         $ins = new Inspector($this->getPcMilerPackageFile());
         $methods = array_map(function (Operation $operation) {
@@ -187,8 +188,75 @@ class InspectorTest extends TestCase
             'ReduceTrip',
             'SetAvoidFavor',
             'SetCustomPlaces',
-            'SetRoadSpeeds'
+            'SetRoadSpeeds',
         ), $methods);
+    }
+    public function testGetCaptureServiceOperationDefined()
+    {
+        $ins = new Inspector($this->getCapturePackageFile());
+        $this->assertInstanceOf(Operation::class, $ins->getServicesOperation('capture'));
+    }
+    public function testGetCaptureServiceOperationDefinedSoapHeadersDeclarations()
+    {
+        $ins = new Inspector($this->getCapturePackageFile());
+        $declarations = $ins->getServicesOperation('capture')->getSoapHeadersDeclarations();
+        $this->assertTrue(is_array($declarations));
+        $this->assertEmpty($declarations);
+    }
+    public function testGetCaptureServiceOperationUndefined()
+    {
+        $ins = new Inspector($this->getCapturePackageFile());
+        $this->assertNull($ins->getServicesOperation('capture_'));
+    }
+    public function testGetCaptureServiceOperationSoapHeaders()
+    {
+        $ins = new Inspector($this->getCapturePackageFile());
+        $soapHeaders = $ins->getServicesOperationSoapHeaders('capture');
+        $this->assertTrue(is_array($soapHeaders));
+        $this->assertEmpty($soapHeaders);
+    }
+    public function testGetHbsdestekServiceOperationSoapHeaders()
+    {
+        $ins = new Inspector($this->getHbsdestekPackageFile());
+        $soapHeaders = $ins->getServicesOperationSoapHeaders('AddPersonOrgUnits');
+        $this->assertTrue(is_array($soapHeaders));
+        $this->assertEmpty($soapHeaders);
+    }
+    public function testGetPcMilerServiceOperationDefinedSoapHeadersDeclarations()
+    {
+        $ins = new Inspector($this->getPcMilerPackageFile());
+        $declarations = $ins->getServicesOperation('AboutService')->getSoapHeadersDeclarations();
+        $this->assertSame(array(
+            '- SOAPHeaderNames : AuthHeader',
+            '- SOAPHeaderNamespaces : http://pcmiler.alk.com/APIs/v1.0',
+            '- SOAPHeaderTypes : \StructType\AuthHeader',
+            '- SOAPHeaders : required'
+        ), $declarations);
+    }
+    public function testGetPcMilerServiceOperationDefinedParsedSoapHeadersDeclarations()
+    {
+        $ins = new Inspector($this->getPcMilerPackageFile());
+        $declarations = $ins->getServicesOperation('AboutService')->getParsedSoapHeadersDeclarations();
+        $this->assertSame(array(
+            'SOAPHeaderNames' => array(
+                'AuthHeader',
+            ),
+            'SOAPHeaderNamespaces' => array(
+                'http://pcmiler.alk.com/APIs/v1.0',
+            ),
+            'SOAPHeaderTypes' => array(
+                '\StructType\AuthHeader',
+            ),
+            'SOAPHeaders' => array(
+                'required',
+            )
+        ), $declarations);
+    }
+    public function testGetPcMilerServiceOperationSoapHeaders()
+    {
+        $ins = new Inspector($this->getPcMilerPackageFile());
+        $soapHeaders = $ins->getServicesOperationSoapHeaders('AboutService');
+        $this->assertNotEmpty($soapHeaders);
     }
     public function testGetArrayClassesPath()
     {
@@ -246,7 +314,7 @@ class InspectorTest extends TestCase
         // $method = $class->getMethod('SetExpressCheckout');
         // $this->getParameters($method, $broker, 1);
     }
-    function getParameters(ReflectionMethod $method, $broker, $indent)
+    public function getParameters(ReflectionMethod $method, $broker, $indent)
     {
         foreach ($method->getParameters() as $parameter) {
             /** @var \TokenReflection\ReflectionParameter $parameter */
@@ -259,7 +327,7 @@ class InspectorTest extends TestCase
             }
         }
     }
-    function getProperties(ReflectionClass $class, Broker $broker, $indent)
+    public function getProperties(ReflectionClass $class, Broker $broker, $indent)
     {
         foreach ($class->getProperties() as $property) {
             /** @var \TokenReflection\ReflectionProperty $property */
@@ -270,7 +338,7 @@ class InspectorTest extends TestCase
             $uses = $setPropertyMethod ? $setPropertyMethod->getAnnotation('uses') : null;
             if (!is_array($vars)) {
                 $vars = array(
-                    $vars
+                    $vars,
                 );
             }
             foreach ($vars as $var) {

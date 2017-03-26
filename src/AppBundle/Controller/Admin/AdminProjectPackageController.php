@@ -127,7 +127,7 @@ class AdminProjectPackageController extends AdminController
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', array(
             'tab' => 'execution',
             'operations' => $classInspector->getServicesOperations(),
-            '_operation' => $request->query->get('operation')
+            '_operation' => $request->query->get('operation'),
         ));
     }
     /**

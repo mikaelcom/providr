@@ -43,26 +43,50 @@ class Inspector
         return $this->getClasses($this->getServiceClassesPath());
     }
     /**
-     * @return Service[]
+     * @return Operation[]
      */
-    public function getServicesOperations()
+    public function getServicesOperations($orderOperations = true)
     {
         $operations = array();
         foreach ($this->getServiceClasses() as $class) {
             /** @var ReflectionMethod $method */
             foreach ($class->getMethods() as $method) {
                 if ($method->getName() !== '__toString' && $method->getName() !== 'getResult' && substr($method->getName(), 0, strlen('setSoapHeader')) !== 'setSoapHeader') {
-                    $operations[] = new Operation($method);
+                    $operations[$method->getName()] = new Operation($method);
                 }
             }
         }
-        usort($operations, function (Operation $operationA, Operation $operationB) {
-            if ($operationB->getName() === $operationA->getName()) {
-                return 0;
-            }
-            return strnatcmp($operationA->getName(), $operationB->getName());
-        });
+        if (true === $orderOperations) {
+            usort($operations, function (Operation $operationA, Operation $operationB) {
+                if ($operationB->getName() === $operationA->getName()) {
+                    return 0;
+                }
+                return strnatcmp($operationA->getName(), $operationB->getName());
+            });
+        }
         return $operations;
+    }
+    /**
+     * @param string $operationName
+     * @return Operation
+     */
+    public function getServicesOperation($operationName)
+    {
+        $operations = $this->getServicesOperations(false);
+        return array_key_exists($operationName, $operations) ? $operations[$operationName] : null;
+    }
+    /**
+     * @param string $operationName
+     * @return SoapHeader[]
+     */
+    public function getServicesOperationSoapHeaders($operationName)
+    {
+        $soapHeaders = array();
+        $operation = $this->getServicesOperation($operationName);
+        if($operation instanceof Operation) {
+            $soapHeaders = $operation->getSoapHeaders();
+        }
+        return $soapHeaders;
     }
     /**
      * @return string
