@@ -31,6 +31,13 @@ class InspectorTest extends TestCase
     {
         return $this->getPackageFile($this->getPackage()->setId(4));
     }
+    /**
+     * WsdlPackageFile
+     */
+    protected function getPcMilerPackageFile()
+    {
+        return $this->getPackageFile($this->getPackage()->setId(5));
+    }
     public function testGetServiceClassesPath()
     {
         $package = $this->getPackage();
@@ -151,6 +158,39 @@ class InspectorTest extends TestCase
             'WebSitesiSorgulaByUrl',
             'WebSitesiUstUrlGetir',
             'YetkiAl'
+        ), $methods);
+    }
+    public function testGetPcMilerServicesMethods()
+    {
+        $ins = new Inspector($this->getPcMilerPackageFile());
+        $methods = array_map(function (Service $service) {
+            return $service->getName();
+        }, $ins->getServicesMethods());
+        sort($methods);
+        $this->assertSame(array(
+            'AboutService',
+            'CreateRouteSyncMessage',
+            'GenerateDriveTimePolygon',
+            'GetAvoidFavor',
+            'GetAvoidFavorSets',
+            'GetCustomPlaces',
+            'GetETAOutOfRouteReport',
+            'GetPoisAlongRoute',
+            'GetReports',
+            'GetReportsLegacy',
+            'GetRoadSpeeds',
+            'GetRouteMatrix',
+            'GetWeatherAlerts',
+            'ImportAvoidFavorSet',
+            'ProcessGeocode',
+            'ProcessMap',
+            'ProcessRadiusSearch',
+            'ProcessReverseGeocode',
+            'ProcessStates',
+            'ReduceTrip',
+            'SetAvoidFavor',
+            'SetCustomPlaces',
+            'SetRoadSpeeds'
         ), $methods);
     }
     public function testGetArrayClassesPath()

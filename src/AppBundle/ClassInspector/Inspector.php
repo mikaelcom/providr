@@ -51,7 +51,7 @@ class Inspector
         foreach($this->getServiceClasses() as $class) {
             /** @var ReflectionMethod $method */
             foreach($class->getMethods() as $method) {
-                if ($method->getName() !== '__toString' && $method->getName() !== 'getResult') {
+                if ($method->getName() !== '__toString' && $method->getName() !== 'getResult' && substr($method->getName(), 0, strlen('setSoapHeader')) !== 'setSoapHeader') {
                     $methods[] = new Service($method);
                 }
             }
