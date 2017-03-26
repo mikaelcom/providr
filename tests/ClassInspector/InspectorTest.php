@@ -56,7 +56,7 @@ class InspectorTest extends TestCase
     {
         $ins = new Inspector($this->getCapturePackageFile());
         $methods = array_map(function (Operation $operation) {
-            return $service->getName();
+            return $operation->getName();
         }, $ins->getServicesOperations());
         $this->assertSame(array(
             'capture',
@@ -71,7 +71,7 @@ class InspectorTest extends TestCase
     {
         $ins = new Inspector($this->getHbsdestekPackageFile());
         $methods = array_map(function (Operation $operation) {
-            return $service->getName();
+            return $operation->getName();
         }, $ins->getServicesOperations());
         $this->assertSame(array(
             'AddPersonOrgUnits',
