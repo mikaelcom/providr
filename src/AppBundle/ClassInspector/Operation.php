@@ -5,7 +5,7 @@ namespace AppBundle\ClassInspector;
 use TokenReflection\ReflectionMethod;
 use TokenReflection\ReflectionClass;
 
-class Service
+class Operation
 {
     /**
      * @var ReflectionMethod $method

@@ -9,7 +9,7 @@ use TokenReflection\ReflectionMethod;
 use TokenReflection\ReflectionClass;
 use AppBundle\ClassInspector\Inspector;
 use AppBundle\Generator\Options;
-use AppBundle\ClassInspector\Service;
+use AppBundle\ClassInspector\Operation;
 
 class InspectorTest extends TestCase
 {
@@ -55,10 +55,9 @@ class InspectorTest extends TestCase
     public function testGetCaptureServicesMethods()
     {
         $ins = new Inspector($this->getCapturePackageFile());
-        $methods = array_map(function (Service $service) {
+        $methods = array_map(function (Operation $operation) {
             return $service->getName();
-        }, $ins->getServicesMethods());
-        sort($methods);
+        }, $ins->getServicesOperations());
         $this->assertSame(array(
             'capture',
             'manageJob',
@@ -71,10 +70,9 @@ class InspectorTest extends TestCase
     public function testGetHbsdestekServicesMethods()
     {
         $ins = new Inspector($this->getHbsdestekPackageFile());
-        $methods = array_map(function (Service $service) {
+        $methods = array_map(function (Operation $operation) {
             return $service->getName();
-        }, $ins->getServicesMethods());
-        sort($methods);
+        }, $ins->getServicesOperations());
         $this->assertSame(array(
             'AddPersonOrgUnits',
             'AuthCheck',
@@ -163,10 +161,9 @@ class InspectorTest extends TestCase
     public function testGetPcMilerServicesMethods()
     {
         $ins = new Inspector($this->getPcMilerPackageFile());
-        $methods = array_map(function (Service $service) {
-            return $service->getName();
-        }, $ins->getServicesMethods());
-        sort($methods);
+        $methods = array_map(function (Operation $operation) {
+            return $operation->getName();
+        }, $ins->getServicesOperations());
         $this->assertSame(array(
             'AboutService',
             'CreateRouteSyncMessage',

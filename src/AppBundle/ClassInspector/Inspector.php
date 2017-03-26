@@ -45,18 +45,24 @@ class Inspector
     /**
      * @return Service[]
      */
-    public function getServicesMethods()
+    public function getServicesOperations()
     {
-        $methods = array();
-        foreach($this->getServiceClasses() as $class) {
+        $operations = array();
+        foreach ($this->getServiceClasses() as $class) {
             /** @var ReflectionMethod $method */
-            foreach($class->getMethods() as $method) {
+            foreach ($class->getMethods() as $method) {
                 if ($method->getName() !== '__toString' && $method->getName() !== 'getResult' && substr($method->getName(), 0, strlen('setSoapHeader')) !== 'setSoapHeader') {
-                    $methods[] = new Service($method);
+                    $operations[] = new Operation($method);
                 }
             }
         }
-        return $methods;
+        uasort($operations, function (Operation $operationA, Operation $operationB) {
+            if ($operationB->getName() === $operationA->getName()) {
+                return 0;
+            }
+            return strnatcmp($operationA->getName(), $operationB->getName());
+        });
+        return $operations;
     }
     /**
      * @return string
@@ -109,8 +115,8 @@ class Inspector
         return sprintf('%s/src/%s/', $this->packageFile->getPackageDir(), $this->packageFile->getPackage()->getOptionValue($type));
     }
     /**
-	 * @throws BrokerException If the given directory does not exist.
-	 * @throws BrokerException If the given directory could not be processed.
+     * @throws BrokerException If the given directory does not exist.
+     * @throws BrokerException If the given directory could not be processed.
      * @param string $path
      * @return ReflectionClass[]
      */
