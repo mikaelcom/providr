@@ -11,6 +11,7 @@ use AppBundle\ClassInspector\Inspector;
 use AppBundle\Generator\Options;
 use AppBundle\ClassInspector\Operation;
 use AppBundle\ClassInspector\SoapHeader;
+use AppBundle\ClassInspector\Parameter;
 
 class InspectorTest extends TestCase
 {
@@ -39,6 +40,9 @@ class InspectorTest extends TestCase
     {
         return $this->getPackageFile($this->getPackage()->setId(5));
     }
+    /**
+     *
+     */
     public function testGetServiceClassesPath()
     {
         $package = $this->getPackage();
@@ -48,11 +52,26 @@ class InspectorTest extends TestCase
         $package->setOptionsValue(Options::SERVICES_FOLDER, 'Services');
         $this->assertSame(sprintf('%s/src/%s/', $packageFile->getPackageDir(), $package->getOptionValue(Options::SERVICES_FOLDER)), $ins->getServiceClassesPath());
     }
-    public function testGetServiceClasses()
+    /**
+     *
+     */
+    public function testGetCaptureServiceClasses()
     {
         $ins = new Inspector($this->getCapturePackageFile());
         $this->assertContainsOnlyInstancesOf(ReflectionClass::class, $ins->getServiceClasses());
     }
+    /**
+     *
+     */
+    public function testGetCaptureStructClass()
+    {
+        $ins = new Inspector($this->getCapturePackageFile());
+        $this->assertSame('StructType', $ins->getStructClass('\StructType\AuthHeader')->getNamespaceName());
+        $this->assertSame('StructType\AuthHeader', $ins->getStructClass('\StructType\AuthHeader')->getName());
+    }
+    /**
+     *
+     */
     public function testGetCaptureServicesOperations()
     {
         $ins = new Inspector($this->getCapturePackageFile());
@@ -65,9 +84,31 @@ class InspectorTest extends TestCase
             'manageQueue',
             'notifyCaptureResult',
             'notifyFault',
-            'queryJob',
+            'queryJob'
         ), $methods);
     }
+    /**
+     *
+     */
+    public function testGetCaptureOperationParameters()
+    {
+        $ins = new Inspector($this->getCapturePackageFile());
+        $operation = $ins->getServicesOperation('capture');
+        $parameters = $operation->getParameters();
+        $this->assertCount(1, $parameters);
+        $this->assertContainsOnlyInstancesOf(Parameter::class, $parameters);
+        /** @var Parameter $parameter */
+        $parameter = $parameters[0];
+        $this->assertSame('in', $parameter->getName());
+        $this->assertSame('Capture\StructType\CaptureRequestType', $parameter->getType());
+        $this->assertSame('Capture\StructType\CaptureRequestType', $parameter->getStructClass()->getName());
+        $this->assertTrue($parameter->isStructClass());
+        $this->assertFalse($parameter->isEnumClass());
+        $this->assertFalse($parameter->isArrayClass());
+    }
+    /**
+     *
+     */
     public function testGetHbsdestekServicesOperations()
     {
         $ins = new Inspector($this->getHbsdestekPackageFile());
@@ -156,9 +197,12 @@ class InspectorTest extends TestCase
             'WebSitesiSil',
             'WebSitesiSorgulaByUrl',
             'WebSitesiUstUrlGetir',
-            'YetkiAl',
+            'YetkiAl'
         ), $methods);
     }
+    /**
+     *
+     */
     public function testGetPcMilerServicesOperations()
     {
         $ins = new Inspector($this->getPcMilerPackageFile());
@@ -188,14 +232,20 @@ class InspectorTest extends TestCase
             'ReduceTrip',
             'SetAvoidFavor',
             'SetCustomPlaces',
-            'SetRoadSpeeds',
+            'SetRoadSpeeds'
         ), $methods);
     }
+    /**
+     *
+     */
     public function testGetCaptureServiceOperationDefined()
     {
         $ins = new Inspector($this->getCapturePackageFile());
         $this->assertInstanceOf(Operation::class, $ins->getServicesOperation('capture'));
     }
+    /**
+     *
+     */
     public function testGetCaptureServiceOperationDefinedSoapHeadersDeclarations()
     {
         $ins = new Inspector($this->getCapturePackageFile());
@@ -203,11 +253,17 @@ class InspectorTest extends TestCase
         $this->assertTrue(is_array($declarations));
         $this->assertEmpty($declarations);
     }
+    /**
+     *
+     */
     public function testGetCaptureServiceOperationUndefined()
     {
         $ins = new Inspector($this->getCapturePackageFile());
         $this->assertNull($ins->getServicesOperation('capture_'));
     }
+    /**
+     *
+     */
     public function testGetCaptureServiceOperationSoapHeaders()
     {
         $ins = new Inspector($this->getCapturePackageFile());
@@ -215,6 +271,9 @@ class InspectorTest extends TestCase
         $this->assertTrue(is_array($soapHeaders));
         $this->assertEmpty($soapHeaders);
     }
+    /**
+     *
+     */
     public function testGetHbsdestekServiceOperationSoapHeaders()
     {
         $ins = new Inspector($this->getHbsdestekPackageFile());
@@ -222,6 +281,9 @@ class InspectorTest extends TestCase
         $this->assertTrue(is_array($soapHeaders));
         $this->assertEmpty($soapHeaders);
     }
+    /**
+     *
+     */
     public function testGetPcMilerServiceOperationDefinedSoapHeadersDeclarations()
     {
         $ins = new Inspector($this->getPcMilerPackageFile());
@@ -233,31 +295,46 @@ class InspectorTest extends TestCase
             '- SOAPHeaders : required'
         ), $declarations);
     }
+    /**
+     *
+     */
     public function testGetPcMilerServiceOperationDefinedParsedSoapHeadersDeclarations()
     {
         $ins = new Inspector($this->getPcMilerPackageFile());
         $declarations = $ins->getServicesOperation('AboutService')->getParsedSoapHeadersDeclarations();
         $this->assertSame(array(
             'SOAPHeaderNames' => array(
-                'AuthHeader',
+                'AuthHeader'
             ),
             'SOAPHeaderNamespaces' => array(
-                'http://pcmiler.alk.com/APIs/v1.0',
+                'http://pcmiler.alk.com/APIs/v1.0'
             ),
             'SOAPHeaderTypes' => array(
-                '\StructType\AuthHeader',
+                '\StructType\AuthHeader'
             ),
             'SOAPHeaders' => array(
-                'required',
+                'required'
             )
         ), $declarations);
     }
+    /**
+     *
+     */
     public function testGetPcMilerServiceOperationSoapHeaders()
     {
         $ins = new Inspector($this->getPcMilerPackageFile());
         $soapHeaders = $ins->getServicesOperationSoapHeaders('AboutService');
         $this->assertNotEmpty($soapHeaders);
+        $this->assertContainsOnlyInstancesOf(SoapHeader::class, $soapHeaders);
+        /** @var SoapHeader $soapHeader */
+        $soapHeader = $soapHeaders[0];
+        $this->assertEquals(new SoapHeader($ins, 'AuthHeader', 'http://pcmiler.alk.com/APIs/v1.0', '\StructType\AuthHeader', true), $soapHeader);
+        $this->assertSame('StructType', $soapHeader->getClass()->getNamespaceName());
+        $this->assertSame('StructType\AuthHeader', $soapHeader->getClass()->getName());
     }
+    /**
+     *
+     */
     public function testGetArrayClassesPath()
     {
         $package = $this->getPackage();
@@ -267,11 +344,17 @@ class InspectorTest extends TestCase
         $package->setOptionsValue(Options::SERVICES_FOLDER, 'Services');
         $this->assertSame(sprintf('%s/src/%s/', $packageFile->getPackageDir(), $package->getOptionValue(Options::ARRAYS_FOLDER)), $ins->getArrayClassesPath());
     }
+    /**
+     *
+     */
     public function testGetArrayClasses()
     {
         $ins = new Inspector($this->getHbsdestekPackageFile());
         $this->assertContainsOnlyInstancesOf(ReflectionClass::class, $ins->getArrayClasses());
     }
+    /**
+     *
+     */
     public function testGetStructClassesPath()
     {
         $package = $this->getPackage();
@@ -281,11 +364,17 @@ class InspectorTest extends TestCase
         $package->setOptionsValue(Options::SERVICES_FOLDER, 'Services');
         $this->assertSame(sprintf('%s/src/%s/', $packageFile->getPackageDir(), $package->getOptionValue(Options::STRUCTS_FOLDER)), $ins->getStructClassesPath());
     }
+    /**
+     *
+     */
     public function testGetStructClasses()
     {
         $ins = new Inspector($this->getHbsdestekPackageFile());
         $this->assertContainsOnlyInstancesOf(ReflectionClass::class, $ins->getStructClasses());
     }
+    /**
+     *
+     */
     public function testGetEnumClassesPath()
     {
         $package = $this->getPackage();
@@ -295,11 +384,17 @@ class InspectorTest extends TestCase
         $package->setOptionsValue(Options::SERVICES_FOLDER, 'Services');
         $this->assertSame(sprintf('%s/src/%s/', $packageFile->getPackageDir(), $package->getOptionValue(Options::ENUMS_FOLDER)), $ins->getEnumClassesPath());
     }
+    /**
+     *
+     */
     public function testGetEnumClasses()
     {
         $ins = new Inspector($this->getHbsdestekPackageFile());
         $this->assertContainsOnlyInstancesOf(ReflectionClass::class, $ins->getEnumClasses());
     }
+    /**
+     *
+     */
     public function __testReflection()
     {
         fwrite(STDERR, PHP_EOL . sprintf('Start at %s', date('H:i:s', $s = time())));
@@ -311,9 +406,10 @@ class InspectorTest extends TestCase
             /** @var TokenReflection\ReflectionClass $sub */
             echo PHP_EOL . $sub->getName();
         }
-        // $method = $class->getMethod('SetExpressCheckout');
-        // $this->getParameters($method, $broker, 1);
     }
+    /**
+     *
+     */
     public function getParameters(ReflectionMethod $method, $broker, $indent)
     {
         foreach ($method->getParameters() as $parameter) {
@@ -327,6 +423,9 @@ class InspectorTest extends TestCase
             }
         }
     }
+    /**
+     *
+     */
     public function getProperties(ReflectionClass $class, Broker $broker, $indent)
     {
         foreach ($class->getProperties() as $property) {
@@ -338,7 +437,7 @@ class InspectorTest extends TestCase
             $uses = $setPropertyMethod ? $setPropertyMethod->getAnnotation('uses') : null;
             if (!is_array($vars)) {
                 $vars = array(
-                    $vars,
+                    $vars
                 );
             }
             foreach ($vars as $var) {

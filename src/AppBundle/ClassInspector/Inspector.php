@@ -52,7 +52,7 @@ class Inspector
             /** @var ReflectionMethod $method */
             foreach ($class->getMethods() as $method) {
                 if ($method->getName() !== '__toString' && $method->getName() !== 'getResult' && substr($method->getName(), 0, strlen('setSoapHeader')) !== 'setSoapHeader') {
-                    $operations[$method->getName()] = new Operation($method);
+                    $operations[$method->getName()] = new Operation($this, $method);
                 }
             }
         }
@@ -89,6 +89,19 @@ class Inspector
         return $soapHeaders;
     }
     /**
+     * @param string $operationName
+     * @return Parameter[]
+     */
+    public function getServicesOperationParameters($operationName)
+    {
+        $parameters = array();
+        $operation = $this->getServicesOperation($operationName);
+        if($operation instanceof Operation) {
+            $parameters = $operation->getParameters();
+        }
+        return $parameters;
+    }
+    /**
      * @return string
      */
     public function getStructClassesPath()
@@ -101,6 +114,14 @@ class Inspector
     public function getStructClasses()
     {
         return $this->getClasses($this->getStructClassesPath());
+    }
+    /**
+     * @param string $namespacedName
+     * @return ReflectionClass
+     */
+    public function getStructClass($namespacedName)
+    {
+        return $this->getClass($this->getStructClassesPath(), $namespacedName);
     }
     /**
      * @return string
@@ -117,6 +138,14 @@ class Inspector
         return $this->getClasses($this->getArrayClassesPath());
     }
     /**
+     * @param string $namespacedName
+     * @return ReflectionClass
+     */
+    public function getArrayClass($namespacedName)
+    {
+        return $this->getClass($this->getArrayClassesPath(), $namespacedName);
+    }
+    /**
      * @return string
      */
     public function getEnumClassesPath()
@@ -131,6 +160,14 @@ class Inspector
         return $this->getClasses($this->getEnumClassesPath());
     }
     /**
+     * @param string $namespacedName
+     * @return ReflectionClass
+     */
+    public function getEnumClass($namespacedName)
+    {
+        return $this->getClass($this->getEnumClassesPath(), $namespacedName);
+    }
+    /**
      * @param string $type
      * @return string
      */
@@ -142,11 +179,24 @@ class Inspector
      * @throws BrokerException If the given directory does not exist.
      * @throws BrokerException If the given directory could not be processed.
      * @param string $path
+     * @param array $filters
      * @return ReflectionClass[]
      */
     protected function getClasses($path)
     {
         $this->broker->processDirectory($path);
         return $this->broker->getClasses();
+    }
+    /**
+     * @throws BrokerException If the given directory does not exist.
+     * @throws BrokerException If the given directory could not be processed.
+     * @param string $path
+     * @param string $className
+     * @return ReflectionClass[]
+     */
+    protected function getClass($path, $className)
+    {
+        $this->broker->processDirectory($path);
+        return $this->broker->getClass($className);
     }
 }

@@ -6,23 +6,32 @@ use TokenReflection\ReflectionMethod;
 use TokenReflection\ReflectionClass;
 use TokenReflection\ReflectionAnnotation;
 
-class Operation
+class Operation extends AbstractInspectorAware
 {
     /**
      * @var ReflectionMethod $method
      */
     protected $method;
+    const SOAP_HEADER_NAMES = 'SOAPHeaderNames';
+    const SOAP_HEADER_NAMESPACES = 'SOAPHeaderNamespaces';
+    const SOAP_HEADER_TYPES = 'SOAPHeaderTypes';
+    const SOAP_HEADERS = 'SOAPHeaders';
+    /**
+     * @var string[]
+     */
     public static $soapHeaders = array(
-        'SOAPHeaderNames',
-        'SOAPHeaderNamespaces',
-        'SOAPHeaderTypes',
-        'SOAPHeaders',
+        self::SOAP_HEADER_NAMES,
+        self::SOAP_HEADER_NAMESPACES,
+        self::SOAP_HEADER_TYPES,
+        self::SOAP_HEADERS
     );
     /**
+     * Inspector $inspector
      * @param ReflectionMethod $method
      */
-    public function __construct(ReflectionMethod $method)
+    public function __construct(Inspector $inspector, ReflectionMethod $method)
     {
+        parent::__construct($inspector);
         $this->method = $method;
     }
     /**
@@ -40,24 +49,16 @@ class Operation
         return $this->method->getDeclaringClass();
     }
     /**
-     * @return SoapHeader[]
-     */
-    public function getSoapHeaders()
-    {
-        $soapHeaders = array();
-        return $soapHeaders;
-    }
-    /**
      * @return string[]
      */
     public function getSoapHeadersDeclarations()
     {
         $declarations = array();
         $shortDescription = $this->method->getAnnotation(ReflectionAnnotation::SHORT_DESCRIPTION);
-        if(!empty($shortDescription)) {
+        if (!empty($shortDescription)) {
             $parts = explode("\n", $shortDescription);
-            foreach($parts as $part) {
-                if(stripos($part, 'SOAPHeader') !== false) {
+            foreach ($parts as $part) {
+                if (stripos($part, 'SOAPHeader') !== false) {
                     $declarations[] = $part;
                 }
             }
@@ -71,19 +72,43 @@ class Operation
     {
         $parsed = array();
         $declarations = $this->getSoapHeadersDeclarations();
-        foreach($declarations as $declaration) {
-            foreach(self::$soapHeaders as $soapHeader) {
+        foreach ($declarations as $declaration) {
+            foreach (self::$soapHeaders as $soapHeader) {
                 if (stripos($declaration, sprintf('%s :', $soapHeader)) !== false || stripos($declaration, sprintf('%s:', $soapHeader)) !== false) {
                     // legacy issue https://github.com/WsdlToPhp/PackageGenerator/issues/81
                     $declaration = str_replace(sprintf('%s :', $soapHeader), sprintf('%s:', $soapHeader), $declaration);
                     $parts = array();
-                    if(preg_match(sprintf('/^- %s: (.*)/', $soapHeader), $declaration, $parts)) {
+                    if (preg_match(sprintf('/^- %s: (.*)/', $soapHeader), $declaration, $parts)) {
                         $parsed[$soapHeader] = explode(', ', $parts[1]);
                     }
                 }
             }
-
         }
         return $parsed;
+    }
+    /**
+     * @return SoapHeader[]
+     */
+    public function getSoapHeaders()
+    {
+        $soapHeaders = array();
+        $parsedSoapHeaders = $this->getParsedSoapHeadersDeclarations();
+        if (array_key_exists(self::SOAP_HEADER_NAMES, $parsedSoapHeaders)) {
+            foreach ($parsedSoapHeaders[self::SOAP_HEADER_NAMES] as $index => $parsedSoapHeaderName) {
+                $soapHeaders[] = new SoapHeader($this->inspector, $parsedSoapHeaderName, $parsedSoapHeaders[self::SOAP_HEADER_NAMESPACES][$index], $parsedSoapHeaders[self::SOAP_HEADER_TYPES][$index], $parsedSoapHeaders[self::SOAP_HEADERS][$index] === 'required');
+            }
+        }
+        return $soapHeaders;
+    }
+    /**
+     * @return Parameter[]
+     */
+    public function getParameters()
+    {
+        $parameters = array();
+        foreach($this->method->getParameters() as $parameter) {
+            $parameters[] = new Parameter($this->inspector, $this, $parameter);
+        }
+        return $parameters;
     }
 }
