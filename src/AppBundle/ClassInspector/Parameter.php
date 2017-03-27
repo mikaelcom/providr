@@ -65,7 +65,8 @@ class Parameter extends AbstractInspectorAware
      */
     public function isEnumClass()
     {
-        return $this->getEnumClass() instanceof ReflectionClass;
+        $enumClass = $this->getEnumClass();
+        return ($enumClass instanceof ReflectionClass) && count($enumClass->getOwnConstants()) > 0;
     }
     /**
      * @return ReflectionClass|null
@@ -79,6 +80,7 @@ class Parameter extends AbstractInspectorAware
      */
     public function isArrayClass()
     {
-        return $this->getArrayClass() instanceof ReflectionClass;
+        $arrayClass = $this->getArrayClass();
+        return $arrayClass instanceof ReflectionClass && $arrayClass->hasOwnMethod('getAttributeName');
     }
 }

@@ -83,7 +83,7 @@ class Inspector
     {
         $soapHeaders = array();
         $operation = $this->getServicesOperation($operationName);
-        if($operation instanceof Operation) {
+        if ($operation instanceof Operation) {
             $soapHeaders = $operation->getSoapHeaders();
         }
         return $soapHeaders;
@@ -96,7 +96,7 @@ class Inspector
     {
         $parameters = array();
         $operation = $this->getServicesOperation($operationName);
-        if($operation instanceof Operation) {
+        if ($operation instanceof Operation) {
             $parameters = $operation->getParameters();
         }
         return $parameters;
@@ -184,8 +184,11 @@ class Inspector
      */
     protected function getClasses($path)
     {
-        $this->broker->processDirectory($path);
-        return $this->broker->getClasses();
+        if (is_dir($path)) {
+            $this->broker->processDirectory($path);
+            return $this->broker->getClasses();
+        }
+        return array();
     }
     /**
      * @throws BrokerException If the given directory does not exist.
@@ -196,7 +199,10 @@ class Inspector
      */
     protected function getClass($path, $className)
     {
-        $this->broker->processDirectory($path);
-        return $this->broker->getClass($className);
+        if (is_dir($path)) {
+            $this->broker->processDirectory($path);
+            return $this->broker->getClass($className);
+        }
+        return array();
     }
 }
