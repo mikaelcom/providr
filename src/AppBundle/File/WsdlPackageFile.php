@@ -81,14 +81,6 @@ class WsdlPackageFile extends AbstractFile
         return sprintf('%s/composer.json', $this->getPackageDir());
     }
     /**
-     * composer.json file path
-     * @return string
-     */
-    public function getTypeHierarchyPath()
-    {
-        return sprintf('%s/../typehierarchy-%s.json', $this->getPackageDir(), $this->package->getId());
-    }
-    /**
      * @param string $path
      * @return \Symfony\Component\Finder\Finder|\Symfony\Component\Finder\SplFileInfo[]
      */
@@ -203,13 +195,6 @@ class WsdlPackageFile extends AbstractFile
     public function isTutorialFileCreated()
     {
         return realpath($this->getTutorialPath()) !== false;
-    }
-    /**
-     * @return boolean
-     */
-    public function isTypeHierarchyFileCreated()
-    {
-        return realpath($this->getTypeHierarchyPath()) !== false;
     }
     /**
      * @return boolean
