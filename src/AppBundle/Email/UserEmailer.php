@@ -17,8 +17,8 @@ class UserEmailer extends Emailer implements MailerInterface
     public function sendCreatedAccountEmail(UserInterface $user)
     {
         return $this->sendTplLater($user->getEmail(), 'email.user.account.created', 'AppBundle:Email:created_user_account.html.twig', array(
-            'user' => $user,
-        ));
+            'user' => $user
+        ), $user);
     }
     /**
      * @throws \Swift_TransportException
@@ -63,7 +63,7 @@ class UserEmailer extends Emailer implements MailerInterface
             'user' => $user,
             'wsdl' => $wsdl,
             'version' => $wsdlVersion,
-            'package' => $package,
+            'package' => $package
         );
         return $this->sendTplLater($user->getEmail(), $subject, $tpl, $values, $user);
     }
@@ -80,7 +80,7 @@ class UserEmailer extends Emailer implements MailerInterface
     public function sendResettingEmailMessage(UserInterface $user)
     {
         return $this->sendTplNow($user->getEmail(), 'email.user.password.reset', 'AppBundle:Email:reset_password.html.twig', array(
-            'user' => $user,
-        ));
+            'user' => $user
+        ), $user);
     }
 }

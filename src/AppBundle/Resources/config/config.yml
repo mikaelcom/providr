@@ -96,3 +96,18 @@ assetic:
         cssrewrite: ~
         # uglifyjs2: ~
 
+
+
+# sonata
+sonata_block:
+    default_contexts: [cms]
+    blocks:
+        # enable the SonataAdminBundle block
+        sonata.admin.block.admin_list:
+            contexts: [admin]
+
+sonata_admin:
+    security:
+        handler: sonata.admin.security.handler.role
+    templates:
+        user_block: AppBundle:Sonata:Block/user_block.html.twig

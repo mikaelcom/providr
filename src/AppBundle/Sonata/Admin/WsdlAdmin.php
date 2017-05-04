@@ -76,6 +76,9 @@ class WsdlAdmin extends AbstractAdmin
             ->add('createdAt', null, array(
             'label' => 'entity.createdAt',
         ))
+            ->add('toDelete', null, array(
+            'label' => 'entity.toDelete',
+        ))
             ->add('_action', 'actions', array(
             'actions' => array(
                 'show' => array(),

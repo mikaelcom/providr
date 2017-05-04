@@ -36,7 +36,8 @@ class WsdlPackageAdmin extends AbstractAdmin
     }
     protected function configureListFields(ListMapper $listMapper)
     {
-        $listMapper->add('name', null, array(
+        $listMapper
+            ->add('name', null, array(
             'label' => 'entity.package.name',
         ))
             ->add('state', null, array(
@@ -74,6 +75,9 @@ class WsdlPackageAdmin extends AbstractAdmin
         ))
             ->add('createdAt', null, array(
             'label' => 'entity.createdAt',
+        ))
+            ->add('toDelete', null, array(
+            'label' => 'entity.toDelete',
         ))
             ->add('_action', 'actions', array(
             'actions' => array(
