@@ -1,5 +1,9 @@
 # Releases
 
+## 1.3.0 - 2017-05-04
+- Improve admin panel
+- WIP on Execution tab
+
 ## 1.2.1 - 2017-03-10
 - Implement Vote admin interface
 
