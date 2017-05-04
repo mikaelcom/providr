@@ -23,7 +23,7 @@ class Operation extends AbstractInspectorAware
         self::SOAP_HEADER_NAMES,
         self::SOAP_HEADER_NAMESPACES,
         self::SOAP_HEADER_TYPES,
-        self::SOAP_HEADERS
+        self::SOAP_HEADERS,
     );
     /**
      * Inspector $inspector
@@ -106,7 +106,7 @@ class Operation extends AbstractInspectorAware
     public function getParameters()
     {
         $parameters = array();
-        foreach($this->method->getParameters() as $parameter) {
+        foreach ($this->method->getParameters() as $parameter) {
             $parameters[] = new Parameter($this->inspector, $this, $parameter);
         }
         return $parameters;

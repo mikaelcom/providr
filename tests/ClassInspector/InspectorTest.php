@@ -84,7 +84,7 @@ class InspectorTest extends TestCase
             'manageQueue',
             'notifyCaptureResult',
             'notifyFault',
-            'queryJob'
+            'queryJob',
         ), $methods);
     }
     /**
@@ -197,7 +197,7 @@ class InspectorTest extends TestCase
             'WebSitesiSil',
             'WebSitesiSorgulaByUrl',
             'WebSitesiUstUrlGetir',
-            'YetkiAl'
+            'YetkiAl',
         ), $methods);
     }
     /**
@@ -232,7 +232,7 @@ class InspectorTest extends TestCase
             'ReduceTrip',
             'SetAvoidFavor',
             'SetCustomPlaces',
-            'SetRoadSpeeds'
+            'SetRoadSpeeds',
         ), $methods);
     }
     /**
@@ -292,7 +292,7 @@ class InspectorTest extends TestCase
             '- SOAPHeaderNames : AuthHeader',
             '- SOAPHeaderNamespaces : http://pcmiler.alk.com/APIs/v1.0',
             '- SOAPHeaderTypes : \StructType\AuthHeader',
-            '- SOAPHeaders : required'
+            '- SOAPHeaders : required',
         ), $declarations);
     }
     /**
@@ -304,17 +304,17 @@ class InspectorTest extends TestCase
         $declarations = $ins->getServicesOperation('AboutService')->getParsedSoapHeadersDeclarations();
         $this->assertSame(array(
             'SOAPHeaderNames' => array(
-                'AuthHeader'
+                'AuthHeader',
             ),
             'SOAPHeaderNamespaces' => array(
-                'http://pcmiler.alk.com/APIs/v1.0'
+                'http://pcmiler.alk.com/APIs/v1.0',
             ),
             'SOAPHeaderTypes' => array(
-                '\StructType\AuthHeader'
+                '\StructType\AuthHeader',
             ),
             'SOAPHeaders' => array(
-                'required'
-            )
+                'required',
+            ),
         ), $declarations);
     }
     /**
@@ -437,7 +437,7 @@ class InspectorTest extends TestCase
             $uses = $setPropertyMethod ? $setPropertyMethod->getAnnotation('uses') : null;
             if (!is_array($vars)) {
                 $vars = array(
-                    $vars
+                    $vars,
                 );
             }
             foreach ($vars as $var) {

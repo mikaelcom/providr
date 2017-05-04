@@ -137,8 +137,8 @@ class WsdlPackageRepository extends EntityRepository
             ->set('p.state', WsdlPackage::STATE_GENERATING)
             ->where('p.id IN (:id)')
             ->setParameter('id', array_map(function (WsdlPackage $package) {
-            return $package->getId();
-        }, $packages))
+                return $package->getId();
+            }, $packages))
             ->getQuery()
             ->execute();
     }
