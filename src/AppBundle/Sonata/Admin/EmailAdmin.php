@@ -95,8 +95,9 @@ class EmailAdmin extends AbstractAdmin
             ->add('sent', null, array(
             'label' => 'entity.email.sent',
         ))
-            ->add('content', null, array(
+            ->add('content', 'html', array(
             'label' => 'entity.email.content',
+            'template' => 'AppBundle:Sonata:CRUD/show_html.html.twig',
         ))
             ->end();
     }

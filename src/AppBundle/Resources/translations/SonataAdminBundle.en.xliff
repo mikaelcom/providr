@@ -23,6 +23,10 @@
                 <source>entity.createdAt</source>
                 <target>Created At</target>
             </trans-unit>
+            <trans-unit id="entity.toDelete">
+                <source>entity.toDelete</source>
+                <target>Delete</target>
+            </trans-unit>
             <trans-unit id="entity.email">
                 <source>entity.email</source>
                 <target>Email</target>

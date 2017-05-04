@@ -213,6 +213,13 @@ class WsdlPackageFile extends AbstractFile
         return $this;
     }
     /**
+     * @return WsdlPackage
+     */
+    public function getPackage()
+    {
+        return $this->package;
+    }
+    /**
      * @param WsdlVersionFile $file
      * @return WsdlPackageFile
      */

@@ -23,68 +23,68 @@ class WsdlPackage
      * @ORM\Id
      * @ORM\GeneratedValue(strategy="AUTO")
      */
-    private $id;
+    protected $id;
     /**
      * @var string $name
      * @ORM\Column(type="string", length=100)
      */
-    private $name;
+    protected $name;
     /**
      * @var integer $state
      * @ORM\Column(type="integer", options={"default":-1})
      */
-    private $state = self::STATE_WAITING;
+    protected $state = self::STATE_WAITING;
     /**
      * @var string $trace
      * @ORM\Column(type="text", nullable=true)
      */
-    private $trace;
+    protected $trace;
     /**
      * @var float $generationStartedAt
      * @ORM\Column(type="datetime", nullable=true)
      */
-    private $generationStartedAt;
+    protected $generationStartedAt;
     /**
      * @var float $generationEndedAt
      * @ORM\Column(type="datetime", nullable=true)
      */
-    private $generationEndedAt;
+    protected $generationEndedAt;
     /**
      * @var float $generationDuration
      * @ORM\Column(type="float", nullable=true, options={"default":-1})
      */
-    private $generationDuration;
+    protected $generationDuration;
     /**
      * @var int $generatedFiles
      * @ORM\Column(type="integer", nullable=true, options={"default":-1})
      */
-    private $generatedFiles;
+    protected $generatedFiles;
     /**
      * @var int $generatedFolders
      * @ORM\Column(type="integer", nullable=true, options={"default":-1})
      */
-    private $generatedFolders;
+    protected $generatedFolders;
     /**
      * @var int $generatedFolders
      * @ORM\Column(type="integer", nullable=true, options={"default":-1})
      */
-    private $generatedLines;
+    protected $generatedLines;
     /**
      * @var int $generatedSize
      * @ORM\Column(type="string", length=10, nullable=true, options={"default":""})
      */
-    private $generatedSize;
+    protected $generatedSize;
     /**
      * @var WsdlVersion $wsdlVersion
      * @ORM\ManyToOne(inversedBy="packages", targetEntity="\AppBundle\Entity\WsdlVersion")
      * @ORM\JoinColumn(name="wsdlVersionId", referencedColumnName="id", onDelete="cascade")
      */
-    private $wsdlVersion;
+    protected $wsdlVersion;
     /**
      * @var int $downloadCount
      * @ORM\Column(type="integer", nullable=true, options={"default":0})
      */
-    private $downloadCount = 0;
+    protected $downloadCount = 0;
     /**
      * @ORM\PrePersist
      */

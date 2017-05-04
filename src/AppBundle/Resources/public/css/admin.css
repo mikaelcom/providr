@@ -71,3 +71,12 @@ body.admin_user_billing_upgrade .method-form ul {
 .payment-method-selection .panel-body {
     padding: 5px;
 }
+
+.tab-execution .folder-list li {
+    white-space: nowrap;
+}
+
+.tab-execution .folder-list li a {
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
