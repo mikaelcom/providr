@@ -1,0 +1,49 @@
+<?php
+
+namespace ServiceType;
+
+use \WsdlToPhp\PackageBase\AbstractSoapClientBase;
+
+/**
+ * This class stands for Rebis ServiceType
+ * @subpackage Services
+ */
+class Rebis extends AbstractSoapClientBase
+{
+    /**
+     * Method to call the operation originally named RebisStatusSet
+     * @uses AbstractSoapClientBase::getSoapClient()
+     * @uses AbstractSoapClientBase::setResult()
+     * @uses AbstractSoapClientBase::getResult()
+     * @uses AbstractSoapClientBase::saveLastError()
+     * @param \StructType\RebisStatusSet $parameters
+     * @return \StructType\RebisStatusSetResponse|bool
+     */
+    public function RebisStatusSet(\StructType\RebisStatusSet $parameters)
+    {
+        try {
+            $this->setResult(self::getSoapClient()->RebisStatusSet($parameters));
+            return $this->getResult();
+        } catch (\SoapFault $soapFault) {
+            $this->saveLastError(__METHOD__, $soapFault);
+            return false;
+        }
+    }
+    /**
+     * Returns the result
+     * @see AbstractSoapClientBase::getResult()
+     * @return \StructType\RebisStatusSetResponse
+     */
+    public function getResult()
+    {
+        return parent::getResult();
+    }
+    /**
+     * Method returning the class name
+     * @return string __CLASS__
+     */
+    public function __toString()
+    {
+        return __CLASS__;
+    }
+}

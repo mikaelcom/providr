@@ -1,1 +1,41 @@
 {% extends 'AppBundle:Project:project_content_tab_execution.html.twig' %}
+
+{% trans_default_domain 'ProjectExecution' %}
+
+{% block execution_content %}
+<div class="ibox-content" data-ng-controller="ExecutionController as ctrl">
+    <div class="col-lg-2">
+        <div class="row">
+            <h3>{{ 'operations.title'|trans }}</h3>
+            <ul class="folder-list">
+                {% for index,operation in operations %}
+                <li>
+                    <a href="{{ _ctrl.getUrl('view_project_package_execution', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,operation:operation.getName()}) }}" title="{{ 'operation.title'|trans({'%name%':operation.getName()}) }}">
+                    <i class="fa fa-play"></i>
+                    {% if _operation == operation.getName() %}<strong class="text-navy">{% endif %}
+                    {{ operation.getName() }}
+                    {% if _operation == operation.getName() %}</strong>{% endif %}
+                </a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-lg-10">
+        {% if _operation is not empty %}
+            <h3>{{ 'execute.operation.title'|trans({'%name%':_operation})|raw }}</h3>
+            <form method="post" action="" enctype="multipart/form-data">
+                <div class="panel-group payments-method" id="accordion">
+                    {% include 'AppBundle:Admin:Project/project_content_tab_execution_panel_general.html.twig' %}
+                    {% include 'AppBundle:Admin:Project/project_content_tab_execution_panel_soap_headers.html.twig' %}
+                    {% include 'AppBundle:Admin:Project/project_content_tab_execution_panel_http_headers.html.twig' %}
+                    {% include 'AppBundle:Admin:Project/project_content_tab_execution_panel_parameters.html.twig' %}
+                </div>
+            </form>
+        {% else %}
+            <h3>{{ 'execution.title'|trans }}</h3>
+            <p><strong class="text-navy">{{ 'execution.note'|trans }}</strong></p>
+        {% endif %}
+    </div>
+    <div class="clearfix"></div>
+</div>
+{% endblock execution_content %}

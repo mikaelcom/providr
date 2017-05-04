@@ -113,8 +113,12 @@ class WsdlPackageRepository extends EntityRepository
     public function findWaitingPackages()
     {
         return $this->createQueryBuilder('p')
+            ->join('p.wsdlVersion', 'v')
+            ->join('v.wsdl', 'w')
             ->where('p.state = :state')
             ->andWhere(sprintf('p.%s != :delete', WsdlPackage::$deleteFieldName))
+            ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
+            ->andWhere(sprintf('v.%s != :delete', WsdlVersion::$deleteFieldName))
             ->setParameter('state', WsdlPackage::STATE_WAITING)
             ->setParameter('delete', WsdlPackage::$toBeDeleted)
             ->orderBy('p.createdAt', 'ASC')

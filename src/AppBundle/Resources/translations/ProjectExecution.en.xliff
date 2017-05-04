@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
+        <body>
+            <!-- Generics -->
+            <trans-unit id="save">
+                <source>save</source>
+                <target>Save changes</target>
+            </trans-unit>
+            <trans-unit id="cancel">
+                <source>cancel</source>
+                <target>Cancel</target>
+            </trans-unit>
+            <trans-unit id="delete">
+                <source>delete</source>
+                <target>Delete</target>
+            </trans-unit>
+            <trans-unit id="view">
+                <source>view</source>
+                <target>View</target>
+            </trans-unit>
+            <trans-unit id="upgrade">
+                <source>upgrade</source>
+                <target>Upgrade</target>
+            </trans-unit>
+            <!-- Operations -->
+            <trans-unit id="operations.title">
+                <source>operations.title</source>
+                <target>Available operations</target>
+            </trans-unit>
+            <trans-unit id="operation.title">
+                <source>operation.title</source>
+                <target>Operation named "%name%"</target>
+            </trans-unit>
+            <!-- Execution -->
+            <trans-unit id="execution.title">
+                <source>execution.title</source>
+                <target>Execution</target>
+            </trans-unit>
+            <trans-unit id="execution.note">
+                <source>execution.note</source>
+                <target>First, you must click on an operation on the left.</target>
+            </trans-unit>
+            <trans-unit id="execute.operation.title">
+                <source>execute.operation.title</source>
+                <target><![CDATA[Execute operation: <span class="text-navy">%name%</span>]]></target>
+            </trans-unit>
+            <trans-unit id="execution.settings.general.title">
+                <source>execution.settings.general.title</source>
+                <target>General settings</target>
+            </trans-unit>
+            <trans-unit id="execution.settings.soapheaders.title">
+                <source>execution.settings.soapheaders.title</source>
+                <target>SOAP Headers</target>
+            </trans-unit>
+            <trans-unit id="execution.settings.httpheaders.title">
+                <source>execution.settings.httpheaders.title</source>
+                <target>HTTP Headers</target>
+            </trans-unit>
+            <trans-unit id="execution.settings.parameters.title">
+                <source>execution.settings.parameters.title</source>
+                <target>Request parameters</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

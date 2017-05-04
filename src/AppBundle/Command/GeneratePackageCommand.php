@@ -40,58 +40,60 @@ class GeneratePackageCommand extends AbstractCommand
         try {
             $packages = $this->getWsdlPackageRepository()->findWaitingPackages();
             $this->writeln(sprintf('Found %d packages', count($packages)));
-            /**
-             * Dispatch event about packages being generated,
-             * this will mark them as being generated so no other process will process them
-             */
-            $this->dispatchEvent(PackagesBeingGeneratedEvent::NAME, new PackagesBeingGeneratedEvent($packages));
-            /**
-             * Generate the package
-             */
-            foreach ($packages as $package) {
+            if (count($packages)) {
                 /**
                  * Dispatch event about packages being generated,
                  * this will mark them as being generated so no other process will process them
                  */
-                $startsAt = microtime(true);
-                $this->dispatchEvent(PackageGenerationStartsEvent::NAME, new PackageGenerationStartsEvent($package, new \DateTime()));
-                $exception = null;
-                try {
-                    $packageFile = $this->generatePackage($package);
-                } catch (IOException $e) {
-                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
-                    $exception = $e;
-                } catch (EmptyWsdlContentException $e) {
-                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
-                    $exception = $e;
-                } catch (EmptyWsdlFromUriException $e) {
-                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
-                    $exception = $e;
-                } catch (UnableToExtractWsdlArchiveException $e) {
-                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
-                    $exception = $e;
-                } catch (UndefinedPropertyException $e) {
-                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
-                    $exception = $e;
-                } catch (\InvalidArgumentException $e) {
-                    if ($e->getPrevious() instanceof \Exception) {
-                        if (stripos($e->getPrevious()->getMessage(), 'SOAP-ERROR') !== false) {
-                            $e = $e->getPrevious();
-                        }
-                    }
-                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
-                    $exception = $e;
-                } catch (\Exception $e) {
-                    $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
-                    $exception = $e;
-                }
+                $this->dispatchEvent(PackagesBeingGeneratedEvent::NAME, new PackagesBeingGeneratedEvent($packages));
                 /**
-                 * No exception, dispatch event about package that has been generated
+                 * Generate the package
                  */
-                if (empty($exception)) {
-                    $this->dispatchEvent(PackageGenerationEndsEvent::NAME, new PackageGenerationEndsEvent($package, $packageFile, new \DateTime(), microtime(true) - $startsAt));
-                } else {
-                    $this->dispatchEvent(PackageGenerationFailsEvent::NAME, new PackageGenerationFailsEvent($package, new \DateTime(), $exception));
+                foreach ($packages as $package) {
+                    /**
+                     * Dispatch event about packages being generated,
+                     * this will mark them as being generated so no other process will process them
+                     */
+                    $startsAt = microtime(true);
+                    $this->dispatchEvent(PackageGenerationStartsEvent::NAME, new PackageGenerationStartsEvent($package, new \DateTime()));
+                    $exception = null;
+                    try {
+                        $packageFile = $this->generatePackage($package);
+                    } catch (IOException $e) {
+                        $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
+                        $exception = $e;
+                    } catch (EmptyWsdlContentException $e) {
+                        $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
+                        $exception = $e;
+                    } catch (EmptyWsdlFromUriException $e) {
+                        $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
+                        $exception = $e;
+                    } catch (UnableToExtractWsdlArchiveException $e) {
+                        $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
+                        $exception = $e;
+                    } catch (UndefinedPropertyException $e) {
+                        $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
+                        $exception = $e;
+                    } catch (\InvalidArgumentException $e) {
+                        if ($e->getPrevious() instanceof \Exception) {
+                            if (stripos($e->getPrevious()->getMessage(), 'SOAP-ERROR') !== false) {
+                                $e = $e->getPrevious();
+                            }
+                        }
+                        $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
+                        $exception = $e;
+                    } catch (\Exception $e) {
+                        $this->writeln(__METHOD__ . ' at ' . __LINE__ . ': "' . $e->getMessage() . '"');
+                        $exception = $e;
+                    }
+                    /**
+                     * No exception, dispatch event about package that has been generated
+                     */
+                    if (empty($exception)) {
+                        $this->dispatchEvent(PackageGenerationEndsEvent::NAME, new PackageGenerationEndsEvent($package, $packageFile, new \DateTime(), microtime(true) - $startsAt));
+                    } else {
+                        $this->dispatchEvent(PackageGenerationFailsEvent::NAME, new PackageGenerationFailsEvent($package, new \DateTime(), $exception));
+                    }
                 }
             }
         } catch (NotAnArrayOfWsdlPackageException $e) {

@@ -20,41 +20,41 @@ class WsdlVersion
      * @ORM\Id
      * @ORM\GeneratedValue(strategy="AUTO")
      */
-    private $id;
+    protected $id;
     /**
      * @var string $name
      * @ORM\Column(type="string", length=100)
      */
-    private $name;
+    protected $name;
     /**
      * @var string $uri
      * @ORM\Column(type="string", length=1024, nullable=true)
      */
-    private $uri;
+    protected $uri;
     /**
      * @var string $content
      * @ORM\Column(type="text", nullable=true)
      */
-    private $content;
+    protected $content;
     /**
      * @var string $file
      * @ORM\Column(type="text", nullable=true)
      */
-    private $file;
+    protected $file;
     /**
      * @var Wsdl $wsdl
      *
      * @ORM\ManyToOne(inversedBy="versions", targetEntity="\AppBundle\Entity\Wsdl")
      * @ORM\JoinColumn(name="wsdlId", referencedColumnName="id", onDelete="cascade")
      */
-    private $wsdl;
+    protected $wsdl;
     /**
      * @var ArrayCollection $packages
      *
      * @ORM\OneToMany(targetEntity="\AppBundle\Entity\WsdlPackage", mappedBy="wsdlVersion")
      * @ORM\OrderBy({"createdAt" = "DESC"})
      */
-    private $packages;
+    protected $packages;
     /**
      * @ORM\PrePersist
      */

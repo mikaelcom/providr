@@ -8,6 +8,7 @@ use Symfony\Component\DependencyInjection\Container;
 use Doctrine\ORM\EntityManager;
 use Doctrine\Bundle\DoctrineBundle\Registry;
 use AppBundle\Repository\EmailRepository;
+use FOS\UserBundle\Model\UserInterface;
 
 class Emailer
 {
@@ -34,10 +35,10 @@ class Emailer
      * @param string $subject
      * @param string $tpl
      * @param array $values
-     * @param User $user
+     * @param UserInterface $user
      * @return bool
      */
-    public function sendTplNow($recipient, $subject, $tpl, array $values, User $user = null)
+    public function sendTplNow($recipient, $subject, $tpl, array $values, UserInterface $user = null)
     {
         return $this->send($this->getEmail($recipient, $subject, $this->container->get('templating')->render($tpl, $values), $user), true);
     }
@@ -46,10 +47,10 @@ class Emailer
      * @param string $recipient
      * @param string $subject
      * @param string $content
-     * @param User $user
+     * @param UserInterface $user
      * @return bool
      */
-    public function sendNow($recipient, $subject, $content, User $user = null)
+    public function sendNow($recipient, $subject, $content, UserInterface $user = null)
     {
         return $this->send($this->getEmail($recipient, $subject, $content, $user), true);
     }
@@ -59,10 +60,10 @@ class Emailer
      * @param string $subject
      * @param string $tpl
      * @param array $values
-     * @param User $user
+     * @param UserInterface $user
      * @return bool
      */
-    public function sendTplLater($recipient, $subject, $tpl, array $values, User $user = null)
+    public function sendTplLater($recipient, $subject, $tpl, array $values, UserInterface $user = null)
     {
         return $this->send($this->getEmail($recipient, $subject, $this->container->get('templating')->render($tpl, $values), $user), false);
     }
@@ -71,10 +72,10 @@ class Emailer
      * @param string $recipient
      * @param string $subject
      * @param string $content
-     * @param User $user
+     * @param UserInterface $user
      * @return bool
      */
-    public function sendLater($recipient, $subject, $content, User $user = null)
+    public function sendLater($recipient, $subject, $content, UserInterface $user = null)
     {
         return $this->send($this->getEmail($recipient, $subject, $content, $user), false);
     }
@@ -119,10 +120,10 @@ class Emailer
      * @param string $recipient
      * @param string $subject
      * @param string $content
-     * @param User $user
+     * @param UserInterface $user
      * @return \AppBundle\Entity\Email
      */
-    protected function getEmail($recipient, $subject, $content, User $user = null)
+    protected function getEmail($recipient, $subject, $content, UserInterface $user = null)
     {
         $email = new Email();
         return $email->setRecipient($recipient)->setSubject($this->container->get('translator')

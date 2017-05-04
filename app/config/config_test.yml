@@ -14,3 +14,17 @@ web_profiler:
 
 swiftmailer:
     disable_delivery: true
+
+parameters:
+    web_directory_test: '%kernel.root_dir%/../tests/resources'
+
+services:
+    providr.basic_wsdl_file_test:
+        class: AppBundle\File\WsdlFile
+        arguments: ['%web_directory_test%','%wsdl_directory%']
+    providr.basic_wsdl_version_file_test:
+        class: AppBundle\File\WsdlVersionFile
+        arguments: ['%web_directory_test%','%wsdl_versions_directory%']
+    providr.basic_wsdl_package_file_test:
+        class: AppBundle\File\WsdlPackageFile
+        arguments: ['%web_directory_test%','%wsdl_packages_directory%']

@@ -10,6 +10,7 @@ use AppBundle\Entity\PackageCreation;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\HttpFoundation\Response;
+use AppBundle\ClassInspector\Inspector;
 
 /**
  * @Route("/admin/project/{id}/version/{versionId}/package", requirements={"id":"\d+","versionId":"\d+"})
@@ -122,8 +123,11 @@ class AdminProjectPackageController extends AdminController
     public function viewExecutionAction(Request $request)
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'), $this->getUser());
+        $classInspector = new Inspector($this->getWsdlPackageFile()->getPackageFile($package));
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', array(
             'tab' => 'execution',
+            'operations' => $classInspector->getServicesOperations(),
+            '_operation' => $request->query->get('operation'),
         ));
     }
     /**
