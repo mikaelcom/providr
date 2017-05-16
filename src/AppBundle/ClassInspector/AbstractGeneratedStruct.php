@@ -1,0 +1,82 @@
+<?php
+
+namespace AppBundle\ClassInspector;
+
+use TokenReflection\ReflectionClass;
+
+abstract class AbstractGeneratedStruct extends AbstractInspectorAware
+{
+    /**
+     * @return mixed|string
+     */
+    abstract public function getName();
+    /**
+     * @return mixed|string
+     */
+    abstract public function getType();
+    /**
+     * @return Parameter
+     */
+    abstract public function getParameter();
+    /**
+     * @return ReflectionClass|null
+     */
+    public function getStructClass()
+    {
+        return $this->inspector->getStructClass(str_replace('[]', '', $this->getType()));
+    }
+    /**
+     * @return boolean
+     */
+    public function isStructClass()
+    {
+        return $this->getStructClass() instanceof ReflectionClass;
+    }
+    /**
+     * @return ReflectionClass|null
+     */
+    public function getEnumClass()
+    {
+        return $this->inspector->getEnumClass(str_replace('[]', '', $this->getType()));
+    }
+    /**
+     * @return boolean
+     */
+    public function isEnumClass()
+    {
+        $enumClass = $this->getEnumClass();
+        return ($enumClass instanceof ReflectionClass) && count($enumClass->getOwnConstants()) > 0;
+    }
+    /**
+     * @return ReflectionClass|null
+     */
+    public function getArrayClass()
+    {
+        return $this->inspector->getArrayClass(str_replace('[]', '', $this->getType()));
+    }
+    /**
+     * @return boolean
+     */
+    public function isArrayClass()
+    {
+        $arrayClass = $this->getArrayClass();
+        return $arrayClass instanceof ReflectionClass && $arrayClass->hasOwnMethod('getAttributeName');
+    }
+    /**
+     * @return AbstractGeneratedStruct[]
+     */
+    public function getProperties()
+    {
+        $properties = array();
+        $classProperties = array();
+        if ($this->isStructClass()) {
+            $classProperties= $this->getStructClass()->getProperties();
+        } elseif ($this->isArrayClass()) {
+            $classProperties= $this->getArrayClass()->getProperties();
+        }
+        foreach ($classProperties as $property) {
+            $properties[] = new Property($this->inspector, $this->getParameter(), $property);
+        }
+        return $properties;
+    }
+}
