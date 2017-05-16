@@ -22,7 +22,7 @@ class Property extends AbstractGeneratedStruct
     {
         parent::__construct($inspector);
         $this->parameter = $parameter;
-        $this->property= $property;
+        $this->property = $property;
     }
     /**
      * @return mixed|string

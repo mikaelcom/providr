@@ -70,9 +70,9 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
         $properties = array();
         $classProperties = array();
         if ($this->isStructClass()) {
-            $classProperties= $this->getStructClass()->getProperties();
+            $classProperties = $this->getStructClass()->getProperties();
         } elseif ($this->isArrayClass()) {
-            $classProperties= $this->getArrayClass()->getProperties();
+            $classProperties = $this->getArrayClass()->getProperties();
         }
         foreach ($classProperties as $property) {
             $properties[] = new Property($this->inspector, $this->getParameter(), $property);
