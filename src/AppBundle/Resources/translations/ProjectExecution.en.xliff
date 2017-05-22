@@ -57,9 +57,13 @@
                 <source>execution.settings.httpheaders.title</source>
                 <target>HTTP Headers</target>
             </trans-unit>
-            <trans-unit id="execution.settings.parameters.title">
-                <source>execution.settings.parameters.title</source>
+            <trans-unit id="execution.settings.parameters.errors.note">
+                <source>execution.settings.parameters.errors.note</source>
                 <target>Request parameters</target>
+            </trans-unit>
+            <trans-unit id="execution.settings.parameters.errors.note">
+                <source>execution.settings.parameters.errors.note</source>
+                <target>Unable to load vendor/autoload.php file from generated package.</target>
             </trans-unit>
         </body>
     </file>

@@ -129,12 +129,13 @@ class AdminProjectPackageController extends AdminController
     public function viewExecutionAction(Request $request)
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'), $this->getUser());
-        $classInspector = new Inspector($this->getWsdlPackageFile()->getPackageFile($package));
+        $packageFile = $this->getWsdlPackageFile()->getPackageFile($package);
+        $classInspector = new Inspector($packageFile);
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', array(
             'tab' => 'execution',
             'operations' => $classInspector->getServicesOperations(),
             '_operation' => $request->query->get('operation'),
-            'form' => $this->createExecutionForm($classInspector, $request->query->get('operation')),
+            'form' => $packageFile->loadVendorAutoloadFile() ? $this->createExecutionForm($classInspector, $request->query->get('operation')) : null,
         ));
     }
     /**

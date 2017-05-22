@@ -25,7 +25,7 @@ class WsdlVersion
      * @var string $name
      * @ORM\Column(type="string", length=100)
      */
-    protected $name;
+    protected $name = '';
     /**
      * @var string $uri
      * @ORM\Column(type="string", length=1024, nullable=true)
