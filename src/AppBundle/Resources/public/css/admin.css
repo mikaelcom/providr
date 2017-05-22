@@ -76,10 +76,17 @@ body.admin_user_billing_upgrade .method-form ul {
     white-space: nowrap;
 }
 
+/**
+ * Execute
+ */
 .tab-execution .folder-list li a {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.tab-execution .load-struct-details {
+    position: relative;
 }
 
 .tab-execution .load-struct-details .loading-struct-details, .tab-execution .load-struct-details.loading .not-loading-struct-details {
@@ -89,3 +96,22 @@ body.admin_user_billing_upgrade .method-form ul {
 .tab-execution .load-struct-details.loading .loading-struct-details, .tab-execution .load-struct-details .not-loading-struct-details {
     display: inline-block;
 }
+
+.tab-execution .load-struct-details.loaded .load {
+    display: none;
+}
+
+.tab-execution .load-struct-details .remove {
+    display: none;
+}
+
+.tab-execution .load-struct-details.loaded .remove {
+    display: inline-block;
+    position: absolute;
+    right: 10px;
+}
+
+.tab-execution .load-struct-details.loaded {
+    padding: 10px;
+    border: dashed #CCCCCC 1px;
+} 

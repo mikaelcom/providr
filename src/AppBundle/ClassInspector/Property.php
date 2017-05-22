@@ -16,9 +16,10 @@ class Property extends AbstractGeneratedStruct
     protected $property;
     /**
      * @param Inspector $inspector
+     * @param AbstractGeneratedStruct $parameter
      * @param Operation $operation
      */
-    public function __construct(Inspector $inspector, Parameter $parameter, ReflectionProperty $property)
+    public function __construct(Inspector $inspector, AbstractGeneratedStruct $parameter, ReflectionProperty $property)
     {
         parent::__construct($inspector);
         $this->parameter = $parameter;
@@ -39,7 +40,7 @@ class Property extends AbstractGeneratedStruct
         return implode('', $this->property->getAnnotation('var'));
     }
     /**
-     * @return Parameter
+     * @return AbstractGeneratedStruct
      */
     public function getParameter()
     {

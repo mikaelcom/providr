@@ -19,6 +19,9 @@ use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use AppBundle\Form\Field\StructType;
+use AppBundle\ClassInspector\Struct;
+use AppBundle\ClassInspector\StructArray;
+use AppBundle\ClassInspector\StructEnum;
 
 /**
  * @Route("/admin/project/{id}/version/{versionId}/package", requirements={"id":"\d+","versionId":"\d+"})
@@ -143,6 +146,33 @@ class AdminProjectPackageController extends AdminController
         ));
     }
     /**
+     * @Route("/{packageId}/execution/formpart", name="admin_view_project_package_execution_formpart", requirements={"packageId":"\d+"}, condition="request.isXmlHttpRequest()")
+     * @Method({"GET"})
+     */
+    public function viewExecutionFormPartAction(Request $request)
+    {
+        $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'), $this->getUser());
+        $packageFile = $this->getWsdlPackageFile()->getPackageFile($package);
+        $classInspector = new Inspector($packageFile);
+        $form = $this->createFormBuilder();
+        $structType = str_replace('$', '\\', $request->query->get('struct_type'));
+        $structClass = $classInspector->getStructClass($structType);
+        if (!$structClass->getFileName()) {
+            $structClass = $classInspector->getArrayClass($structType);
+            if (!$structClass->getFileName()) {
+                $struct = new StructEnum($classInspector, $structClass);
+            } else {
+                $struct = new StructArray($classInspector, $structClass);
+            }
+        } else {
+            $struct = new Struct($classInspector, $structClass);
+        }
+        $this->addFieldsFromParameter($form, $struct, $request->query->get('field_name'));
+        return new Response($this->renderView('AppBundle:Form:display_form.html.twig', array(
+            'form' => $form->getForm()->createView(),
+        )));
+    }
+    /**
      * @Route("/{packageId}/execution", name="admin_post_project_package_execution", requirements={"packageId":"\d+"})
      * @Method({"POST"})
      */
@@ -232,11 +262,37 @@ class AdminProjectPackageController extends AdminController
         }
         return $form;
     }
-    protected function addFieldsFromParameter(FormBuilder $form, AbstractGeneratedStruct $struct)
+    protected function addFieldsFromParameter(FormBuilder $form, AbstractGeneratedStruct $struct, $baseFormName = 'parameters')
     {
-        $fieldsForm = $form->create('parameters', null, array(
-            'compound' => true,
-        ));
+        /**
+         * form part fields to be generated
+         */
+        if (strpos($baseFormName, '[')) {
+            $formBaseNameParts = explode('[', $baseFormName);
+            $newForm = null;
+            foreach ($formBaseNameParts as $index => $formBaseNamePart) {
+                // first item is form, this is the default first form level that we don't care
+                if ($index > 0) {
+                    if (isset($newForm)) {
+                        $form->add($newForm);
+                        $form = $newForm;
+                    }
+                    $newForm = $form->create(str_replace(']', '', $formBaseNamePart), null, array(
+                        'compound' => true,
+                        'label_attr' => array(
+                            'class' => 'hidden',
+                        ),
+                    ));
+                }
+            }
+            $form->add($newForm);
+            $fieldsForm = $newForm;
+        } else {
+            $fieldsForm = $form->create($baseFormName, null, array(
+                'compound' => true,
+            ));
+            $form->add($fieldsForm);
+        }
         $options = array(
             'error_bubbling' => true,
         );
@@ -258,7 +314,7 @@ class AdminProjectPackageController extends AdminController
                     }
                     if ($property->isStructClass() || $property->isArrayClass()) {
                         $fieldType = StructType::class;
-                        unset($options['error_bubbling'], $fieldOptions['required']);
+                        unset($options['error_bubbling'], $fieldOptions['required'], $fieldOptions['allow_add']);
                         $fieldOptions['struct_type'] = $property->getType();
                     }
                     $fieldsForm->add($property->getName(), $fieldType, array_merge_recursive($options, $fieldOptions));
@@ -278,6 +334,5 @@ class AdminProjectPackageController extends AdminController
             case $struct->isEnumClass():
                 break;
         }
-        $form->add($fieldsForm);
     }
 }
