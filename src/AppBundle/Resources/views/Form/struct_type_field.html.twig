@@ -1,0 +1,8 @@
+{% trans_default_domain 'ProjectExecution' %}
+
+{% block struct_widget %}
+    {% spaceless %}
+        {{ block('form_widget_simple') }}
+        <button class="btn btn-default">{{ 'execute.struct.details.load'|trans }}</button>
+    {% endspaceless %}
+{% endblock %}
