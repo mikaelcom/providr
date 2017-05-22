@@ -81,6 +81,14 @@ class WsdlPackageFile extends AbstractFile
         return sprintf('%s/composer.json', $this->getPackageDir());
     }
     /**
+     * vendor/autoload.php file path
+     * @return string
+     */
+    public function getVendorAutoloadPath()
+    {
+        return sprintf('%s/vendor/autoload.php', $this->getPackageDir());;
+    }
+    /**
      * @param string $path
      * @return \Symfony\Component\Finder\Finder|\Symfony\Component\Finder\SplFileInfo[]
      */
@@ -192,6 +200,13 @@ class WsdlPackageFile extends AbstractFile
     /**
      * @return boolean
      */
+    public function isVendorAutoloadFileCreated()
+    {
+        return realpath($this->getVendorAutoloadPath()) !== false;
+    }
+    /**
+     * @return boolean
+     */
     public function isTutorialFileCreated()
     {
         return realpath($this->getTutorialPath()) !== false;
@@ -202,6 +217,17 @@ class WsdlPackageFile extends AbstractFile
     public function isZipFileCreated()
     {
         return realpath($this->getZipPath()) !== false;
+    }
+    /**
+     * @return boolean
+     */
+    public function loadVendorAutoloadFile()
+    {
+        if ($this->isVendorAutoloadFileCreated()) {
+            require_once $this->getVendorAutoloadPath();
+            return true;
+        }
+        return false;
     }
     /**
      * @param WsdlPackage $package
