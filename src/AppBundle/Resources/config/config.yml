@@ -18,6 +18,10 @@ fos_user:
 twig:
     exception_controller:  providr.exception_controller:showExceptionAction
     form_themes:
+        # Bootsrap 3 form theme
+        - 'bootstrap_3_layout.html.twig'
+        # Custom fields
+        - 'AppBundle:Form:struct_type_field.html.twig'
         - 'SonataCoreBundle:Form:datepicker.html.twig'
 
 assetic:
