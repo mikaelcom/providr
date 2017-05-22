@@ -259,6 +259,7 @@ class AdminProjectPackageController extends AdminController
                     if ($property->isStructClass() || $property->isArrayClass()) {
                         $fieldType = StructType::class;
                         unset($options['error_bubbling'], $fieldOptions['required']);
+                        $fieldOptions['struct_type'] = $property->getType();
                     }
                     $fieldsForm->add($property->getName(), $fieldType, array_merge_recursive($options, $fieldOptions));
                 }

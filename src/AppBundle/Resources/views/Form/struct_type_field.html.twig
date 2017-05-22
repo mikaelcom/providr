@@ -2,7 +2,17 @@
 
 {% block struct_widget %}
     {% spaceless %}
-        {{ block('form_widget_simple') }}
-        <button class="btn btn-default">{{ 'execute.struct.details.load'|trans }}</button>
+        {# block('form_widget_simple') #}
+        <abbr class="text-navy" title="{{ 'execute.struct.type.title'|trans({'%name%':name,'%type%':struct_type}) }}">{{ struct_type }}</abbr><br />
+        <div class="load-struct-details">
+            <button data-ng-disabled="ctrl.loadingStructDetails" data-ng-click="ctrl.loadStructDetails($event,'{{ full_name }}','{{ struct_type }}')" class="not-loading-struct-details btn btn-default" title="{{ 'execute.struct.details.note'|trans }}">
+                <span>{{ 'execute.struct.details.load'|trans({'%name%':'','%type%':struct_type}) }}</span>
+            </button>
+            <div class="sk-spinner sk-spinner-three-bounce loading-struct-details">
+                <div class="sk-bounce1"></div>
+                <div class="sk-bounce2"></div>
+                <div class="sk-bounce3"></div>
+            </div>
+        </div>
     {% endspaceless %}
 {% endblock %}
