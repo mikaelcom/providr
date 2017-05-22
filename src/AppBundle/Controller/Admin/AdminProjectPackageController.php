@@ -11,6 +11,12 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\HttpFoundation\Response;
 use AppBundle\ClassInspector\Inspector;
+use AppBundle\ClassInspector\Operation;
+use Symfony\Component\Form\FormBuilder;
+use AppBundle\ClassInspector\Parameter;
+use AppBundle\ClassInspector\AbstractGeneratedStruct;
+use Symfony\Component\Form\Extension\Core\Type\CollectionType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 
 /**
  * @Route("/admin/project/{id}/version/{versionId}/package", requirements={"id":"\d+","versionId":"\d+"})
@@ -128,6 +134,7 @@ class AdminProjectPackageController extends AdminController
             'tab' => 'execution',
             'operations' => $classInspector->getServicesOperations(),
             '_operation' => $request->query->get('operation'),
+            'form' => $this->createExecutionForm($classInspector, $request->query->get('operation')),
         ));
     }
     /**
@@ -180,5 +187,101 @@ class AdminProjectPackageController extends AdminController
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'), $this->getUser());
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package);
+    }
+    protected function createExecutionForm(Inspector $inspector, $operation)
+    {
+        $form = null;
+        if (!empty($operation)) {
+            $parameters = $inspector->getServicesOperationParameters($operation);
+            if (count($parameters)) {
+                $form = $this->createFormBuilder(null, array(
+                    'attr' => array(
+                        'class' => 'form-vertical',
+                    ),
+                ));
+                foreach ($parameters as $parameter) {
+                    $this->addFieldsFromParameter($form, $parameter);
+                }
+                $form->add($form->create('submit', null, array(
+                    'compound' => true,
+                    'attr' => array(
+                        'class' => 'form-group text-right',
+                    ),
+                    'label_attr' => array(
+                        'class' => 'hidden',
+                    ),
+                ))->add('submit', SubmitType::class, array(
+                    'attr' => array(
+                        'class' => 'btn btn-primary',
+                    ),
+                    'label' => 'execution.submit',
+                )));
+            }
+        }
+        return $form;
+    }
+    protected function addFieldsFromParameter(FormBuilder $form, AbstractGeneratedStruct $struct)
+    {
+        $fieldsForm = $form->create('parameters', null, array(
+            'compound' => true,
+            'attr' => array(
+                'class' => 'form-group text-left',
+            ),
+            'label_attr' => array(
+                'class' => 'hidden',
+            ),
+        ));
+        $options = array(
+            'attr' => array(
+                'class' => 'form-control',
+            ),
+            'label_attr' => array(
+                'class' => 'control-label',
+            ),
+            'error_bubbling' => true,
+        );
+        switch (true) {
+            case $struct->isStructClass():
+                foreach ($struct->getProperties() as $property) {
+                    $fieldForm = $form->create($property->getName(), null, array(
+                        'compound' => true,
+                        'attr' => array(
+                            'class' => 'form-group text-left',
+                        ),
+                        'label_attr' => array(
+                            'class' => 'hidden',
+                        ),
+                    ));
+                    $fieldType = null;
+                    $fieldOptions = array(
+                        'attr' => array(
+                            'placeholder' => $property->getType(),
+                            'title' => $property->getType(),
+                        ),
+                        'label' => $property->getName(),
+                    );
+                    if (stripos($property->getType(), '[]') !== false) {
+                        $fieldType = CollectionType::class;
+                        $fieldOptions['allow_add'] = true;
+                    }
+                    $fieldForm->add($property->getName(), $fieldType, array_merge_recursive($options, $fieldOptions));
+                    $fieldsForm->add($fieldForm);
+                }
+                break;
+            case $struct->isArrayClass():
+                foreach ($struct->getProperties() as $property) {
+                    $fieldsForm->add($property->getName(), null, array_merge_recursive($options, array(
+                        'attr' => array(
+                            'placeholder' => $property->getType(),
+                            'title' => $property->getType(),
+                            'value' => $property->getDefaultValue(),
+                        ),
+                    )));
+                }
+                break;
+            case $struct->isEnumClass():
+                break;
+        }
+        $form->add($fieldsForm);
     }
 }
