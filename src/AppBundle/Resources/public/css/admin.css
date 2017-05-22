@@ -97,7 +97,7 @@ body.admin_user_billing_upgrade .method-form ul {
     display: inline-block;
 }
 
-.tab-execution .load-struct-details.loaded .load {
+.tab-execution .load-struct-details.loaded > .load {
     display: none;
 }
 
