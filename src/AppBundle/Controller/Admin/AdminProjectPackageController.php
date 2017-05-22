@@ -17,6 +17,8 @@ use AppBundle\ClassInspector\Parameter;
 use AppBundle\ClassInspector\AbstractGeneratedStruct;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
+use AppBundle\Form\Field\StructType;
 
 /**
  * @Route("/admin/project/{id}/version/{versionId}/package", requirements={"id":"\d+","versionId":"\d+"})
@@ -135,8 +137,24 @@ class AdminProjectPackageController extends AdminController
             'tab' => 'execution',
             'operations' => $classInspector->getServicesOperations(),
             '_operation' => $request->query->get('operation'),
-            'form' => $packageFile->loadVendorAutoloadFile() ? $this->createExecutionForm($classInspector, $request->query->get('operation')) : null,
+            'form' => $packageFile->loadVendorAutoloadFile() && $request->query->get('operation') ? $this->createExecutionForm($classInspector, $request->query->get('operation'))
+                ->getForm()
+                ->createView() : null,
         ));
+    }
+    /**
+     * @Route("/{packageId}/execution", name="admin_post_project_package_execution", requirements={"packageId":"\d+"})
+     * @Method({"POST"})
+     */
+    public function postExecutionAction(Request $request)
+    {
+        $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'), $this->getUser());
+        $packageFile = $this->getWsdlPackageFile()->getPackageFile($package);
+        $classInspector = new Inspector($packageFile);
+        $form = $this->createExecutionForm($classInspector, $request->query->get('operation'))->getForm();
+        $form->handleRequest($request);
+        print_r($form->getData());
+        return new Response();
     }
     /**
      * @Route("/{packageId}/file/{fileName}/download", name="admin_download_project_package_file", requirements={"packageId":"\d+","fileName":".*"})
@@ -199,24 +217,17 @@ class AdminProjectPackageController extends AdminController
                     'attr' => array(
                         'class' => 'form-vertical',
                     ),
+                    'translation_domain' => 'ProjectExecution',
                 ));
                 foreach ($parameters as $parameter) {
                     $this->addFieldsFromParameter($form, $parameter);
                 }
-                $form->add($form->create('submit', null, array(
-                    'compound' => true,
+                $form->add('submit', SubmitType::class, array(
                     'attr' => array(
-                        'class' => 'form-group text-right',
-                    ),
-                    'label_attr' => array(
-                        'class' => 'hidden',
-                    ),
-                ))->add('submit', SubmitType::class, array(
-                    'attr' => array(
-                        'class' => 'btn btn-primary',
+                        'class' => 'btn btn-primary pull-right',
                     ),
                     'label' => 'execution.submit',
-                )));
+                ));
             }
         }
         return $form;
@@ -225,34 +236,13 @@ class AdminProjectPackageController extends AdminController
     {
         $fieldsForm = $form->create('parameters', null, array(
             'compound' => true,
-            'attr' => array(
-                'class' => 'form-group text-left',
-            ),
-            'label_attr' => array(
-                'class' => 'hidden',
-            ),
         ));
         $options = array(
-            'attr' => array(
-                'class' => 'form-control',
-            ),
-            'label_attr' => array(
-                'class' => 'control-label',
-            ),
             'error_bubbling' => true,
         );
         switch (true) {
             case $struct->isStructClass():
                 foreach ($struct->getProperties() as $property) {
-                    $fieldForm = $form->create($property->getName(), null, array(
-                        'compound' => true,
-                        'attr' => array(
-                            'class' => 'form-group text-left',
-                        ),
-                        'label_attr' => array(
-                            'class' => 'hidden',
-                        ),
-                    ));
                     $fieldType = null;
                     $fieldOptions = array(
                         'attr' => array(
@@ -260,13 +250,17 @@ class AdminProjectPackageController extends AdminController
                             'title' => $property->getType(),
                         ),
                         'label' => $property->getName(),
+                        'required' => false,
                     );
                     if (stripos($property->getType(), '[]') !== false) {
                         $fieldType = CollectionType::class;
                         $fieldOptions['allow_add'] = true;
                     }
-                    $fieldForm->add($property->getName(), $fieldType, array_merge_recursive($options, $fieldOptions));
-                    $fieldsForm->add($fieldForm);
+                    if ($property->isStructClass() || $property->isArrayClass()) {
+                        $fieldType = StructType::class;
+                        unset($options['error_bubbling'], $fieldOptions['required']);
+                    }
+                    $fieldsForm->add($property->getName(), $fieldType, array_merge_recursive($options, $fieldOptions));
                 }
                 break;
             case $struct->isArrayClass():

@@ -30,11 +30,16 @@
         {% if _operation is not empty %}
             <h3>{{ 'execute.operation.title'|trans({'%name%':_operation})|raw }}</h3>
             <form method="post" action="" enctype="multipart/form-data" class="form-vertical">
-                <div class="panel-group payments-method" id="accordion">
+                <div class="panel-group" id="accordion">
                     {# include 'AppBundle:Admin:Project/project_content_tab_execution_panel_general.html.twig' #}
                     {# include 'AppBundle:Admin:Project/project_content_tab_execution_panel_soap_headers.html.twig' #}
                     {# include 'AppBundle:Admin:Project/project_content_tab_execution_panel_http_headers.html.twig' #}
                     {% include 'AppBundle:Admin:Project/project_content_tab_execution_panel_parameters.html.twig' %}
+                </div>
+                <div class="form-group">
+                    {% if form is not empty %}
+                        {{ form_widget(form.submit) }}
+                    {% endif %}
                 </div>
             </form>
         {% else %}
