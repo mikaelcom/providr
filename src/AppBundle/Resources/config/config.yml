@@ -22,6 +22,7 @@ twig:
         - 'bootstrap_3_layout.html.twig'
         # Custom fields
         - 'AppBundle:Form:struct_type_field.html.twig'
+        - 'AppBundle:Form:form_fields.html.twig'
         - 'SonataCoreBundle:Form:datepicker.html.twig'
 
 assetic:

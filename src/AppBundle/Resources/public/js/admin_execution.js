@@ -1,5 +1,5 @@
 (function() {
-    angular.module('providr').controller('ExecutionController', ExecutionController);
+    angular.module('providr').controller('ExecutionController', ExecutionController).directive('duplicableField', duplicableField);
     /**
      * Project parts
      */
@@ -36,7 +36,7 @@
 
             function handleResponse(data) {
                 parent.find('.display').html(data);
-                $compile(parent.contents())($scope)
+                $compile(parent.contents())($scope);
                 parent.addClass('loaded');
             }
 
@@ -54,5 +54,49 @@
             var parent = angular.element(event.target).closest('.load-struct-details');
             parent.removeClass('loaded').find('.display').html('');
         }
+    }
+
+    function duplicableField() {
+        var directive = {
+            restrict: 'A',
+            controller: DuplicableFieldController,
+            controllerAs: 'duplicable',
+            bindToController: true,
+            scope: {}
+        };
+
+        return directive;
+    }
+
+    DuplicableFieldController.$inject = ['$element', '$attrs'];
+    function DuplicableFieldController($element, $attrs) {
+        var vm = this;
+        var fields = [];
+        var fieldPrototype = $attrs.prototype;
+        var label = $attrs.id.split('_').pop();
+        /**
+         * PRIVATE methods
+         */
+        activate();
+        function activate() {
+            $element.find('.duplicable-link').click(addField);
+            addField();
+        }
+        function addField(event) {
+            event ? event.preventDefault() : null;
+            var newField = angular.element(fieldPrototype.replace(/__name__label__/g, label + ' n°' + (fields.length + 1) + '&nbsp;<a href="#" class="remove-duplicated text-danger"><i class="fa fa-minus"></i></a>').replace(/__name__/g, fields.length));
+            newField.insertBefore($element.find('.duplicable-link'));
+            fields.push(newField);
+            $element.find('.duplicable-link').blur();
+            $element.find('.remove-duplicated').unbind('click').click(deleteField);
+        }
+        function deleteField(event) {
+            event ? event.preventDefault() : null;
+            var field = fields.pop();
+            field.remove();
+        }
+        /**
+         * PUBLIC methods
+         */
     }
 })();

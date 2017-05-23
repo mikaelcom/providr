@@ -311,6 +311,10 @@ class AdminProjectPackageController extends AdminController
                     if (stripos($property->getType(), '[]') !== false) {
                         $fieldType = CollectionType::class;
                         $fieldOptions['allow_add'] = true;
+                        $fieldOptions['attr']['data-duplicable-field'] = 1;
+                        $fieldOptions['label_attr'] = array(
+                            'class' => 'hidden',
+                        );
                     }
                     if ($property->isStructClass() || $property->isArrayClass()) {
                         $fieldType = StructType::class;

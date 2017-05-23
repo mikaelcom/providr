@@ -1,0 +1,16 @@
+{% trans_default_domain 'ProjectExecution' %}
+
+{% block form_widget_compound %}
+    <div {{ block('widget_container_attributes') }}>
+        {% if form.parent is empty %}
+            {{ form_errors(form) }}
+        {% endif %}
+        {{ block('form_rows') }}
+        {{ form_rest(form) }}
+        {% if prototype is defined %}
+            <a href="#" class="btn btn-default duplicable-link text-primary">
+                <i class="fa fa-plus"></i>
+            </a>
+        {% endif %}
+    </div>
+{% endblock form_widget_compound %}
