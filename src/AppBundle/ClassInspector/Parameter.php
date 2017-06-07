@@ -45,4 +45,8 @@ class Parameter extends AbstractGeneratedStruct
     {
         return $this;
     }
+    protected function getReflection()
+    {
+        return $this->parameter;
+    }
 }

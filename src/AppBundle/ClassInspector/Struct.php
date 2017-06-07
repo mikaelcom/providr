@@ -40,4 +40,8 @@ class Struct extends AbstractGeneratedStruct
     {
         return $this;
     }
+    protected function getReflection()
+    {
+        return $this->struct;
+    }
 }

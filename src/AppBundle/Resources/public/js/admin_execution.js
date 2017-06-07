@@ -35,8 +35,9 @@
             }).done(handleResponse).fail(handleError).always(always);
 
             function handleResponse(data) {
-                parent.find('.display').html(data);
-                $compile(parent.contents())($scope);
+                var content = $compile(data)($scope);
+                parent.find('.display').html(content);
+                //$compile(parent.contents())($scope);
                 parent.addClass('loaded');
             }
 

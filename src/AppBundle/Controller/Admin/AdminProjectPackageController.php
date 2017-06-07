@@ -22,6 +22,7 @@ use AppBundle\Form\Field\StructType;
 use AppBundle\ClassInspector\Struct;
 use AppBundle\ClassInspector\StructArray;
 use AppBundle\ClassInspector\StructEnum;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 
 /**
  * @Route("/admin/project/{id}/version/{versionId}/package", requirements={"id":"\d+","versionId":"\d+"})
@@ -41,7 +42,7 @@ class AdminProjectPackageController extends AdminController
             }
             return $this->redirectToRoute('admin_view_project_version', array(
                 'id' => $request->attributes->getInt('id'),
-                'versionId' => $request->attributes->getInt('versionId'),
+                'versionId' => $request->attributes->getInt('versionId')
             ));
         }
     }
@@ -61,12 +62,12 @@ class AdminProjectPackageController extends AdminController
     protected function getNewProjectPackageForm(WsdlVersion $version)
     {
         $form = $this->createFormBuilder(new PackageCreation(), array(
-            'csrf_protection' => true,
+            'csrf_protection' => true
         ))->add('name', TextType::class, array(
             'constraints' => new NotBlank(),
             'error_bubbling' => true,
             'invalid_message' => 'project.name',
-            'data' => $version->displayName(),
+            'data' => $version->displayName()
         ));
         $this->addOptionsToForm($form, $version);
         return $form->getForm();
@@ -88,7 +89,7 @@ class AdminProjectPackageController extends AdminController
             }
             return $this->redirectToRoute('admin_view_project_version', array(
                 'id' => $request->attributes->getInt('id'),
-                'versionId' => $request->attributes->getInt('versionId'),
+                'versionId' => $request->attributes->getInt('versionId')
             ));
         }
         return $this->render('AppBundle:Admin:Project/new_project_package.html.twig', array(
@@ -96,7 +97,7 @@ class AdminProjectPackageController extends AdminController
             'entityVersion' => $version,
             'form' => $form->createView(),
             'options' => PackageCreation::getAllowedOptions(),
-            'data' => $form->getData(),
+            'data' => $form->getData()
         ));
     }
     /**
@@ -110,7 +111,7 @@ class AdminProjectPackageController extends AdminController
             return $this->redirectToRoute('admin_view_project_package', array(
                 'id' => $request->attributes->getInt('id'),
                 'versionId' => $request->attributes->getInt('versionId'),
-                'packageId' => $request->attributes->getInt('packageId'),
+                'packageId' => $request->attributes->getInt('packageId')
             ), Response::HTTP_MOVED_PERMANENTLY);
         }
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'), $this->getUser());
@@ -124,7 +125,7 @@ class AdminProjectPackageController extends AdminController
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'), $this->getUser());
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', array(
-            'tab' => 'documentation',
+            'tab' => 'documentation'
         ));
     }
     /**
@@ -142,11 +143,11 @@ class AdminProjectPackageController extends AdminController
             '_operation' => $request->query->get('operation'),
             'form' => $packageFile->loadVendorAutoloadFile() && $request->query->get('operation') ? $this->createExecutionForm($classInspector, $request->query->get('operation'))
                 ->getForm()
-                ->createView() : null,
+                ->createView() : null
         ));
     }
     /**
-     * @Route("/{packageId}/execution/formpart", name="admin_view_project_package_execution_formpart", requirements={"packageId":"\d+"}, condition="request.isXmlHttpRequest()")
+     * @Route("/{packageId}/execution/formpart", name="admin_view_project_package_execution_formpart", requirements={"packageId":"\d+"}), condition="request.isXmlHttpRequest()")
      * @Method({"GET"})
      */
     public function viewExecutionFormPartAction(Request $request)
@@ -169,7 +170,7 @@ class AdminProjectPackageController extends AdminController
         }
         $this->addFieldsFromParameter($form, $struct, $request->query->get('field_name'));
         return new Response($this->renderView('AppBundle:Form:display_form.html.twig', array(
-            'form' => $form->getForm()->createView(),
+            'form' => $form->getForm()->createView()
         )));
     }
     /**
@@ -225,7 +226,7 @@ class AdminProjectPackageController extends AdminController
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'), $this->getUser());
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', array(
-            'tab' => 'options',
+            'tab' => 'options'
         ));
     }
     /**
@@ -245,18 +246,18 @@ class AdminProjectPackageController extends AdminController
             if (count($parameters)) {
                 $form = $this->createFormBuilder(null, array(
                     'attr' => array(
-                        'class' => 'form-vertical',
+                        'class' => 'form-vertical'
                     ),
-                    'translation_domain' => 'ProjectExecution',
+                    'translation_domain' => 'ProjectExecution'
                 ));
                 foreach ($parameters as $parameter) {
                     $this->addFieldsFromParameter($form, $parameter);
                 }
                 $form->add('submit', SubmitType::class, array(
                     'attr' => array(
-                        'class' => 'btn btn-primary pull-right',
+                        'class' => 'btn btn-primary pull-right'
                     ),
-                    'label' => 'execution.submit',
+                    'label' => 'execution.submit'
                 ));
             }
         }
@@ -280,8 +281,8 @@ class AdminProjectPackageController extends AdminController
                     $newForm = $form->create(str_replace(']', '', $formBaseNamePart), null, array(
                         'compound' => true,
                         'label_attr' => array(
-                            'class' => 'hidden',
-                        ),
+                            'class' => 'hidden'
+                        )
                     ));
                 }
             }
@@ -289,12 +290,12 @@ class AdminProjectPackageController extends AdminController
             $fieldsForm = $newForm;
         } else {
             $fieldsForm = $form->create($baseFormName, null, array(
-                'compound' => true,
+                'compound' => true
             ));
             $form->add($fieldsForm);
         }
         $options = array(
-            'error_bubbling' => true,
+            'error_bubbling' => true
         );
         switch (true) {
             case $struct->isStructClass():
@@ -303,18 +304,31 @@ class AdminProjectPackageController extends AdminController
                     $fieldOptions = array(
                         'attr' => array(
                             'placeholder' => $property->getType(),
-                            'title' => $property->getType(),
+                            'title' => $property->getType()
                         ),
                         'label' => $property->getName(),
-                        'required' => false,
+                        'required' => false
                     );
                     if (stripos($property->getType(), '[]') !== false) {
                         $fieldType = CollectionType::class;
                         $fieldOptions['allow_add'] = true;
                         $fieldOptions['attr']['data-duplicable-field'] = 1;
-                        $fieldOptions['label_attr'] = array(
-                            'class' => 'hidden',
+                        $fieldOptions['entry_options'] = array(
+                            'attr' => array(
+                                'placeholder' => str_replace('[]', '', $fieldOptions['attr']['placeholder']),
+                                'title' => str_replace('[]', '', $fieldOptions['attr']['title'])
+                            )
                         );
+                        $fieldOptions['label_attr'] = array(
+                            'class' => 'hidden'
+                        );
+                        if ($property->isValueAnEnumerationValue()) {
+                            $values = $property->getUsedEnumerationValues();
+                            if (count($values)) {
+                                $fieldOptions['entry_type'] = ChoiceType::class;
+                                $fieldOptions['entry_options']['choices'] = $values;
+                            }
+                        }
                     }
                     if ($property->isStructClass() || $property->isArrayClass()) {
                         $fieldType = StructType::class;
@@ -330,8 +344,8 @@ class AdminProjectPackageController extends AdminController
                         'attr' => array(
                             'placeholder' => $property->getType(),
                             'title' => $property->getType(),
-                            'value' => $property->getDefaultValue(),
-                        ),
+                            'value' => $property->getDefaultValue()
+                        )
                     )));
                 }
                 break;

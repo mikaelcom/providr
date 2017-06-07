@@ -3,9 +3,14 @@
 namespace AppBundle\ClassInspector;
 
 use TokenReflection\ReflectionClass;
+use TokenReflection\ReflectionBase;
 
 abstract class AbstractGeneratedStruct extends AbstractInspectorAware
 {
+    /**
+     * @return ReflectionBase
+     */
+    abstract protected function getReflection();
     /**
      * @return mixed|string
      */
@@ -63,7 +68,7 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
         return $arrayClass instanceof ReflectionClass && $arrayClass->hasOwnMethod('getAttributeName');
     }
     /**
-     * @return AbstractGeneratedStruct[]
+     * @return AbstractGeneratedStruct[]|Property[]|Struct[]|StructArray[]|Parameter[]
      */
     public function getProperties()
     {

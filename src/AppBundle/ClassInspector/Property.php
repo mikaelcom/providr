@@ -3,6 +3,9 @@
 namespace AppBundle\ClassInspector;
 
 use TokenReflection\ReflectionProperty;
+use TokenReflection\Exception\RuntimeException;
+use TokenReflection\ReflectionBase;
+use TokenReflection\ReflectionClass;
 
 class Property extends AbstractGeneratedStruct
 {
@@ -52,5 +55,68 @@ class Property extends AbstractGeneratedStruct
     public function getDefaultValue()
     {
         return $this->property->getDefaultValue();
+    }
+    public function getSetterMethod()
+    {
+        return $this->property->getDeclaringClass()->getMethod('set' . ucfirst($this->getName()));
+    }
+    /**
+     * @return string|string[]
+     */
+    public function getSetterMethodUsesAnnotations()
+    {
+        $setterMethod = $this->getSetterMethod();
+        if ($setterMethod instanceof ReflectionBase) {
+            $annotations = $setterMethod->getAnnotation('uses');
+            return is_array($annotations) ? $annotations : [
+                $annotations
+            ];
+        }
+        return [];
+    }
+    /**
+     * @return NULL|string
+     */
+    public function getUsedEnumerationClassInSetter()
+    {
+        $usedEnumerationClass = null;
+        $setterAnnotations = $this->getSetterMethodUsesAnnotations();
+        foreach ($setterAnnotations as $setterAnnotation) {
+            $matches = [];
+            preg_match('/(\\\\EnumType\\\\.*)::valueIsValid/', $setterAnnotation, $matches);
+            if (count($matches) === 2) {
+                $usedEnumerationClass = $matches[1];
+                break;
+            }
+        }
+        return $usedEnumerationClass;
+    }
+    /**
+     * @return boolean
+     */
+    public function isValueAnEnumerationValue()
+    {
+        return !empty($this->getUsedEnumerationClassInSetter());
+    }
+    /**
+     * @return array
+     */
+    public function getUsedEnumerationValues()
+    {
+        $values = [];
+        if ($this->isValueAnEnumerationValue()) {
+            $enumerationClass = $this->inspector->getEnumClass($this->getUsedEnumerationClassInSetter());
+            if ($enumerationClass instanceof ReflectionClass) {
+                $constants = $enumerationClass->getConstantReflections();
+                foreach ($constants as $constant) {
+                    $values[$constant->getValue()] = $constant->getValue();
+                }
+            }
+        }
+        return $values;
+    }
+    protected function getReflection()
+    {
+        return $this->property;
     }
 }
