@@ -113,6 +113,7 @@ class Property extends AbstractGeneratedStruct
                 }
             }
         }
+        asort($values);
         return $values;
     }
     protected function getReflection()
