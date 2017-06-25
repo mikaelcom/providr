@@ -17,7 +17,6 @@ use AppBundle\ClassInspector\Parameter;
 use AppBundle\ClassInspector\AbstractGeneratedStruct;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
-use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use AppBundle\Form\Field\StructType;
 use AppBundle\ClassInspector\Struct;
 use AppBundle\ClassInspector\StructArray;
@@ -156,7 +155,7 @@ class AdminProjectPackageController extends AdminController
         $packageFile = $this->getWsdlPackageFile()->getPackageFile($package);
         $classInspector = new Inspector($packageFile);
         $form = $this->createFormBuilder();
-        $structType = str_replace('$', '\\', $request->query->get('struct_type'));
+        $structType = str_replace(['$','[]'], ['\\',''], $request->query->get('struct_type'));
         $structClass = $classInspector->getStructClass($structType);
         if (!$structClass->getFileName()) {
             $structClass = $classInspector->getArrayClass($structType);
@@ -328,9 +327,11 @@ class AdminProjectPackageController extends AdminController
                                 $fieldOptions['entry_type'] = ChoiceType::class;
                                 $fieldOptions['entry_options']['choices'] = $values;
                             }
+                        } elseif ($property->isStructClass() || $property->isArrayClass()) {
+                            $fieldOptions['entry_type']= StructType::class;
+                            $fieldOptions['entry_options']['struct_type'] = $property->getType();
                         }
-                    }
-                    if ($property->isStructClass() || $property->isArrayClass()) {
+                    } elseif ($property->isStructClass() || $property->isArrayClass()) {
                         $fieldType = StructType::class;
                         unset($options['error_bubbling'], $fieldOptions['required'], $fieldOptions['allow_add']);
                         $fieldOptions['struct_type'] = $property->getType();
