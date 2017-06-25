@@ -62,15 +62,14 @@
             restrict: 'A',
             controller: DuplicableFieldController,
             controllerAs: 'duplicable',
-            bindToController: true,
-            scope: {}
+            bindToController: true
         };
 
         return directive;
     }
 
-    DuplicableFieldController.$inject = ['$element', '$attrs'];
-    function DuplicableFieldController($element, $attrs) {
+    DuplicableFieldController.$inject = ['$element', '$attrs', '$compile', '$scope'];
+    function DuplicableFieldController($element, $attrs, $compile, $scope) {
         var vm = this;
         var fields = [];
         var fieldPrototype = $attrs.prototype;
@@ -85,7 +84,8 @@
         }
         function addField(event) {
             event ? event.preventDefault() : null;
-            var newField = angular.element(fieldPrototype.replace(/__name__label__/g, label + ' n°' + (fields.length + 1) + '&nbsp;<a href="#" class="remove-duplicated text-danger"><i class="fa fa-minus"></i></a>').replace(/__name__/g, fields.length));
+            var fieldHtml = $compile(fieldPrototype.replace(/__name__label__/g, label + ' n°' + (fields.length + 1) + '&nbsp;<a href="#" class="remove-duplicated text-danger"><i class="fa fa-minus"></i></a>').replace(/__name__/g, fields.length))($scope);
+            var newField = angular.element(fieldHtml);
             newField.insertBefore($element.find('.duplicable-link'));
             fields.push(newField);
             $element.find('.duplicable-link').blur();

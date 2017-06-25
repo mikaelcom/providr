@@ -124,14 +124,14 @@ body.admin_user_billing_upgrade .method-form ul {
     color: inherit;
 }
 
-.tab-execution .load-struct-details div[data-duplicable-field="1"] .form-group .remove-duplicated {
+.tab-execution .load-struct-details div[data-duplicable-field="1"] > .form-group .remove-duplicated {
     display: none;
 }
 
-.tab-execution .load-struct-details div[data-duplicable-field="1"] .form-group:first-child .remove-duplicated {
+.tab-execution .load-struct-details div[data-duplicable-field="1"] > .form-group:first-child .remove-duplicated {
     display: none!important;
 }
 
-.tab-execution .load-struct-details div[data-duplicable-field="1"] .form-group:last-of-type .remove-duplicated {
+.tab-execution .load-struct-details div[data-duplicable-field="1"] > .form-group:last-of-type .remove-duplicated {
     display: inline-block;
 }
