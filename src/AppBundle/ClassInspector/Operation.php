@@ -49,6 +49,13 @@ class Operation extends AbstractInspectorAware
         return $this->method->getDeclaringClass();
     }
     /**
+     * @return string
+     */
+    public function getFileName()
+    {
+        return str_replace($this->inspector->getBasePath(), '', $this->method->getFileName());
+    }
+    /**
      * @return string[]
      */
     public function getSoapHeadersDeclarations()
