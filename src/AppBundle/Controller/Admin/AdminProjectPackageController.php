@@ -152,15 +152,14 @@ class AdminProjectPackageController extends AdminController
     public function viewExecutionFormPartAction(Request $request)
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'), $this->getUser());
+        $this->setWsdl($package->getWsdlVersion()->getWsdl())->setWsdlVersion($package->getWsdlVersion())->setWsdlPackage($package);
         $packageFile = $this->getWsdlPackageFile()->getPackageFile($package);
         $classInspector = new Inspector($packageFile);
         $form = $this->createFormBuilder();
         $structType = str_replace([
             '$',
-            '[]'
         ], [
             '\\',
-            ''
         ], $request->query->get('struct_type'));
         $structClass = $classInspector->getStructClass($structType);
         if (!$structClass->getFileName()) {
@@ -243,6 +242,11 @@ class AdminProjectPackageController extends AdminController
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'), $this->getUser());
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package);
     }
+    /**
+     * @param Inspector $inspector
+     * @param unknown $operation
+     * @return FormBuilder
+     */
     protected function createExecutionForm(Inspector $inspector, $operation)
     {
         $form = null;
@@ -268,6 +272,11 @@ class AdminProjectPackageController extends AdminController
         }
         return $form;
     }
+    /**
+     * @param FormBuilder $form
+     * @param AbstractGeneratedStruct $struct
+     * @param string $baseFormName
+     */
     protected function addFieldsFromParameter(FormBuilder $form, AbstractGeneratedStruct $struct, $baseFormName = 'parameters')
     {
         /**
@@ -314,13 +323,15 @@ class AdminProjectPackageController extends AdminController
                     'required' => false
                 );
                 if (stripos($property->getType(), '[]') !== false) {
+                    $type = str_replace('[]', '', $property->getType());
                     $fieldType = CollectionType::class;
+                    unset($fieldOptions['attr']['placeholder'], $fieldOptions['attr']['title']);
                     $fieldOptions['allow_add'] = true;
                     $fieldOptions['attr']['data-duplicable-field'] = 1;
                     $fieldOptions['entry_options'] = array(
                         'attr' => array(
-                            'placeholder' => str_replace('[]', '', $fieldOptions['attr']['placeholder']),
-                            'title' => str_replace('[]', '', $fieldOptions['attr']['title'])
+                            'placeholder' => $type,
+                            'title' => $type
                         )
                     );
                     $fieldOptions['label_attr'] = array(
@@ -334,12 +345,16 @@ class AdminProjectPackageController extends AdminController
                         }
                     } elseif ($property->isStructClass() || $property->isArrayClass()) {
                         $fieldOptions['entry_type'] = StructType::class;
-                        $fieldOptions['entry_options']['struct_type'] = $property->getType();
+                        $fieldOptions['entry_options']['struct_type'] = $type;
+                        $fieldOptions['entry_options']['_ctrl'] = $this;
+                        $fieldOptions['entry_options']['struct_file'] = $property->getFileName();
                     }
                 } elseif ($property->isStructClass() || $property->isArrayClass()) {
                     $fieldType = StructType::class;
                     unset($options['error_bubbling'], $fieldOptions['required'], $fieldOptions['allow_add']);
                     $fieldOptions['struct_type'] = $property->getType();
+                    $fieldOptions['_ctrl'] = $this;
+                    $fieldOptions['struct_file'] = $property->getFileName();
                 }
                 $fieldsForm->add($property->getName(), $fieldType, array_merge_recursive($options, $fieldOptions));
             }
