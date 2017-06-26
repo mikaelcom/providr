@@ -90,6 +90,15 @@ body.admin_user_billing_upgrade .method-form ul {
     white-space: nowrap;
 }
 
+.tab-execution .top-level > #form_parameters:first-of-type > .form-group:first-of-type > label.hidden {
+    display: block!important;
+}
+
+.tab-execution .top-level > #form_parameters:first-of-type > .form-group > div[id*=form_parameters_]:first-of-type {
+    padding: 10px;
+    border: dashed #CCCCCC 1px;
+}
+
 .tab-execution .load-struct-details {
     position: relative;
 }
