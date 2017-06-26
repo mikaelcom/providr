@@ -13,7 +13,7 @@
         <div class="row">
             <h3>{{ 'operations.title'|trans }}</h3>
             <ul class="folder-list">
-                {% for index,operation in operations %}
+                {% for operation in operations %}
                 <li>
                     <a href="{{ _ctrl.getUrl('view_project_package_execution', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,operation:operation.getName()}) }}" title="{{ 'operation.title'|trans({'%name%':operation.getName()}) }}">
                         <i class="fa fa-play"></i>
@@ -28,7 +28,12 @@
     </div>
     <div class="col-lg-10">
         {% if _operation is not empty %}
-            <h3>{{ 'execute.operation.title'|trans({'%name%':_operation})|raw }}</h3>
+            <h3>
+                <span>{{ 'execute.operation.title'|trans({'%name%':_operation})|raw }}</span>
+                <a target="_blank" href="{{ _ctrl.getClassUrl(operations[_operation].getFileName()) }}" title="{{ 'execute.operation.explore'|trans({'%name%':_operation}) }}">
+                    <i class="fa fa-external-link text-info"></i>
+                </a>
+            </h3>
             <form method="post" action="" enctype="multipart/form-data" class="form-vertical">
                 <div class="panel-group" id="accordion">
                     {# include 'AppBundle:Admin:Project/project_content_tab_execution_panel_general.html.twig' #}
