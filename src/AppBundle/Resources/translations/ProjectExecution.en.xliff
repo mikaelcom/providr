@@ -33,6 +33,10 @@
                 <target>Operation named "%name%"</target>
             </trans-unit>
             <!-- Execution -->
+            <trans-unit id="__name__label__">
+                <source>__name__label__</source>
+                <target>__name__label__</target>
+            </trans-unit>
             <trans-unit id="execution.title">
                 <source>execution.title</source>
                 <target>Execution</target>
@@ -44,6 +48,10 @@
             <trans-unit id="execute.operation.title">
                 <source>execute.operation.title</source>
                 <target><![CDATA[Execute operation: <span class="text-navy">%name%</span>]]></target>
+            </trans-unit>
+            <trans-unit id="execute.operation.explore">
+                <source>execute.operation.explore</source>
+                <target>Explore the class containing the operation %name%</target>
             </trans-unit>
             <trans-unit id="execution.settings.general.title">
                 <source>execution.settings.general.title</source>
