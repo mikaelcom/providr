@@ -79,6 +79,11 @@ body.admin_user_billing_upgrade .method-form ul {
 /**
  * Execute
  */
+.tab-execution abbr[title] {
+    border-bottom: none;
+    margin-right: 5px;
+}
+
 .tab-execution .folder-list li a {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -116,7 +121,7 @@ body.admin_user_billing_upgrade .method-form ul {
     border: dashed #CCCCCC 1px;
 }
 
-.tab-execution .load-struct-details .duplicable-link, .tab-execution .load-struct-details .duplicable-link:hover {
+.tab-execution .duplicable-link, .tab-execution .duplicable-link:hover {
     display: block;
     text-align: center;
     width: 100%;
@@ -124,10 +129,10 @@ body.admin_user_billing_upgrade .method-form ul {
     color: inherit;
 }
 
-.tab-execution .load-struct-details div[data-duplicable-field="1"] > .form-group > .control-label > .remove-duplicated {
+.tab-execution div[data-duplicable-field="1"] > .form-group > .control-label > .remove-duplicated {
     display: none;
 }
 
-.tab-execution .load-struct-details div[data-duplicable-field="1"] > .form-group:last-of-type:not(:first-child) > .control-label > .remove-duplicated {
+.tab-execution div[data-duplicable-field="1"] > .form-group:last-of-type:not(:first-child) > .control-label > .remove-duplicated {
     display: inline-block;
 }

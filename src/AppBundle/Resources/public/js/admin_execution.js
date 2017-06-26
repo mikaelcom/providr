@@ -79,17 +79,17 @@
          */
         activate();
         function activate() {
-            $element.find('.duplicable-link').click(addField);
+            $element.find('> .duplicable-link').click(addField);
             addField();
         }
         function addField(event) {
             event ? event.preventDefault() : null;
             var fieldHtml = $compile(fieldPrototype.replace(/__name__label__/g, label + ' n°' + (fields.length + 1) + '&nbsp;<a href="#" class="remove-duplicated text-danger"><i class="fa fa-minus"></i></a>').replace(/__name__/g, fields.length))($scope);
             var newField = angular.element(fieldHtml);
-            newField.insertBefore($element.find('.duplicable-link'));
+            newField.insertBefore($element.find('> .duplicable-link'));
             fields.push(newField);
-            $element.find('.duplicable-link').blur();
-            $element.find('.remove-duplicated').unbind('click').click(deleteField);
+            $element.find('> .duplicable-link').blur();
+            $element.find('> .form-group > .control-label > .remove-duplicated').unbind('click').click(deleteField);
         }
         function deleteField(event) {
             event ? event.preventDefault() : null;
