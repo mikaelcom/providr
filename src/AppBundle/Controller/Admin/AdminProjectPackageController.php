@@ -155,7 +155,13 @@ class AdminProjectPackageController extends AdminController
         $packageFile = $this->getWsdlPackageFile()->getPackageFile($package);
         $classInspector = new Inspector($packageFile);
         $form = $this->createFormBuilder();
-        $structType = str_replace(['$','[]'], ['\\',''], $request->query->get('struct_type'));
+        $structType = str_replace([
+            '$',
+            '[]'
+        ], [
+            '\\',
+            ''
+        ], $request->query->get('struct_type'));
         $structClass = $classInspector->getStructClass($structType);
         if (!$structClass->getFileName()) {
             $structClass = $classInspector->getArrayClass($structType);
@@ -296,62 +302,47 @@ class AdminProjectPackageController extends AdminController
         $options = array(
             'error_bubbling' => true
         );
-        switch (true) {
-            case $struct->isStructClass():
-                foreach ($struct->getProperties() as $property) {
-                    $fieldType = null;
-                    $fieldOptions = array(
+        if ($struct->isStructClass() || $struct->isArrayClass()) {
+            foreach ($struct->getProperties() as $property) {
+                $fieldType = null;
+                $fieldOptions = array(
+                    'attr' => array(
+                        'placeholder' => $property->getType(),
+                        'title' => $property->getType()
+                    ),
+                    'label' => $property->getName(),
+                    'required' => false
+                );
+                if (stripos($property->getType(), '[]') !== false) {
+                    $fieldType = CollectionType::class;
+                    $fieldOptions['allow_add'] = true;
+                    $fieldOptions['attr']['data-duplicable-field'] = 1;
+                    $fieldOptions['entry_options'] = array(
                         'attr' => array(
-                            'placeholder' => $property->getType(),
-                            'title' => $property->getType()
-                        ),
-                        'label' => $property->getName(),
-                        'required' => false
+                            'placeholder' => str_replace('[]', '', $fieldOptions['attr']['placeholder']),
+                            'title' => str_replace('[]', '', $fieldOptions['attr']['title'])
+                        )
                     );
-                    if (stripos($property->getType(), '[]') !== false) {
-                        $fieldType = CollectionType::class;
-                        $fieldOptions['allow_add'] = true;
-                        $fieldOptions['attr']['data-duplicable-field'] = 1;
-                        $fieldOptions['entry_options'] = array(
-                            'attr' => array(
-                                'placeholder' => str_replace('[]', '', $fieldOptions['attr']['placeholder']),
-                                'title' => str_replace('[]', '', $fieldOptions['attr']['title'])
-                            )
-                        );
-                        $fieldOptions['label_attr'] = array(
-                            'class' => 'hidden'
-                        );
-                        if ($property->isValueAnEnumerationValue()) {
-                            $values = $property->getUsedEnumerationValues();
-                            if (count($values)) {
-                                $fieldOptions['entry_type'] = ChoiceType::class;
-                                $fieldOptions['entry_options']['choices'] = $values;
-                            }
-                        } elseif ($property->isStructClass() || $property->isArrayClass()) {
-                            $fieldOptions['entry_type']= StructType::class;
-                            $fieldOptions['entry_options']['struct_type'] = $property->getType();
+                    $fieldOptions['label_attr'] = array(
+                        'class' => 'hidden'
+                    );
+                    if ($property->isValueAnEnumerationValue()) {
+                        $values = $property->getUsedEnumerationValues();
+                        if (count($values)) {
+                            $fieldOptions['entry_type'] = ChoiceType::class;
+                            $fieldOptions['entry_options']['choices'] = $values;
                         }
                     } elseif ($property->isStructClass() || $property->isArrayClass()) {
-                        $fieldType = StructType::class;
-                        unset($options['error_bubbling'], $fieldOptions['required'], $fieldOptions['allow_add']);
-                        $fieldOptions['struct_type'] = $property->getType();
+                        $fieldOptions['entry_type'] = StructType::class;
+                        $fieldOptions['entry_options']['struct_type'] = $property->getType();
                     }
-                    $fieldsForm->add($property->getName(), $fieldType, array_merge_recursive($options, $fieldOptions));
+                } elseif ($property->isStructClass() || $property->isArrayClass()) {
+                    $fieldType = StructType::class;
+                    unset($options['error_bubbling'], $fieldOptions['required'], $fieldOptions['allow_add']);
+                    $fieldOptions['struct_type'] = $property->getType();
                 }
-                break;
-            case $struct->isArrayClass():
-                foreach ($struct->getProperties() as $property) {
-                    $fieldsForm->add($property->getName(), null, array_merge_recursive($options, array(
-                        'attr' => array(
-                            'placeholder' => $property->getType(),
-                            'title' => $property->getType(),
-                            'value' => $property->getDefaultValue()
-                        )
-                    )));
-                }
-                break;
-            case $struct->isEnumClass():
-                break;
+                $fieldsForm->add($property->getName(), $fieldType, array_merge_recursive($options, $fieldOptions));
+            }
         }
     }
 }
