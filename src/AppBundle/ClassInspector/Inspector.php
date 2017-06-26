@@ -57,7 +57,7 @@ class Inspector
             }
         }
         if (true === $orderOperations) {
-            usort($operations, function (Operation $operationA, Operation $operationB) {
+            uasort($operations, function (Operation $operationA, Operation $operationB) {
                 if ($operationB->getName() === $operationA->getName()) {
                     return 0;
                 }
