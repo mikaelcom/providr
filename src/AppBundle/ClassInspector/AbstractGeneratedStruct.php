@@ -12,6 +12,10 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
      */
     abstract protected function getReflection();
     /**
+     * @return ReflectionBase
+     */
+    abstract protected function getFilePath();
+    /**
      * @return mixed|string
      */
     abstract public function getName();
@@ -19,6 +23,21 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
      * @return mixed|string
      */
     abstract public function getType();
+    /**
+     * @return string
+     */
+    final public function getFileName()
+    {
+        $filePath = $this->getFilePath();
+        // in this case we want the fileName of the class that contains the Struct(Array)
+        // instead of the fileName that contains this property
+        if($this->isArrayClass()) {
+            $filePath = $this->getArrayClass()->getFileName();
+        } elseif($this->isStructClass()) {
+            $filePath = $this->getStructClass()->getFileName();
+        }
+        return str_replace($this->inspector->getBasePath(), '', $filePath);
+    }
     /**
      * @return Parameter
      */

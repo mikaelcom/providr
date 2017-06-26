@@ -168,6 +168,13 @@ class Inspector
         return $this->getClass($this->getEnumClassesPath(), $namespacedName);
     }
     /**
+     * @return string
+     */
+    public function getBasePath()
+    {
+        return sprintf('%s/', $this->packageFile->getPackageDir());
+    }
+    /**
      * @param string $type
      * @return string
      */

@@ -40,6 +40,13 @@ class Struct extends AbstractGeneratedStruct
     {
         return $this;
     }
+    /**
+     * @return string
+     */
+    protected function getFilePath()
+    {
+        return $this->struct->getFileName();
+    }
     protected function getReflection()
     {
         return $this->struct;

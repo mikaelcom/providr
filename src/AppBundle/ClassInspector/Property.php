@@ -3,7 +3,6 @@
 namespace AppBundle\ClassInspector;
 
 use TokenReflection\ReflectionProperty;
-use TokenReflection\Exception\RuntimeException;
 use TokenReflection\ReflectionBase;
 use TokenReflection\ReflectionClass;
 
@@ -115,6 +114,13 @@ class Property extends AbstractGeneratedStruct
         }
         asort($values);
         return $values;
+    }
+    /**
+     * @return string
+     */
+    protected function getFilePath()
+    {
+        return $this->property->getFileName();
     }
     protected function getReflection()
     {
