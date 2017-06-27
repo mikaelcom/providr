@@ -47,7 +47,7 @@ class Struct extends AbstractGeneratedStruct
     {
         return $this->struct->getFileName();
     }
-    protected function getReflection()
+    public function getReflection()
     {
         return $this->struct;
     }

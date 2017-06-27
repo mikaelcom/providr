@@ -8,9 +8,9 @@ use TokenReflection\ReflectionBase;
 abstract class AbstractGeneratedStruct extends AbstractInspectorAware
 {
     /**
-     * @return ReflectionBase
+     * @return ReflectionBase|ReflectionClass
      */
-    abstract protected function getReflection();
+    abstract public function getReflection();
     /**
      * @return ReflectionBase
      */
@@ -24,6 +24,45 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
      */
     abstract public function getType();
     /**
+     * @return Parameter
+     */
+    abstract public function getParameter();
+    /**
+     * @return bool
+     */
+    final public function isAbstractClass()
+    {
+        if ($this->isStructClass()) {
+            return $this->getStructClass()->isAbstract();
+        } elseif ($this->isArrayClass()) {
+            return $this->getArrayClass()->isAbstract();
+        } elseif ($this->getReflection() instanceof ReflectionClass) {
+            return $this->getReflection()->isAbstract();
+        }
+        return false;
+    }
+    /**
+     * @return Struct[]
+     */
+    final public function getChildrenClasses($onlyNames = false)
+    {
+        $childrenClasses = [];
+        if ($this->isAbstractClass()) {
+            $classes = [];
+            if ($this->isStructClass()) {
+                $classes = $this->getStructClass()->getDirectSubclasses();
+            } elseif ($this->isArrayClass()) {
+                $classes = $this->getArrayClass()->getDirectSubclasses();
+            } elseif ($this->getReflection() instanceof ReflectionClass) {
+                $classes = $this->getReflection()->getDirectSubclasses();
+            }
+            foreach ($classes as $class) {
+                $childrenClasses[$class->getName()] = $onlyNames ? $class->getName() : new Struct($this->inspector, $class);
+            }
+        }
+        return $childrenClasses;
+    }
+    /**
      * @return string
      */
     final public function getFileName()
@@ -31,17 +70,13 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
         $filePath = $this->getFilePath();
         // in this case we want the fileName of the class that contains the Struct(Array)
         // instead of the fileName that contains this property
-        if($this->isArrayClass()) {
+        if ($this->isArrayClass()) {
             $filePath = $this->getArrayClass()->getFileName();
-        } elseif($this->isStructClass()) {
+        } elseif ($this->isStructClass()) {
             $filePath = $this->getStructClass()->getFileName();
         }
         return str_replace($this->inspector->getBasePath(), '', $filePath);
     }
-    /**
-     * @return Parameter
-     */
-    abstract public function getParameter();
     /**
      * @return ReflectionClass|null
      */

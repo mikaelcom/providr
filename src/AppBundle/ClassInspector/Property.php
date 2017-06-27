@@ -122,7 +122,7 @@ class Property extends AbstractGeneratedStruct
     {
         return $this->property->getFileName();
     }
-    protected function getReflection()
+    public function getReflection()
     {
         return $this->property;
     }
