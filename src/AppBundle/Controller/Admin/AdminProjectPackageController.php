@@ -22,6 +22,7 @@ use AppBundle\ClassInspector\Struct;
 use AppBundle\ClassInspector\StructArray;
 use AppBundle\ClassInspector\StructEnum;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use AppBundle\Form\Field\AbstractStructType;
 
 /**
  * @Route("/admin/project/{id}/version/{versionId}/package", requirements={"id":"\d+","versionId":"\d+"})
@@ -159,11 +160,7 @@ class AdminProjectPackageController extends AdminController
         $packageFile = $this->getWsdlPackageFile()->getPackageFile($package);
         $classInspector = new Inspector($packageFile);
         $form = $this->createFormBuilder();
-        $structType = str_replace([
-            '$'
-        ], [
-            '\\'
-        ], $request->query->get('struct_type'));
+        $structType = str_replace('$', '\\', $request->query->get('struct_type'));
         $structClass = $classInspector->getStructClass($structType);
         if (!$structClass->getFileName()) {
             $structClass = $classInspector->getArrayClass($structType);
@@ -282,23 +279,20 @@ class AdminProjectPackageController extends AdminController
      */
     protected function addFieldsFromParameter(FormBuilder $form, AbstractGeneratedStruct $struct, $baseFormName = 'parameters')
     {
-        $options = array(
-            'error_bubbling' => true
-        );
         /**
          * form part fields to be generated
          */
         if (strpos($baseFormName, '[')) {
             $formBaseNameParts = explode('[', $baseFormName);
-            $newForm = null;
+            $fieldsForm = null;
             foreach ($formBaseNameParts as $index => $formBaseNamePart) {
                 // first item is form, this is the default first form level that we don't care
                 if ($index > 0) {
-                    if (isset($newForm)) {
-                        $form->add($newForm);
-                        $form = $newForm;
+                    if (isset($fieldsForm)) {
+                        $form->add($fieldsForm);
+                        $form = $fieldsForm;
                     }
-                    $newForm = $form->create(str_replace(']', '', $formBaseNamePart), null, array(
+                    $fieldsForm = $form->create(str_replace(']', '', $formBaseNamePart), null, array(
                         'compound' => true,
                         'label_attr' => array(
                             'class' => 'hidden'
@@ -306,8 +300,6 @@ class AdminProjectPackageController extends AdminController
                     ));
                 }
             }
-            $form->add($newForm);
-            $fieldsForm = $newForm;
             if ($struct->isStructClass() || $struct->isArrayClass()) {
                 foreach ($struct->getProperties() as $property) {
                     $fieldType = null;
@@ -337,28 +329,38 @@ class AdminProjectPackageController extends AdminController
                             $fieldOptions['entry_options']['struct_file'] = $property->getFileName();
                         }
                     } elseif ($property->isStructClass() || $property->isArrayClass()) {
-                        $fieldType = StructType::class;
-                        unset($options['error_bubbling'], $fieldOptions['required'], $fieldOptions['allow_add']);
-                        $fieldOptions['struct_type'] = $property->getType();
                         $fieldOptions['_ctrl'] = $this;
-                        $fieldOptions['struct_file'] = $property->getFileName();
+                        if($property->isAbstractClass()) {
+                            $fieldType = AbstractStructType::class;
+                            $fieldOptions['choices'] = $property->getChildrenClasses(true);
+                            dump($fieldOptions['choices']);
+                        } else {
+                            $fieldType = StructType::class;
+                            $fieldOptions['struct_type'] = $property->getType();
+                            $fieldOptions['struct_file'] = $property->getFileName();
+                        }
                     }
-                    $fieldsForm->add($property->getName(), $fieldType, array_merge_recursive($options, $fieldOptions));
+                    dump(array('type'=>$property->getType(), 'name'=>$property->getName(), 'isAb'=>$property->isAbstractClass(), 'file'=>$property->getFileName(), 'field'=>$fieldType));
+                    $fieldsForm->add($property->getName(), $fieldType, $fieldOptions);
                 }
             }
+            $form->add($fieldsForm);
         } elseif ($struct->isStructClass() || $struct->isArrayClass()) {
             $fieldsForm = $form->create($baseFormName, null, array(
                 'compound' => true
             ));
-            $form->add($fieldsForm);
-            $fieldType = null;
             $fieldOptions = self::getDefaultFieldOptions($struct);
-            $fieldType = StructType::class;
-            unset($options['error_bubbling'], $fieldOptions['required'], $fieldOptions['allow_add']);
-            $fieldOptions['struct_type'] = $struct->getType();
             $fieldOptions['_ctrl'] = $this;
-            $fieldOptions['struct_file'] = $struct->getFileName();
-            $fieldsForm->add($struct->getName(), $fieldType, array_merge_recursive($options, $fieldOptions));
+            if($struct->isAbstractClass()) {
+                $fieldType = AbstractStructType::class;
+                $fieldOptions['choices'] = $struct->getChildrenClasses(true);
+            } else {
+                $fieldType = StructType::class;
+                $fieldOptions['struct_type'] = $struct->getType();
+                $fieldOptions['struct_file'] = $struct->getFileName();
+            }
+            $fieldsForm->add($struct->getName(), $fieldType, $fieldOptions);
+            $form->add($fieldsForm);
         }
     }
     /**
@@ -373,7 +375,8 @@ class AdminProjectPackageController extends AdminController
                 'title' => $struct->getType()
             ),
             'label' => $struct->getName(),
-            'required' => false
+            'required' => false,
+            'error_bubbling' => true
         );
     }
 }
