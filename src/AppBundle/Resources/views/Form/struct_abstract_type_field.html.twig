@@ -1,0 +1,28 @@
+{% trans_default_domain 'ProjectExecution' %}
+
+{% block struct_abstract_widget %}
+    {% spaceless %}
+        <abbr class="text-navy" title="{{ 'execute.struct.type.title'|trans({'%name%':name,'%type%':struct_type}) }}">{{ struct_type }}</abbr>
+        <a target="_blank" href="{{ _ctrl.getClassUrl(struct_file) }}" title="{{ 'execute.struct.type.explore'|trans({'%name%':name,'%type%':struct_type}) }}">
+            <i class="fa fa-external-link text-info"></i>
+        </a>
+        <br />
+        <div class="load-struct-details">
+            <div class="load-abstract form-group">
+                {{ form_widget(form, {"attr":{"data-struct-abstract-selector":1,"data-uniqid":uniqid,"data-ng-model":uniqid,"data-ctrl":"ctrl","data-ng-disabled":"ctrl.loadingStructDetails","title":'execute.struct.abstract.details.note'|trans({'%struct_type%':struct_type})}}) }}
+                <input type="hidden" name="{{ full_name }}[__CLASS__]" value="{{ '{{'~uniqid~'}}' }}" />
+                <div class="sk-spinner sk-spinner-three-bounce loading-struct-details">
+                    <div class="sk-bounce1"></div>
+                    <div class="sk-bounce2"></div>
+                    <div class="sk-bounce3"></div>
+                </div>
+            </div>
+            {#
+            <a class="remove text-danger" data-ng-click="ctrl.removeStructDetails($event)">
+                <i class="fa fa-trash"></i>
+            </a>
+            #}
+            <div class="display"></div>
+        </div>
+    {% endspaceless %}
+{% endblock %}
