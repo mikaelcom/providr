@@ -8,7 +8,7 @@
         {{ block('form_rows') }}
         {{ form_rest(form) }}
         {% if prototype is defined %}
-            <a href="#" class="btn btn-default duplicable-link text-primary">
+            <a href="#" class="btn btn-default duplicable-link text-primary" title="{{ 'execute.struct.duplicate.title'|trans }}">
                 <i class="fa fa-plus"></i>
             </a>
         {% endif %}
