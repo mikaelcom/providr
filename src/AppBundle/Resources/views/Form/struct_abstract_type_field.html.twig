@@ -2,7 +2,7 @@
 
 {% block struct_abstract_widget %}
     {% spaceless %}
-        <abbr class="text-navy" title="{{ 'execute.struct.type.title'|trans({'%name%':name,'%type%':struct_type}) }}">{{ struct_type }}</abbr>
+        <abbr class="text-navy" title="{{ 'execute.struct.abstract.type.title'|trans({'%name%':name,'%type%':struct_type}) }}">{{ struct_type }}</abbr>
         <a target="_blank" href="{{ _ctrl.getClassUrl(struct_file) }}" title="{{ 'execute.struct.type.explore'|trans({'%name%':name,'%type%':struct_type}) }}">
             <i class="fa fa-external-link text-info"></i>
         </a>

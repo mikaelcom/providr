@@ -101,13 +101,17 @@
                 <source>execute.struct.type.title</source>
                 <target>The parameter %name% must be an instance of %type%</target>
             </trans-unit>
+            <trans-unit id="execute.struct.abstract.type.title">
+                <source>execute.struct.abstract.type.title</source>
+                <target>The parameter %name% must be an instance of a class that inherits from the abstract class %type%</target>
+            </trans-unit>
             <trans-unit id="execute.struct.type.explore">
                 <source>execute.struct.type.explore</source>
                 <target>Explore class %type%</target>
             </trans-unit>
             <trans-unit id="execute.struct.abstract.details.note">
                 <source>execute.struct.abstract.details.note</source>
-                <target>Choose the type of parameter you want to send that inherits from %struct_type%</target>
+                <target>Choose the type of the parameter you want to send that must inherit from the abstract class %struct_type%</target>
             </trans-unit>
         </body>
     </file>
