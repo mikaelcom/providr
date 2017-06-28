@@ -1,10 +1,13 @@
 (function() {
-    angular.module('providr').controller('ExecutionController', ExecutionController).directive('duplicableField', duplicableField);
+    var module = angular.module('providr');
+    module.controller('ExecutionController', ExecutionController);
+    module.directive('duplicableField', duplicableField);
+    module.directive('structAbstractSelector', structAbstractSelector);
     /**
      * Project parts
      */
-    ExecutionController.$inject = ['$scope', '$compile'];
-    function ExecutionController($scope, $compile) {
+    ExecutionController.$inject = ['$scope', '$compile', '$q'];
+    function ExecutionController($scope, $compile, $q) {
         var vm = this;
         /**
          * visible methods
@@ -25,10 +28,12 @@
          * PUBLIC methods
          */
         function loadStructDetails(event, parameterName, parameterType) {
+            var defer = $q.defer();
             event.preventDefault();
             vm.loadingStructDetails = true;
             var parent = angular.element(event.target).closest('.load-struct-details');
             parent.addClass('loading');
+            parent.removeClass('loaded').find('.display').html('');
             $.get('execution/formpart', {
                 struct_type: parameterType,
                 field_name: parameterName
@@ -37,18 +42,20 @@
             function handleResponse(data) {
                 var content = $compile(data)($scope);
                 parent.find('.display').html(content);
-                //$compile(parent.contents())($scope);
                 parent.addClass('loaded');
             }
 
             function handleError() {
+                defer.reject();
             }
 
             function always() {
                 vm.loadingStructDetails = false;
                 parent.removeClass('loading');
                 $scope.$apply();
+                defer.resolve();
             }
+            return defer.promise;
         }
         function removeStructDetails(event) {
             event.preventDefault();
@@ -57,6 +64,9 @@
         }
     }
 
+    /**
+     * Duplicable field
+     */
     function duplicableField() {
         var directive = {
             restrict: 'A',
@@ -67,7 +77,6 @@
 
         return directive;
     }
-
     DuplicableFieldController.$inject = ['$element', '$attrs', '$compile', '$scope'];
     function DuplicableFieldController($element, $attrs, $compile, $scope) {
         var vm = this;
@@ -99,5 +108,45 @@
         /**
          * PUBLIC methods
          */
+    }
+
+    /**
+     * Struct abstract selecttor
+     */
+    function structAbstractSelector() {
+        var directive = {
+            restrict: 'A',
+            controller: StructAbstractSelectorController,
+            controllerAs: 'abstractSelector',
+            bindToController: true,
+            scope: {
+                ctrl: '='
+            }
+        };
+
+        return directive;
+    }
+    StructAbstractSelectorController.$inject = ['$element'];
+    function StructAbstractSelectorController($element) {
+        var vm = this;
+        /**
+         * PRIVATE methods
+         */
+        activate();
+        function activate() {
+            $element.unbind('change').bind('change', changeSelectedStruct);
+        }
+        function changeSelectedStruct(event) {
+            var selectedStruct = angular.element(this).val().replace(/\\/g, '$');
+            var fieldName = this.name;
+            if (selectedStruct !== '') {
+                $element.attr('disabled', 'disabled');
+                vm.ctrl.loadStructDetails(event, fieldName, selectedStruct).then(selectedStructLoaded);
+            }
+
+            function selectedStructLoaded() {
+                $element.removeAttr('disabled');
+            }
+        }
     }
 })();

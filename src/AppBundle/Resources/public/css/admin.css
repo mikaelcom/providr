@@ -103,11 +103,11 @@ body.admin_user_billing_upgrade .method-form ul {
     position: relative;
 }
 
-.tab-execution .load-struct-details .loading-struct-details, .tab-execution .load-struct-details.loading .not-loading-struct-details {
+.tab-execution .load-struct-details > .load > .loading-struct-details, .tab-execution .load-struct-details > .load-abstract > .loading-struct-details, .tab-execution .load-struct-details.loading > .load > .not-loading-struct-details {
     display: none;
 }
 
-.tab-execution .load-struct-details.loading .loading-struct-details, .tab-execution .load-struct-details .not-loading-struct-details {
+.tab-execution .load-struct-details.loading > .load > .loading-struct-details, .tab-execution .load-struct-details.loading > .load-abstract > .loading-struct-details, .tab-execution .load-struct-details > .load > .not-loading-struct-details {
     display: inline-block;
 }
 
