@@ -56,8 +56,9 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
             } elseif ($this->getReflection() instanceof ReflectionClass) {
                 $classes = $this->getReflection()->getDirectSubclasses();
             }
+            /** @var ReflectionClass $class */
             foreach ($classes as $class) {
-                $childrenClasses[$class->getName()] = $onlyNames ? $class->getName() : new Struct($this->inspector, $class);
+                $childrenClasses['\\' . $class->getName()] = $onlyNames ? '\\' . $class->getName() : new Struct($this->inspector, $class);
             }
         }
         return $childrenClasses;
