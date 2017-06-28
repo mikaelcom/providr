@@ -81,6 +81,18 @@
                 <source>execute.struct.details.load</source>
                 <target>Load %name% details</target>
             </trans-unit>
+            <trans-unit id="execute.struct.duplicate.title">
+                <source>execute.struct.duplicate.title</source>
+                <target>Add new a instance of parameter</target>
+            </trans-unit>
+            <trans-unit id="execute.struct.duplicated.remove">
+                <source>execute.struct.duplicated.remove</source>
+                <target>Remove additionnal parameter</target>
+            </trans-unit>
+            <trans-unit id="execute.struct.details.remove">
+                <source>execute.struct.details.remove</source>
+                <target>Remove %name% details</target>
+            </trans-unit>
             <trans-unit id="execute.struct.details.note">
                 <source>execute.struct.details.note</source>
                 <target>Click to edit this parameter properties</target>
@@ -92,6 +104,10 @@
             <trans-unit id="execute.struct.type.explore">
                 <source>execute.struct.type.explore</source>
                 <target>Explore class %type%</target>
+            </trans-unit>
+            <trans-unit id="execute.struct.abstract.details.note">
+                <source>execute.struct.abstract.details.note</source>
+                <target>Choose the type of parameter you want to send that inherits from %struct_type%</target>
             </trans-unit>
         </body>
     </file>
