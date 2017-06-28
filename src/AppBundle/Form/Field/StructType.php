@@ -12,15 +12,18 @@ class StructType extends AbstractType
 {
     public function buildView(FormView $view, FormInterface $form, array $options)
     {
-        $view->vars['struct_type'] = $options['struct_type'];
+        parent::buildView($view, $form, $options);
         $view->vars['_ctrl'] = $options['_ctrl'];
+        $view->vars['struct_type'] = $options['struct_type'];
+        $view->vars['uniqid'] = uniqid('uniqid_' . md5($options['struct_type']));
         $view->vars['struct_file'] = $options['struct_file'];
     }
     public function configureOptions(OptionsResolver $resolver)
     {
+        parent::configureOptions($resolver);
         $resolver->setDefaults(array(
-            'struct_type' => '',
             '_ctrl' => null,
+            'struct_type' => '',
             'struct_file' => '',
         ));
     }
