@@ -9,7 +9,7 @@
         <br />
         <div class="load-struct-details">
             <div class="load-abstract form-group">
-                {{ form_widget(form, {"attr":{"data-struct-abstract-selector":1,"data-uniqid":uniqid,"data-ng-model":uniqid,"data-ctrl":"ctrl","data-ng-disabled":"ctrl.loadingStructDetails","title":'execute.struct.abstract.details.note'|trans({'%struct_type%':struct_type})}}) }}
+                {{ form_widget(form, {"attr":{"data-struct-abstract-selector":1,"data-ng-model":uniqid,"data-ctrl":"ctrl","data-ng-disabled":"ctrl.loadingStructDetails","title":'execute.struct.abstract.details.note'|trans({'%struct_type%':struct_type})}}) }}
                 <input type="hidden" name="{{ full_name }}[__CLASS__]" value="{{ '{{'~uniqid~'}}' }}" />
                 <div class="sk-spinner sk-spinner-three-bounce loading-struct-details">
                     <div class="sk-bounce1"></div>
