@@ -22,7 +22,7 @@ use AppBundle\ClassInspector\Struct;
 use AppBundle\ClassInspector\StructArray;
 use AppBundle\ClassInspector\StructEnum;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use AppBundle\Form\Field\AbstractStructType;
+use AppBundle\Form\Field\StructAbstractType;
 
 /**
  * @Route("/admin/project/{id}/version/{versionId}/package", requirements={"id":"\d+","versionId":"\d+"})
@@ -159,7 +159,9 @@ class AdminProjectPackageController extends AdminController
             ->setWsdlPackage($package);
         $packageFile = $this->getWsdlPackageFile()->getPackageFile($package);
         $classInspector = new Inspector($packageFile);
-        $form = $this->createFormBuilder();
+        $form = $this->createFormBuilder(null, array(
+            'csrf_protection' => false,
+        ));
         $structType = str_replace('$', '\\', $request->query->get('struct_type'));
         $structClass = $classInspector->getStructClass($structType);
         if (!$structClass->getFileName()) {
@@ -257,7 +259,7 @@ class AdminProjectPackageController extends AdminController
                     'attr' => array(
                         'class' => 'form-vertical'
                     ),
-                    'translation_domain' => 'ProjectExecution'
+                    'translation_domain' => 'ProjectExecution',
                 ));
                 foreach ($parameters as $parameter) {
                     $this->addFieldsFromParameter($form, $parameter);
@@ -295,8 +297,9 @@ class AdminProjectPackageController extends AdminController
                     $fieldsForm = $form->create(str_replace(']', '', $formBaseNamePart), null, array(
                         'compound' => true,
                         'label_attr' => array(
-                            'class' => 'hidden'
-                        )
+                            'class' => 'hidden',
+                        ),
+                        'csrf_protection' => false,
                     ));
                 }
             }
@@ -313,7 +316,7 @@ class AdminProjectPackageController extends AdminController
                         $fieldOptions['entry_options'] = array(
                             'attr' => array(
                                 'placeholder' => $type,
-                                'title' => $type
+                                'title' => $type,
                             )
                         );
                         $fieldOptions['label_attr'] = array(
@@ -330,17 +333,14 @@ class AdminProjectPackageController extends AdminController
                         }
                     } elseif ($property->isStructClass() || $property->isArrayClass()) {
                         $fieldOptions['_ctrl'] = $this;
+                        $fieldOptions['struct_type'] = $property->getType();
+                        $fieldOptions['struct_file'] = $property->getFileName();
+                        $fieldType = StructType::class;
                         if($property->isAbstractClass()) {
-                            $fieldType = AbstractStructType::class;
+                            $fieldType = StructAbstractType::class;
                             $fieldOptions['choices'] = $property->getChildrenClasses(true);
-                            dump($fieldOptions['choices']);
-                        } else {
-                            $fieldType = StructType::class;
-                            $fieldOptions['struct_type'] = $property->getType();
-                            $fieldOptions['struct_file'] = $property->getFileName();
                         }
                     }
-                    dump(array('type'=>$property->getType(), 'name'=>$property->getName(), 'isAb'=>$property->isAbstractClass(), 'file'=>$property->getFileName(), 'field'=>$fieldType));
                     $fieldsForm->add($property->getName(), $fieldType, $fieldOptions);
                 }
             }
@@ -351,13 +351,12 @@ class AdminProjectPackageController extends AdminController
             ));
             $fieldOptions = self::getDefaultFieldOptions($struct);
             $fieldOptions['_ctrl'] = $this;
+            $fieldOptions['struct_type'] = $struct->getType();
+            $fieldOptions['struct_file'] = $struct->getFileName();
+            $fieldType = StructType::class;
             if($struct->isAbstractClass()) {
-                $fieldType = AbstractStructType::class;
+                $fieldType = StructAbstractType::class;
                 $fieldOptions['choices'] = $struct->getChildrenClasses(true);
-            } else {
-                $fieldType = StructType::class;
-                $fieldOptions['struct_type'] = $struct->getType();
-                $fieldOptions['struct_file'] = $struct->getFileName();
             }
             $fieldsForm->add($struct->getName(), $fieldType, $fieldOptions);
             $form->add($fieldsForm);
