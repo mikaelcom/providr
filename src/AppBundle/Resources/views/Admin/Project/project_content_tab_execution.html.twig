@@ -43,6 +43,7 @@
                 </div>
                 <div class="form-group">
                     {% if form is not empty %}
+                        {{ form_widget(form._token) }}
                         {{ form_widget(form.submit) }}
                     {% endif %}
                 </div>
