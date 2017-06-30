@@ -4,6 +4,7 @@ namespace AppBundle\ClassInspector;
 
 use TokenReflection\ReflectionClass;
 use TokenReflection\ReflectionBase;
+use TokenReflection\ReflectionProperty;
 
 abstract class AbstractGeneratedStruct extends AbstractInspectorAware
 {
@@ -134,9 +135,33 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
         } elseif ($this->isArrayClass()) {
             $classProperties = $this->getArrayClass()->getProperties();
         }
+        /** @var ReflectionProperty $property */
         foreach ($classProperties as $property) {
-            $properties[] = new Property($this->inspector, $this->getParameter(), $property);
+            $properties[$property->getName()] = new Property($this->inspector, $this->getParameter(), $property);
         }
         return $properties;
+    }
+    /**
+     * @param array $values
+     * @return object
+     */
+    public function getInstanceFromStateValues(array $values)
+    {
+        $instance = null;
+        if ($this->isStructClass()) {
+            $class = $this->getStructClass();
+        } elseif ($this->isArrayClass()) {
+            $class = $this->getArrayClass();
+        } elseif ($this->getReflection() instanceof ReflectionClass) {
+            $class = $this->getReflection();
+        }
+        if ($class instanceof ReflectionClass) {
+            require_once $class->getFileName();
+            $instance = $class->newInstanceWithoutConstructor();
+            foreach ($values as $name => $value) {
+                $instance->{$name} = $value;
+            }
+        }
+        return $instance;
     }
 }
