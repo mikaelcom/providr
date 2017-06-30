@@ -5,23 +5,25 @@ namespace AppBundle\Controller\Admin;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
 use Symfony\Component\HttpFoundation\Request;
-use AppBundle\Entity\WsdlVersion;
-use AppBundle\Entity\PackageCreation;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\HttpFoundation\Response;
-use AppBundle\ClassInspector\Inspector;
-use AppBundle\ClassInspector\Operation;
 use Symfony\Component\Form\FormBuilder;
-use AppBundle\ClassInspector\Parameter;
-use AppBundle\ClassInspector\AbstractGeneratedStruct;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
-use AppBundle\Form\Field\StructType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\VarDumper\Dumper\HtmlDumper;
+use Symfony\Component\VarDumper\Cloner\VarCloner;
+use AppBundle\Entity\WsdlVersion;
+use AppBundle\Entity\PackageCreation;
+use AppBundle\ClassInspector\Inspector;
+use AppBundle\ClassInspector\Operation;
+use AppBundle\ClassInspector\Parameter;
+use AppBundle\ClassInspector\AbstractGeneratedStruct;
 use AppBundle\ClassInspector\Struct;
 use AppBundle\ClassInspector\StructArray;
 use AppBundle\ClassInspector\StructEnum;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use AppBundle\Form\Field\StructType;
 use AppBundle\Form\Field\StructAbstractType;
 
 /**
@@ -160,7 +162,7 @@ class AdminProjectPackageController extends AdminController
         $packageFile = $this->getWsdlPackageFile()->getPackageFile($package);
         $classInspector = new Inspector($packageFile);
         $form = $this->createFormBuilder(null, array(
-            'csrf_protection' => false,
+            'csrf_protection' => false
         ));
         $structType = str_replace('$', '\\', $request->query->get('struct_type'));
         $structClass = $classInspector->getStructClass($structType);
@@ -190,7 +192,17 @@ class AdminProjectPackageController extends AdminController
         $classInspector = new Inspector($packageFile);
         $form = $this->createExecutionForm($classInspector, $request->query->get('operation'))->getForm();
         $form->handleRequest($request);
-        print_r($form->getData());
+        $cloner = new VarCloner();
+        $data = $cloner->cloneVar($form->getData());
+        $htmlDumper = new HtmlDumper();
+        $htmlDumper->dump($data, null, [
+            'maxDepth' => 100
+        ]);
+        $state = $this->mapDataToStructs($classInspector, $request->query->get('operation'), $form->getData()['parameters']);
+        $data = $cloner->cloneVar($state);
+        $htmlDumper->dump($data, null, [
+            'maxDepth' => 100
+        ]);
         return new Response();
     }
     /**
@@ -246,7 +258,7 @@ class AdminProjectPackageController extends AdminController
     }
     /**
      * @param Inspector $inspector
-     * @param unknown $operation
+     * @param string $operation
      * @return FormBuilder
      */
     protected function createExecutionForm(Inspector $inspector, $operation)
@@ -259,7 +271,7 @@ class AdminProjectPackageController extends AdminController
                     'attr' => array(
                         'class' => 'form-vertical'
                     ),
-                    'translation_domain' => 'ProjectExecution',
+                    'translation_domain' => 'ProjectExecution'
                 ));
                 foreach ($parameters as $parameter) {
                     $this->addFieldsFromParameter($form, $parameter);
@@ -297,9 +309,9 @@ class AdminProjectPackageController extends AdminController
                     $fieldsForm = $form->create(str_replace(']', '', $formBaseNamePart), null, array(
                         'compound' => true,
                         'label_attr' => array(
-                            'class' => 'hidden',
+                            'class' => 'hidden'
                         ),
-                        'csrf_protection' => false,
+                        'csrf_protection' => false
                     ));
                 }
             }
@@ -316,7 +328,7 @@ class AdminProjectPackageController extends AdminController
                         $fieldOptions['entry_options'] = array(
                             'attr' => array(
                                 'placeholder' => $type,
-                                'title' => $type,
+                                'title' => $type
                             )
                         );
                         $fieldOptions['label_attr'] = array(
@@ -336,7 +348,7 @@ class AdminProjectPackageController extends AdminController
                         $fieldOptions['struct_type'] = $property->getType();
                         $fieldOptions['struct_file'] = $property->getFileName();
                         $fieldType = StructType::class;
-                        if($property->isAbstractClass()) {
+                        if ($property->isAbstractClass()) {
                             $fieldType = StructAbstractType::class;
                             $fieldOptions['choices'] = $property->getChildrenClasses(true);
                         }
@@ -354,7 +366,7 @@ class AdminProjectPackageController extends AdminController
             $fieldOptions['struct_type'] = $struct->getType();
             $fieldOptions['struct_file'] = $struct->getFileName();
             $fieldType = StructType::class;
-            if($struct->isAbstractClass()) {
+            if ($struct->isAbstractClass()) {
                 $fieldType = StructAbstractType::class;
                 $fieldOptions['choices'] = $struct->getChildrenClasses(true);
             }
@@ -377,5 +389,37 @@ class AdminProjectPackageController extends AdminController
             'required' => false,
             'error_bubbling' => true
         );
+    }
+    /**
+     * @param AbstractGeneratedStruct $struct
+     * @param mixed $parameters
+     * @return object|mixed
+     */
+    private function mapDataToStructs(Inspector $inspector, $operation, $parameters, AbstractGeneratedStruct $struct = null)
+    {
+        $properties = [];
+        if ($struct instanceof AbstractGeneratedStruct) {
+            $properties = $struct->getProperties();
+        } elseif (!empty($operation)) {
+            $properties = $inspector->getServicesOperation($operation)->getParameters();
+        }
+        if (is_array($parameters)) {
+            $stateValues = array();
+            foreach ($parameters as $index => $parameter) {
+                if (is_numeric($index)) {
+                    if (!is_array($stateValues[$index])) {
+                        $stateValues[$index] = [];
+                    }
+                    $stateValues[$index][] = $this->mapDataToStructs($inspector, null, $parameter, $properties[$index]);
+                } elseif ($index === '__CLASS__') {
+                    $stateValues[$index] = ''; // $this->mapDataToStructs($inspector, null, $parameter, $properties[$index]);
+                } else {
+                    $stateValues[$index] = $this->mapDataToStructs($inspector, null, $parameter, $properties[$index]);
+                }
+            }
+            return $struct ? $struct->getInstanceFromStateValues($stateValues) : $stateValues;
+        } elseif (is_scalar($parameters)) {
+            return $parameters;
+        }
     }
 }
