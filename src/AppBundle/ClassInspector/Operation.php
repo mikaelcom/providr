@@ -5,6 +5,7 @@ namespace AppBundle\ClassInspector;
 use TokenReflection\ReflectionMethod;
 use TokenReflection\ReflectionClass;
 use TokenReflection\ReflectionAnnotation;
+use TokenReflection\ReflectionParameter;
 
 class Operation extends AbstractInspectorAware
 {
@@ -113,8 +114,9 @@ class Operation extends AbstractInspectorAware
     public function getParameters()
     {
         $parameters = array();
+        /** @var ReflectionParameter $parameter */
         foreach ($this->method->getParameters() as $parameter) {
-            $parameters[] = new Parameter($this->inspector, $this, $parameter);
+            $parameters[$parameter->getName()] = new Parameter($this->inspector, $this, $parameter);
         }
         return $parameters;
     }
