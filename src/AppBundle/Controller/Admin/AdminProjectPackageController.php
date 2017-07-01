@@ -189,6 +189,7 @@ class AdminProjectPackageController extends AdminController
     {
         $package = $this->getWsdlPackageRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'), $this->getUser());
         $packageFile = $this->getWsdlPackageFile()->getPackageFile($package);
+        $packageFile->loadVendorAutoloadFile();
         $classInspector = new Inspector($packageFile);
         $form = $this->createExecutionForm($classInspector, $request->query->get('operation'))->getForm();
         $form->handleRequest($request);
