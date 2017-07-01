@@ -87,7 +87,6 @@ class WsdlPackageFile extends AbstractFile
     public function getVendorAutoloadPath()
     {
         return sprintf('%s/vendor/autoload.php', $this->getPackageDir());
-        ;
     }
     /**
      * @param string $path
