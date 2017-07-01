@@ -156,6 +156,11 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
             $class = $this->getReflection();
         }
         if ($class instanceof ReflectionClass) {
+            $parentClass = $class->getParentClass();
+            while ($parentClass instanceof ReflectionClass) {
+                require_once $parentClass->getFileName();
+                $parentClass = $parentClass->getParentClass();
+            }
             require_once $class->getFileName();
             $instance = $class->newInstanceWithoutConstructor();
             foreach ($values as $name => $value) {
