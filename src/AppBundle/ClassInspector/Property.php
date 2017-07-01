@@ -126,4 +126,15 @@ class Property extends AbstractGeneratedStruct
     {
         return $this->property;
     }
+    /**
+     * {@inheritDoc}
+     * @see \AppBundle\ClassInspector\AbstractGeneratedStruct::getInstanceFromStateValues()
+     */
+    public function getInstanceFromStateValues(array $values)
+    {
+        if ($this->isValueAnEnumerationValue() && array_key_exists($this->getName(), $values)) {
+            return $values[$this->getName()];
+        }
+        return parent::getInstanceFromStateValues($values);
+    }
 }
