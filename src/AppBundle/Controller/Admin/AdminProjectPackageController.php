@@ -199,7 +199,7 @@ class AdminProjectPackageController extends AdminController
             'maxDepth' => 100
         ]);
         $state = $this->mapDataToStructs($classInspector, $request->query->get('operation'), $form->getData()['parameters']);
-        $data = $cloner->cloneVar($state);
+        $data = $cloner->cloneVar(var_export($state, true));
         $htmlDumper->dump($data, null, [
             'maxDepth' => 100
         ]);
@@ -405,16 +405,29 @@ class AdminProjectPackageController extends AdminController
         }
         if (is_array($parameters)) {
             $stateValues = array();
-            foreach ($parameters as $index => $parameter) {
-                if (is_numeric($index)) {
-                    if (!is_array($stateValues[$index])) {
-                        $stateValues[$index] = [];
+            if (array_key_exists('__CLASS__', $parameters)) {
+                $className = $parameters['__CLASS__'];
+                if(!empty($className)) {
+                    unset($parameters['__CLASS__']);
+                    $class = $inspector->getStructClass($className);
+                    if (!$class) {
+                        $class = new StructArray($inspector, $inspector->getArrayClass($className));
+                    } else {
+                        $class = new Struct($inspector, $class);
                     }
-                    $stateValues[$index][] = $this->mapDataToStructs($inspector, null, $parameter, $properties[$index]);
-                } elseif ($index === '__CLASS__') {
-                    $stateValues[$index] = ''; // $this->mapDataToStructs($inspector, null, $parameter, $properties[$index]);
-                } else {
-                    $stateValues[$index] = $this->mapDataToStructs($inspector, null, $parameter, $properties[$index]);
+                    return $this->mapDataToStructs($inspector, null, $parameters, $class);
+                }
+                return null;
+            } else {
+                foreach ($parameters as $index => $parameter) {
+                    if (is_numeric($index)) {
+                        if ((int) $index === 0) {
+                            $stateValues[$struct->getName()] = [];
+                        }
+                        $stateValues[$struct->getName()][$index] = $this->mapDataToStructs($inspector, null, $parameter, $struct);
+                    } else {
+                        $stateValues[$index] = $this->mapDataToStructs($inspector, null, $parameter, $properties[$index]);
+                    }
                 }
             }
             return $struct ? $struct->getInstanceFromStateValues($stateValues) : $stateValues;
