@@ -25,6 +25,7 @@ use AppBundle\ClassInspector\StructArray;
 use AppBundle\ClassInspector\StructEnum;
 use AppBundle\Form\Field\StructType;
 use AppBundle\Form\Field\StructAbstractType;
+use AppBundle\ClassInspector\Property;
 
 /**
  * @Route("/admin/project/{id}/version/{versionId}/package", requirements={"id":"\d+","versionId":"\d+"})
@@ -200,7 +201,7 @@ class AdminProjectPackageController extends AdminController
             'maxDepth' => 100
         ]);
         $state = $this->mapDataToStructs($classInspector, $request->query->get('operation'), $form->getData()['parameters']);
-        $data = $cloner->cloneVar(var_export($state, true));
+        $data = $cloner->cloneVar($state);
         $htmlDumper->dump($data, null, [
             'maxDepth' => 100
         ]);
@@ -353,6 +354,9 @@ class AdminProjectPackageController extends AdminController
                             $fieldType = StructAbstractType::class;
                             $fieldOptions['choices'] = $property->getChildrenClasses(true);
                         }
+                    } elseif ($property->isValueAnEnumerationValue()) {
+                        $fieldType = ChoiceType::class;
+                        $fieldOptions['choices'] = $property->getUsedEnumerationValues();
                     }
                     $fieldsForm->add($property->getName(), $fieldType, $fieldOptions);
                 }
@@ -408,7 +412,7 @@ class AdminProjectPackageController extends AdminController
             $stateValues = array();
             if (array_key_exists('__CLASS__', $parameters)) {
                 $className = $parameters['__CLASS__'];
-                if(!empty($className)) {
+                if (!empty($className)) {
                     unset($parameters['__CLASS__']);
                     $class = $inspector->getStructClass($className);
                     if (!$class) {
@@ -433,6 +437,9 @@ class AdminProjectPackageController extends AdminController
             }
             return $struct ? $struct->getInstanceFromStateValues($stateValues) : $stateValues;
         } elseif (is_scalar($parameters)) {
+            if ($struct instanceof Property && $struct->isValueAnEnumerationValue() && empty($parameters)) {
+                $parameters = null;
+            }
             return $parameters;
         }
     }
