@@ -159,8 +159,20 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
         if ($class instanceof ReflectionClass) {
             /** @var \WsdlToPhp\PackageBase\AbstractStructBase $instance */
             $instance = $class->newInstanceArgs();
-            foreach ($values as $name => $value) {
-                $instance->{$name} = $value;
+            if(false) {
+                foreach ($values as $name => $value) {
+                    print_r([sprintf('set%s', $name)=>[method_exists($instance, sprintf('set%s', $name)),method_exists($instance, sprintf('set%s', ucfirst($name)))]]);
+                    call_user_func_array(array($instance, sprintf('set%s', $name)), [$value]);
+                    //$instance->{$name} = $value;
+                }
+            } else {
+                echo PHP_EOL . '<pre>'.print_r([$instance->__toString()=>$values], true).'</pre>';
+                try {
+                    $instance->__set_state($values);
+                } catch(\Exception $e) {
+                    echo PHP_EOL . '<pre>'.print_r($e, true).'</pre>';
+                }
+                echo PHP_EOL . '<pre>'.print_r($instance, true).'</pre>';
             }
         }
         return $instance;
