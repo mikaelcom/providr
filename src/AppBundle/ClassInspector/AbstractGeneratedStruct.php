@@ -5,6 +5,7 @@ namespace AppBundle\ClassInspector;
 use TokenReflection\ReflectionClass;
 use TokenReflection\ReflectionBase;
 use TokenReflection\ReflectionProperty;
+use TokenReflection\ReflectionAnnotation;
 
 abstract class AbstractGeneratedStruct extends AbstractInspectorAware
 {
@@ -52,6 +53,14 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
      * @var AbstractGeneratedStruct[]|Property[]|Struct[]|StructArray[]|Parameter[]
      */
     private $properties;
+    /**
+     * @var bool
+     */
+    private $isRequired;
+    /**
+     * @var mixed
+     */
+    private $defaultValue;
     /**
      * @return ReflectionBase|ReflectionClass
      */
@@ -248,5 +257,46 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
             ]);
         }
         return $instance;
+    }
+    /**
+     * @return bool
+     */
+    public function isRequired()
+    {
+        if (!isset($this->isRequired)) {
+            $isRequired = false;
+            $shortDescription = $this->getReflection()->getAnnotation(ReflectionAnnotation::SHORT_DESCRIPTION);
+            if (!empty($shortDescription)) {
+                $parts = explode("\n", $shortDescription);
+                foreach ($parts as $part) {
+                    $isRequired |= stripos($part, 'required: true') !== false;
+                    $isRequired |= stripos($part, 'required: 1') !== false;
+                    $isRequired |= stripos($part, 'minOccurs: 1') !== false;
+                }
+            }
+            $this->isRequired = $isRequired;
+        }
+        return $this->isRequired;
+    }
+    /**
+     * @return mixed
+     */
+    public function getDefaultValue()
+    {
+        if (!isset($this->defaultValue)) {
+            $defaultValue = '';
+            $shortDescription = $this->getReflection()->getAnnotation(ReflectionAnnotation::SHORT_DESCRIPTION);
+            if (!empty($shortDescription)) {
+                $parts = explode("\n", $shortDescription);
+                foreach ($parts as $part) {
+                    if (stripos($part, 'default: ') !== false) {
+                        $defaultValue = str_replace('- default: ', '', $part);
+                        break;
+                    }
+                }
+            }
+            $this->defaultValue = $defaultValue;
+        }
+        return $this->defaultValue;
     }
 }
