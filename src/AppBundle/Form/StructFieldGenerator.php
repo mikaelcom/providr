@@ -11,60 +11,74 @@ use AppBundle\ClassInspector\AbstractGeneratedStruct;
 use AppBundle\ClassInspector\Property;
 use AppBundle\Form\Field\StructType;
 use AppBundle\Form\Field\StructAbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\FormBuilder;
 
-class FieldGenerator
+class StructFieldGenerator
 {
     /**
-     * @var AbstractGeneratedStruct $struct
+     * @param FormBuilder $form
+     * @param AbstractGeneratedStruct $struct
      */
-    private $struct;
-    public function getStructFieldDefinition(AbstractGeneratedStruct $struct)
+    public function addStructToForm(FormBuilder $form, AbstractGeneratedStruct $struct)
     {
-        return $this->setStruct($struct)->getFieldOptions();
+        $form->add($struct->getName(), $this->getFieldType($struct), $this->getFieldOptions($struct));
     }
     /**
      * @param AbstractGeneratedStruct $struct
-     * @return FieldGenerator
-     */
-    protected function setStruct(AbstractGeneratedStruct $struct)
-    {
-        $this->struct = $struct;
-        return $this;
-    }
-    /**
      * @return string
      */
-    protected function getFieldType()
+    protected function getFieldType(AbstractGeneratedStruct $struct)
     {
         $fieldType = TextType::class;
-        if (stripos($this->struct->getType(), 'password') !== false) {
+        if (stripos($struct->getType(), 'password') !== false) {
             $fieldType = PasswordType::class;
-        } elseif ($this->struct->isArrayOfValues()) {
+        } elseif ($struct->isArrayOfValues()) {
             $fieldType = CollectionType::class;
-        } elseif ($this->struct->isAbstractClass()) {
+        } elseif ($struct->isAbstractClass()) {
             $fieldType = StructAbstractType::class;
-        } elseif ($this->struct->isStructClass() || $this->struct->isArrayClass()) {
+        } elseif ($struct->isStructClass() || $struct->isArrayClass()) {
             $fieldType = StructType::class;
-        } elseif ($this->struct instanceof Property && $this->struct->isValueAnEnumerationValue()) {
+        } elseif ($struct instanceof Property && $struct->isValueAnEnumerationValue()) {
             $fieldType = ChoiceType::class;
         } else {
-            switch ($this->struct->getType()) {
+            switch ($struct->getType()) {
                 case 'float':
-                    return NumberType::class;
-                    break;
                 case 'int':
-                    return NumberType::class;
+                    $fieldType = NumberType::class;
+                    break;
+                case 'bool':
+                case 'boolean':
+                    $fieldType = CheckboxType::class;
                     break;
             }
         }
         return $fieldType;
     }
     /**
+     * @param AbstractGeneratedStruct $struct
      * @return mixed[]
      */
-    protected function getFieldOptions()
+    protected function getFieldOptions(AbstractGeneratedStruct $struct)
     {
-        $options = [];
+        $options = self::getDefaultOptions($struct);
         return $options;
+    }
+    /**
+     * @param AbstractGeneratedStruct $struct
+     * @return mixed[]
+     */
+    private static function getDefaultOptions(AbstractGeneratedStruct $struct)
+    {
+        return [
+            'attr' => [
+                'placeholder' => $struct->getType(),
+                'title' => $struct->getType()
+            ],
+            'label' => $struct->getName(),
+            'required' => $struct->isRequired(),
+            'error_bubbling' => true,
+            'data' => $struct->getDefaultValue()
+        ];
     }
 }
