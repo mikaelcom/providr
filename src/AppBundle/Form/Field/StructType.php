@@ -15,7 +15,7 @@ class StructType extends AbstractType
         parent::buildView($view, $form, $options);
         $view->vars['_ctrl'] = $options['_ctrl'];
         $view->vars['struct_type'] = $options['struct_type'];
-        $view->vars['uniqid'] = uniqid('uniqid_' . md5($options['struct_type']));
+        $view->vars['uniqid'] = uniqid('uniqid_' . md5($options['struct_type']) . '___unicity___');
         $view->vars['struct_file'] = $options['struct_file'];
     }
     public function configureOptions(OptionsResolver $resolver)
@@ -24,7 +24,7 @@ class StructType extends AbstractType
         $resolver->setDefaults(array(
             '_ctrl' => null,
             'struct_type' => '',
-            'struct_file' => '',
+            'struct_file' => ''
         ));
     }
     public function getParent()
