@@ -17,6 +17,14 @@ class Property extends AbstractGeneratedStruct
      */
     protected $property;
     /**
+     * @var string[]
+     */
+    private $enumerationValues;
+    /**
+     * @var bool
+     */
+    private $isValueAnEnumerationValue;
+    /**
      * @param Inspector $inspector
      * @param AbstractGeneratedStruct $parameter
      * @param Operation $operation
@@ -95,25 +103,31 @@ class Property extends AbstractGeneratedStruct
      */
     public function isValueAnEnumerationValue()
     {
-        return !empty($this->getUsedEnumerationClassInSetter());
+        if (!isset($this->isValueAnEnumerationValue)) {
+            $this->isValueAnEnumerationValue = !empty($this->getUsedEnumerationClassInSetter());
+        }
+        return $this->isValueAnEnumerationValue;
     }
     /**
      * @return array
      */
     public function getUsedEnumerationValues()
     {
-        $values = [];
-        if ($this->isValueAnEnumerationValue()) {
-            $enumerationClass = $this->inspector->getEnumClass($this->getUsedEnumerationClassInSetter());
-            if ($enumerationClass instanceof ReflectionClass) {
-                $constants = $enumerationClass->getConstantReflections();
-                foreach ($constants as $constant) {
-                    $values[$constant->getValue()] = $constant->getValue();
+        if (!isset($this->enumerationValues)) {
+            $values = [];
+            if ($this->isValueAnEnumerationValue()) {
+                $enumerationClass = $this->inspector->getEnumClass($this->getUsedEnumerationClassInSetter());
+                if ($enumerationClass instanceof ReflectionClass) {
+                    $constants = $enumerationClass->getConstantReflections();
+                    foreach ($constants as $constant) {
+                        $values[$constant->getValue()] = $constant->getValue();
+                    }
                 }
             }
+            asort($values);
+            $this->enumerationValues = $values;
         }
-        asort($values);
-        return $values;
+        return $this->enumerationValues;
     }
     /**
      * @return string
