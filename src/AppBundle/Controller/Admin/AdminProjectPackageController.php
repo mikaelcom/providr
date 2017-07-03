@@ -424,15 +424,17 @@ class AdminProjectPackageController extends AdminController
                 }
                 return null;
             } else {
+                $isNumeric = false;
                 foreach ($parameters as $index => $parameter) {
                     if (is_numeric($index)) {
-                        if ((int) $index === 0) {
-                            $stateValues[$struct->getName()] = [];
-                        }
-                        $stateValues[$struct->getName()][$index] = $this->mapDataToStructs($inspector, null, $parameter, $struct);
+                        $stateValues[] = $this->mapDataToStructs($inspector, null, $parameter, $struct);
+                        $isNumeric = true;
                     } else {
                         $stateValues[$index] = $this->mapDataToStructs($inspector, null, $parameter, $properties[$index]);
                     }
+                }
+                if($isNumeric) {
+                    return $stateValues;
                 }
             }
             return $struct ? $struct->getInstanceFromStateValues($stateValues) : $stateValues;
