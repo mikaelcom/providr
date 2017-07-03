@@ -93,7 +93,7 @@
         }
         function addField(event) {
             event ? event.preventDefault() : null;
-            var fieldHtml = $compile(fieldPrototype.replace(/__name__label__/g, label + ' n°' + (fields.length + 1) + '&nbsp;<a href="#" class="remove-duplicated text-danger"><i class="fa fa-minus"></i></a>').replace(/__name__/g, fields.length))($scope);
+            var fieldHtml = $compile(fieldPrototype.replace(/__name__label__/g, label + ' n°' + (fields.length + 1) + '&nbsp;<a href="#" class="remove-duplicated text-danger"><i class="fa fa-minus"></i></a>').replace(/__name__/g, fields.length).replace(/__unicity__/g, fields.length + '_field'))($scope);
             var newField = angular.element(fieldHtml);
             newField.insertBefore($element.find('> .duplicable-link'));
             fields.push(newField);
