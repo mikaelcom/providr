@@ -9,6 +9,50 @@ use TokenReflection\ReflectionProperty;
 abstract class AbstractGeneratedStruct extends AbstractInspectorAware
 {
     /**
+     * @var bool
+     */
+    private $isAbstractClass;
+    /**
+     * @var ReflectionClass[]|string[]
+     */
+    private $childrenClasses;
+    /**
+     * @var string
+     */
+    private $fileName;
+    /**
+     * @var null|bool|ReflectionClass
+     */
+    private $structClass;
+    /**
+     * @var null|bool|ReflectionClass
+     */
+    private $arrayClass;
+    /**
+     * @var null|bool|ReflectionClass
+     */
+    private $enumClass;
+    /**
+     * @var bool
+     */
+    private $isStructClass;
+    /**
+     * @var bool
+     */
+    private $isArrayClass;
+    /**
+     * @var bool
+     */
+    private $isEnumClass;
+    /**
+     * @var bool
+     */
+    private $isArrayOfValues;
+    /**
+     * @var AbstractGeneratedStruct[]|Property[]|Struct[]|StructArray[]|Parameter[]
+     */
+    private $properties;
+    /**
      * @return ReflectionBase|ReflectionClass
      */
     abstract public function getReflection();
@@ -33,113 +77,152 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
      */
     final public function isAbstractClass()
     {
-        if ($this->isStructClass()) {
-            return $this->getStructClass()->isAbstract();
-        } elseif ($this->isArrayClass()) {
-            return $this->getArrayClass()->isAbstract();
-        } elseif ($this->getReflection() instanceof ReflectionClass) {
-            return $this->getReflection()->isAbstract();
+        if (!isset($this->isAbstractClass)) {
+            if ($this->isStructClass()) {
+                $this->isAbstractClass = $this->getStructClass()->isAbstract();
+            } elseif ($this->isArrayClass()) {
+                $this->isAbstractClass = $this->getArrayClass()->isAbstract();
+            } elseif ($this->getReflection() instanceof ReflectionClass) {
+                $this->isAbstractClass = $this->getReflection()->isAbstract();
+            }
         }
-        return false;
+        return $this->isAbstractClass;
     }
     /**
      * @return Struct[]
      */
     final public function getChildrenClasses($onlyNames = false)
     {
-        $childrenClasses = [];
-        if ($this->isAbstractClass()) {
-            $classes = [];
-            if ($this->isStructClass()) {
-                $classes = $this->getStructClass()->getDirectSubclasses();
-            } elseif ($this->isArrayClass()) {
-                $classes = $this->getArrayClass()->getDirectSubclasses();
-            } elseif ($this->getReflection() instanceof ReflectionClass) {
-                $classes = $this->getReflection()->getDirectSubclasses();
+        if (!isset($this->childrenClasses)) {
+            $childrenClasses = [];
+            if ($this->isAbstractClass()) {
+                $classes = [];
+                if ($this->isStructClass()) {
+                    $classes = $this->getStructClass()->getDirectSubclasses();
+                } elseif ($this->isArrayClass()) {
+                    $classes = $this->getArrayClass()->getDirectSubclasses();
+                } elseif ($this->getReflection() instanceof ReflectionClass) {
+                    $classes = $this->getReflection()->getDirectSubclasses();
+                }
+                /** @var ReflectionClass $class */
+                foreach ($classes as $class) {
+                    $childrenClasses['\\' . $class->getName()] = $onlyNames ? '\\' . $class->getName() : new Struct($this->inspector, $class);
+                }
             }
-            /** @var ReflectionClass $class */
-            foreach ($classes as $class) {
-                $childrenClasses['\\' . $class->getName()] = $onlyNames ? '\\' . $class->getName() : new Struct($this->inspector, $class);
-            }
+            $this->childrenClasses = $childrenClasses;
         }
-        return $childrenClasses;
+        return $this->childrenClasses;
     }
     /**
      * @return string
      */
     final public function getFileName()
     {
-        $filePath = $this->getFilePath();
-        // in this case we want the fileName of the class that contains the Struct(Array)
-        // instead of the fileName that contains this property
-        if ($this->isArrayClass()) {
-            $filePath = $this->getArrayClass()->getFileName();
-        } elseif ($this->isStructClass()) {
-            $filePath = $this->getStructClass()->getFileName();
+        if (!isset($this->fileName)) {
+            $filePath = $this->getFilePath();
+            // in this case we want the fileName of the class that contains the Struct(Array)
+            // instead of the fileName that contains this property
+            if ($this->isArrayClass()) {
+                $filePath = $this->getArrayClass()->getFileName();
+            } elseif ($this->isStructClass()) {
+                $filePath = $this->getStructClass()->getFileName();
+            }
+            $this->fileName = str_replace($this->inspector->getBasePath(), '', $filePath);
         }
-        return str_replace($this->inspector->getBasePath(), '', $filePath);
+        return $this->fileName;
     }
     /**
      * @return ReflectionClass|null
      */
     public function getStructClass()
     {
-        return $this->inspector->getStructClass(str_replace('[]', '', $this->getType()));
+        if (!isset($this->structClass)) {
+            $this->structClass = $this->inspector->getStructClass(str_replace('[]', '', $this->getType()));
+        }
+        return $this->structClass;
     }
     /**
      * @return boolean
      */
     public function isStructClass()
     {
-        return $this->getStructClass() instanceof ReflectionClass;
+        if (!isset($this->isStructClass)) {
+            $this->isStructClass = $this->getStructClass() instanceof ReflectionClass;
+        }
+        return $this->isStructClass;
     }
     /**
      * @return ReflectionClass|null
      */
     public function getEnumClass()
     {
-        return $this->inspector->getEnumClass(str_replace('[]', '', $this->getType()));
+        if (!isset($this->enumClass)) {
+            $this->enumClass = $this->inspector->getEnumClass(str_replace('[]', '', $this->getType()));
+        }
+        return $this->enumClass;
     }
     /**
      * @return boolean
      */
     public function isEnumClass()
     {
-        $enumClass = $this->getEnumClass();
-        return ($enumClass instanceof ReflectionClass) && count($enumClass->getOwnConstants()) > 0;
+        if (!isset($this->isEnumClass)) {
+            $enumClass = $this->getEnumClass();
+            $this->isEnumClass = ($enumClass instanceof ReflectionClass) && count($enumClass->getOwnConstants()) > 0;
+        }
+        return $this->isEnumClass;
     }
     /**
      * @return ReflectionClass|null
      */
     public function getArrayClass()
     {
-        return $this->inspector->getArrayClass(str_replace('[]', '', $this->getType()));
+        if (!isset($this->arrayClass)) {
+            $this->arrayClass = $this->inspector->getArrayClass(str_replace('[]', '', $this->getType()));
+        }
+        return $this->arrayClass;
     }
     /**
      * @return boolean
      */
     public function isArrayClass()
     {
-        $arrayClass = $this->getArrayClass();
-        return $arrayClass instanceof ReflectionClass && $arrayClass->hasOwnMethod('getAttributeName');
+        if (!isset($this->isArrayClass)) {
+            $arrayClass = $this->getArrayClass();
+            $this->isArrayClass = $arrayClass instanceof ReflectionClass && $arrayClass->hasOwnMethod('getAttributeName');
+        }
+        return $this->isArrayClass;
+    }
+    /**
+     * @return bool
+     */
+    public function isArrayOfValues()
+    {
+        if (!isset($this->isArrayOfValues)) {
+            $this->isArrayOfValues = strpos($this->getType(), '[]') !== false;
+        }
+        return $this->isArrayOfValues;
     }
     /**
      * @return AbstractGeneratedStruct[]|Property[]|Struct[]|StructArray[]|Parameter[]
      */
     public function getProperties()
     {
-        $properties = [];
-        $classProperties = [];
-        if ($this->isStructClass()) {
-            $classProperties = $this->getStructClass()->getProperties();
-        } elseif ($this->isArrayClass()) {
-            $classProperties = $this->getArrayClass()->getProperties();
+        if (!isset($this->properties)) {
+            $properties = [];
+            $classProperties = [];
+            if ($this->isStructClass()) {
+                $classProperties = $this->getStructClass()->getProperties();
+            } elseif ($this->isArrayClass()) {
+                $classProperties = $this->getArrayClass()->getProperties();
+            }
+            /** @var ReflectionProperty $property */
+            foreach ($classProperties as $property) {
+                $properties[$property->getName()] = new Property($this->inspector, $this->getParameter(), $property);
+            }
+            $this->properties = $properties;
         }
-        /** @var ReflectionProperty $property */
-        foreach ($classProperties as $property) {
-            $properties[$property->getName()] = new Property($this->inspector, $this->getParameter(), $property);
-        }
-        return $properties;
+        return $this->properties;
     }
     /**
      * @param array $values
@@ -159,9 +242,9 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
         if ($class instanceof ReflectionClass) {
             $instance = call_user_func_array(array(
                 $class->getName(),
-                '__set_state',
+                '__set_state'
             ), [
-                $values,
+                $values
             ]);
         }
         return $instance;
