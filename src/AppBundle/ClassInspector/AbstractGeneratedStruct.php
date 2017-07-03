@@ -284,7 +284,7 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
     public function getDefaultValue()
     {
         if (!isset($this->defaultValue)) {
-            $defaultValue = '';
+            $defaultValue = $this->isArrayOfValues() ? [] : '';
             $shortDescription = $this->getReflection()->getAnnotation(ReflectionAnnotation::SHORT_DESCRIPTION);
             if (!empty($shortDescription)) {
                 $parts = explode("\n", $shortDescription);
