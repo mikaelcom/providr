@@ -344,6 +344,10 @@ class AdminProjectPackageController extends AdminController
                             $fieldOptions['entry_options']['struct_type'] = $type;
                             $fieldOptions['entry_options']['_ctrl'] = $this;
                             $fieldOptions['entry_options']['struct_file'] = $property->getFileName();
+                            if ($property->isAbstractClass()) {
+                                $fieldOptions['entry_type'] = StructAbstractType::class;
+                                $fieldOptions['entry_options']['choices'] = $property->getChildrenClasses(true);
+                            }
                         }
                     } elseif ($property->isStructClass() || $property->isArrayClass()) {
                         $fieldOptions['_ctrl'] = $this;
@@ -401,7 +405,7 @@ class AdminProjectPackageController extends AdminController
      * @param mixed $parameters
      * @return object|mixed
      */
-    private function mapDataToStructs(Inspector $inspector, $operation, $parameters, AbstractGeneratedStruct $struct = null)
+    private function mapDataToStructs(Inspector $inspector, $operation, $parameters, AbstractGeneratedStruct $struct = null, $populateStructArray = false)
     {
         $properties = [];
         if ($struct instanceof AbstractGeneratedStruct) {
@@ -425,10 +429,10 @@ class AdminProjectPackageController extends AdminController
                 }
                 return null;
             } else {
-                $isArrayOfValues = $struct && $struct->isArrayOfValues();
+                $isArrayOfValues = $struct && $struct->isArrayOfValues() && !$populateStructArray;
                 foreach ($parameters as $index => $parameter) {
                     if ($isArrayOfValues) {
-                        $stateValues[] = $this->mapDataToStructs($inspector, null, $parameter, $struct);
+                        $stateValues[] = $this->mapDataToStructs($inspector, null, $parameter, $struct, true);
                     } else {
                         $stateValues[$index] = $this->mapDataToStructs($inspector, null, $parameter, $properties[$index]);
                     }
