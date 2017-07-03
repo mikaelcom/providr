@@ -56,13 +56,6 @@ class Property extends AbstractGeneratedStruct
     {
         return $this->parameter;
     }
-    /**
-     * @return mixed|string
-     */
-    public function getDefaultValue()
-    {
-        return $this->property->getDefaultValue();
-    }
     public function getSetterMethod()
     {
         return $this->property->getDeclaringClass()->getMethod('set' . ucfirst($this->getName()));
@@ -136,6 +129,9 @@ class Property extends AbstractGeneratedStruct
     {
         return $this->property->getFileName();
     }
+    /**
+     * @return ReflectionProperty
+     */
     public function getReflection()
     {
         return $this->property;

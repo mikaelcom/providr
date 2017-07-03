@@ -52,6 +52,9 @@ class Parameter extends AbstractGeneratedStruct
     {
         return $this->parameter->getFileName();
     }
+    /**
+     * @return ReflectionParameter
+     */
     public function getReflection()
     {
         return $this->parameter;
