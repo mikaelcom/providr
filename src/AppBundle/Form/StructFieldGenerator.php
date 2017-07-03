@@ -62,6 +62,19 @@ class StructFieldGenerator
     protected function getFieldOptions(AbstractGeneratedStruct $struct)
     {
         $options = self::getDefaultOptions($struct);
+        if (stripos($struct->getType(), 'password') !== false) {
+            // to do
+        } elseif ($struct->isArrayOfValues()) {
+            // to do
+        } elseif ($struct->isAbstractClass()) {
+            // to do
+        } elseif ($struct->isStructClass() || $struct->isArrayClass()) {
+            // to do
+        } elseif ($struct instanceof Property && $struct->isValueAnEnumerationValue()) {
+            // to do
+        } else {
+            // to do
+        }
         return $options;
     }
     /**
