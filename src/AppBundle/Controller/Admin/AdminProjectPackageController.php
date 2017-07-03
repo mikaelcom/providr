@@ -391,8 +391,9 @@ class AdminProjectPackageController extends AdminController
                 'title' => $struct->getType()
             ),
             'label' => $struct->getName(),
-            'required' => false,
-            'error_bubbling' => true
+            'required' => $struct->isRequired(),
+            'error_bubbling' => true,
+            'data' => $struct->getDefaultValue(),
         );
     }
     /**
