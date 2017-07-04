@@ -75,5 +75,5 @@ services:
         class: AppBundle\Payment\Stripe\StripePayment
         arguments: ['@providr.stripe_manager']
     # stripe payment
-    providr.field_generator:
-        class: AppBundle\Form\FieldGenerator
+    providr.struct_field_generator:
+        class: AppBundle\Form\StructFieldGenerator
