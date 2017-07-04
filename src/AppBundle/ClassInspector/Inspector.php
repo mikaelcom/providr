@@ -47,7 +47,7 @@ class Inspector
      */
     public function getServicesOperations($orderOperations = true)
     {
-        $operations = array();
+        $operations = [];
         foreach ($this->getServiceClasses() as $class) {
             /** @var ReflectionMethod $method */
             foreach ($class->getMethods() as $method) {
@@ -81,7 +81,7 @@ class Inspector
      */
     public function getServicesOperationSoapHeaders($operationName)
     {
-        $soapHeaders = array();
+        $soapHeaders = [];
         $operation = $this->getServicesOperation($operationName);
         if ($operation instanceof Operation) {
             $soapHeaders = $operation->getSoapHeaders();
@@ -94,7 +94,7 @@ class Inspector
      */
     public function getServicesOperationParameters($operationName)
     {
-        $parameters = array();
+        $parameters = [];
         $operation = $this->getServicesOperation($operationName);
         if ($operation instanceof Operation) {
             $parameters = $operation->getParameters();
@@ -195,7 +195,7 @@ class Inspector
             $this->broker->processDirectory($path);
             return $this->broker->getClasses();
         }
-        return array();
+        return [];
     }
     /**
      * @throws BrokerException If the given directory does not exist.
@@ -210,6 +210,6 @@ class Inspector
             $this->broker->processDirectory($path);
             return $this->broker->getClass($className);
         }
-        return array();
+        return [];
     }
 }
