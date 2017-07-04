@@ -67,7 +67,7 @@ class StructFieldGenerator
      */
     protected function getFieldOptions(AbstractGeneratedStruct $struct, Controller $controller, $useBasicType = false)
     {
-        $options = self::getDefaultOptions($struct);
+        $options = self::getDefaultOptions($struct, $useBasicType);
         if ($struct->isArrayOfValues() && !$useBasicType) {
             $options['allow_add'] = true;
             $options['attr']['data-duplicable-field'] = 1;
@@ -76,16 +76,17 @@ class StructFieldGenerator
             ];
             $options['entry_type'] = $this->getFieldType($struct, true);
             $options['entry_options'] = $this->getFieldOptions($struct, $controller, true);
+            unset($options['attr']['title'], $options['attr']['placeholder'], $options['label']);
         } elseif (stripos($struct->getType(), 'password') !== false) {
             // to do
         } elseif ($struct->isAbstractClass()) {
             $options['_ctrl'] = $controller;
-            $options['struct_type'] = $struct->getType();
+            $options['struct_type'] = self::getCleanedStructType($struct);
             $options['struct_file'] = $struct->getFileName();
             $options['choices'] = $struct->getChildrenClasses(true);
         } elseif ($struct->isStructClass() || $struct->isArrayClass()) {
             $options['_ctrl'] = $controller;
-            $options['struct_type'] = $struct->getType();
+            $options['struct_type'] = self::getCleanedStructType($struct);
             $options['struct_file'] = $struct->getFileName();
         } elseif ($struct instanceof Property && $struct->isValueAnEnumerationValue()) {
             $options['choices'] = $struct->getUsedEnumerationValues();
@@ -98,17 +99,32 @@ class StructFieldGenerator
      * @param AbstractGeneratedStruct $struct
      * @return mixed[]
      */
-    private static function getDefaultOptions(AbstractGeneratedStruct $struct)
+    private static function getDefaultOptions(AbstractGeneratedStruct $struct, $useBasicType = false)
     {
-        return [
+        $defaultOptions = [
             'attr' => [
-                'placeholder' => $struct->getType(),
-                'title' => $struct->getType(),
+                'placeholder' => self::getCleanedStructType($struct),
+                'title' => self::getCleanedStructType($struct)
             ],
             'label' => $struct->getName(),
             'required' => $struct->isRequired(),
             'error_bubbling' => true,
-            'data' => $struct->getDefaultValue()
+            'data' => $struct->getDefaultValue($useBasicType)
         ];
+        $pattern = $struct->getPattern();
+        if (!empty($pattern)) {
+            $defaultOptions['attr']['placeholder'] .= sprintf(', pattern: %s', $pattern);
+            $defaultOptions['attr']['title'] .= sprintf(', pattern: %s', $pattern);
+            $defaultOptions['attr']['pattern'] = $pattern;
+        }
+        // label is dynamically set with angular with the remove link
+        if ($useBasicType) {
+            unset($defaultOptions['label']);
+        }
+        return $defaultOptions;
+    }
+    private static function getCleanedStructType(AbstractGeneratedStruct $struct)
+    {
+        return str_replace('[]', '', $struct->getType());
     }
 }
