@@ -26,6 +26,7 @@ use AppBundle\ClassInspector\StructEnum;
 use AppBundle\Form\Field\StructType;
 use AppBundle\Form\Field\StructAbstractType;
 use AppBundle\ClassInspector\Property;
+use AppBundle\Form\StructFieldGenerator;
 
 /**
  * @Route("/admin/project/{id}/version/{versionId}/package", requirements={"id":"\d+","versionId":"\d+"})
@@ -295,6 +296,8 @@ class AdminProjectPackageController extends AdminController
      */
     protected function addFieldsFromParameter(FormBuilder $form, AbstractGeneratedStruct $struct, $baseFormName = 'parameters')
     {
+        /** @var StructFieldGenerator $structFieldGenerator */
+        $structFieldGenerator = $this->get('providr.struct_field_generator');
         /**
          * form part fields to be generated
          */
@@ -317,69 +320,69 @@ class AdminProjectPackageController extends AdminController
                     ));
                 }
             }
-            if ($struct->isStructClass() || $struct->isArrayClass()) {
                 foreach ($struct->getProperties() as $property) {
-                    $fieldType = null;
-                    $fieldOptions = self::getDefaultFieldOptions($property);
-                    if (stripos($property->getType(), '[]') !== false) {
-                        $type = str_replace('[]', '', $property->getType());
-                        $fieldType = CollectionType::class;
-                        unset($fieldOptions['attr']['placeholder'], $fieldOptions['attr']['title']);
-                        $fieldOptions['allow_add'] = true;
-                        $fieldOptions['attr']['data-duplicable-field'] = 1;
-                        $fieldOptions['entry_options'] = array(
-                            'attr' => array(
-                                'placeholder' => $type,
-                                'title' => $type
-                            )
-                        );
-                        $fieldOptions['label_attr'] = array(
-                            'class' => 'hidden'
-                        );
-                        if ($property->isValueAnEnumerationValue()) {
-                            $fieldOptions['entry_type'] = ChoiceType::class;
-                            $fieldOptions['entry_options']['choices'] = $property->getUsedEnumerationValues();
-                        } elseif ($property->isStructClass() || $property->isArrayClass()) {
-                            $fieldOptions['entry_type'] = StructType::class;
-                            $fieldOptions['entry_options']['struct_type'] = $type;
-                            $fieldOptions['entry_options']['_ctrl'] = $this;
-                            $fieldOptions['entry_options']['struct_file'] = $property->getFileName();
-                            if ($property->isAbstractClass()) {
-                                $fieldOptions['entry_type'] = StructAbstractType::class;
-                                $fieldOptions['entry_options']['choices'] = $property->getChildrenClasses(true);
-                            }
-                        }
-                    } elseif ($property->isStructClass() || $property->isArrayClass()) {
-                        $fieldOptions['_ctrl'] = $this;
-                        $fieldOptions['struct_type'] = $property->getType();
-                        $fieldOptions['struct_file'] = $property->getFileName();
-                        $fieldType = StructType::class;
-                        if ($property->isAbstractClass()) {
-                            $fieldType = StructAbstractType::class;
-                            $fieldOptions['choices'] = $property->getChildrenClasses(true);
-                        }
-                    } elseif ($property->isValueAnEnumerationValue()) {
-                        $fieldType = ChoiceType::class;
-                        $fieldOptions['choices'] = $property->getUsedEnumerationValues();
-                    }
-                    $fieldsForm->add($property->getName(), $fieldType, $fieldOptions);
-                }
+//                     $fieldType = null;
+//                     $fieldOptions = self::getDefaultFieldOptions($property);
+//                     if (stripos($property->getType(), '[]') !== false) {
+//                         $type = str_replace('[]', '', $property->getType());
+//                         $fieldType = CollectionType::class;
+//                         unset($fieldOptions['attr']['placeholder'], $fieldOptions['attr']['title']);
+//                         $fieldOptions['allow_add'] = true;
+//                         $fieldOptions['attr']['data-duplicable-field'] = 1;
+//                         $fieldOptions['entry_options'] = array(
+//                             'attr' => array(
+//                                 'placeholder' => $type,
+//                                 'title' => $type
+//                             )
+//                         );
+//                         $fieldOptions['label_attr'] = array(
+//                             'class' => 'hidden'
+//                         );
+//                         if ($property->isValueAnEnumerationValue()) {
+//                             $fieldOptions['entry_type'] = ChoiceType::class;
+//                             $fieldOptions['entry_options']['choices'] = $property->getUsedEnumerationValues();
+//                         } elseif ($property->isStructClass() || $property->isArrayClass()) {
+//                             $fieldOptions['entry_type'] = StructType::class;
+//                             $fieldOptions['entry_options']['struct_type'] = $type;
+//                             $fieldOptions['entry_options']['_ctrl'] = $this;
+//                             $fieldOptions['entry_options']['struct_file'] = $property->getFileName();
+//                             if ($property->isAbstractClass()) {
+//                                 $fieldOptions['entry_type'] = StructAbstractType::class;
+//                                 $fieldOptions['entry_options']['choices'] = $property->getChildrenClasses(true);
+//                             }
+//                         }
+//                     } elseif ($property->isStructClass() || $property->isArrayClass()) {
+//                         $fieldOptions['_ctrl'] = $this;
+//                         $fieldOptions['struct_type'] = $property->getType();
+//                         $fieldOptions['struct_file'] = $property->getFileName();
+//                         $fieldType = StructType::class;
+//                         if ($property->isAbstractClass()) {
+//                             $fieldType = StructAbstractType::class;
+//                             $fieldOptions['choices'] = $property->getChildrenClasses(true);
+//                         }
+//                     } elseif ($property->isValueAnEnumerationValue()) {
+//                         $fieldType = ChoiceType::class;
+//                         $fieldOptions['choices'] = $property->getUsedEnumerationValues();
+//                     }
+                    $structFieldGenerator->addStructToForm($fieldsForm, $property, $this);
+                    //$fieldsForm->add($property->getName(), $fieldType, $fieldOptions);
             }
             $form->add($fieldsForm);
-        } elseif ($struct->isStructClass() || $struct->isArrayClass()) {
+        } else {
             $fieldsForm = $form->create($baseFormName, null, array(
                 'compound' => true
             ));
-            $fieldOptions = self::getDefaultFieldOptions($struct);
-            $fieldOptions['_ctrl'] = $this;
-            $fieldOptions['struct_type'] = $struct->getType();
-            $fieldOptions['struct_file'] = $struct->getFileName();
-            $fieldType = StructType::class;
-            if ($struct->isAbstractClass()) {
-                $fieldType = StructAbstractType::class;
-                $fieldOptions['choices'] = $struct->getChildrenClasses(true);
-            }
-            $fieldsForm->add($struct->getName(), $fieldType, $fieldOptions);
+            $structFieldGenerator->addStructToForm($fieldsForm, $struct, $this);
+//             $fieldOptions = self::getDefaultFieldOptions($struct);
+//             $fieldOptions['_ctrl'] = $this;
+//             $fieldOptions['struct_type'] = $struct->getType();
+//             $fieldOptions['struct_file'] = $struct->getFileName();
+//             $fieldType = StructType::class;
+//             if ($struct->isAbstractClass()) {
+//                 $fieldType = StructAbstractType::class;
+//                 $fieldOptions['choices'] = $struct->getChildrenClasses(true);
+//             }
+//             $fieldsForm->add($struct->getName(), $fieldType, $fieldOptions);
             $form->add($fieldsForm);
         }
     }
