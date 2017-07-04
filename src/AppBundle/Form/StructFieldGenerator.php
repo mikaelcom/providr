@@ -7,13 +7,14 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Form\FormBuilder;
+use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use AppBundle\ClassInspector\AbstractGeneratedStruct;
 use AppBundle\ClassInspector\Property;
 use AppBundle\Form\Field\StructType;
 use AppBundle\Form\Field\StructAbstractType;
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
-use Symfony\Component\Form\FormBuilder;
-use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 
 class StructFieldGenerator
 {
@@ -46,8 +47,10 @@ class StructFieldGenerator
         } else {
             switch ($struct->getType()) {
                 case 'float':
-                case 'int':
                     $fieldType = NumberType::class;
+                    break;
+                case 'int':
+                    $fieldType = IntegerType::class;
                     break;
                 case 'bool':
                 case 'boolean':
