@@ -13,28 +13,30 @@ use AppBundle\Form\Field\StructType;
 use AppBundle\Form\Field\StructAbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\FormBuilder;
+use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 
 class StructFieldGenerator
 {
     /**
      * @param FormBuilder $form
      * @param AbstractGeneratedStruct $struct
+     * @param Controller $controller
      */
-    public function addStructToForm(FormBuilder $form, AbstractGeneratedStruct $struct)
+    public function addStructToForm(FormBuilder $form, AbstractGeneratedStruct $struct, Controller $controller)
     {
-        $form->add($struct->getName(), $this->getFieldType($struct), $this->getFieldOptions($struct));
+        $form->add($struct->getName(), $this->getFieldType($struct), $this->getFieldOptions($struct, $controller));
     }
     /**
      * @param AbstractGeneratedStruct $struct
      * @return string
      */
-    protected function getFieldType(AbstractGeneratedStruct $struct)
+    protected function getFieldType(AbstractGeneratedStruct $struct, $useBasicType = false)
     {
         $fieldType = TextType::class;
-        if (stripos($struct->getType(), 'password') !== false) {
-            $fieldType = PasswordType::class;
-        } elseif ($struct->isArrayOfValues()) {
+        if ($struct->isArrayOfValues() && !$useBasicType) {
             $fieldType = CollectionType::class;
+        } elseif (stripos($struct->getType(), 'password') !== false) {
+            $fieldType = PasswordType::class;
         } elseif ($struct->isAbstractClass()) {
             $fieldType = StructAbstractType::class;
         } elseif ($struct->isStructClass() || $struct->isArrayClass()) {
@@ -57,21 +59,33 @@ class StructFieldGenerator
     }
     /**
      * @param AbstractGeneratedStruct $struct
+     * @param Controller $controller
      * @return mixed[]
      */
-    protected function getFieldOptions(AbstractGeneratedStruct $struct)
+    protected function getFieldOptions(AbstractGeneratedStruct $struct, Controller $controller, $useBasicType = false)
     {
         $options = self::getDefaultOptions($struct);
-        if (stripos($struct->getType(), 'password') !== false) {
-            // to do
-        } elseif ($struct->isArrayOfValues()) {
+        if ($struct->isArrayOfValues() && !$useBasicType) {
+            $options['allow_add'] = true;
+            $options['attr']['data-duplicable-field'] = 1;
+            $options['label_attr'] = [
+                'class' => 'hidden'
+            ];
+            $options['entry_type'] = $this->getFieldType($struct, true);
+            $options['entry_options'] = $this->getFieldOptions($struct, $controller, true);
+        } elseif (stripos($struct->getType(), 'password') !== false) {
             // to do
         } elseif ($struct->isAbstractClass()) {
-            // to do
+            $options['_ctrl'] = $controller;
+            $options['struct_type'] = $struct->getType();
+            $options['struct_file'] = $struct->getFileName();
+            $options['choices'] = $struct->getChildrenClasses(true);
         } elseif ($struct->isStructClass() || $struct->isArrayClass()) {
-            // to do
+            $options['_ctrl'] = $controller;
+            $options['struct_type'] = $struct->getType();
+            $options['struct_file'] = $struct->getFileName();
         } elseif ($struct instanceof Property && $struct->isValueAnEnumerationValue()) {
-            // to do
+            $options['choices'] = $struct->getUsedEnumerationValues();
         } else {
             // to do
         }
@@ -86,7 +100,7 @@ class StructFieldGenerator
         return [
             'attr' => [
                 'placeholder' => $struct->getType(),
-                'title' => $struct->getType()
+                'title' => $struct->getType(),
             ],
             'label' => $struct->getName(),
             'required' => $struct->isRequired(),
