@@ -61,7 +61,7 @@ class Operation extends AbstractInspectorAware
      */
     public function getSoapHeadersDeclarations()
     {
-        $declarations = array();
+        $declarations = [];
         $shortDescription = $this->method->getAnnotation(ReflectionAnnotation::SHORT_DESCRIPTION);
         if (!empty($shortDescription)) {
             $parts = explode("\n", $shortDescription);
@@ -78,14 +78,14 @@ class Operation extends AbstractInspectorAware
      */
     public function getParsedSoapHeadersDeclarations()
     {
-        $parsed = array();
+        $parsed = [];
         $declarations = $this->getSoapHeadersDeclarations();
         foreach ($declarations as $declaration) {
             foreach (self::$soapHeaders as $soapHeader) {
                 if (stripos($declaration, sprintf('%s :', $soapHeader)) !== false || stripos($declaration, sprintf('%s:', $soapHeader)) !== false) {
                     // legacy issue https://github.com/WsdlToPhp/PackageGenerator/issues/81
                     $declaration = str_replace(sprintf('%s :', $soapHeader), sprintf('%s:', $soapHeader), $declaration);
-                    $parts = array();
+                    $parts = [];
                     if (preg_match(sprintf('/^- %s: (.*)/', $soapHeader), $declaration, $parts)) {
                         $parsed[$soapHeader] = explode(', ', $parts[1]);
                     }
@@ -99,7 +99,7 @@ class Operation extends AbstractInspectorAware
      */
     public function getSoapHeaders()
     {
-        $soapHeaders = array();
+        $soapHeaders = [];
         $parsedSoapHeaders = $this->getParsedSoapHeadersDeclarations();
         if (array_key_exists(self::SOAP_HEADER_NAMES, $parsedSoapHeaders)) {
             foreach ($parsedSoapHeaders[self::SOAP_HEADER_NAMES] as $index => $parsedSoapHeaderName) {
@@ -113,7 +113,7 @@ class Operation extends AbstractInspectorAware
      */
     public function getParameters()
     {
-        $parameters = array();
+        $parameters = [];
         /** @var ReflectionParameter $parameter */
         foreach ($this->method->getParameters() as $parameter) {
             $parameters[$parameter->getName()] = new Parameter($this->inspector, $this, $parameter);
