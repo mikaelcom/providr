@@ -62,6 +62,10 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
      */
     private $defaultValue;
     /**
+     * @var string
+     */
+    private $pattern;
+    /**
      * @return ReflectionBase|ReflectionClass
      */
     abstract public function getReflection();
@@ -118,6 +122,7 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
                     $childrenClasses['\\' . $class->getName()] = $onlyNames ? '\\' . $class->getName() : new Struct($this->inspector, $class);
                 }
             }
+            ksort($childrenClasses);
             $this->childrenClasses = $childrenClasses;
         }
         return $this->childrenClasses;
@@ -276,15 +281,15 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
             }
             $this->isRequired = $isRequired;
         }
-        return $this->isRequired;
+        return (bool)$this->isRequired;
     }
     /**
      * @return mixed
      */
-    public function getDefaultValue()
+    public function getDefaultValue($useBasicType = false)
     {
-        if (!isset($this->defaultValue)) {
-            if ($this->isArrayOfValues()) {
+        if (!isset($this->defaultValue) || $useBasicType) {
+            if ($this->isArrayOfValues() && !$useBasicType) {
                 $defaultValue = [];
             } elseif ($this->getType() === 'bool' || $this->getType() === 'boolean') {
                 $defaultValue = false;
@@ -306,5 +311,26 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
             $this->defaultValue = $defaultValue;
         }
         return $this->defaultValue;
+    }
+    /**
+     * @return bool
+     */
+    public function getPattern()
+    {
+        if (!isset($this->pattern)) {
+            $pattern = '';
+            $shortDescription = $this->getReflection()->getAnnotation(ReflectionAnnotation::SHORT_DESCRIPTION);
+            if (!empty($shortDescription)) {
+                $parts = explode("\n", $shortDescription);
+                foreach ($parts as $part) {
+                    if (stripos($part, 'pattern: ') !== false) {
+                        $pattern = str_replace('- pattern: ', '', $part);
+                        break;
+                    }
+                }
+            }
+            $this->pattern = $pattern;
+        }
+        return $this->pattern;
     }
 }
