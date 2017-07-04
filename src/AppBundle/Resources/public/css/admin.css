@@ -145,3 +145,7 @@ body.admin_user_billing_upgrade .method-form ul {
 .tab-execution div[data-duplicable-field="1"] > .form-group:last-of-type:not(:first-child) > .control-label > .remove-duplicated {
     display: inline-block;
 }
+
+.tab-execution .checkbox label {
+    font-weight: 700;
+}
