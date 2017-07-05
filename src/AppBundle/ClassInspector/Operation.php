@@ -107,7 +107,7 @@ class Operation extends AbstractInspectorAware
      */
     public function getSoapHeaders()
     {
-        if(!isset($this->soapHeaders)) {
+        if (!isset($this->soapHeaders)) {
             $soapHeaders = [];
             $parsedSoapHeaders = $this->getParsedSoapHeadersDeclarations();
             if (array_key_exists(self::SOAP_HEADER_NAMES, $parsedSoapHeaders)) {
@@ -124,7 +124,7 @@ class Operation extends AbstractInspectorAware
      */
     public function getParameters()
     {
-        if(!isset($this->parameters)) {
+        if (!isset($this->parameters)) {
             $parameters = [];
             /** @var ReflectionParameter $parameter */
             foreach ($this->method->getParameters() as $parameter) {

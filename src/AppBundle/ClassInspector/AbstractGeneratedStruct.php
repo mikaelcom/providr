@@ -256,9 +256,9 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
         if ($class instanceof ReflectionClass) {
             $instance = call_user_func_array(array(
                 $class->getName(),
-                '__set_state'
+                '__set_state',
             ), [
-                $values
+                $values,
             ]);
         }
         return $instance;
@@ -281,7 +281,7 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
             }
             $this->isRequired = $isRequired;
         }
-        return (bool)$this->isRequired;
+        return (bool) $this->isRequired;
     }
     /**
      * @return mixed

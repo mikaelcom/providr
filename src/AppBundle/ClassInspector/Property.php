@@ -69,7 +69,7 @@ class Property extends AbstractGeneratedStruct
         if ($setterMethod instanceof ReflectionBase) {
             $annotations = $setterMethod->getAnnotation('uses');
             return is_array($annotations) ? $annotations : [
-                $annotations
+                $annotations,
             ];
         }
         return [];

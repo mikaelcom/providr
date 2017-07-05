@@ -51,10 +51,10 @@ class Inspector
      */
     public function getServicesOperations($orderOperations = true)
     {
-        if(!isset($this->operations)) {
+        if (!isset($this->operations)) {
             $this->operations = [];
         }
-        if(!isset($this->operations[$orderOperations])) {
+        if (!isset($this->operations[$orderOperations])) {
             $operations = [];
             foreach ($this->getServiceClasses() as $class) {
                 /** @var ReflectionMethod $method */

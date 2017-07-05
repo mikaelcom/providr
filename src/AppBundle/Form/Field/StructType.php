@@ -24,7 +24,7 @@ class StructType extends AbstractType
         $resolver->setDefaults(array(
             '_ctrl' => null,
             'struct_type' => '',
-            'struct_file' => ''
+            'struct_file' => '',
         ));
     }
     public function getParent()
