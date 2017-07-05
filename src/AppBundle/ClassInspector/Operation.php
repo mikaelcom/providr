@@ -13,6 +13,14 @@ class Operation extends AbstractInspectorAware
      * @var ReflectionMethod $method
      */
     protected $method;
+    /**
+     * @var Parameter[]
+     */
+    protected $parameters;
+    /**
+     * @var SoapHeader[]
+     */
+    protected $soapHeaders;
     const SOAP_HEADER_NAMES = 'SOAPHeaderNames';
     const SOAP_HEADER_NAMESPACES = 'SOAPHeaderNamespaces';
     const SOAP_HEADER_TYPES = 'SOAPHeaderTypes';
@@ -20,7 +28,7 @@ class Operation extends AbstractInspectorAware
     /**
      * @var string[]
      */
-    public static $soapHeaders = array(
+    public static $soapHeadersTags = array(
         self::SOAP_HEADER_NAMES,
         self::SOAP_HEADER_NAMESPACES,
         self::SOAP_HEADER_TYPES,
@@ -81,7 +89,7 @@ class Operation extends AbstractInspectorAware
         $parsed = [];
         $declarations = $this->getSoapHeadersDeclarations();
         foreach ($declarations as $declaration) {
-            foreach (self::$soapHeaders as $soapHeader) {
+            foreach (self::$soapHeadersTags as $soapHeader) {
                 if (stripos($declaration, sprintf('%s :', $soapHeader)) !== false || stripos($declaration, sprintf('%s:', $soapHeader)) !== false) {
                     // legacy issue https://github.com/WsdlToPhp/PackageGenerator/issues/81
                     $declaration = str_replace(sprintf('%s :', $soapHeader), sprintf('%s:', $soapHeader), $declaration);
@@ -99,25 +107,31 @@ class Operation extends AbstractInspectorAware
      */
     public function getSoapHeaders()
     {
-        $soapHeaders = [];
-        $parsedSoapHeaders = $this->getParsedSoapHeadersDeclarations();
-        if (array_key_exists(self::SOAP_HEADER_NAMES, $parsedSoapHeaders)) {
-            foreach ($parsedSoapHeaders[self::SOAP_HEADER_NAMES] as $index => $parsedSoapHeaderName) {
-                $soapHeaders[] = new SoapHeader($this->inspector, $parsedSoapHeaderName, $parsedSoapHeaders[self::SOAP_HEADER_NAMESPACES][$index], $parsedSoapHeaders[self::SOAP_HEADER_TYPES][$index], $parsedSoapHeaders[self::SOAP_HEADERS][$index] === 'required');
+        if(!isset($this->soapHeaders)) {
+            $soapHeaders = [];
+            $parsedSoapHeaders = $this->getParsedSoapHeadersDeclarations();
+            if (array_key_exists(self::SOAP_HEADER_NAMES, $parsedSoapHeaders)) {
+                foreach ($parsedSoapHeaders[self::SOAP_HEADER_NAMES] as $index => $parsedSoapHeaderName) {
+                    $soapHeaders[] = new SoapHeader($this->inspector, $parsedSoapHeaderName, $parsedSoapHeaders[self::SOAP_HEADER_NAMESPACES][$index], $parsedSoapHeaders[self::SOAP_HEADER_TYPES][$index], $parsedSoapHeaders[self::SOAP_HEADERS][$index] === 'required');
+                }
             }
+            $this->soapHeaders = $soapHeaders;
         }
-        return $soapHeaders;
+        return $this->soapHeaders;
     }
     /**
      * @return Parameter[]
      */
     public function getParameters()
     {
-        $parameters = [];
-        /** @var ReflectionParameter $parameter */
-        foreach ($this->method->getParameters() as $parameter) {
-            $parameters[$parameter->getName()] = new Parameter($this->inspector, $this, $parameter);
+        if(!isset($this->parameters)) {
+            $parameters = [];
+            /** @var ReflectionParameter $parameter */
+            foreach ($this->method->getParameters() as $parameter) {
+                $parameters[$parameter->getName()] = new Parameter($this->inspector, $this, $parameter);
+            }
+            $this->parameters = $parameters;
         }
-        return $parameters;
+        return $this->parameters;
     }
 }
