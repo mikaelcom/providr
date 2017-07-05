@@ -21,6 +21,10 @@ class Inspector
      */
     protected $broker;
     /**
+     * @var Operation[]
+     */
+    protected $operations;
+    /**
      * @param WsdlPackageFile $packageFile
      */
     public function __construct(WsdlPackageFile $packageFile)
@@ -47,24 +51,30 @@ class Inspector
      */
     public function getServicesOperations($orderOperations = true)
     {
-        $operations = [];
-        foreach ($this->getServiceClasses() as $class) {
-            /** @var ReflectionMethod $method */
-            foreach ($class->getMethods() as $method) {
-                if ($method->getName() !== '__toString' && $method->getName() !== 'getResult' && substr($method->getName(), 0, strlen('setSoapHeader')) !== 'setSoapHeader') {
-                    $operations[$method->getName()] = new Operation($this, $method);
+        if(!isset($this->operations)) {
+            $this->operations = [];
+        }
+        if(!isset($this->operations[$orderOperations])) {
+            $operations = [];
+            foreach ($this->getServiceClasses() as $class) {
+                /** @var ReflectionMethod $method */
+                foreach ($class->getMethods() as $method) {
+                    if ($method->getName() !== '__toString' && $method->getName() !== 'getResult' && substr($method->getName(), 0, strlen('setSoapHeader')) !== 'setSoapHeader') {
+                        $operations[$method->getName()] = new Operation($this, $method);
+                    }
                 }
             }
+            if (true === $orderOperations) {
+                uasort($operations, function (Operation $operationA, Operation $operationB) {
+                    if ($operationB->getName() === $operationA->getName()) {
+                        return 0;
+                    }
+                    return strnatcmp($operationA->getName(), $operationB->getName());
+                });
+            }
+            $this->operations[$orderOperations] = $operations;
         }
-        if (true === $orderOperations) {
-            uasort($operations, function (Operation $operationA, Operation $operationB) {
-                if ($operationB->getName() === $operationA->getName()) {
-                    return 0;
-                }
-                return strnatcmp($operationA->getName(), $operationB->getName());
-            });
-        }
-        return $operations;
+        return $this->operations[$orderOperations];
     }
     /**
      * @param string $operationName
