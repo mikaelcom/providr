@@ -84,6 +84,13 @@ body.admin_user_billing_upgrade .method-form ul {
     margin-right: 5px;
 }
 
+.tab-execution label.required:after {
+    display: inline-block;
+    content: '*';
+    color: #a94442;
+    margin-left: 2px;
+}
+
 .tab-execution .folder-list li a {
     overflow: hidden;
     text-overflow: ellipsis;
