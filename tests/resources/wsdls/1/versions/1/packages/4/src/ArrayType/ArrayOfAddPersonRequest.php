@@ -27,7 +27,7 @@ class ArrayOfAddPersonRequest extends AbstractStructArrayBase
      * @uses ArrayOfAddPersonRequest::setAddPersonRequest()
      * @param \StructType\AddPersonRequest[] $addPersonRequest
      */
-    public function __construct(array $addPersonRequest = array())
+    public function __construct(array $addPersonRequest = [])
     {
         $this
             ->setAddPersonRequest($addPersonRequest);
@@ -51,7 +51,7 @@ class ArrayOfAddPersonRequest extends AbstractStructArrayBase
      * @param \StructType\AddPersonRequest[] $addPersonRequest
      * @return \ArrayType\ArrayOfAddPersonRequest
      */
-    public function setAddPersonRequest(array $addPersonRequest = array())
+    public function setAddPersonRequest(array $addPersonRequest = [])
     {
         foreach ($addPersonRequest as $arrayOfAddPersonRequestAddPersonRequestItem) {
             // validation for constraint: itemType

@@ -27,7 +27,7 @@ class ArrayOfGetPersonelWithSayfalamaResponse extends AbstractStructArrayBase
      * @uses ArrayOfGetPersonelWithSayfalamaResponse::setGetPersonelWithSayfalamaResponse()
      * @param \StructType\GetPersonelWithSayfalamaResponse[] $getPersonelWithSayfalamaResponse
      */
-    public function __construct(array $getPersonelWithSayfalamaResponse = array())
+    public function __construct(array $getPersonelWithSayfalamaResponse = [])
     {
         $this
             ->setGetPersonelWithSayfalamaResponse($getPersonelWithSayfalamaResponse);
@@ -51,7 +51,7 @@ class ArrayOfGetPersonelWithSayfalamaResponse extends AbstractStructArrayBase
      * @param \StructType\GetPersonelWithSayfalamaResponse[] $getPersonelWithSayfalamaResponse
      * @return \ArrayType\ArrayOfGetPersonelWithSayfalamaResponse
      */
-    public function setGetPersonelWithSayfalamaResponse(array $getPersonelWithSayfalamaResponse = array())
+    public function setGetPersonelWithSayfalamaResponse(array $getPersonelWithSayfalamaResponse = [])
     {
         foreach ($getPersonelWithSayfalamaResponse as $arrayOfGetPersonelWithSayfalamaResponseGetPersonelWithSayfalamaResponseItem) {
             // validation for constraint: itemType

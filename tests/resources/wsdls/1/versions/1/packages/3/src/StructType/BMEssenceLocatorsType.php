@@ -25,7 +25,7 @@ class BMEssenceLocatorsType extends AbstractStructBase
      * @uses BMEssenceLocatorsType::setBmEssenceLocator()
      * @param \Capture\StructType\BMEssenceLocatorType[] $bmEssenceLocator
      */
-    public function __construct(array $bmEssenceLocator = array())
+    public function __construct(array $bmEssenceLocator = [])
     {
         $this
             ->setBmEssenceLocator($bmEssenceLocator);
@@ -44,7 +44,7 @@ class BMEssenceLocatorsType extends AbstractStructBase
      * @param \Capture\StructType\BMEssenceLocatorType[] $bmEssenceLocator
      * @return \Capture\StructType\BMEssenceLocatorsType
      */
-    public function setBmEssenceLocator(array $bmEssenceLocator = array())
+    public function setBmEssenceLocator(array $bmEssenceLocator = [])
     {
         foreach ($bmEssenceLocator as $bMEssenceLocatorsTypeBmEssenceLocatorItem) {
             // validation for constraint: itemType

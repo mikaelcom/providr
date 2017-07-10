@@ -69,7 +69,7 @@ class SideOfStreetAdherenceLevel
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_OFF,
             self::VALUE_MINIMAL,
             self::VALUE_MODERATE,
@@ -77,7 +77,7 @@ class SideOfStreetAdherenceLevel
             self::VALUE_STRICT,
             self::VALUE_ADHERE,
             self::VALUE_STRONGLY_ADHERE,
-        );
+        ];
     }
     /**
      * Method returning the class name

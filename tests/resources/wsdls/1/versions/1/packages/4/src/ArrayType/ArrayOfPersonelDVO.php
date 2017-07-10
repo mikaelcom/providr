@@ -27,7 +27,7 @@ class ArrayOfPersonelDVO extends AbstractStructArrayBase
      * @uses ArrayOfPersonelDVO::setPersonelDVO()
      * @param \StructType\PersonelDVO[] $personelDVO
      */
-    public function __construct(array $personelDVO = array())
+    public function __construct(array $personelDVO = [])
     {
         $this
             ->setPersonelDVO($personelDVO);
@@ -51,7 +51,7 @@ class ArrayOfPersonelDVO extends AbstractStructArrayBase
      * @param \StructType\PersonelDVO[] $personelDVO
      * @return \ArrayType\ArrayOfPersonelDVO
      */
-    public function setPersonelDVO(array $personelDVO = array())
+    public function setPersonelDVO(array $personelDVO = [])
     {
         foreach ($personelDVO as $arrayOfPersonelDVOPersonelDVOItem) {
             // validation for constraint: itemType

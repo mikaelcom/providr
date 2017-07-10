@@ -45,11 +45,11 @@ class ProjectionType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_DEFAULT,
             self::VALUE_FIXED_LAT,
             self::VALUE_MERCATOR,
-        );
+        ];
     }
     /**
      * Method returning the class name

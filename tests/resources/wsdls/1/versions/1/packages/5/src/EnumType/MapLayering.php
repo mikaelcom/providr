@@ -63,14 +63,14 @@ class MapLayering
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_MAP_AND_POINTS_ONE_LAYER,
             self::VALUE_MAP_LAYER,
             self::VALUE_POINTS_LAYER,
             self::VALUE_MAP_AND_POINTS_TWO_LAYERS,
             self::VALUE_BACKGROUND_ONLY,
             self::VALUE_NO_BACKGROUND,
-        );
+        ];
     }
     /**
      * Method returning the class name

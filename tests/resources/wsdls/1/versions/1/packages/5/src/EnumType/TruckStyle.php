@@ -69,7 +69,7 @@ class TruckStyle
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_NONE,
             self::VALUE_TWENTY_EIGHT_DOUBLE_TRAILER,
             self::VALUE_FORTY_STRAIGHT_TRUCK,
@@ -77,7 +77,7 @@ class TruckStyle
             self::VALUE_FIFTY_THREE_SEMI_TRAILER,
             self::VALUE_FULL_SIZE_VAN,
             self::VALUE_TWENTY_SIX_STRAIGHT_TRUCK,
-        );
+        ];
     }
     /**
      * Method returning the class name

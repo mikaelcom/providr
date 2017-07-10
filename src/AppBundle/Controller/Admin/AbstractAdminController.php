@@ -19,7 +19,7 @@ class AbstractAdminController extends AbstractProjectController
      * @param array $parameters
      * @param Response $response
      */
-    public function render($view, array $parameters = array(), Response $response = null)
+    public function render($view, array $parameters = [], Response $response = null)
     {
         if ($this->getUser() instanceof User) {
             $parameters['user'] = $this->getUser();
@@ -40,11 +40,11 @@ class AbstractAdminController extends AbstractProjectController
      */
     public function getClassUrl($fileName)
     {
-        return $this->getUrl('view_project_package_file', array(
+        return $this->getUrl('view_project_package_file', [
             'id' => $this->getWsdl()->getId(),
             'versionId' => $this->getWsdlVersion()->getId(),
             'packageId' => $this->getWsdlPackage()->getId(),
             'fileName' => $fileName,
-        ));
+        ]);
     }
 }

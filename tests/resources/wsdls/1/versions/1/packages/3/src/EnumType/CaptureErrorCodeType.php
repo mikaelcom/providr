@@ -46,11 +46,11 @@ class CaptureErrorCodeType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_SVC_S_03_0001,
             self::VALUE_SVC_S_03_0002,
             self::VALUE_DAT_S_03_0001,
-        );
+        ];
     }
     /**
      * Method returning the class name

@@ -27,7 +27,7 @@ class ArrayOfMapRoute extends AbstractStructArrayBase
      * @uses ArrayOfMapRoute::setMapRoute()
      * @param \StructType\MapRoute[] $mapRoute
      */
-    public function __construct(array $mapRoute = array())
+    public function __construct(array $mapRoute = [])
     {
         $this
             ->setMapRoute($mapRoute);
@@ -51,7 +51,7 @@ class ArrayOfMapRoute extends AbstractStructArrayBase
      * @param \StructType\MapRoute[] $mapRoute
      * @return \ArrayType\ArrayOfMapRoute
      */
-    public function setMapRoute(array $mapRoute = array())
+    public function setMapRoute(array $mapRoute = [])
     {
         foreach ($mapRoute as $arrayOfMapRouteMapRouteItem) {
             // validation for constraint: itemType

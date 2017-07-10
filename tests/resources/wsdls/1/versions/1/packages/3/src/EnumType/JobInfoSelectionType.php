@@ -39,10 +39,10 @@ class JobInfoSelectionType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_MANDATORY,
             self::VALUE_ALL,
-        );
+        ];
     }
     /**
      * Method returning the class name

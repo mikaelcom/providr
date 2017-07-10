@@ -27,7 +27,7 @@ class ArrayOfCustomPlaceLocation extends AbstractStructArrayBase
      * @uses ArrayOfCustomPlaceLocation::setCustomPlaceLocation()
      * @param \StructType\CustomPlaceLocation[] $customPlaceLocation
      */
-    public function __construct(array $customPlaceLocation = array())
+    public function __construct(array $customPlaceLocation = [])
     {
         $this
             ->setCustomPlaceLocation($customPlaceLocation);
@@ -51,7 +51,7 @@ class ArrayOfCustomPlaceLocation extends AbstractStructArrayBase
      * @param \StructType\CustomPlaceLocation[] $customPlaceLocation
      * @return \ArrayType\ArrayOfCustomPlaceLocation
      */
-    public function setCustomPlaceLocation(array $customPlaceLocation = array())
+    public function setCustomPlaceLocation(array $customPlaceLocation = [])
     {
         foreach ($customPlaceLocation as $arrayOfCustomPlaceLocationCustomPlaceLocationItem) {
             // validation for constraint: itemType

@@ -57,13 +57,13 @@ class WeatherAlertUrgency
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_IMMEDIATE,
             self::VALUE_EXPECTED,
             self::VALUE_FUTURE,
             self::VALUE_PAST,
             self::VALUE_UNKNOWN,
-        );
+        ];
     }
     /**
      * Method returning the class name

@@ -63,14 +63,14 @@ class ShapeType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_NONE,
             self::VALUE_LINE,
             self::VALUE_CIRCLE,
             self::VALUE_RECT,
             self::VALUE_ELLIPSE,
             self::VALUE_POLYGON,
-        );
+        ];
     }
     /**
      * Method returning the class name

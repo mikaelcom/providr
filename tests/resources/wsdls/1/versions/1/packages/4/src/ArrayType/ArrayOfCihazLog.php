@@ -27,7 +27,7 @@ class ArrayOfCihazLog extends AbstractStructArrayBase
      * @uses ArrayOfCihazLog::setCihazLog()
      * @param \StructType\CihazLog[] $cihazLog
      */
-    public function __construct(array $cihazLog = array())
+    public function __construct(array $cihazLog = [])
     {
         $this
             ->setCihazLog($cihazLog);
@@ -51,7 +51,7 @@ class ArrayOfCihazLog extends AbstractStructArrayBase
      * @param \StructType\CihazLog[] $cihazLog
      * @return \ArrayType\ArrayOfCihazLog
      */
-    public function setCihazLog(array $cihazLog = array())
+    public function setCihazLog(array $cihazLog = [])
     {
         foreach ($cihazLog as $arrayOfCihazLogCihazLogItem) {
             // validation for constraint: itemType

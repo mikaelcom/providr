@@ -33,10 +33,10 @@ class FrontExploreController extends AbstractFrontController
         if ($searchForm->isSubmitted()) {
             $searchData = $searchForm->getData();
         }
-        return $this->render('AppBundle:Public:Pages/explore.html.twig', array(
+        return $this->render('AppBundle:Public:Pages/explore.html.twig', [
             'search_form' => $searchForm->createView(),
             'pagination' => $this->get('knp_paginator')->paginate($this->getWsdlRepository()->getPublicProjectsQuery($searchData), $request->query->getInt('p', 1), self::LIMIT),
-        ));
+        ]);
     }
     /**
      * @param Request $request
@@ -44,37 +44,37 @@ class FrontExploreController extends AbstractFrontController
      */
     protected function getSearchForm(Request $request)
     {
-        $form = $this->createFormBuilder(new ExploreSearchForm(), array(
-            'action' => $this->generateUrl('explore_homepage', array(), UrlGeneratorInterface::ABSOLUTE_URL),
+        $form = $this->createFormBuilder(new ExploreSearchForm(), [
+            'action' => $this->generateUrl('explore_homepage', [], UrlGeneratorInterface::ABSOLUTE_URL),
             'method' => 'get',
             'csrf_protection' => false,
-            'attr' => array(
+            'attr' => [
                 'class' => 'explore-search-form',
-            ),
-        ))
-            ->add('name', SearchType::class, array(
+            ],
+        ])
+            ->add('name', SearchType::class, [
             'label' => false,
             'required' => false,
             'error_bubbling' => true,
-            'attr' => array(
+            'attr' => [
                 'class' => 'form-control',
                 'placeholder' => 'explore.search.name',
-            ),
-        ))
-            ->add('submit', SubmitType::class, array(
+            ],
+        ])
+            ->add('submit', SubmitType::class, [
             'label' => 'explore.search.submit',
-            'attr' => array(
+            'attr' => [
                 'class' => 'btn btn-w-m btn-primary',
                 'name' => '',
-            ),
-        ))
-            ->add('reset', ResetType::class, array(
+            ],
+        ])
+            ->add('reset', ResetType::class, [
             'label' => 'explore.search.reset',
-            'attr' => array(
+            'attr' => [
                 'class' => 'btn btn-w-m btn-default clear-and-submit',
                 'name' => '',
-            ),
-        ))
+            ],
+        ])
             ->getForm()
             ->handleRequest($request);
         return $form;

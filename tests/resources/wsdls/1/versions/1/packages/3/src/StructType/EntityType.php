@@ -51,7 +51,7 @@ class EntityType extends AbstractStructBase
      * @param \Capture\StructType\Role[] $role
      * @param string $entityId
      */
-    public function __construct(array $contactDetails = array(), array $organisationDetails = array(), array $role = array(), $entityId = null)
+    public function __construct(array $contactDetails = [], array $organisationDetails = [], array $role = [], $entityId = null)
     {
         $this
             ->setContactDetails($contactDetails)
@@ -73,7 +73,7 @@ class EntityType extends AbstractStructBase
      * @param \Capture\StructType\ContactDetailsType[] $contactDetails
      * @return \Capture\StructType\EntityType
      */
-    public function setContactDetails(array $contactDetails = array())
+    public function setContactDetails(array $contactDetails = [])
     {
         foreach ($contactDetails as $entityTypeContactDetailsItem) {
             // validation for constraint: itemType
@@ -113,7 +113,7 @@ class EntityType extends AbstractStructBase
      * @param \Capture\StructType\OrganisationDetailsType[] $organisationDetails
      * @return \Capture\StructType\EntityType
      */
-    public function setOrganisationDetails(array $organisationDetails = array())
+    public function setOrganisationDetails(array $organisationDetails = [])
     {
         foreach ($organisationDetails as $entityTypeOrganisationDetailsItem) {
             // validation for constraint: itemType
@@ -153,7 +153,7 @@ class EntityType extends AbstractStructBase
      * @param \Capture\StructType\Role[] $role
      * @return \Capture\StructType\EntityType
      */
-    public function setRole(array $role = array())
+    public function setRole(array $role = [])
     {
         foreach ($role as $entityTypeRoleItem) {
             // validation for constraint: itemType

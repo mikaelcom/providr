@@ -57,13 +57,13 @@ class CountryAbbreviationType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_FIPS,
             self::VALUE_ISO_2,
             self::VALUE_ISO_3,
             self::VALUE_GENC_2,
             self::VALUE_GENC_3,
-        );
+        ];
     }
     /**
      * Method returning the class name

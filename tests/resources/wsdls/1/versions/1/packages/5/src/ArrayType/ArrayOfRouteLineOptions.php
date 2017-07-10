@@ -27,7 +27,7 @@ class ArrayOfRouteLineOptions extends AbstractStructArrayBase
      * @uses ArrayOfRouteLineOptions::setRouteLineOptions()
      * @param \StructType\RouteLineOptions[] $routeLineOptions
      */
-    public function __construct(array $routeLineOptions = array())
+    public function __construct(array $routeLineOptions = [])
     {
         $this
             ->setRouteLineOptions($routeLineOptions);
@@ -51,7 +51,7 @@ class ArrayOfRouteLineOptions extends AbstractStructArrayBase
      * @param \StructType\RouteLineOptions[] $routeLineOptions
      * @return \ArrayType\ArrayOfRouteLineOptions
      */
-    public function setRouteLineOptions(array $routeLineOptions = array())
+    public function setRouteLineOptions(array $routeLineOptions = [])
     {
         foreach ($routeLineOptions as $arrayOfRouteLineOptionsRouteLineOptionsItem) {
             // validation for constraint: itemType

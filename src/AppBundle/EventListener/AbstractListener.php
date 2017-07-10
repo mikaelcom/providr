@@ -99,11 +99,11 @@ abstract class AbstractListener
     protected function persistAndFlush($entity)
     {
         $em = $this->registry->getManager();
-        $entities = array();
+        $entities = [];
         if (is_array($entity)) {
             $entities = $entity;
         } else {
-            $entities = array($entity);
+            $entities = [$entity];
         }
         foreach ($entities as $entity) {
             $em->persist($entity);

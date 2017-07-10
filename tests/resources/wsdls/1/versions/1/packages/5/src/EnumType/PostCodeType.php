@@ -45,11 +45,11 @@ class PostCodeType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_US,
             self::VALUE_MEXICO,
             self::VALUE_BOTH,
-        );
+        ];
     }
     /**
      * Method returning the class name

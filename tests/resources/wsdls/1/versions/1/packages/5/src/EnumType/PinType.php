@@ -51,12 +51,12 @@ class PinType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_PDW_BMP,
             self::VALUE_PDW_CIRCLE,
             self::VALUE_PDW_SQUARE,
             self::VALUE_PDW_DIAMOND,
-        );
+        ];
     }
     /**
      * Method returning the class name

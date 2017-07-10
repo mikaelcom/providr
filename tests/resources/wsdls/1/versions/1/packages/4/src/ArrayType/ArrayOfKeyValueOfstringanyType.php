@@ -26,7 +26,7 @@ class ArrayOfKeyValueOfstringanyType extends AbstractStructArrayBase
      * @uses ArrayOfKeyValueOfstringanyType::setKeyValueOfstringanyType()
      * @param \StructType\KeyValueOfstringanyType[] $keyValueOfstringanyType
      */
-    public function __construct(array $keyValueOfstringanyType = array())
+    public function __construct(array $keyValueOfstringanyType = [])
     {
         $this
             ->setKeyValueOfstringanyType($keyValueOfstringanyType);
@@ -45,7 +45,7 @@ class ArrayOfKeyValueOfstringanyType extends AbstractStructArrayBase
      * @param \StructType\KeyValueOfstringanyType[] $keyValueOfstringanyType
      * @return \ArrayType\ArrayOfKeyValueOfstringanyType
      */
-    public function setKeyValueOfstringanyType(array $keyValueOfstringanyType = array())
+    public function setKeyValueOfstringanyType(array $keyValueOfstringanyType = [])
     {
         foreach ($keyValueOfstringanyType as $arrayOfKeyValueOfstringanyTypeKeyValueOfstringanyTypeItem) {
             // validation for constraint: itemType

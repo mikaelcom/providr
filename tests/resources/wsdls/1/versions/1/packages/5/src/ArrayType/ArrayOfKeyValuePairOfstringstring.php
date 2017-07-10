@@ -26,7 +26,7 @@ class ArrayOfKeyValuePairOfstringstring extends AbstractStructArrayBase
      * @uses ArrayOfKeyValuePairOfstringstring::setKeyValuePairOfstringstring()
      * @param \StructType\KeyValuePairOfstringstring[] $keyValuePairOfstringstring
      */
-    public function __construct(array $keyValuePairOfstringstring = array())
+    public function __construct(array $keyValuePairOfstringstring = [])
     {
         $this
             ->setKeyValuePairOfstringstring($keyValuePairOfstringstring);
@@ -45,7 +45,7 @@ class ArrayOfKeyValuePairOfstringstring extends AbstractStructArrayBase
      * @param \StructType\KeyValuePairOfstringstring[] $keyValuePairOfstringstring
      * @return \ArrayType\ArrayOfKeyValuePairOfstringstring
      */
-    public function setKeyValuePairOfstringstring(array $keyValuePairOfstringstring = array())
+    public function setKeyValuePairOfstringstring(array $keyValuePairOfstringstring = [])
     {
         foreach ($keyValuePairOfstringstring as $arrayOfKeyValuePairOfstringstringKeyValuePairOfstringstringItem) {
             // validation for constraint: itemType

@@ -27,7 +27,7 @@ class ArrayOfMapPointInfo extends AbstractStructArrayBase
      * @uses ArrayOfMapPointInfo::setMapPointInfo()
      * @param \StructType\MapPointInfo[] $mapPointInfo
      */
-    public function __construct(array $mapPointInfo = array())
+    public function __construct(array $mapPointInfo = [])
     {
         $this
             ->setMapPointInfo($mapPointInfo);
@@ -51,7 +51,7 @@ class ArrayOfMapPointInfo extends AbstractStructArrayBase
      * @param \StructType\MapPointInfo[] $mapPointInfo
      * @return \ArrayType\ArrayOfMapPointInfo
      */
-    public function setMapPointInfo(array $mapPointInfo = array())
+    public function setMapPointInfo(array $mapPointInfo = [])
     {
         foreach ($mapPointInfo as $arrayOfMapPointInfoMapPointInfoItem) {
             // validation for constraint: itemType

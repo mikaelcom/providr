@@ -15,6 +15,7 @@ use AppBundle\ClassInspector\AbstractGeneratedStruct;
 use AppBundle\ClassInspector\Property;
 use AppBundle\Form\Field\StructType;
 use AppBundle\Form\Field\StructAbstractType;
+use Symfony\Component\Form\Form;
 
 class StructFieldGenerator
 {
@@ -123,6 +124,10 @@ class StructFieldGenerator
         }
         return $defaultOptions;
     }
+    /**
+     * @param AbstractGeneratedStruct $struct
+     * @return mixed
+     */
     private static function getCleanedStructType(AbstractGeneratedStruct $struct)
     {
         return str_replace('[]', '', $struct->getType());

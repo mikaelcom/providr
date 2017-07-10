@@ -27,7 +27,7 @@ class ArrayOfKullaniciKartlariResponse extends AbstractStructArrayBase
      * @uses ArrayOfKullaniciKartlariResponse::setKullaniciKartlariResponse()
      * @param \StructType\KullaniciKartlariResponse[] $kullaniciKartlariResponse
      */
-    public function __construct(array $kullaniciKartlariResponse = array())
+    public function __construct(array $kullaniciKartlariResponse = [])
     {
         $this
             ->setKullaniciKartlariResponse($kullaniciKartlariResponse);
@@ -51,7 +51,7 @@ class ArrayOfKullaniciKartlariResponse extends AbstractStructArrayBase
      * @param \StructType\KullaniciKartlariResponse[] $kullaniciKartlariResponse
      * @return \ArrayType\ArrayOfKullaniciKartlariResponse
      */
-    public function setKullaniciKartlariResponse(array $kullaniciKartlariResponse = array())
+    public function setKullaniciKartlariResponse(array $kullaniciKartlariResponse = [])
     {
         foreach ($kullaniciKartlariResponse as $arrayOfKullaniciKartlariResponseKullaniciKartlariResponseItem) {
             // validation for constraint: itemType

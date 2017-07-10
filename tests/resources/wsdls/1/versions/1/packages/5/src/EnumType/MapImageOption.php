@@ -45,11 +45,11 @@ class MapImageOption
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_BOTH,
             self::VALUE_BACKGROUND,
             self::VALUE_FOREGROUND,
-        );
+        ];
     }
     /**
      * Method returning the class name

@@ -39,10 +39,10 @@ class AFType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_AVOID,
             self::VALUE_FAVOR,
-        );
+        ];
     }
     /**
      * Method returning the class name

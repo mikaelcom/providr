@@ -41,11 +41,11 @@ abstract class AbstractPayment
      */
     final public function getPaymentForm(User $user = null, AbstractAdminController $controller)
     {
-        return $this->manager->getTemplating()->render($this->getPaymentFormTpl(), array(
+        return $this->manager->getTemplating()->render($this->getPaymentFormTpl(), [
             'user' => $user,
             'settings' => $this->manager->getPaymentSettings(),
             '_ctrl' => $controller,
-        ));
+        ]);
     }
     /**
      * @param UpgradePlan $upgradePlan

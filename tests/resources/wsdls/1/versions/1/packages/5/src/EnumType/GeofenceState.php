@@ -45,11 +45,11 @@ class GeofenceState
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_OFF,
             self::VALUE_WARN,
             self::VALUE_AVOID,
-        );
+        ];
     }
     /**
      * Method returning the class name

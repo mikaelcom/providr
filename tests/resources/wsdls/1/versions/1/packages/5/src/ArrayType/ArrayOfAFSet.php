@@ -27,7 +27,7 @@ class ArrayOfAFSet extends AbstractStructArrayBase
      * @uses ArrayOfAFSet::setAFSet()
      * @param \StructType\AFSet[] $aFSet
      */
-    public function __construct(array $aFSet = array())
+    public function __construct(array $aFSet = [])
     {
         $this
             ->setAFSet($aFSet);
@@ -51,7 +51,7 @@ class ArrayOfAFSet extends AbstractStructArrayBase
      * @param \StructType\AFSet[] $aFSet
      * @return \ArrayType\ArrayOfAFSet
      */
-    public function setAFSet(array $aFSet = array())
+    public function setAFSet(array $aFSet = [])
     {
         foreach ($aFSet as $arrayOfAFSetAFSetItem) {
             // validation for constraint: itemType

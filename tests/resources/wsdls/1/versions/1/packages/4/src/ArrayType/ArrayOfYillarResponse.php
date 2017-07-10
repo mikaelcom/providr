@@ -27,7 +27,7 @@ class ArrayOfYillarResponse extends AbstractStructArrayBase
      * @uses ArrayOfYillarResponse::setYillarResponse()
      * @param \StructType\YillarResponse[] $yillarResponse
      */
-    public function __construct(array $yillarResponse = array())
+    public function __construct(array $yillarResponse = [])
     {
         $this
             ->setYillarResponse($yillarResponse);
@@ -51,7 +51,7 @@ class ArrayOfYillarResponse extends AbstractStructArrayBase
      * @param \StructType\YillarResponse[] $yillarResponse
      * @return \ArrayType\ArrayOfYillarResponse
      */
-    public function setYillarResponse(array $yillarResponse = array())
+    public function setYillarResponse(array $yillarResponse = [])
     {
         foreach ($yillarResponse as $arrayOfYillarResponseYillarResponseItem) {
             // validation for constraint: itemType

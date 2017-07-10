@@ -26,10 +26,10 @@ class WsdlFile extends AbstractFile implements WsdlFileInterface
         if (!$this->wsdl instanceof Wsdl) {
             throw new UndefinedPropertyException('The wsdl property must be properly set before any call');
         }
-        return $this->getFullPath('%s/%d', array(
+        return $this->getFullPath('%s/%d', [
             $this->directory,
             $this->wsdl->getId(),
-        ));
+        ]);
     }
     /**
      * @param Wsdl $wsdl

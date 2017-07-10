@@ -27,7 +27,7 @@ class ArrayOfGetBirimSearchResponse extends AbstractStructArrayBase
      * @uses ArrayOfGetBirimSearchResponse::setGetBirimSearchResponse()
      * @param \StructType\GetBirimSearchResponse[] $getBirimSearchResponse
      */
-    public function __construct(array $getBirimSearchResponse = array())
+    public function __construct(array $getBirimSearchResponse = [])
     {
         $this
             ->setGetBirimSearchResponse($getBirimSearchResponse);
@@ -51,7 +51,7 @@ class ArrayOfGetBirimSearchResponse extends AbstractStructArrayBase
      * @param \StructType\GetBirimSearchResponse[] $getBirimSearchResponse
      * @return \ArrayType\ArrayOfGetBirimSearchResponse
      */
-    public function setGetBirimSearchResponse(array $getBirimSearchResponse = array())
+    public function setGetBirimSearchResponse(array $getBirimSearchResponse = [])
     {
         foreach ($getBirimSearchResponse as $arrayOfGetBirimSearchResponseGetBirimSearchResponseItem) {
             // validation for constraint: itemType

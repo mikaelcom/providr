@@ -26,7 +26,7 @@ class ArrayOfint extends AbstractStructArrayBase
      * @uses ArrayOfint::setInt()
      * @param int[] $int
      */
-    public function __construct(array $int = array())
+    public function __construct(array $int = [])
     {
         $this
             ->setInt($int);
@@ -45,7 +45,7 @@ class ArrayOfint extends AbstractStructArrayBase
      * @param int[] $int
      * @return \ArrayType\ArrayOfint
      */
-    public function setInt(array $int = array())
+    public function setInt(array $int = [])
     {
         foreach ($int as $arrayOfintIntItem) {
             // validation for constraint: itemType

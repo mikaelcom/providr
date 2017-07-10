@@ -27,7 +27,7 @@ class ArrayOfGeoTunnelReport extends AbstractStructArrayBase
      * @uses ArrayOfGeoTunnelReport::setGeoTunnelReport()
      * @param \StructType\GeoTunnelReport[] $geoTunnelReport
      */
-    public function __construct(array $geoTunnelReport = array())
+    public function __construct(array $geoTunnelReport = [])
     {
         $this
             ->setGeoTunnelReport($geoTunnelReport);
@@ -51,7 +51,7 @@ class ArrayOfGeoTunnelReport extends AbstractStructArrayBase
      * @param \StructType\GeoTunnelReport[] $geoTunnelReport
      * @return \ArrayType\ArrayOfGeoTunnelReport
      */
-    public function setGeoTunnelReport(array $geoTunnelReport = array())
+    public function setGeoTunnelReport(array $geoTunnelReport = [])
     {
         foreach ($geoTunnelReport as $arrayOfGeoTunnelReportGeoTunnelReportItem) {
             // validation for constraint: itemType

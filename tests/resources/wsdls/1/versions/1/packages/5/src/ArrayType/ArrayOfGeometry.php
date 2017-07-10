@@ -27,7 +27,7 @@ class ArrayOfGeometry extends AbstractStructArrayBase
      * @uses ArrayOfGeometry::setGeometry()
      * @param \StructType\Geometry[] $geometry
      */
-    public function __construct(array $geometry = array())
+    public function __construct(array $geometry = [])
     {
         $this
             ->setGeometry($geometry);
@@ -51,7 +51,7 @@ class ArrayOfGeometry extends AbstractStructArrayBase
      * @param \StructType\Geometry[] $geometry
      * @return \ArrayType\ArrayOfGeometry
      */
-    public function setGeometry(array $geometry = array())
+    public function setGeometry(array $geometry = [])
     {
         foreach ($geometry as $arrayOfGeometryGeometryItem) {
             // validation for constraint: itemType

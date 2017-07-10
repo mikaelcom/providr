@@ -173,10 +173,10 @@ class Wsdl
      */
     public static function getAvailableModes()
     {
-        return array(
+        return [
             self::MODE_PUBLIC,
             self::MODE_PRIVATE,
-        );
+        ];
     }
     /**
      * Constructor
@@ -411,9 +411,9 @@ class Wsdl
      */
     public function getVersions()
     {
-        return $this->filterSpecialCollection('versions', $this->versions, Criteria::create()->where(Criteria::expr()->neq(WsdlVersion::$deleteFieldName, WsdlVersion::$toBeDeleted))->orderBy(array(
+        return $this->filterSpecialCollection('versions', $this->versions, Criteria::create()->where(Criteria::expr()->neq(WsdlVersion::$deleteFieldName, WsdlVersion::$toBeDeleted))->orderBy([
             'createdAt' => 'DESC',
-        )));
+        ]));
     }
     /**
      * Set updateDetection

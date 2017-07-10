@@ -27,7 +27,7 @@ class ArrayOfGeocodeOutputLocation extends AbstractStructArrayBase
      * @uses ArrayOfGeocodeOutputLocation::setGeocodeOutputLocation()
      * @param \StructType\GeocodeOutputLocation[] $geocodeOutputLocation
      */
-    public function __construct(array $geocodeOutputLocation = array())
+    public function __construct(array $geocodeOutputLocation = [])
     {
         $this
             ->setGeocodeOutputLocation($geocodeOutputLocation);
@@ -51,7 +51,7 @@ class ArrayOfGeocodeOutputLocation extends AbstractStructArrayBase
      * @param \StructType\GeocodeOutputLocation[] $geocodeOutputLocation
      * @return \ArrayType\ArrayOfGeocodeOutputLocation
      */
-    public function setGeocodeOutputLocation(array $geocodeOutputLocation = array())
+    public function setGeocodeOutputLocation(array $geocodeOutputLocation = [])
     {
         foreach ($geocodeOutputLocation as $arrayOfGeocodeOutputLocationGeocodeOutputLocationItem) {
             // validation for constraint: itemType

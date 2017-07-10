@@ -254,10 +254,10 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
             $class = $this->getReflection();
         }
         if ($class instanceof ReflectionClass) {
-            $instance = call_user_func_array(array(
+            $instance = call_user_func_array([
                 $class->getName(),
                 '__set_state',
-            ), [
+            ], [
                 $values,
             ]);
         }

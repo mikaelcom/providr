@@ -28,12 +28,12 @@ class Operation extends AbstractInspectorAware
     /**
      * @var string[]
      */
-    public static $soapHeadersTags = array(
+    public static $soapHeadersTags = [
         self::SOAP_HEADER_NAMES,
         self::SOAP_HEADER_NAMESPACES,
         self::SOAP_HEADER_TYPES,
         self::SOAP_HEADERS,
-    );
+    ];
     /**
      * Inspector $inspector
      * @param ReflectionMethod $method

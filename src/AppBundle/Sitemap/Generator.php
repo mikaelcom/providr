@@ -41,8 +41,8 @@ class Generator
      */
     protected function defineDefaultUrls()
     {
-        $this->addUrl('homepage', array(), null, Url::FREQUENCY_MONTHLY, Url::HIGH_PRIORITY);
-        $this->addUrl('explore_homepage', array(), null, Url::FREQUENCY_DAILY, Url::HIGH_PRIORITY);
+        $this->addUrl('homepage', [], null, Url::FREQUENCY_MONTHLY, Url::HIGH_PRIORITY);
+        $this->addUrl('explore_homepage', [], null, Url::FREQUENCY_DAILY, Url::HIGH_PRIORITY);
         $this->addUrl('terms_homepage');
         $this->addUrl('privacy_homepage');
         return $this;
@@ -65,43 +65,43 @@ class Generator
     }
     protected function subDefineWsdlUrls(Wsdl $wsdl)
     {
-        $this->addUrl('public_view_project', array(
+        $this->addUrl('public_view_project', [
             'id' => $wsdl->getId(),
-        ), $wsdl->getUpdatedAt());
+        ], $wsdl->getUpdatedAt());
         foreach ($wsdl->getVersions() as $version) {
             $this->subDefineWsdlVersionUrls($wsdl->getId(), $version);
         }
     }
     protected function subDefineWsdlVersionUrls($wsdlId, WsdlVersion $version)
     {
-        $this->addUrl('public_view_project_version', array(
+        $this->addUrl('public_view_project_version', [
             'id' => $wsdlId,
             'versionId' => $version->getId(),
-        ), $version->getUpdatedAt());
+        ], $version->getUpdatedAt());
         foreach ($version->getPackages() as $package) {
             $this->subDefineWsdlPackageUrls($wsdlId, $version->getId(), $package);
         }
     }
     protected function subDefineWsdlPackageUrls($wsdlId, $versionId, WsdlPackage $package)
     {
-        $this->addUrl('public_view_project_package', array(
+        $this->addUrl('public_view_project_package', [
             'id' => $wsdlId,
             'versionId' => $versionId,
             'packageId' => $package->getId(),
-        ), $package->getUpdatedAt());
+        ], $package->getUpdatedAt());
     }
     protected function subDefineUserUrls(User $user)
     {
-        $this->addUrl('public_view_user_profile', array(
+        $this->addUrl('public_view_user_profile', [
             'id' => $user->getId(),
-        ));
+        ]);
     }
     /**
      * @param string $route
      * @param array $params
      * @return void
      */
-    protected function addUrl($route, array $params = array(), \DateTime $lastmod = null, $changefreq = null, $priority = null)
+    protected function addUrl($route, array $params = [], \DateTime $lastmod = null, $changefreq = null, $priority = null)
     {
         return $this->urlSet->append(new Url($this->container->get('router')->generate($route, $params, UrlGeneratorInterface::ABSOLUTE_URL), $lastmod, $changefreq, $priority));
     }

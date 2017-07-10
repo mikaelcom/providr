@@ -27,7 +27,7 @@ class ArrayOfStopLocation extends AbstractStructArrayBase
      * @uses ArrayOfStopLocation::setStopLocation()
      * @param \StructType\StopLocation[] $stopLocation
      */
-    public function __construct(array $stopLocation = array())
+    public function __construct(array $stopLocation = [])
     {
         $this
             ->setStopLocation($stopLocation);
@@ -51,7 +51,7 @@ class ArrayOfStopLocation extends AbstractStructArrayBase
      * @param \StructType\StopLocation[] $stopLocation
      * @return \ArrayType\ArrayOfStopLocation
      */
-    public function setStopLocation(array $stopLocation = array())
+    public function setStopLocation(array $stopLocation = [])
     {
         foreach ($stopLocation as $arrayOfStopLocationStopLocationItem) {
             // validation for constraint: itemType

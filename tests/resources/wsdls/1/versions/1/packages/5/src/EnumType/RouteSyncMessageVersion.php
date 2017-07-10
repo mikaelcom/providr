@@ -39,10 +39,10 @@ class RouteSyncMessageVersion
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_DEFAULT,
             self::VALUE_V_3,
-        );
+        ];
     }
     /**
      * Method returning the class name

@@ -17,88 +17,88 @@ class EmailAdmin extends AbstractAdmin
     {
         $formMapper->with(sprintf('entity.email.%s', $this->getSubject() && $this->getSubject()
             ->getId() > 0 ? 'edit' : 'new'))
-            ->add('user', EntityType::class, array(
+            ->add('user', EntityType::class, [
             'class' => 'AppBundle\Entity\User',
             'label' => 'entity.email.user',
-        ))
-            ->add('recipient', EmailType::class, array(
+        ])
+            ->add('recipient', EmailType::class, [
             'label' => 'entity.email.recipient',
-        ))
-            ->add('sent', 'sonata_type_datetime_picker', array(
+        ])
+            ->add('sent', 'sonata_type_datetime_picker', [
             'label' => 'entity.email.sent',
             'required' => false,
-        ))
-            ->add('subject', TextType::class, array(
+        ])
+            ->add('subject', TextType::class, [
             'label' => 'entity.email.subject',
-        ))
-            ->add('content', TextareaType::class, array(
+        ])
+            ->add('content', TextareaType::class, [
             'label' => 'entity.email.content',
-            'attr' => array(
+            'attr' => [
                 'rows' => 50,
-            ),
-        ))
+            ],
+        ])
             ->end();
     }
     protected function configureDatagridFilters(DatagridMapper $datagridMapper)
     {
-        $datagridMapper->add('user', null, array(
+        $datagridMapper->add('user', null, [
             'label' => 'entity.email.user',
-        ));
+        ]);
     }
     protected function configureListFields(ListMapper $listMapper)
     {
-        $listMapper->add('user', null, array(
+        $listMapper->add('user', null, [
             'label' => 'entity.email.user',
-            'route' => array(
+            'route' => [
                 'name' => 'show',
-            ),
-        ))
-            ->add('recipient', null, array(
+            ],
+        ])
+            ->add('recipient', null, [
             'label' => 'entity.email.recipient',
-        ))
-            ->add('subject', null, array(
+        ])
+            ->add('subject', null, [
             'label' => 'entity.email.subject',
-        ))
-            ->add('createdAt', null, array(
+        ])
+            ->add('createdAt', null, [
             'label' => 'entity.createdAt',
-        ))
-            ->add('sent', null, array(
+        ])
+            ->add('sent', null, [
             'label' => 'entity.email.sent',
-        ))
-            ->add('_action', 'actions', array(
-            'actions' => array(
-                'show' => array(),
-                'edit' => array(),
-                'delete' => array(),
-            ),
+        ])
+            ->add('_action', 'actions', [
+            'actions' => [
+                'show' => [],
+                'edit' => [],
+                'delete' => [],
+            ],
             'label' => 'entities.action',
-        ));
+        ]);
     }
     public function configureShowFields(ShowMapper $showMapper)
     {
         $showMapper->with('entity.email')
-            ->add('createdAt', null, array(
+            ->add('createdAt', null, [
             'label' => 'entity.createdAt',
-        ))
-            ->add('recipient', null, array(
+        ])
+            ->add('recipient', null, [
             'label' => 'entity.email.recipient',
-        ))
-            ->add('subject', null, array(
+        ])
+            ->add('subject', null, [
             'label' => 'entity.email.subject',
-        ))
-            ->add('user', null, array(
+        ])
+            ->add('user', null, [
             'label' => 'entity.email.user',
-            'route' => array(
+            'route' => [
                 'name' => 'show',
-            ),
-        ))
-            ->add('sent', null, array(
+            ],
+        ])
+            ->add('sent', null, [
             'label' => 'entity.email.sent',
-        ))
-            ->add('content', 'html', array(
+        ])
+            ->add('content', 'html', [
             'label' => 'entity.email.content',
             'template' => 'AppBundle:Sonata:CRUD/show_html.html.twig',
-        ))
+        ])
             ->end();
     }
 }

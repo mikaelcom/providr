@@ -27,7 +27,7 @@ class ArrayOfRoadReport extends AbstractStructArrayBase
      * @uses ArrayOfRoadReport::setRoadReport()
      * @param \StructType\RoadReport[] $roadReport
      */
-    public function __construct(array $roadReport = array())
+    public function __construct(array $roadReport = [])
     {
         $this
             ->setRoadReport($roadReport);
@@ -51,7 +51,7 @@ class ArrayOfRoadReport extends AbstractStructArrayBase
      * @param \StructType\RoadReport[] $roadReport
      * @return \ArrayType\ArrayOfRoadReport
      */
-    public function setRoadReport(array $roadReport = array())
+    public function setRoadReport(array $roadReport = [])
     {
         foreach ($roadReport as $arrayOfRoadReportRoadReportItem) {
             // validation for constraint: itemType

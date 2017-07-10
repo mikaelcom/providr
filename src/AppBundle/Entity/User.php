@@ -220,10 +220,10 @@ class User extends FOSUSer
      */
     public static function getAvailablePlans()
     {
-        return array(
+        return [
             self::PLAN_PUBLIC,
             self::PLAN_PRIVATE,
-        );
+        ];
     }
     /**
      * @param int $plan
@@ -495,9 +495,9 @@ class User extends FOSUSer
      */
     public function getWsdls()
     {
-        return $this->filterSpecialCollection('wsdls', $this->wsdls, Criteria::create()->where(Criteria::expr()->neq(Wsdl::$deleteFieldName, Wsdl::$toBeDeleted))->orderBy(array(
+        return $this->filterSpecialCollection('wsdls', $this->wsdls, Criteria::create()->where(Criteria::expr()->neq(Wsdl::$deleteFieldName, Wsdl::$toBeDeleted))->orderBy([
             'name' => 'ASC',
-        )));
+        ]));
     }
     /**
      * Set optin

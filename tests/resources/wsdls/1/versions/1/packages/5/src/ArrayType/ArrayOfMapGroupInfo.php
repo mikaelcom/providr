@@ -27,7 +27,7 @@ class ArrayOfMapGroupInfo extends AbstractStructArrayBase
      * @uses ArrayOfMapGroupInfo::setMapGroupInfo()
      * @param \StructType\MapGroupInfo[] $mapGroupInfo
      */
-    public function __construct(array $mapGroupInfo = array())
+    public function __construct(array $mapGroupInfo = [])
     {
         $this
             ->setMapGroupInfo($mapGroupInfo);
@@ -51,7 +51,7 @@ class ArrayOfMapGroupInfo extends AbstractStructArrayBase
      * @param \StructType\MapGroupInfo[] $mapGroupInfo
      * @return \ArrayType\ArrayOfMapGroupInfo
      */
-    public function setMapGroupInfo(array $mapGroupInfo = array())
+    public function setMapGroupInfo(array $mapGroupInfo = [])
     {
         foreach ($mapGroupInfo as $arrayOfMapGroupInfoMapGroupInfoItem) {
             // validation for constraint: itemType

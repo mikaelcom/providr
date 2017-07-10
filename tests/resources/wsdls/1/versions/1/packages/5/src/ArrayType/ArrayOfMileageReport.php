@@ -27,7 +27,7 @@ class ArrayOfMileageReport extends AbstractStructArrayBase
      * @uses ArrayOfMileageReport::setMileageReport()
      * @param \StructType\MileageReport[] $mileageReport
      */
-    public function __construct(array $mileageReport = array())
+    public function __construct(array $mileageReport = [])
     {
         $this
             ->setMileageReport($mileageReport);
@@ -51,7 +51,7 @@ class ArrayOfMileageReport extends AbstractStructArrayBase
      * @param \StructType\MileageReport[] $mileageReport
      * @return \ArrayType\ArrayOfMileageReport
      */
-    public function setMileageReport(array $mileageReport = array())
+    public function setMileageReport(array $mileageReport = [])
     {
         foreach ($mileageReport as $arrayOfMileageReportMileageReportItem) {
             // validation for constraint: itemType

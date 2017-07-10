@@ -127,7 +127,7 @@ class RightsType extends AbstractStructBase
      * @param string $typeLink
      * @param string $typeLanguage
      */
-    public function __construct(array $rightsExpression = array(), $rightsLink = null, \Capture\StructType\EntityType $rightsHolder = null, \Capture\StructType\TextElementType $exploitationIssues = null, \Capture\StructType\CoverageType $coverage = null, $rightsClearanceFlag = null, array $disclaimer = array(), array $rightsId = array(), array $contactDetails = array(), $typeLabel = null, $typeDefinition = null, $typeLink = null, $typeLanguage = null)
+    public function __construct(array $rightsExpression = [], $rightsLink = null, \Capture\StructType\EntityType $rightsHolder = null, \Capture\StructType\TextElementType $exploitationIssues = null, \Capture\StructType\CoverageType $coverage = null, $rightsClearanceFlag = null, array $disclaimer = [], array $rightsId = [], array $contactDetails = [], $typeLabel = null, $typeDefinition = null, $typeLink = null, $typeLanguage = null)
     {
         $this
             ->setRightsExpression($rightsExpression)
@@ -158,7 +158,7 @@ class RightsType extends AbstractStructBase
      * @param \Capture\StructType\TextElementType[] $rightsExpression
      * @return \Capture\StructType\RightsType
      */
-    public function setRightsExpression(array $rightsExpression = array())
+    public function setRightsExpression(array $rightsExpression = [])
     {
         foreach ($rightsExpression as $rightsTypeRightsExpressionItem) {
             // validation for constraint: itemType
@@ -292,7 +292,7 @@ class RightsType extends AbstractStructBase
      * @param \Capture\StructType\TextElementType[] $disclaimer
      * @return \Capture\StructType\RightsType
      */
-    public function setDisclaimer(array $disclaimer = array())
+    public function setDisclaimer(array $disclaimer = [])
     {
         foreach ($disclaimer as $rightsTypeDisclaimerItem) {
             // validation for constraint: itemType
@@ -332,7 +332,7 @@ class RightsType extends AbstractStructBase
      * @param \Capture\StructType\IdentifierType[] $rightsId
      * @return \Capture\StructType\RightsType
      */
-    public function setRightsId(array $rightsId = array())
+    public function setRightsId(array $rightsId = [])
     {
         foreach ($rightsId as $rightsTypeRightsIdItem) {
             // validation for constraint: itemType
@@ -372,7 +372,7 @@ class RightsType extends AbstractStructBase
      * @param \Capture\StructType\ContactDetailsType[] $contactDetails
      * @return \Capture\StructType\RightsType
      */
-    public function setContactDetails(array $contactDetails = array())
+    public function setContactDetails(array $contactDetails = [])
     {
         foreach ($contactDetails as $rightsTypeContactDetailsItem) {
             // validation for constraint: itemType

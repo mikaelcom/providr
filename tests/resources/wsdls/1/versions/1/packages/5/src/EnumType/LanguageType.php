@@ -63,14 +63,14 @@ class LanguageType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_ENUS,
             self::VALUE_ENGB,
             self::VALUE_DE,
             self::VALUE_FR,
             self::VALUE_ES,
             self::VALUE_IT,
-        );
+        ];
     }
     /**
      * Method returning the class name

@@ -27,7 +27,7 @@ class ArrayOfTreeViewNode extends AbstractStructArrayBase
      * @uses ArrayOfTreeViewNode::setTreeViewNode()
      * @param \StructType\TreeViewNode[] $treeViewNode
      */
-    public function __construct(array $treeViewNode = array())
+    public function __construct(array $treeViewNode = [])
     {
         $this
             ->setTreeViewNode($treeViewNode);
@@ -51,7 +51,7 @@ class ArrayOfTreeViewNode extends AbstractStructArrayBase
      * @param \StructType\TreeViewNode[] $treeViewNode
      * @return \ArrayType\ArrayOfTreeViewNode
      */
-    public function setTreeViewNode(array $treeViewNode = array())
+    public function setTreeViewNode(array $treeViewNode = [])
     {
         foreach ($treeViewNode as $arrayOfTreeViewNodeTreeViewNodeItem) {
             // validation for constraint: itemType

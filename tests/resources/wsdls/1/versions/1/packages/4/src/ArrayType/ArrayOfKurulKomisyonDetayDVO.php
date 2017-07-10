@@ -27,7 +27,7 @@ class ArrayOfKurulKomisyonDetayDVO extends AbstractStructArrayBase
      * @uses ArrayOfKurulKomisyonDetayDVO::setKurulKomisyonDetayDVO()
      * @param \StructType\KurulKomisyonDetayDVO[] $kurulKomisyonDetayDVO
      */
-    public function __construct(array $kurulKomisyonDetayDVO = array())
+    public function __construct(array $kurulKomisyonDetayDVO = [])
     {
         $this
             ->setKurulKomisyonDetayDVO($kurulKomisyonDetayDVO);
@@ -51,7 +51,7 @@ class ArrayOfKurulKomisyonDetayDVO extends AbstractStructArrayBase
      * @param \StructType\KurulKomisyonDetayDVO[] $kurulKomisyonDetayDVO
      * @return \ArrayType\ArrayOfKurulKomisyonDetayDVO
      */
-    public function setKurulKomisyonDetayDVO(array $kurulKomisyonDetayDVO = array())
+    public function setKurulKomisyonDetayDVO(array $kurulKomisyonDetayDVO = [])
     {
         foreach ($kurulKomisyonDetayDVO as $arrayOfKurulKomisyonDetayDVOKurulKomisyonDetayDVOItem) {
             // validation for constraint: itemType

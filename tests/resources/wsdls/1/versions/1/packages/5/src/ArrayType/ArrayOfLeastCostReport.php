@@ -27,7 +27,7 @@ class ArrayOfLeastCostReport extends AbstractStructArrayBase
      * @uses ArrayOfLeastCostReport::setLeastCostReport()
      * @param \StructType\LeastCostReport[] $leastCostReport
      */
-    public function __construct(array $leastCostReport = array())
+    public function __construct(array $leastCostReport = [])
     {
         $this
             ->setLeastCostReport($leastCostReport);
@@ -51,7 +51,7 @@ class ArrayOfLeastCostReport extends AbstractStructArrayBase
      * @param \StructType\LeastCostReport[] $leastCostReport
      * @return \ArrayType\ArrayOfLeastCostReport
      */
-    public function setLeastCostReport(array $leastCostReport = array())
+    public function setLeastCostReport(array $leastCostReport = [])
     {
         foreach ($leastCostReport as $arrayOfLeastCostReportLeastCostReportItem) {
             // validation for constraint: itemType

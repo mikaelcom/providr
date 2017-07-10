@@ -27,7 +27,7 @@ class ArrayOfLayer extends AbstractStructArrayBase
      * @uses ArrayOfLayer::setLayer()
      * @param \StructType\Layer[] $layer
      */
-    public function __construct(array $layer = array())
+    public function __construct(array $layer = [])
     {
         $this
             ->setLayer($layer);
@@ -51,7 +51,7 @@ class ArrayOfLayer extends AbstractStructArrayBase
      * @param \StructType\Layer[] $layer
      * @return \ArrayType\ArrayOfLayer
      */
-    public function setLayer(array $layer = array())
+    public function setLayer(array $layer = [])
     {
         foreach ($layer as $arrayOfLayerLayerItem) {
             // validation for constraint: itemType

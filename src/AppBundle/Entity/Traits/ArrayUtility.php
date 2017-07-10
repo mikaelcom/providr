@@ -7,7 +7,7 @@ use Doctrine\Common\Collections\Criteria;
 
 trait ArrayUtility
 {
-    private $specialCollections = array();
+    private $specialCollections = [];
     protected function getFirst(Collection $array)
     {
         if ($array->count() > 0 && $array->offsetExists(0)) {

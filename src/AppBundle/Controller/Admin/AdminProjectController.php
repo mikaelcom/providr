@@ -45,79 +45,79 @@ class AdminProjectController extends AdminController
     {
         /** @var User $user */
         $user = $this->getUser();
-        $form = $this->createFormBuilder(new ProjectCreation(), array(
+        $form = $this->createFormBuilder(new ProjectCreation(), [
             'csrf_protection' => true,
             'translation_domain' => 'Project',
-        ))
-            ->add('name', TextType::class, array(
+        ])
+            ->add('name', TextType::class, [
             'constraints' => new NotBlank(),
             'error_bubbling' => true,
             'invalid_message' => 'project.name',
             'label_format' => 'project.name.label',
-            'label_attr' => array(
+            'label_attr' => [
                 'class' => 'col-sm-2 control-label',
-            ),
-            'attr' => array(
+            ],
+            'attr' => [
                 'class' => 'form-control',
                 'placeholder' => 'project.name.placeholder',
                 'pattern' => '^[a-zA-Z0-9_\-]+$',
                 'maxlength' => 100,
-            ),
-        ))
-            ->add('mode', ChoiceType::class, array(
+            ],
+        ])
+            ->add('mode', ChoiceType::class, [
             'error_bubbling' => true,
             'invalid_message' => 'project.mode',
             'label_format' => 'project.mode.label',
-            'label_attr' => array(
+            'label_attr' => [
                 'class' => 'col-sm-2 control-label',
-            ),
-            'attr' => array(
+            ],
+            'attr' => [
                 'class' => 'form-control',
-            ),
+            ],
             'choices' => Wsdl::getAvailableModes(),
             'choice_label' => function ($choice) {
                 return sprintf('project.mode.%s.label', $choice);
             },
             'choice_attr' => function ($val) use ($user) {
-                return array(
+                return [
                     'data-can-create' => (string) $user->canCreateProjectInMode($val) ? 1 : 0,
-                );
+                ];
             },
-        ))
-            ->add('updateDetection', CheckboxType::class, array(
+        ])
+            ->add('updateDetection', CheckboxType::class, [
             'required' => false,
             'error_bubbling' => true,
-        ))
-            ->add('uri', TextType::class, array(
+        ])
+            ->add('uri', TextType::class, [
             'required' => false,
             'error_bubbling' => true,
             'invalid_message' => 'project.uri',
             'label_format' => 'project.uri.label',
-            'attr' => array(
+            'attr' => [
                 'class' => 'form-control url newProject requireFromGroup-1-newProject',
                 'placeholder' => 'project.uri.placeholder',
-            ),
-        ))
-            ->add('content', TextareaType::class, array(
+            ],
+        ])
+            ->add('content', TextareaType::class, [
             'required' => false,
             'error_bubbling' => true,
             'invalid_message' => 'project.content',
             'label_format' => 'project.content.label',
-            'attr' => array(
+            'attr' => [
                 'class' => 'form-control editor codemirror newProject requireFromGroup-1-newProject',
                 'placeholder' => 'project.content.placeholder',
                 'data-mode' => 'application/xml',
-            ),
-        ))
-            ->add('file', FileType::class, array(
+            ],
+        ])
+            ->add('file', FileType::class, [
             'required' => false,
             'error_bubbling' => true,
             'invalid_message' => 'project.file',
             'label_format' => 'project.file.label',
-            'attr' => array(
+            'attr' => [
                 'class' => 'form-control newProject requireFromGroup-1-newProject',
-            ),
-        ));
+            ],
+        ]);
         $this->addOptionsToForm($form);
         return $form->getForm();
     }
@@ -166,15 +166,15 @@ class AdminProjectController extends AdminController
                 $em->persist($wsdlVersion->hydrateWsdlPackage());
                 $em->flush();
             }
-            return $this->redirectToRoute('admin_view_project', array(
+            return $this->redirectToRoute('admin_view_project', [
                 'id' => $wsdl->getId(),
-            ));
+            ]);
         }
-        return $this->render('AppBundle:Admin:Project/new_project.html.twig', array(
+        return $this->render('AppBundle:Admin:Project/new_project.html.twig', [
             'form' => $form->createView(),
             'options' => PackageCreation::getAllowedOptions(),
             'data' => $form->getData(),
-        ));
+        ]);
     }
     /**
      * @Route("", name="admin_projects")

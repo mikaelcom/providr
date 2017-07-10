@@ -27,7 +27,7 @@ abstract class FormatType extends ResourceType
      * @uses FormatType::setTechnicalAttribute()
      * @param \Capture\StructType\TechnicalAttributeType[] $technicalAttribute
      */
-    public function __construct(array $technicalAttribute = array())
+    public function __construct(array $technicalAttribute = [])
     {
         $this
             ->setTechnicalAttribute($technicalAttribute);
@@ -46,7 +46,7 @@ abstract class FormatType extends ResourceType
      * @param \Capture\StructType\TechnicalAttributeType[] $technicalAttribute
      * @return \Capture\StructType\FormatType
      */
-    public function setTechnicalAttribute(array $technicalAttribute = array())
+    public function setTechnicalAttribute(array $technicalAttribute = [])
     {
         foreach ($technicalAttribute as $formatTypeTechnicalAttributeItem) {
             // validation for constraint: itemType

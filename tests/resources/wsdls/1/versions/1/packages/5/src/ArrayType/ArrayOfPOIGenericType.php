@@ -26,7 +26,7 @@ class ArrayOfPOIGenericType extends AbstractStructArrayBase
      * @uses ArrayOfPOIGenericType::setPOIGenericType()
      * @param string[] $pOIGenericType
      */
-    public function __construct(array $pOIGenericType = array())
+    public function __construct(array $pOIGenericType = [])
     {
         $this
             ->setPOIGenericType($pOIGenericType);
@@ -45,9 +45,9 @@ class ArrayOfPOIGenericType extends AbstractStructArrayBase
      * @param string[] $pOIGenericType
      * @return \ArrayType\ArrayOfPOIGenericType
      */
-    public function setPOIGenericType(array $pOIGenericType = array())
+    public function setPOIGenericType(array $pOIGenericType = [])
     {
-        $invalidValues = array();
+        $invalidValues = [];
         foreach ($pOIGenericType as $arrayOfPOIGenericTypePOIGenericTypeItem) {
             if (!\EnumType\POIGenericType::valueIsValid($arrayOfPOIGenericTypePOIGenericTypeItem)) {
                 $invalidValues[] = var_export($arrayOfPOIGenericTypePOIGenericTypeItem);

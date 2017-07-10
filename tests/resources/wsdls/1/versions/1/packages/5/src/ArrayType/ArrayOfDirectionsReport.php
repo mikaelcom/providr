@@ -27,7 +27,7 @@ class ArrayOfDirectionsReport extends AbstractStructArrayBase
      * @uses ArrayOfDirectionsReport::setDirectionsReport()
      * @param \StructType\DirectionsReport[] $directionsReport
      */
-    public function __construct(array $directionsReport = array())
+    public function __construct(array $directionsReport = [])
     {
         $this
             ->setDirectionsReport($directionsReport);
@@ -51,7 +51,7 @@ class ArrayOfDirectionsReport extends AbstractStructArrayBase
      * @param \StructType\DirectionsReport[] $directionsReport
      * @return \ArrayType\ArrayOfDirectionsReport
      */
-    public function setDirectionsReport(array $directionsReport = array())
+    public function setDirectionsReport(array $directionsReport = [])
     {
         foreach ($directionsReport as $arrayOfDirectionsReportDirectionsReportItem) {
             // validation for constraint: itemType

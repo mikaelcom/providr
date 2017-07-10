@@ -22,7 +22,7 @@ trait HavingOptions
     {
         if (!is_array($this->options[Options::ADD_COMMENTS])) {
             if (empty($this->options[Options::ADD_COMMENTS])) {
-                $this->options[Options::ADD_COMMENTS] = array();
+                $this->options[Options::ADD_COMMENTS] = [];
             } else {
                 $this->options[Options::ADD_COMMENTS] = explode("\r\n", $this->options[Options::ADD_COMMENTS]);
             }
@@ -34,7 +34,7 @@ trait HavingOptions
     public function postLoadUpdateOptions()
     {
         if (is_array($this->options[Options::ADD_COMMENTS])) {
-            $comments = array();
+            $comments = [];
             foreach ($this->options[Options::ADD_COMMENTS] as $index => $value) {
                 if (is_numeric($index) && strpos($value, ':') > 0) {
                     list($tag, $val) = explode(':', $value);
@@ -58,7 +58,7 @@ trait HavingOptions
             switch ($name) {
                 case Options::ADD_COMMENTS:
                     if (is_array($value)) {
-                        $newValue = array();
+                        $newValue = [];
                         foreach ($value as $index => $string) {
                             $newValue[] = sprintf('%s: %s', $index, trim($string));
                         }

@@ -27,7 +27,7 @@ class ArrayOfStateReport extends AbstractStructArrayBase
      * @uses ArrayOfStateReport::setStateReport()
      * @param \StructType\StateReport[] $stateReport
      */
-    public function __construct(array $stateReport = array())
+    public function __construct(array $stateReport = [])
     {
         $this
             ->setStateReport($stateReport);
@@ -51,7 +51,7 @@ class ArrayOfStateReport extends AbstractStructArrayBase
      * @param \StructType\StateReport[] $stateReport
      * @return \ArrayType\ArrayOfStateReport
      */
-    public function setStateReport(array $stateReport = array())
+    public function setStateReport(array $stateReport = [])
     {
         foreach ($stateReport as $arrayOfStateReportStateReportItem) {
             // validation for constraint: itemType

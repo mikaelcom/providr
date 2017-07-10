@@ -20,100 +20,100 @@ class WsdlAdmin extends AbstractAdmin
     {
         $formMapper->with(sprintf('entity.wsdl.%s', $this->getSubject() && $this->getSubject()
             ->getId() > 0 ? 'edit' : 'new'))
-            ->add('user', EntityType::class, array(
+            ->add('user', EntityType::class, [
             'label' => 'entity.wsdl.user',
             'class' => 'AppBundle\Entity\User',
-        ))
-            ->add('name', TextType::class, array(
+        ])
+            ->add('name', TextType::class, [
             'label' => 'entity.wsdl.name',
-        ))
-            ->add('uri', UrlType::class, array(
+        ])
+            ->add('uri', UrlType::class, [
             'label' => 'entity.wsdl.uri',
-        ))
-            ->add('content', TextareaType::class, array(
+        ])
+            ->add('content', TextareaType::class, [
             'label' => 'entity.wsdl.content',
-        ))
-            ->add('file', TextType::class, array(
+        ])
+            ->add('file', TextType::class, [
             'label' => 'entity.wsdl.file',
-        ))
-            ->add('mode', NumberType::class, array(
+        ])
+            ->add('mode', NumberType::class, [
             'label' => 'entity.wsdl.mode',
-        ))
-            ->add('updateDetection', CheckboxType::class, array(
+        ])
+            ->add('updateDetection', CheckboxType::class, [
             'label' => 'entity.wsdl.updatedetection',
-        ))
+        ])
             ->end();
     }
     protected function configureDatagridFilters(DatagridMapper $datagridMapper)
     {
-        $datagridMapper->add('name', null, array(
+        $datagridMapper->add('name', null, [
             'label' => 'entity.wsdl.name',
-        ))->add('uri', null, array(
+        ])->add('uri', null, [
             'label' => 'entity.wsdl.uri',
-        ))->add('user', null, array(
+        ])->add('user', null, [
             'label' => 'entity.wsdl.user',
-        ));
+        ]);
     }
     protected function configureListFields(ListMapper $listMapper)
     {
-        $listMapper->add('name', null, array(
+        $listMapper->add('name', null, [
             'label' => 'entity.wsdl.name',
-        ))
-            ->add('uri', UrlType::class, array(
+        ])
+            ->add('uri', UrlType::class, [
             'label' => 'entity.wsdl.uri',
             'template' => 'SonataAdminBundle:CRUD:list_url.html.twig',
-        ))
-            ->add('mode', BooleanType::class, array(
+        ])
+            ->add('mode', BooleanType::class, [
             'label' => 'entity.wsdl.mode',
             'template' => 'SonataAdminBundle:CRUD:list_boolean.html.twig',
-        ))
-            ->add('user', EntityType::class, array(
+        ])
+            ->add('user', EntityType::class, [
             'label' => 'entity.wsdl.user',
-            'route' => array(
+            'route' => [
                 'name' => 'show',
-            ),
-        ))
-            ->add('createdAt', null, array(
+            ],
+        ])
+            ->add('createdAt', null, [
             'label' => 'entity.createdAt',
-        ))
-            ->add('toDelete', null, array(
+        ])
+            ->add('toDelete', null, [
             'label' => 'entity.toDelete',
-        ))
-            ->add('_action', 'actions', array(
-            'actions' => array(
-                'show' => array(),
-                'edit' => array(),
-                'delete' => array(),
-            ),
+        ])
+            ->add('_action', 'actions', [
+            'actions' => [
+                'show' => [],
+                'edit' => [],
+                'delete' => [],
+            ],
             'label' => 'entities.action',
-        ));
+        ]);
     }
     public function configureShowFields(ShowMapper $showMapper)
     {
         $showMapper->with('entity.wsdl')
-            ->add('createdAt', null, array(
+            ->add('createdAt', null, [
             'label' => 'entity.createdAt',
-        ))
-            ->add('name', null, array(
+        ])
+            ->add('name', null, [
             'label' => 'entity.wsdl.name',
-        ))
-            ->add('mode', BooleanType::class, array(
+        ])
+            ->add('mode', BooleanType::class, [
             'label' => 'entity.wsdl.mode',
             'template' => 'SonataAdminBundle:CRUD:show_boolean.html.twig',
-        ))
-            ->add('uri', UrlType::class, array(
+        ])
+            ->add('uri', UrlType::class, [
             'label' => 'entity.wsdl.uri',
             'template' => 'SonataAdminBundle:CRUD:show_url.html.twig',
-        ))
-            ->add('content', null, array(
+        ])
+            ->add('content', null, [
             'label' => 'entity.wsdl.content',
-        ))
-            ->add('user', EntityType::class, array(
+        ])
+            ->add('user', EntityType::class, [
             'label' => 'entity.wsdl.user',
-            'route' => array(
+            'route' => [
                 'name' => 'show',
-            ),
-        ))
+            ],
+        ])
             ->end();
     }
 }

@@ -29,9 +29,9 @@ class AdminUserBillingController extends AdminUserController
      */
     public function viewUserBillingAction(Request $request, $billingForm = null)
     {
-        return $this->render('AppBundle:Admin:User/billing.html.twig', array(
+        return $this->render('AppBundle:Admin:User/billing.html.twig', [
             'billing_form' => $billingForm ? $billingForm : $this->getBillingForm()->createView(),
-        ));
+        ]);
     }
     /**
      * @Route("/update", name="admin_user_billing_update")
@@ -56,13 +56,13 @@ class AdminUserBillingController extends AdminUserController
      */
     public function viewUserBillingUpgradeAction($plan, Request $request, $upragdeForm = null)
     {
-        return $this->render('AppBundle:Admin:User/billing_upgrade.html.twig', array(
+        return $this->render('AppBundle:Admin:User/billing_upgrade.html.twig', [
             'plan' => (int) $plan,
             'upgrade_form' => $upragdeForm ? $upragdeForm : $this->getUpgradeForm((int) $plan)->createView(),
             'methods' => $this->getParameter('payment.methods'),
             'periodicities' => $this->getParameter('payment.periodicities'),
             'periodicities_factor' => $this->getParameter('payment.periodicities_factor'),
-        ));
+        ]);
     }
     /**
      * @param string $periodicity
@@ -104,23 +104,23 @@ class AdminUserBillingController extends AdminUserController
                  * Handle response
                  */
                 if ($response === true) {
-                    return $this->redirectToRoute('admin_user_billing_upgrade_succeeded', array(
+                    return $this->redirectToRoute('admin_user_billing_upgrade_succeeded', [
                         'plan' => (int) $plan,
                         'method' => $upgradePlan->getBillingMethod(),
                         'periodicity' => $upgradePlan->getBillingPeriodicity(),
-                    ));
+                    ]);
                 } elseif ($response instanceof Response) {
                     return $response;
                 }
                 return new Response($response);
             } catch (AbstractPaymentException $e) {
                 $this->addFlash($e->getErrorKey(), $e->getErrorMessage());
-                return $this->voidUserUpradePlan()->redirectToRoute('admin_user_billing_upgrade_failed', array(
+                return $this->voidUserUpradePlan()->redirectToRoute('admin_user_billing_upgrade_failed', [
                     'plan' => (int) $plan,
                     'method' => $upgradePlan->getBillingMethod(),
                     'periodicity' => $upgradePlan->getBillingPeriodicity(),
                     'error' => $e->getErrorKey(),
-                ));
+                ]);
             }
         } else {
             $this->addFlash('error', 'user.billing.notupdated');
@@ -133,11 +133,11 @@ class AdminUserBillingController extends AdminUserController
      */
     public function viewUserBillingUpgradeSucceededAction($plan, $method, $periodicity)
     {
-        return $this->render('AppBundle:Admin:User/billing_upgrade_succeeded.html.twig', array(
+        return $this->render('AppBundle:Admin:User/billing_upgrade_succeeded.html.twig', [
             'plan' => (int) $plan,
             'method' => $method,
             'periodicity' => $periodicity,
-        ));
+        ]);
     }
     /**
      * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/error/{error}", name="admin_user_billing_upgrade_failed", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]*","error":"[a-zA-Z0-1_\-]+"})
@@ -150,12 +150,12 @@ class AdminUserBillingController extends AdminUserController
      */
     public function viewUserBillingUpgradeFailedAction($plan, $method, $periodicity, $error, Request $request)
     {
-        return $this->render('AppBundle:Admin:User/billing_upgrade_failed.html.twig', array(
+        return $this->render('AppBundle:Admin:User/billing_upgrade_failed.html.twig', [
             'plan' => (int) $plan,
             'method' => $method,
             'periodicity' => $periodicity,
             'error_messages' => $request->getSession()->getFlashBag()->get($error),
-        ));
+        ]);
     }
     /**
      * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/confirmpaypalpayment", name="admin_user_billing_upgrade_confirmpaypalpayment", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]*"})
@@ -163,7 +163,7 @@ class AdminUserBillingController extends AdminUserController
      */
     public function viewConfirmPayPalPaymentAction($plan, $method, $periodicity, Request $request)
     {
-        $errorMessages = array();
+        $errorMessages = [];
         /** @var PayPalPayment $paymentService */
         $paymentService = $this->getPaymentServiceForMethod($method);
         $token = $request->get('token');
@@ -186,10 +186,10 @@ class AdminUserBillingController extends AdminUserController
                     ->setPlan($user->getPlanValue($plan))
                     ->setTitle($upgradePlan->getDescription())
                     ->setUser($user);
-                $this->persistAndFlush(array(
+                $this->persistAndFlush([
                     $user,
                     $invoice,
-                ));
+                ]);
                 $upgradePlan->setPaymentToken($token);
             }
             // create form
@@ -202,18 +202,18 @@ class AdminUserBillingController extends AdminUserController
                 $paymentService->confirmExpressCheckoutDetails($upgradePlan);
                 // update user
                 $this->persistAndFlush($user);
-                return $this->redirectToRoute('admin_user_billing_upgrade_succeeded', array(
+                return $this->redirectToRoute('admin_user_billing_upgrade_succeeded', [
                     'plan' => (int) $plan,
                     'method' => $method,
                     'periodicity' => $periodicity,
-                ));
+                ]);
             }
-            return $this->render('AppBundle:Admin:User/billing_upgrade_confirm_paypal_payment.html.twig', array(
+            return $this->render('AppBundle:Admin:User/billing_upgrade_confirm_paypal_payment.html.twig', [
                 'plan' => (int) $plan,
                 'method' => $method,
                 'periodicity' => $periodicity,
                 'form' => $form->createView(),
-            ));
+            ]);
         } catch (PayPalExpressChekoutAckErrorException $e) {
             if ($e->mustRedirectToPayPal()) {
                 return new RedirectResponse($paymentService->getExpressCheckoutDetails($token));
@@ -224,12 +224,12 @@ class AdminUserBillingController extends AdminUserController
         } catch (\Exception $e) {
             $errorMessages[] = $e->getMessage();
         }
-        return $this->voidUserUpradePlan()->render('AppBundle:Admin:User/billing_upgrade_failed.html.twig', array(
+        return $this->voidUserUpradePlan()->render('AppBundle:Admin:User/billing_upgrade_failed.html.twig', [
             'plan' => (int) $plan,
             'method' => $method,
             'periodicity' => $periodicity,
             'error_messages' => $errorMessages,
-        ));
+        ]);
     }
     /**
      * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/cancelpaypalpayment", name="admin_user_billing_upgrade_cancelpaypalpayment", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]*"})
@@ -237,11 +237,11 @@ class AdminUserBillingController extends AdminUserController
      */
     public function viewCancelPayPalPaymentAction($plan, $method, $periodicity)
     {
-        return $this->voidUserUpradePlan()->render('AppBundle:Admin:User/billing_upgrade_canceled_paypal_payment.html.twig', array(
+        return $this->voidUserUpradePlan()->render('AppBundle:Admin:User/billing_upgrade_canceled_paypal_payment.html.twig', [
             'plan' => (int) $plan,
             'method' => $method,
             'periodicity' => $periodicity,
-        ));
+        ]);
     }
     /**
      * @return \Symfony\Component\Form\FormInterface
@@ -249,54 +249,54 @@ class AdminUserBillingController extends AdminUserController
     protected function getBillingForm()
     {
         $user = $this->getUser();
-        $form = $this->createFormBuilder($user, array(
+        $form = $this->createFormBuilder($user, [
             'csrf_protection' => true,
             'translation_domain' => 'UserBilling',
-        ))
-            ->add('billingAddress', TextType::class, array(
+        ])
+            ->add('billingAddress', TextType::class, [
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_address.required',
             'label_format' => 'billing.address.label',
-            'label_attr' => array(
+            'label_attr' => [
                 'class' => 'col-sm-2 control-label',
-            ),
-            'attr' => array(
+            ],
+            'attr' => [
                 'class' => 'form-control',
-            ),
-        ))
-            ->add('billingZip', TextType::class, array(
+            ],
+        ])
+            ->add('billingZip', TextType::class, [
             'label_format' => 'billing.zip.label',
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_zip.required',
-            'label_attr' => array(
+            'label_attr' => [
                 'class' => 'col-sm-2 control-label',
-            ),
-            'attr' => array(
+            ],
+            'attr' => [
                 'class' => 'form-control',
-            ),
-        ))
-            ->add('billingCity', TextType::class, array(
+            ],
+        ])
+            ->add('billingCity', TextType::class, [
             'label_format' => 'billing.city.label',
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_city.required',
-            'label_attr' => array(
+            'label_attr' => [
                 'class' => 'col-sm-2 control-label',
-            ),
-            'attr' => array(
+            ],
+            'attr' => [
                 'class' => 'form-control',
-            ),
-        ))
-            ->add('billingCountry', CountryType::class, array(
+            ],
+        ])
+            ->add('billingCountry', CountryType::class, [
             'label_format' => 'billing.country.label',
             'error_bubbling' => true,
             'invalid_message' => 'error.billing_country.required',
-            'label_attr' => array(
+            'label_attr' => [
                 'class' => 'col-sm-2 control-label',
-            ),
-            'attr' => array(
+            ],
+            'attr' => [
                 'class' => 'form-control',
-            ),
-        ));
+            ],
+        ]);
         return $form->getForm();
     }
     /**
@@ -307,42 +307,42 @@ class AdminUserBillingController extends AdminUserController
     {
         $upgradePlan = new UpgradePlan();
         $upgradePlan->setBillingPlan($plan)->setUser($this->getUser());
-        $form = $this->createFormBuilder($upgradePlan, array(
+        $form = $this->createFormBuilder($upgradePlan, [
             'csrf_protection' => true,
             'translation_domain' => 'UserBilling',
-        ))->add('paymentToken', HiddenType::class)->add('billingPlan', HiddenType::class, array(
+        ])->add('paymentToken', HiddenType::class)->add('billingPlan', HiddenType::class, [
             'data' => $plan,
-        ));
+        ]);
         if ($upgradePlan->isFree()) {
             $upgradePlan->setBillingMethod($upgradePlan->getUser()->getBillingMethod())->setBillingPeriodicity(null);
             $form->add('billingMethod', HiddenType::class)->add('billingPeriodicity', HiddenType::class);
         } else {
-            $form->add('billingMethod', ChoiceType::class, array(
+            $form->add('billingMethod', ChoiceType::class, [
                 'error_bubbling' => true,
                 'invalid_message' => 'error.billing_method.required',
                 'label_format' => 'billing.method.label',
-                'label_attr' => array(
+                'label_attr' => [
                     'class' => 'col-xs-4 control-label text-left',
-                ),
-                'attr' => array(
+                ],
+                'attr' => [
                     'class' => 'form-control',
-                ),
+                ],
                 'choices' => $this->getParameter('payment.methods'),
                 'choice_label' => function ($choice) {
                     return sprintf('billing.method.%s', $choice);
                 },
-            ))->add('billingPeriodicity', ChoiceType::class, array(
+            ])->add('billingPeriodicity', ChoiceType::class, [
                 'error_bubbling' => true,
                 'invalid_message' => 'error.billing_periodicity.required',
                 'label_format' => 'billing.periodicity.label',
-                'attr' => array(
+                'attr' => [
                     'class' => 'form-control',
-                ),
+                ],
                 'choices' => $this->getParameter('payment.periodicities'),
                 'choice_label' => function ($choice) {
                     return sprintf('billing.periodicity.%s', $choice);
                 },
-            ));
+            ]);
         }
         return $form->getForm();
     }
@@ -352,10 +352,10 @@ class AdminUserBillingController extends AdminUserController
      */
     protected function getConfirmPayPalForm(UpgradePlan $plan)
     {
-        $form = $this->createFormBuilder($plan, array(
+        $form = $this->createFormBuilder($plan, [
             'csrf_protection' => true,
             'translation_domain' => 'UserBilling',
-        ))
+        ])
             ->add('paymentToken', HiddenType::class)
             ->add('billingPlan', HiddenType::class)
             ->add('billingMethod', HiddenType::class)

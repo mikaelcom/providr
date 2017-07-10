@@ -2,18 +2,19 @@
 
 namespace AppBundle\ClassInspector;
 
-use AppBundle\File\WsdlPackageFile;
 use AppBundle\Generator\Options;
 use TokenReflection\Broker;
 use TokenReflection\Broker\Backend\Memory;
 use TokenReflection\Exception\BrokerException;
 use TokenReflection\ReflectionClass;
 use TokenReflection\ReflectionMethod;
+use AppBundle\Entity\WsdlPackage;
+use AppBundle\File\WsdlPackageContainerAwareFile;
 
 class Inspector
 {
     /**
-     * @var WsdlPackageFile $packageFile
+     * @var WsdlPackageContainerAwareFile $packageFile
      */
     protected $packageFile;
     /**
@@ -25,12 +26,21 @@ class Inspector
      */
     protected $operations;
     /**
-     * @param WsdlPackageFile $packageFile
+     * @param WsdlPackageContainerAwareFile $packageFile
      */
-    public function __construct(WsdlPackageFile $packageFile)
+    public function __construct(WsdlPackageContainerAwareFile $packageFile = null)
     {
         $this->packageFile = $packageFile;
         $this->broker = new Broker(new Memory());
+    }
+    /**
+     * @param WsdlPackage $wsdlPackage
+     * @return Inspector
+     */
+    public function setWsdlPackage(WsdlPackage $wsdlPackage)
+    {
+        $this->packageFile->setPackage($wsdlPackage);
+        return $this;
     }
     /**
      * @return string

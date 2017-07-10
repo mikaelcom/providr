@@ -27,7 +27,7 @@ class ArrayOfKonferansListesiResponse extends AbstractStructArrayBase
      * @uses ArrayOfKonferansListesiResponse::setKonferansListesiResponse()
      * @param \StructType\KonferansListesiResponse[] $konferansListesiResponse
      */
-    public function __construct(array $konferansListesiResponse = array())
+    public function __construct(array $konferansListesiResponse = [])
     {
         $this
             ->setKonferansListesiResponse($konferansListesiResponse);
@@ -51,7 +51,7 @@ class ArrayOfKonferansListesiResponse extends AbstractStructArrayBase
      * @param \StructType\KonferansListesiResponse[] $konferansListesiResponse
      * @return \ArrayType\ArrayOfKonferansListesiResponse
      */
-    public function setKonferansListesiResponse(array $konferansListesiResponse = array())
+    public function setKonferansListesiResponse(array $konferansListesiResponse = [])
     {
         foreach ($konferansListesiResponse as $arrayOfKonferansListesiResponseKonferansListesiResponseItem) {
             // validation for constraint: itemType

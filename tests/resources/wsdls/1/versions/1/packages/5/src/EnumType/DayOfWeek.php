@@ -69,7 +69,7 @@ class DayOfWeek
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_SUNDAY,
             self::VALUE_MONDAY,
             self::VALUE_TUESDAY,
@@ -77,7 +77,7 @@ class DayOfWeek
             self::VALUE_THURSDAY,
             self::VALUE_FRIDAY,
             self::VALUE_SATURDAY,
-        );
+        ];
     }
     /**
      * Method returning the class name

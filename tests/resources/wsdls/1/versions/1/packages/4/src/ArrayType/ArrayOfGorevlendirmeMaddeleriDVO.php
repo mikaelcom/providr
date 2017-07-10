@@ -27,7 +27,7 @@ class ArrayOfGorevlendirmeMaddeleriDVO extends AbstractStructArrayBase
      * @uses ArrayOfGorevlendirmeMaddeleriDVO::setGorevlendirmeMaddeleriDVO()
      * @param \StructType\GorevlendirmeMaddeleriDVO[] $gorevlendirmeMaddeleriDVO
      */
-    public function __construct(array $gorevlendirmeMaddeleriDVO = array())
+    public function __construct(array $gorevlendirmeMaddeleriDVO = [])
     {
         $this
             ->setGorevlendirmeMaddeleriDVO($gorevlendirmeMaddeleriDVO);
@@ -51,7 +51,7 @@ class ArrayOfGorevlendirmeMaddeleriDVO extends AbstractStructArrayBase
      * @param \StructType\GorevlendirmeMaddeleriDVO[] $gorevlendirmeMaddeleriDVO
      * @return \ArrayType\ArrayOfGorevlendirmeMaddeleriDVO
      */
-    public function setGorevlendirmeMaddeleriDVO(array $gorevlendirmeMaddeleriDVO = array())
+    public function setGorevlendirmeMaddeleriDVO(array $gorevlendirmeMaddeleriDVO = [])
     {
         foreach ($gorevlendirmeMaddeleriDVO as $arrayOfGorevlendirmeMaddeleriDVOGorevlendirmeMaddeleriDVOItem) {
             // validation for constraint: itemType

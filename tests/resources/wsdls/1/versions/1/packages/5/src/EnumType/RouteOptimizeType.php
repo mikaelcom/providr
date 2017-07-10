@@ -45,11 +45,11 @@ class RouteOptimizeType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_NONE,
             self::VALUE_THRU_ALL,
             self::VALUE_DESTINATION_FIXED,
-        );
+        ];
     }
     /**
      * Method returning the class name

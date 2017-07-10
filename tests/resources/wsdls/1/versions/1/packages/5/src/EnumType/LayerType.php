@@ -69,7 +69,7 @@ class LayerType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_BASE_MAP,
             self::VALUE_SCALE_OF_MILES,
             self::VALUE_ROUTE_LEGEND,
@@ -77,7 +77,7 @@ class LayerType
             self::VALUE_HAZ_MAT_LEGEND,
             self::VALUE_TRAFFIC_LEGEND,
             self::VALUE_POINT_MAP,
-        );
+        ];
     }
     /**
      * Method returning the class name

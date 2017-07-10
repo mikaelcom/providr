@@ -57,13 +57,13 @@ class WeatherAlertCertainty
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_OBSERVED,
             self::VALUE_LIKELY,
             self::VALUE_POSSIBLE,
             self::VALUE_UNLIKELY,
             self::VALUE_UNKNOWN,
-        );
+        ];
     }
     /**
      * Method returning the class name

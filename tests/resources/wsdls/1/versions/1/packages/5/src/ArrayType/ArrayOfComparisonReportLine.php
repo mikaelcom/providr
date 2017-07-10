@@ -27,7 +27,7 @@ class ArrayOfComparisonReportLine extends AbstractStructArrayBase
      * @uses ArrayOfComparisonReportLine::setComparisonReportLine()
      * @param \StructType\ComparisonReportLine[] $comparisonReportLine
      */
-    public function __construct(array $comparisonReportLine = array())
+    public function __construct(array $comparisonReportLine = [])
     {
         $this
             ->setComparisonReportLine($comparisonReportLine);
@@ -51,7 +51,7 @@ class ArrayOfComparisonReportLine extends AbstractStructArrayBase
      * @param \StructType\ComparisonReportLine[] $comparisonReportLine
      * @return \ArrayType\ArrayOfComparisonReportLine
      */
-    public function setComparisonReportLine(array $comparisonReportLine = array())
+    public function setComparisonReportLine(array $comparisonReportLine = [])
     {
         foreach ($comparisonReportLine as $arrayOfComparisonReportLineComparisonReportLineItem) {
             // validation for constraint: itemType

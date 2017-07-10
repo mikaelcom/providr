@@ -27,7 +27,7 @@ class ArrayOfCalculateMilesReport extends AbstractStructArrayBase
      * @uses ArrayOfCalculateMilesReport::setCalculateMilesReport()
      * @param \StructType\CalculateMilesReport[] $calculateMilesReport
      */
-    public function __construct(array $calculateMilesReport = array())
+    public function __construct(array $calculateMilesReport = [])
     {
         $this
             ->setCalculateMilesReport($calculateMilesReport);
@@ -51,7 +51,7 @@ class ArrayOfCalculateMilesReport extends AbstractStructArrayBase
      * @param \StructType\CalculateMilesReport[] $calculateMilesReport
      * @return \ArrayType\ArrayOfCalculateMilesReport
      */
-    public function setCalculateMilesReport(array $calculateMilesReport = array())
+    public function setCalculateMilesReport(array $calculateMilesReport = [])
     {
         foreach ($calculateMilesReport as $arrayOfCalculateMilesReportCalculateMilesReportItem) {
             // validation for constraint: itemType

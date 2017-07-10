@@ -321,7 +321,7 @@ class POIType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_ALL,
             self::VALUE_CITY,
             self::VALUE_ZIP,
@@ -371,7 +371,7 @@ class POIType
             self::VALUE_RAILWAY_STATION,
             self::VALUE_RENT_ACAR,
             self::VALUE_REST_AREA,
-        );
+        ];
     }
     /**
      * Method returning the class name

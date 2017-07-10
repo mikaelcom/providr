@@ -45,11 +45,11 @@ class OutOfRouteCompliance
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_STRICT,
             self::VALUE_MODERATE,
             self::VALUE_NONE,
-        );
+        ];
     }
     /**
      * Method returning the class name

@@ -27,7 +27,7 @@ class ArrayOfLegend extends AbstractStructArrayBase
      * @uses ArrayOfLegend::setLegend()
      * @param \StructType\Legend[] $legend
      */
-    public function __construct(array $legend = array())
+    public function __construct(array $legend = [])
     {
         $this
             ->setLegend($legend);
@@ -51,7 +51,7 @@ class ArrayOfLegend extends AbstractStructArrayBase
      * @param \StructType\Legend[] $legend
      * @return \ArrayType\ArrayOfLegend
      */
-    public function setLegend(array $legend = array())
+    public function setLegend(array $legend = [])
     {
         foreach ($legend as $arrayOfLegendLegendItem) {
             // validation for constraint: itemType

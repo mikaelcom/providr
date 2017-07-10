@@ -117,7 +117,7 @@ class POIGenericType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_ALL,
             self::VALUE_WEIGHT_STATION,
             self::VALUE_CAT_SCALE,
@@ -133,7 +133,7 @@ class POIGenericType
             self::VALUE_HIGHWAY_EXIT,
             self::VALUE_MAJOR_AIRPORT,
             self::VALUE_EVENT_FACILITY,
-        );
+        ];
     }
     /**
      * Method returning the class name

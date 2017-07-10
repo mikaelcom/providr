@@ -27,7 +27,7 @@ class ArrayOfModul extends AbstractStructArrayBase
      * @uses ArrayOfModul::setModul()
      * @param \StructType\Modul[] $modul
      */
-    public function __construct(array $modul = array())
+    public function __construct(array $modul = [])
     {
         $this
             ->setModul($modul);
@@ -51,7 +51,7 @@ class ArrayOfModul extends AbstractStructArrayBase
      * @param \StructType\Modul[] $modul
      * @return \ArrayType\ArrayOfModul
      */
-    public function setModul(array $modul = array())
+    public function setModul(array $modul = [])
     {
         foreach ($modul as $arrayOfModulModulItem) {
             // validation for constraint: itemType

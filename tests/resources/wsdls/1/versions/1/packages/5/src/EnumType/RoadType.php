@@ -99,7 +99,7 @@ class RoadType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_INTER_STATE_RURAL,
             self::VALUE_DIVIDED_RURAL,
             self::VALUE_PRIMARY_RURAL,
@@ -112,7 +112,7 @@ class RoadType
             self::VALUE_FERRIES_URBAN,
             self::VALUE_SECONDARY_URBAN,
             self::VALUE_LOCAL_URBAN,
-        );
+        ];
     }
     /**
      * Method returning the class name

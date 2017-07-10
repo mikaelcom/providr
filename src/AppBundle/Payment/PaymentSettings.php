@@ -11,7 +11,7 @@ class PaymentSettings
     /**
      * @param array $settings
      */
-    public function __construct(array $settings = array())
+    public function __construct(array $settings = [])
     {
         $this->settings = $settings;
     }

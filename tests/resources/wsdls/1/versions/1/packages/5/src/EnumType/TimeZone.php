@@ -105,7 +105,7 @@ class TimeZone
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_LOCAL,
             self::VALUE_SYSTEM,
             self::VALUE_HAWAII,
@@ -119,7 +119,7 @@ class TimeZone
             self::VALUE_NEWFOUNDLAND,
             self::VALUE_GMT,
             self::VALUE_UTC,
-        );
+        ];
     }
     /**
      * Method returning the class name

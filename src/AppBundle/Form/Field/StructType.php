@@ -21,11 +21,11 @@ class StructType extends AbstractType
     public function configureOptions(OptionsResolver $resolver)
     {
         parent::configureOptions($resolver);
-        $resolver->setDefaults(array(
+        $resolver->setDefaults([
             '_ctrl' => null,
             'struct_type' => '',
             'struct_file' => '',
-        ));
+        ]);
     }
     public function getParent()
     {
