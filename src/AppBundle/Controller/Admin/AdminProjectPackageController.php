@@ -312,6 +312,7 @@ class AdminProjectPackageController extends AdminController
                             'class' => 'hidden',
                         ],
                         'csrf_protection' => false,
+                        'translation_domain' => false,
                     ]);
                 }
             }
@@ -321,6 +322,7 @@ class AdminProjectPackageController extends AdminController
         } else {
             $fieldsForm = $form->create($baseFormName, null, [
                 'compound' => true,
+                'translation_domain' => false,
             ]);
             $structFieldGenerator->addStructToForm($fieldsForm, $struct, $this);
         }
