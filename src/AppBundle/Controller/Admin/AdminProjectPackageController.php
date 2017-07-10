@@ -162,9 +162,9 @@ class AdminProjectPackageController extends AdminController
         ]);
         $structType = str_replace('$', '\\', $request->query->get('struct_type'));
         $structClass = $classInspector->getStructClass($structType);
-        if (!$structClass->getFileName()) {
+        if (!$structClass || !$structClass->getFileName()) {
             $structClass = $classInspector->getArrayClass($structType);
-            if (!$structClass->getFileName()) {
+            if (!$structClass || !$structClass->getFileName()) {
                 $struct = new StructEnum($classInspector, $structClass);
             } else {
                 $struct = new StructArray($classInspector, $structClass);

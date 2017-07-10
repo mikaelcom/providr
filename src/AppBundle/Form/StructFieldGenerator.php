@@ -73,7 +73,7 @@ class StructFieldGenerator
             $options['allow_add'] = true;
             $options['attr']['data-duplicable-field'] = 1;
             $options['label_attr'] = [
-                'class' => 'hidden',
+                'class' => 'hidden'
             ];
             $options['entry_type'] = $this->getFieldType($struct, true);
             $options['entry_options'] = $this->getFieldOptions($struct, $controller, true);
@@ -105,12 +105,12 @@ class StructFieldGenerator
         $defaultOptions = [
             'attr' => [
                 'placeholder' => self::getCleanedStructType($struct),
-                'title' => self::getCleanedStructType($struct),
+                'title' => self::getCleanedStructType($struct)
             ],
             'label' => $struct->getName(),
             'required' => $struct->isRequired(),
             'error_bubbling' => true,
-            'data' => $struct->getDefaultValue($useBasicType),
+            'data' => $struct->getDefaultValue($useBasicType)
         ];
         $pattern = $struct->getPattern();
         if (!empty($pattern)) {
@@ -126,10 +126,11 @@ class StructFieldGenerator
     }
     /**
      * @param AbstractGeneratedStruct $struct
-     * @return mixed
+     * @return string
      */
     private static function getCleanedStructType(AbstractGeneratedStruct $struct)
     {
-        return str_replace('[]', '', $struct->getType());
+        $type = $struct->getType();
+        return (strpos($type, '\\') !== false ? '\\' : '') . ltrim(str_replace('[]', '', $type), '\\');
     }
 }

@@ -2,11 +2,6 @@
 
 namespace AppBundle\ClassInspector;
 
-use TokenReflection\ReflectionClass;
-use TokenReflection\ReflectionBase;
-use TokenReflection\ReflectionProperty;
-use TokenReflection\ReflectionAnnotation;
-
 abstract class AbstractGeneratedStruct extends AbstractInspectorAware
 {
     /**
@@ -14,7 +9,7 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
      */
     private $isAbstractClass;
     /**
-     * @var ReflectionClass[]|string[]
+     * @var \ReflectionClass[]|string[]
      */
     private $childrenClasses;
     /**
@@ -22,15 +17,15 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
      */
     private $fileName;
     /**
-     * @var null|bool|ReflectionClass
+     * @var null|bool|\ReflectionClass
      */
     private $structClass;
     /**
-     * @var null|bool|ReflectionClass
+     * @var null|bool|\ReflectionClass
      */
     private $arrayClass;
     /**
-     * @var null|bool|ReflectionClass
+     * @var null|bool|\ReflectionClass
      */
     private $enumClass;
     /**
@@ -66,11 +61,11 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
      */
     private $pattern;
     /**
-     * @return ReflectionBase|ReflectionClass
+     * @return \ReflectionClass|\ReflectionParameter|\ReflectionProperty
      */
     abstract public function getReflection();
     /**
-     * @return ReflectionBase
+     * @return string
      */
     abstract protected function getFilePath();
     /**
@@ -95,7 +90,7 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
                 $this->isAbstractClass = $this->getStructClass()->isAbstract();
             } elseif ($this->isArrayClass()) {
                 $this->isAbstractClass = $this->getArrayClass()->isAbstract();
-            } elseif ($this->getReflection() instanceof ReflectionClass) {
+            } elseif ($this->getReflection() instanceof \ReflectionClass) {
                 $this->isAbstractClass = $this->getReflection()->isAbstract();
             }
         }
@@ -111,15 +106,15 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
             if ($this->isAbstractClass()) {
                 $classes = [];
                 if ($this->isStructClass()) {
-                    $classes = $this->getStructClass()->getDirectSubclasses();
+                    $classes = $this->getSubClasses($this->getStructClass());
                 } elseif ($this->isArrayClass()) {
-                    $classes = $this->getArrayClass()->getDirectSubclasses();
-                } elseif ($this->getReflection() instanceof ReflectionClass) {
-                    $classes = $this->getReflection()->getDirectSubclasses();
+                    $classes = $this->getSubClasses($this->getArrayClass());
+                } elseif ($this->getReflection() instanceof \ReflectionClass) {
+                    $classes = $this->getSubClasses($this->getReflection());
                 }
-                /** @var ReflectionClass $class */
+                /** @var \ReflectionClass $class */
                 foreach ($classes as $class) {
-                    $childrenClasses['\\' . $class->getName()] = $onlyNames ? '\\' . $class->getName() : new Struct($this->inspector, $class);
+                    $childrenClasses['\\' . ltrim($class->getName(), '\\')] = $onlyNames ? '\\' . $class->getName() : new Struct($this->inspector, $class);
                 }
             }
             ksort($childrenClasses);
@@ -146,7 +141,7 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
         return $this->fileName;
     }
     /**
-     * @return ReflectionClass|null
+     * @return \ReflectionClass|null
      */
     public function getStructClass()
     {
@@ -161,12 +156,12 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
     public function isStructClass()
     {
         if (!isset($this->isStructClass)) {
-            $this->isStructClass = $this->getStructClass() instanceof ReflectionClass;
+            $this->isStructClass = $this->getStructClass() instanceof \ReflectionClass;
         }
         return $this->isStructClass;
     }
     /**
-     * @return ReflectionClass|null
+     * @return \ReflectionClass|null
      */
     public function getEnumClass()
     {
@@ -182,12 +177,12 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
     {
         if (!isset($this->isEnumClass)) {
             $enumClass = $this->getEnumClass();
-            $this->isEnumClass = ($enumClass instanceof ReflectionClass) && count($enumClass->getOwnConstants()) > 0;
+            $this->isEnumClass = ($enumClass instanceof \ReflectionClass) && count($enumClass->getConstants()) > 0;
         }
         return $this->isEnumClass;
     }
     /**
-     * @return ReflectionClass|null
+     * @return \ReflectionClass|null
      */
     public function getArrayClass()
     {
@@ -203,7 +198,7 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
     {
         if (!isset($this->isArrayClass)) {
             $arrayClass = $this->getArrayClass();
-            $this->isArrayClass = $arrayClass instanceof ReflectionClass && $arrayClass->hasOwnMethod('getAttributeName');
+            $this->isArrayClass = $arrayClass instanceof \ReflectionClass && $arrayClass->hasMethod('getAttributeName');
         }
         return $this->isArrayClass;
     }
@@ -250,15 +245,15 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
             $class = $this->getStructClass();
         } elseif ($this->isArrayClass()) {
             $class = $this->getArrayClass();
-        } elseif ($this->getReflection() instanceof ReflectionClass) {
+        } elseif ($this->getReflection() instanceof \ReflectionClass) {
             $class = $this->getReflection();
         }
-        if ($class instanceof ReflectionClass) {
+        if ($class instanceof \ReflectionClass) {
             $instance = call_user_func_array([
                 $class->getName(),
-                '__set_state',
+                '__set_state'
             ], [
-                $values,
+                $values
             ]);
         }
         return $instance;
@@ -270,7 +265,7 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
     {
         if (!isset($this->isRequired)) {
             $isRequired = false;
-            $shortDescription = $this->getReflection()->getAnnotation(ReflectionAnnotation::SHORT_DESCRIPTION);
+            $shortDescription = $this->getAnnotation($this->getReflection());
             if (!empty($shortDescription)) {
                 $parts = explode("\n", $shortDescription);
                 foreach ($parts as $part) {
@@ -298,12 +293,12 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
             } else {
                 $defaultValue = '';
             }
-            $shortDescription = $this->getReflection()->getAnnotation(ReflectionAnnotation::SHORT_DESCRIPTION);
+            $shortDescription = $this->getAnnotation($this->getReflection());
             if (!empty($shortDescription)) {
                 $parts = explode("\n", $shortDescription);
                 foreach ($parts as $part) {
                     if (stripos($part, 'default: ') !== false) {
-                        $defaultValue = str_replace('- default: ', '', $part);
+                        $defaultValue = trim(str_replace('* - default: ', '', $part));
                         break;
                     }
                 }
@@ -319,12 +314,12 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
     {
         if (!isset($this->pattern)) {
             $pattern = '';
-            $shortDescription = $this->getReflection()->getAnnotation(ReflectionAnnotation::SHORT_DESCRIPTION);
+            $shortDescription = $this->getAnnotation($this->getReflection());
             if (!empty($shortDescription)) {
                 $parts = explode("\n", $shortDescription);
                 foreach ($parts as $part) {
                     if (stripos($part, 'pattern: ') !== false) {
-                        $pattern = str_replace('- pattern: ', '', $part);
+                        $pattern = trim(str_replace('* - pattern: ', '', $part));
                         break;
                     }
                 }
@@ -332,5 +327,47 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
             $this->pattern = $pattern;
         }
         return $this->pattern;
+    }
+    /**
+     * @param string $reflection
+     * @param string $annotationName
+     * @return string|mixed
+     */
+    public function getAnnotation($reflection, $annotationName = null)
+    {
+        $annotation = '';
+        /** @var \ReflectionClass|\ReflectionProperty $reflection */
+        if (method_exists($reflection, 'getDocComment')) {
+            $annotation = $reflection->getDocComment();
+            if (!empty($annotationName)) {
+                foreach (explode("\n", $annotation) as $line) {
+                    if (stripos($line, $annotationName) !== false) {
+                        $matches = [];
+                        preg_match('/\*\s@' . $annotationName . '\s(.*)/', $line, $matches);
+                        $annotation = array_key_exists(1, $matches) ? $matches[1] : '';
+                        break;
+                    }
+                }
+            }
+        } elseif ($reflection instanceof \ReflectionParameter && stripos($reflection->getType(), '\\') !== false) {
+            return $this->getAnnotation(new \ReflectionClass($reflection->getType()), $annotationName);
+        }
+        return $annotation;
+    }
+    /**
+     * @param \ReflectionClass $parentClass
+     * @return \ReflectionClass[]
+     */
+    protected function getSubClasses(\ReflectionClass $parentClass)
+    {
+        $subClasses = [];
+        $classes = $this->inspector->getStructClasses();
+        /** @var \ReflectionClass $class */
+        foreach ($classes as $class) {
+            if ($class->getParentClass() && $class->getParentClass()->getName() === $parentClass->getName()) {
+                $subClasses[] = $class;
+            }
+        }
+        return $subClasses;
     }
 }

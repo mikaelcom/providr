@@ -2,8 +2,6 @@
 
 namespace AppBundle\ClassInspector;
 
-use TokenReflection\ReflectionClass;
-
 class SoapHeader extends AbstractInspectorAware
 {
     /**
@@ -23,7 +21,7 @@ class SoapHeader extends AbstractInspectorAware
      */
     protected $required;
     /**
-     * @var ReflectionClass
+     * @var \ReflectionClass
      */
     protected $class;
     /**
@@ -43,7 +41,7 @@ class SoapHeader extends AbstractInspectorAware
         $this->class = $this->inspector->getStructClass($classname);
     }
     /**
-     * @return ReflectionClass
+     * @return \ReflectionClass
      */
     public function getClass()
     {

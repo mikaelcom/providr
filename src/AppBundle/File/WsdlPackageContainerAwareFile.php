@@ -144,6 +144,14 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
         return $packageFile->getZipPath();
     }
     /**
+     * @param WsdlPackage $package
+     * @return boolean
+     */
+    public function loadVendorAutoloadFile(WsdlPackage $package = null)
+    {
+        return $this->getPackageFile($package)->loadVendorAutoloadFile();
+    }
+    /**
      * @param WsdlVersion $version
      * @return WsdlPackageContainerAwareFile
      */

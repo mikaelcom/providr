@@ -2,19 +2,17 @@
 
 namespace AppBundle\ClassInspector;
 
-use TokenReflection\ReflectionClass;
-
 class Struct extends AbstractGeneratedStruct
 {
     /**
-     * @var ReflectionClass
+     * @var \ReflectionClass
      */
     protected $struct;
     /**
      * @param Inspector $inspector
      * @param Operation $operation
      */
-    public function __construct(Inspector $inspector, ReflectionClass $struct)
+    public function __construct(Inspector $inspector, \ReflectionClass $struct)
     {
         parent::__construct($inspector);
         $this->struct = $struct;
@@ -48,7 +46,7 @@ class Struct extends AbstractGeneratedStruct
         return $this->struct->getFileName();
     }
     /**
-     * @return ReflectionClass
+     * @return \ReflectionClass
      */
     public function getReflection()
     {

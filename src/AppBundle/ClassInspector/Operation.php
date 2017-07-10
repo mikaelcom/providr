@@ -2,15 +2,10 @@
 
 namespace AppBundle\ClassInspector;
 
-use TokenReflection\ReflectionMethod;
-use TokenReflection\ReflectionClass;
-use TokenReflection\ReflectionAnnotation;
-use TokenReflection\ReflectionParameter;
-
 class Operation extends AbstractInspectorAware
 {
     /**
-     * @var ReflectionMethod $method
+     * @var \ReflectionMethod $method
      */
     protected $method;
     /**
@@ -36,9 +31,9 @@ class Operation extends AbstractInspectorAware
     ];
     /**
      * Inspector $inspector
-     * @param ReflectionMethod $method
+     * @param \ReflectionMethod $method
      */
-    public function __construct(Inspector $inspector, ReflectionMethod $method)
+    public function __construct(Inspector $inspector, \ReflectionMethod $method)
     {
         parent::__construct($inspector);
         $this->method = $method;
@@ -70,7 +65,7 @@ class Operation extends AbstractInspectorAware
     public function getSoapHeadersDeclarations()
     {
         $declarations = [];
-        $shortDescription = $this->method->getAnnotation(ReflectionAnnotation::SHORT_DESCRIPTION);
+        $shortDescription = $this->getAnnotation($this->method);
         if (!empty($shortDescription)) {
             $parts = explode("\n", $shortDescription);
             foreach ($parts as $part) {
@@ -126,7 +121,7 @@ class Operation extends AbstractInspectorAware
     {
         if (!isset($this->parameters)) {
             $parameters = [];
-            /** @var ReflectionParameter $parameter */
+            /** @var \ReflectionParameter $parameter */
             foreach ($this->method->getParameters() as $parameter) {
                 $parameters[$parameter->getName()] = new Parameter($this->inspector, $this, $parameter);
             }

@@ -2,12 +2,10 @@
 
 namespace AppBundle\ClassInspector;
 
-use TokenReflection\ReflectionParameter;
-
 class Parameter extends AbstractGeneratedStruct
 {
     /**
-     * @var ReflectionParameter
+     * @var \ReflectionParameter
      */
     protected $parameter;
     /**
@@ -18,7 +16,7 @@ class Parameter extends AbstractGeneratedStruct
      * @param Inspector $inspector
      * @param Operation $operation
      */
-    public function __construct(Inspector $inspector, Operation $operation, ReflectionParameter $parameter)
+    public function __construct(Inspector $inspector, Operation $operation, \ReflectionParameter $parameter)
     {
         parent::__construct($inspector);
         $this->operation = $operation;
@@ -36,7 +34,7 @@ class Parameter extends AbstractGeneratedStruct
      */
     public function getType()
     {
-        return $this->parameter->getOriginalTypeHint();
+        return $this->parameter->getType();
     }
     /**
      * @return Parameter
@@ -50,10 +48,10 @@ class Parameter extends AbstractGeneratedStruct
      */
     protected function getFilePath()
     {
-        return $this->parameter->getFileName();
+        return $this->operation->getFileName();
     }
     /**
-     * @return ReflectionParameter
+     * @return \ReflectionParameter
      */
     public function getReflection()
     {

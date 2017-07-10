@@ -45,7 +45,7 @@ services:
     # package inspector and data mapper
     providr.package_inspector:
         class: AppBundle\ClassInspector\Inspector
-        arguments: ['@providr.wsdl_package_file']
+        arguments: ['@providr.wsdl_package_file', '@filesystem']
     providr.package_data_mapper:
         class: AppBundle\Form\DataToStructMapper
         arguments: ['@providr.package_inspector']

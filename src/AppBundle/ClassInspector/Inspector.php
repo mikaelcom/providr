@@ -3,13 +3,9 @@
 namespace AppBundle\ClassInspector;
 
 use AppBundle\Generator\Options;
-use TokenReflection\Broker;
-use TokenReflection\Broker\Backend\Memory;
-use TokenReflection\Exception\BrokerException;
-use TokenReflection\ReflectionClass;
-use TokenReflection\ReflectionMethod;
 use AppBundle\Entity\WsdlPackage;
 use AppBundle\File\WsdlPackageContainerAwareFile;
+use AppBundle\File\SplFileInfo;
 
 class Inspector
 {
@@ -18,20 +14,19 @@ class Inspector
      */
     protected $packageFile;
     /**
-     * @var Broker $broker
-     */
-    protected $broker;
-    /**
      * @var Operation[]
      */
     protected $operations;
+    /**
+     * @var \ReflectionClass[]
+     */
+    protected $classes;
     /**
      * @param WsdlPackageContainerAwareFile $packageFile
      */
     public function __construct(WsdlPackageContainerAwareFile $packageFile = null)
     {
         $this->packageFile = $packageFile;
-        $this->broker = new Broker(new Memory());
     }
     /**
      * @param WsdlPackage $wsdlPackage
@@ -43,18 +38,11 @@ class Inspector
         return $this;
     }
     /**
-     * @return string
-     */
-    public function getServiceClassesPath()
-    {
-        return $this->getClassesPath(Options::SERVICES_FOLDER);
-    }
-    /**
-     * @return ReflectionClass[]
+     * @return \ReflectionClass[]
      */
     public function getServiceClasses()
     {
-        return $this->getClasses($this->getServiceClassesPath());
+        return $this->getClasses(Options::SERVICES_FOLDER);
     }
     /**
      * @return Operation[]
@@ -67,9 +55,9 @@ class Inspector
         if (!isset($this->operations[$orderOperations])) {
             $operations = [];
             foreach ($this->getServiceClasses() as $class) {
-                /** @var ReflectionMethod $method */
+                /** @var \ReflectionMethod $method */
                 foreach ($class->getMethods() as $method) {
-                    if ($method->getName() !== '__toString' && $method->getName() !== 'getResult' && substr($method->getName(), 0, strlen('setSoapHeader')) !== 'setSoapHeader') {
+                    if ($method->getDeclaringClass()->getName() === $class->getName() && $method->getName() !== '__toString' && $method->getName() !== 'getResult' && substr($method->getName(), 0, strlen('setSoapHeader')) !== 'setSoapHeader') {
                         $operations[$method->getName()] = new Operation($this, $method);
                     }
                 }
@@ -122,70 +110,49 @@ class Inspector
         return $parameters;
     }
     /**
-     * @return string
-     */
-    public function getStructClassesPath()
-    {
-        return $this->getClassesPath(Options::STRUCTS_FOLDER);
-    }
-    /**
-     * @return ReflectionClass[]
+     * @return \ReflectionClass[]
      */
     public function getStructClasses()
     {
-        return $this->getClasses($this->getStructClassesPath());
+        return $this->getClasses(Options::STRUCTS_FOLDER);
     }
     /**
      * @param string $namespacedName
-     * @return ReflectionClass
+     * @return \ReflectionClass
      */
     public function getStructClass($namespacedName)
     {
-        return $this->getClass($this->getStructClassesPath(), $namespacedName);
+        return $this->getClass(Options::STRUCTS_FOLDER, $namespacedName);
     }
     /**
-     * @return string
-     */
-    public function getArrayClassesPath()
-    {
-        return $this->getClassesPath(Options::ARRAYS_FOLDER);
-    }
-    /**
-     * @return ReflectionClass[]
+     * @return \ReflectionClass[]
      */
     public function getArrayClasses()
     {
-        return $this->getClasses($this->getArrayClassesPath());
+        return $this->getClasses(Options::ARRAYS_FOLDER);
     }
     /**
      * @param string $namespacedName
-     * @return ReflectionClass
+     * @return \ReflectionClass
      */
     public function getArrayClass($namespacedName)
     {
-        return $this->getClass($this->getArrayClassesPath(), $namespacedName);
+        return $this->getClass(Options::ARRAYS_FOLDER, $namespacedName);
     }
     /**
-     * @return string
-     */
-    public function getEnumClassesPath()
-    {
-        return $this->getClassesPath(Options::ENUMS_FOLDER);
-    }
-    /**
-     * @return ReflectionClass[]
+     * @return \ReflectionClass[]
      */
     public function getEnumClasses()
     {
-        return $this->getClasses($this->getEnumClassesPath());
+        return $this->getClasses(Options::ENUMS_FOLDER);
     }
     /**
      * @param string $namespacedName
-     * @return ReflectionClass
+     * @return \ReflectionClass
      */
     public function getEnumClass($namespacedName)
     {
-        return $this->getClass($this->getEnumClassesPath(), $namespacedName);
+        return $this->getClass(Options::ENUMS_FOLDER, $namespacedName);
     }
     /**
      * @return string
@@ -195,41 +162,44 @@ class Inspector
         return sprintf('%s/', $this->packageFile->getPackageDir());
     }
     /**
-     * @param string $type
-     * @return string
-     */
-    protected function getClassesPath($type)
-    {
-        return sprintf('%s/src/%s/', $this->packageFile->getPackageDir(), $this->packageFile->getPackage()->getOptionValue($type));
-    }
-    /**
-     * @throws BrokerException If the given directory does not exist.
-     * @throws BrokerException If the given directory could not be processed.
      * @param string $path
      * @param array $filters
-     * @return ReflectionClass[]
+     * @return \ReflectionClass[]
      */
     protected function getClasses($path)
     {
-        if (is_dir($path)) {
-            $this->broker->processDirectory($path);
-            return $this->broker->getClasses();
+        if (!isset($this->classes)) {
+            $this->classes = [];
         }
-        return [];
+        if (!isset($this->classes[$path])) {
+            $this->packageFile->loadVendorAutoloadFile();
+            $pathValue = $this->packageFile->getPackage()->getOptionValue($path);
+            $namespaceValue = trim($this->packageFile->getPackage()->getOptionValue(Options::NAMESPACE_PREFIX), '\\');
+            $classes = [];
+            /** @var SplFileInfo[] $files */
+            $files = $this->packageFile->getFiles('src/' . $this->packageFile->getPackage()->getOptionValue($path));
+            /** @var SplFileInfo $file */
+            foreach ($files as $file) {
+                $class = new \ReflectionClass(implode('\\', [
+                    $namespaceValue,
+                    $pathValue,
+                    str_replace('.php', '', $file->getFilename()), // getBaseName is empty for unicode names!!
+                ]));
+                $classes['\\' . ltrim($class->getName(), '\\')] = $class;
+            }
+            $this->classes[$path] = $classes;
+        }
+        return $this->classes[$path];
     }
     /**
-     * @throws BrokerException If the given directory does not exist.
-     * @throws BrokerException If the given directory could not be processed.
      * @param string $path
      * @param string $className
-     * @return ReflectionClass[]
+     * @return \ReflectionClass
      */
     protected function getClass($path, $className)
     {
-        if (is_dir($path)) {
-            $this->broker->processDirectory($path);
-            return $this->broker->getClass($className);
-        }
-        return [];
+        $classes = $this->getClasses($path);
+        $className = '\\' . ltrim($className, '\\');
+        return array_key_exists($className, $classes) ? $classes[$className] : null;
     }
 }

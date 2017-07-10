@@ -122,7 +122,8 @@ class WsdlPackageFile extends AbstractFile
      */
     public function getFiles($from = '')
     {
-        return (new Finder())->in(sprintf('%s/%s', $this->getPackageDir(), $from))->depth(0)->sortByName();
+        $dir = sprintf('%s/%s', $this->getPackageDir(), $from);
+        return is_dir($dir) ? (new Finder())->in($dir)->depth(0)->sortByName() : [];
     }
     /**
      * @throws UndefinedPropertyException

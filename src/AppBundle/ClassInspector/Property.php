@@ -2,18 +2,14 @@
 
 namespace AppBundle\ClassInspector;
 
-use TokenReflection\ReflectionProperty;
-use TokenReflection\ReflectionBase;
-use TokenReflection\ReflectionClass;
-
 class Property extends AbstractGeneratedStruct
 {
     /**
-     * @var ReflectionParameter
+     * @var AbstractGeneratedStruct
      */
     protected $parameter;
     /**
-     * @var ReflectionProperty
+     * @var \ReflectionProperty
      */
     protected $property;
     /**
@@ -29,7 +25,7 @@ class Property extends AbstractGeneratedStruct
      * @param AbstractGeneratedStruct $parameter
      * @param Operation $operation
      */
-    public function __construct(Inspector $inspector, AbstractGeneratedStruct $parameter, ReflectionProperty $property)
+    public function __construct(Inspector $inspector, AbstractGeneratedStruct $parameter, \ReflectionProperty $property)
     {
         parent::__construct($inspector);
         $this->parameter = $parameter;
@@ -47,7 +43,7 @@ class Property extends AbstractGeneratedStruct
      */
     public function getType()
     {
-        return implode('', $this->property->getAnnotation('var'));
+        return $this->getAnnotation($this->property, 'var');
     }
     /**
      * @return AbstractGeneratedStruct
@@ -66,10 +62,10 @@ class Property extends AbstractGeneratedStruct
     public function getSetterMethodUsesAnnotations()
     {
         $setterMethod = $this->getSetterMethod();
-        if ($setterMethod instanceof ReflectionBase) {
-            $annotations = $setterMethod->getAnnotation('uses');
+        if ($setterMethod instanceof \ReflectionMethod) {
+            $annotations = $this->getAnnotation($setterMethod, 'uses');
             return is_array($annotations) ? $annotations : [
-                $annotations,
+                $annotations
             ];
         }
         return [];
@@ -110,10 +106,10 @@ class Property extends AbstractGeneratedStruct
             $values = [];
             if ($this->isValueAnEnumerationValue()) {
                 $enumerationClass = $this->inspector->getEnumClass($this->getUsedEnumerationClassInSetter());
-                if ($enumerationClass instanceof ReflectionClass) {
-                    $constants = $enumerationClass->getConstantReflections();
-                    foreach ($constants as $constant) {
-                        $values[$constant->getValue()] = $constant->getValue();
+                if ($enumerationClass instanceof \ReflectionClass) {
+                    $constants = $enumerationClass->getConstants();
+                    foreach ($constants as $name => $value) {
+                        $values[$value] = $name;
                     }
                 }
             }
@@ -127,10 +123,10 @@ class Property extends AbstractGeneratedStruct
      */
     protected function getFilePath()
     {
-        return $this->property->getFileName();
+        return $this->parameter->getFileName();
     }
     /**
-     * @return ReflectionProperty
+     * @return \ReflectionProperty
      */
     public function getReflection()
     {
