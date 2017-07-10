@@ -142,6 +142,8 @@
             if (selectedStruct !== '') {
                 $element.attr('disabled', 'disabled');
                 vm.ctrl.loadStructDetails(event, fieldName, selectedStruct).then(selectedStructLoaded);
+            } else {
+                vm.ctrl.removeStructDetails(event);
             }
 
             function selectedStructLoaded() {
