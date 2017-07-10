@@ -38,7 +38,7 @@ abstract class AbstractProjectController extends Controller
      */
     private static $domains = [
         'admin',
-        'public',
+        'public'
     ];
     /**
      * @throws \InvalidaArgumentException
@@ -85,13 +85,10 @@ abstract class AbstractProjectController extends Controller
      */
     protected function renderProject(Request $request, Wsdl $wsdl, WsdlVersion $version = null, WsdlPackage $package = null, $dirname = '', $filename = '', array $args = [])
     {
-        $wsdlPackageFile = $this->getWsdlPackageFile();
+        $wsdlPackageFile = $this->getWsdlPackageFile($package);
         $file = null;
-        if (isset($package)) {
-            $wsdlPackageFile->setPackage($package);
-            if (!empty($filename)) {
-                $file = $wsdlPackageFile->getFile($wsdlPackageFile->getFilePath($filename));
-            }
+        if (!empty($filename)) {
+            $file = $wsdlPackageFile->getFile($wsdlPackageFile->getFilePath($filename));
         }
         return $this->setWsdl($wsdl)->setWsdlVersion($version)->setWsdlPackage($package)->render('AppBundle:Project:view_project.html.twig', array_merge([
             'entity' => $wsdl,
@@ -103,7 +100,7 @@ abstract class AbstractProjectController extends Controller
             'file' => $file,
             'tab' => 'sources',
             'isDir' => empty($filename),
-            'isFile' => !empty($filename),
+            'isFile' => !empty($filename)
         ], $args));
     }
     /**

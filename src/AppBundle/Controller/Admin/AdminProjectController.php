@@ -31,7 +31,7 @@ class AdminProjectController extends AdminController
     public function deleteAction(Request $request)
     {
         if ($this->validateDeleteForm($request, $request->attributes->getInt('id'))) {
-            $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->getInt('id'), $this->getUser());
+            $wsdl = $this->getProject($request);
             if ($wsdl->canBeDeleted()) {
                 $this->getWsdlRepository()->markAsToBeDeleted($wsdl->getId());
             }
@@ -190,7 +190,7 @@ class AdminProjectController extends AdminController
      */
     public function viewAction(Request $request)
     {
-        $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->getInt('id'), $this->getUser());
+        $wsdl = $this->getProject($request);
         $version = $wsdl->getLastVersion();
         $package = $version ? $version->getLastPackage() : null;
         return $this->renderProject($request, $wsdl, $version, $package);

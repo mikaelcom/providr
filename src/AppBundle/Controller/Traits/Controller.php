@@ -110,9 +110,14 @@ trait Controller
     /**
      * @return WsdlPackageContainerAwareFile
      */
-    public function getWsdlPackageFile()
+    public function getWsdlPackageFile(WsdlPackage $wsdlPackage = null)
     {
-        return $this->get('providr.wsdl_package_file');
+        /** @var WsdlPackageContainerAwareFile $file */
+        $file = $this->get('providr.wsdl_package_file');
+        if (isset($wsdlPackage)) {
+            $file->setPackage($wsdlPackage);
+        }
+        return $file;
     }
     /**
      * @return WsdlVersionContainerAwareFile

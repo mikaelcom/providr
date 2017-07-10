@@ -24,7 +24,7 @@ class AdminProjectVersionController extends AdminController
     public function deleteAction(Request $request)
     {
         if ($this->validateDeleteForm($request, $request->attributes->getInt('versionId'))) {
-            $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $this->getUser());
+            $version = $this->getVersion($request);
             if ($version->canBeDeleted()) {
                 $this->getWsdlVersionRepository()->markAsToBeDeleted($version->getId());
             }
@@ -77,7 +77,7 @@ class AdminProjectVersionController extends AdminController
      */
     public function newProjectVersionAction(Request $request)
     {
-        $wsdl = $this->getWsdlRepository()->findOneByIdAndUser($request->attributes->getInt('id'), $this->getUser());
+        $wsdl = $this->getProject($request);
         $form = $this->getNewVersionForm($wsdl);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
@@ -93,10 +93,8 @@ class AdminProjectVersionController extends AdminController
                     $file->move($this->getParameter('upload_directory'), $fileName);
                     $versionCreation->file = realpath(sprintf('%s/%s', $this->getParameter('upload_directory'), $fileName));
                 }
-                // Wsdl Version
                 $em = $this->getDoctrine()->getManager();
                 $em->persist($wsdlVersion = $versionCreation->hydrateVersion($wsdl));
-                // Wsdl Package
                 $em->persist($wsdlVersion->hydrateWsdlPackage());
                 $em->flush();
             }
@@ -117,7 +115,7 @@ class AdminProjectVersionController extends AdminController
      */
     public function viewAction(Request $request)
     {
-        $version = $this->getWsdlVersionRepository()->findOneByIdsAndUser($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $this->getUser());
+        $version = $this->getVersion($request);
         $wsdl = $version->getWsdl();
         $package = $version->getLastPackage();
         return $this->renderProject($request, $wsdl, $version, $package);

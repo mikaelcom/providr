@@ -8,6 +8,10 @@ use Doctrine\Common\Collections\Criteria;
 trait ArrayUtility
 {
     private $specialCollections = [];
+    /**
+     * @param Collection $array
+     * @return NULL|mixed
+     */
     protected function getFirst(Collection $array)
     {
         if ($array->count() > 0 && $array->offsetExists(0)) {
@@ -15,6 +19,10 @@ trait ArrayUtility
         }
         return null;
     }
+    /**
+     * @param Collection $array
+     * @return NULL|mixed
+     */
     protected function getLast(Collection $array)
     {
         if ($array->count() > 0 && $array->offsetExists($array->count() - 1)) {
@@ -32,7 +40,7 @@ trait ArrayUtility
     protected function filterSpecialCollection($index, Collection $collection, Criteria $criteria)
     {
         if (!is_scalar($index)) {
-            return $collection;
+            return $collection->matching($criteria);
         }
         $key = sprintf('%s_%s', get_called_class(), $index);
         if (!array_key_exists($key, $this->specialCollections)) {
