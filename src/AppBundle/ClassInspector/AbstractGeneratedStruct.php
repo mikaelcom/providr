@@ -57,9 +57,9 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
      */
     private $defaultValue;
     /**
-     * @var string
+     * @var mixed[]
      */
-    private $pattern;
+    private $commentValues;
     /**
      * @return \ReflectionClass|\ReflectionParameter|\ReflectionProperty
      */
@@ -251,9 +251,9 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
         if ($class instanceof \ReflectionClass) {
             $instance = call_user_func_array([
                 $class->getName(),
-                '__set_state'
+                '__set_state',
             ], [
-                $values
+                $values,
             ]);
         }
         return $instance;
@@ -293,40 +293,49 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
             } else {
                 $defaultValue = '';
             }
-            $shortDescription = $this->getAnnotation($this->getReflection());
-            if (!empty($shortDescription)) {
-                $parts = explode("\n", $shortDescription);
-                foreach ($parts as $part) {
-                    if (stripos($part, 'default: ') !== false) {
-                        $defaultValue = trim(str_replace('* - default: ', '', $part));
-                        break;
-                    }
-                }
-            }
-            $this->defaultValue = $defaultValue;
+            $this->defaultValue = $this->getDocCommentValue('default', $defaultValue);
         }
         return $this->defaultValue;
     }
     /**
-     * @return bool
+     * @return string
      */
     public function getPattern()
     {
-        if (!isset($this->pattern)) {
-            $pattern = '';
+        return $this->getDocCommentValue('pattern', '');
+    }
+    /**
+     * @return int
+     */
+    public function getMinLength()
+    {
+        return (int) $this->getDocCommentValue('minLength', 0);
+    }
+    /**
+     * @param string $name
+     * @param string $fallback
+     * @return string
+     */
+    public function getDocCommentValue($name, $fallback = '')
+    {
+        if (!isset($this->commentValues)) {
+            $this->commentValues = [];
+        }
+        if (!isset($this->commentValues[$name])) {
+            $value = $fallback;
             $shortDescription = $this->getAnnotation($this->getReflection());
             if (!empty($shortDescription)) {
                 $parts = explode("\n", $shortDescription);
                 foreach ($parts as $part) {
-                    if (stripos($part, 'pattern: ') !== false) {
-                        $pattern = trim(str_replace('* - pattern: ', '', $part));
+                    if (stripos($part, sprintf('%s: ', $name)) !== false) {
+                        $value = trim(str_replace(sprintf('* - %s: ', $name), '', $part));
                         break;
                     }
                 }
             }
-            $this->pattern = $pattern;
+            $this->commentValues[$name] = $value;
         }
-        return $this->pattern;
+        return $this->commentValues[$name];
     }
     /**
      * @param string $reflection

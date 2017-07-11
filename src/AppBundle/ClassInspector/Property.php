@@ -65,7 +65,7 @@ class Property extends AbstractGeneratedStruct
         if ($setterMethod instanceof \ReflectionMethod) {
             $annotations = $this->getAnnotation($setterMethod, 'uses');
             return is_array($annotations) ? $annotations : [
-                $annotations
+                $annotations,
             ];
         }
         return [];
@@ -108,8 +108,8 @@ class Property extends AbstractGeneratedStruct
                 $enumerationClass = $this->inspector->getEnumClass($this->getUsedEnumerationClassInSetter());
                 if ($enumerationClass instanceof \ReflectionClass) {
                     $constants = $enumerationClass->getConstants();
-                    foreach ($constants as $name => $value) {
-                        $values[$value] = $name;
+                    foreach ($constants as $value) {
+                        $values[$value] = $value;
                     }
                 }
             }

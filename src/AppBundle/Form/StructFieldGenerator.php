@@ -73,7 +73,7 @@ class StructFieldGenerator
             $options['allow_add'] = true;
             $options['attr']['data-duplicable-field'] = 1;
             $options['label_attr'] = [
-                'class' => 'hidden'
+                'class' => 'hidden',
             ];
             $options['entry_type'] = $this->getFieldType($struct, true);
             $options['entry_options'] = $this->getFieldOptions($struct, $controller, true);
@@ -105,18 +105,25 @@ class StructFieldGenerator
         $defaultOptions = [
             'attr' => [
                 'placeholder' => self::getCleanedStructType($struct),
-                'title' => self::getCleanedStructType($struct)
+                'title' => self::getCleanedStructType($struct),
             ],
             'label' => $struct->getName(),
             'required' => $struct->isRequired(),
             'error_bubbling' => true,
-            'data' => $struct->getDefaultValue($useBasicType)
+            'data' => $struct->getDefaultValue($useBasicType),
         ];
         $pattern = $struct->getPattern();
         if (!empty($pattern)) {
             $defaultOptions['attr']['placeholder'] .= sprintf(', pattern: %s', $pattern);
             $defaultOptions['attr']['title'] .= sprintf(', pattern: %s', $pattern);
             $defaultOptions['attr']['pattern'] = $pattern;
+        }
+        $minLength = $struct->getMinLength();
+        if ($minLength > 0) {
+            $defaultOptions['attr']['placeholder'] .= sprintf(', minlength: %s', $minLength);
+            $defaultOptions['attr']['title'] .= sprintf(', minlength: %s', $minLength);
+            $defaultOptions['attr']['minlength'] = $minLength;
+            $defaultOptions['required'] = true;
         }
         // label is dynamically set with angular with the remove link
         if ($useBasicType) {
