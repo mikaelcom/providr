@@ -294,17 +294,19 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
                 $defaultValue = '';
             }
             $this->defaultValue = $this->getDocCommentValue('default', $defaultValue);
-            switch ($this->getType()) {
-                case 'bool':
-                case 'boolean':
-                    $this->defaultValue = (bool) ($this->defaultValue === 'true' || $this->defaultValue);
-                    break;
-                case 'int':
-                    $this->defaultValue = (int) $this->defaultValue;
-                    break;
-                case 'float':
-                    $this->defaultValue = (float) $this->defaultValue;
-                    break;
+            if (!empty($this->defaultValue)) {
+                switch ($this->getType()) {
+                    case 'bool':
+                    case 'boolean':
+                        $this->defaultValue = (bool) ($this->defaultValue === 'true' || $this->defaultValue === true);
+                        break;
+                    case 'int':
+                        $this->defaultValue = (int) $this->defaultValue;
+                        break;
+                    case 'float':
+                        $this->defaultValue = (float) $this->defaultValue;
+                        break;
+                }
             }
         }
         return $this->defaultValue;

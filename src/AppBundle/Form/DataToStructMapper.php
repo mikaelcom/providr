@@ -93,9 +93,9 @@ class DataToStructMapper
             if ($struct instanceof Property) {
                 if ($struct->isValueAnEnumerationValue() && empty($data)) {
                     $data = null;
-                } elseif ($struct->getType() === 'int') {
+                } elseif ($struct->getType() === 'int' && !empty($data)) {
                     $data = (int) $data;
-                } elseif ($struct->getType() === 'float') {
+                } elseif ($struct->getType() === 'float' && !empty($data)) {
                     $data = (float) $data;
                 } elseif ($struct->getType() === 'bool' || $struct->getType() === 'boolean') {
                     $data = (bool) $data;
