@@ -274,7 +274,7 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
                     $isRequired |= stripos($part, 'minOccurs: 1') !== false;
                 }
             }
-            $this->isRequired = $isRequired;
+            $this->isRequired = $isRequired && $this->getType() !== 'bool';
         }
         return (bool) $this->isRequired;
     }
