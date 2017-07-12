@@ -2,7 +2,7 @@
 
 namespace AppBundle\ClassInspector;
 
-class SoapHeader extends AbstractInspectorAware
+class SoapHeader extends AbstractGeneratedStruct
 {
     /**
      * @var string
@@ -21,7 +21,7 @@ class SoapHeader extends AbstractInspectorAware
      */
     protected $required;
     /**
-     * @var \ReflectionClass
+     * @var Struct
      */
     protected $class;
     /**
@@ -38,13 +38,46 @@ class SoapHeader extends AbstractInspectorAware
         $this->namespace = $namespace;
         $this->classname = $classname;
         $this->required = $required;
-        $this->class = $this->inspector->getStructClass($classname);
+        $this->class = new Struct($this->inspector, $this->inspector->getStructClass($classname));
     }
     /**
-     * @return \ReflectionClass
+     * {@inheritDoc}
+     * @see \AppBundle\ClassInspector\AbstractGeneratedStruct::getFilePath()
      */
-    public function getClass()
+    protected function getFilePath()
     {
-        return $this->class;
+        return $this->class->getFilePath();
+    }
+    /**
+     * {@inheritDoc}
+     * @see \AppBundle\ClassInspector\AbstractGeneratedStruct::getName()
+     */
+    public function getName()
+    {
+        return lcfirst($this->name);
+    }
+    /**
+     * {@inheritDoc}
+     * @see \AppBundle\ClassInspector\AbstractGeneratedStruct::getParameter()
+     */
+    public function getParameter()
+    {
+        return $this->class->getParameter();
+    }
+    /**
+     * {@inheritDoc}
+     * @see \AppBundle\ClassInspector\AbstractGeneratedStruct::getReflection()
+     */
+    public function getReflection()
+    {
+        return $this->class->getReflection();
+    }
+    /**
+     * {@inheritDoc}
+     * @see \AppBundle\ClassInspector\AbstractGeneratedStruct::getType()
+     */
+    public function getType()
+    {
+        return $this->class->getType();
     }
 }

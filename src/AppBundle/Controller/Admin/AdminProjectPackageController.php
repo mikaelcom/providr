@@ -194,11 +194,20 @@ class AdminProjectPackageController extends AdminController
         $htmlDumper->dump($data, null, [
             'maxDepth' => 100,
         ]);
-        $state = $this->getDataToStructMapper()->transformData($package, $request->query->get('operation'), $form->getData()['parameters']);
-        $data = $cloner->cloneVar($state);
+        $parametersState = $this->getDataToStructMapper()->transformData($package, $request->query->get('operation'), $form->getData()['parameters']);
+        $data = $cloner->cloneVar($parametersState);
         $htmlDumper->dump($data, null, [
             'maxDepth' => 100,
         ]);
+        if (isset($form->getData()['soapheaders'])) {
+            foreach (array_keys($form->getData()['soapheaders']) as $soapHeaderName) {
+                $soapHeadersState = $this->getDataToStructMapper()->transformData($package, sprintf('setSoapHeader%s', ucfirst($soapHeaderName)), $form->getData()['soapheaders']);
+                $data = $cloner->cloneVar($soapHeadersState);
+                $htmlDumper->dump($data, null, [
+                    'maxDepth' => 100,
+                ]);
+            }
+        }
         return new Response();
     }
     /**
@@ -260,6 +269,7 @@ class AdminProjectPackageController extends AdminController
         $form = null;
         if (!empty($operation)) {
             $parameters = $inspector->getServicesOperationParameters($operation);
+            $soapHeaders = $inspector->getServicesOperationSoapHeaders($operation);
             if (count($parameters)) {
                 $form = $this->createFormBuilder(null, [
                     'attr' => [
@@ -267,6 +277,9 @@ class AdminProjectPackageController extends AdminController
                     ],
                     'translation_domain' => 'ProjectExecution',
                 ]);
+                foreach ($soapHeaders as $soapHeader) {
+                    $this->addFieldsFromParameter($form, $soapHeader, 'soapheaders');
+                }
                 foreach ($parameters as $parameter) {
                     $this->addFieldsFromParameter($form, $parameter);
                 }

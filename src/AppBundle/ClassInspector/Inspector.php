@@ -47,17 +47,20 @@ class Inspector
     /**
      * @return Operation[]
      */
-    public function getServicesOperations($orderOperations = true)
+    public function getServicesOperations($orderOperations = true, $includeSoapHeaders = false)
     {
         if (!isset($this->operations)) {
             $this->operations = [];
         }
         if (!isset($this->operations[$orderOperations])) {
+            $this->operations[$orderOperations] = [];
+        }
+        if (!isset($this->operations[$orderOperations][$includeSoapHeaders])) {
             $operations = [];
             foreach ($this->getServiceClasses() as $class) {
                 /** @var \ReflectionMethod $method */
                 foreach ($class->getMethods() as $method) {
-                    if ($method->getDeclaringClass()->getName() === $class->getName() && $method->getName() !== '__toString' && $method->getName() !== 'getResult' && substr($method->getName(), 0, strlen('setSoapHeader')) !== 'setSoapHeader') {
+                    if ($method->getDeclaringClass()->getName() === $class->getName() && $method->getName() !== '__toString' && $method->getName() !== 'getResult' && ($includeSoapHeaders || substr($method->getName(), 0, strlen('setSoapHeader')) !== 'setSoapHeader')) {
                         $operations[$method->getName()] = new Operation($this, $method);
                     }
                 }
@@ -70,9 +73,9 @@ class Inspector
                     return strnatcmp($operationA->getName(), $operationB->getName());
                 });
             }
-            $this->operations[$orderOperations] = $operations;
+            $this->operations[$orderOperations][$includeSoapHeaders] = $operations;
         }
-        return $this->operations[$orderOperations];
+        return $this->operations[$orderOperations][$includeSoapHeaders];
     }
     /**
      * @param string $operationName
@@ -80,7 +83,7 @@ class Inspector
      */
     public function getServicesOperation($operationName)
     {
-        $operations = $this->getServicesOperations(false);
+        $operations = $this->getServicesOperations(false, strpos($operationName, 'setSoapHeader') !== false);
         return array_key_exists($operationName, $operations) ? $operations[$operationName] : null;
     }
     /**

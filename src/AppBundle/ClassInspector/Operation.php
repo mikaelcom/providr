@@ -87,9 +87,9 @@ class Operation extends AbstractInspectorAware
             foreach (self::$soapHeadersTags as $soapHeader) {
                 if (stripos($declaration, sprintf('%s :', $soapHeader)) !== false || stripos($declaration, sprintf('%s:', $soapHeader)) !== false) {
                     // legacy issue https://github.com/WsdlToPhp/PackageGenerator/issues/81
-                    $declaration = str_replace(sprintf('%s :', $soapHeader), sprintf('%s:', $soapHeader), $declaration);
+                    $declaration = trim(str_replace(sprintf('%s :', $soapHeader), sprintf('%s:', $soapHeader), $declaration));
                     $parts = [];
-                    if (preg_match(sprintf('/^- %s: (.*)/', $soapHeader), $declaration, $parts)) {
+                    if (preg_match(sprintf('/^\* - %s: (.*)/', $soapHeader), $declaration, $parts)) {
                         $parsed[$soapHeader] = explode(', ', $parts[1]);
                     }
                 }
