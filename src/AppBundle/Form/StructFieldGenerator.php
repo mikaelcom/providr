@@ -129,6 +129,10 @@ class StructFieldGenerator
         if ($useBasicType) {
             unset($defaultOptions['label']);
         }
+        // checkboxes can't be required, they
+        if ($struct->getType() === 'bool' || $struct->getType() === 'boolean') {
+            $defaultOptions['required'] = false;
+        }
         return $defaultOptions;
     }
     /**
