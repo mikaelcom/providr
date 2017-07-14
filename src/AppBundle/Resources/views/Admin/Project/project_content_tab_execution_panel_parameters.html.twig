@@ -1,6 +1,6 @@
 {% trans_default_domain 'ProjectExecution' %}
 
-<div class="panel panel-default">
+<div class="panel panel-default" data-ng-hide="ctrl.requestResponseReceived">
     <div class="panel-heading">
         <h5 class="panel-title">
             <a data-toggle="collapse" data-parent="#accordion" href="#collapseParameters">{{ 'execution.settings.parameters.title'|trans }}</a>

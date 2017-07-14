@@ -34,12 +34,12 @@ class ServiceDecorator
         $reflectionClass = new \ReflectionClass($this->service);
         if ($reflectionClass->hasMethod($methodName)) {
             if ($reflectionClass->getMethod($methodName)->getDeclaringClass()->getName() === $reflectionClass->getName() && $methodName !== 'getResult' && stripos($methodName, 'setSoapHeader') === false) {
-                $this->requestMethod= sprintf('%s::%s', get_class($this->service), $methodName);
+                $this->requestMethod = sprintf('%s::%s', get_class($this->service), $methodName);
             }
-            $result = call_user_func_array(array(
+            $result = call_user_func_array([
                 $this->service,
-                $methodName
-            ), $arguments);
+                $methodName,
+            ], $arguments);
         } else {
             throw new \InvalidArgumentException(sprintf('Method %s does not exist in %s', $methodName, $reflectionClass->getName()));
         }
@@ -52,7 +52,7 @@ class ServiceDecorator
     {
         /** @var \SoapFault $error */
         $error = $this->service->getLastErrorForMethod($this->requestMethod);
-        if(isset($error->xdebug_message)) {
+        if (isset($error->xdebug_message)) {
             unset($error->xdebug_message);
         }
         return $error;

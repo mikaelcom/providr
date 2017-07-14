@@ -42,13 +42,16 @@ services:
     providr.user_emailer:
         class: AppBundle\Email\UserEmailer
         arguments: ['@service_container','@doctrine']
-    # package inspector and data mapper
+    # package inspector, data mapper, service caller
     providr.package_inspector:
         class: AppBundle\ClassInspector\Inspector
         arguments: ['@providr.wsdl_package_file', '@filesystem']
     providr.package_data_mapper:
         class: AppBundle\Form\DataToStructMapper
         arguments: ['@providr.package_inspector']
+    providr.package_caller:
+        class: AppBundle\ServiceType\ServiceCaller
+        arguments: ['@providr.package_data_mapper']
     # exception controller
     providr.exception_controller:
         class: AppBundle\Controller\ExceptionController

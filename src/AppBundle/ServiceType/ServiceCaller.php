@@ -31,7 +31,7 @@ class ServiceCaller
             $parameters = $this->mapper->transformData($wsdlPackage, $operationName, $parameters);
         }
         if (!empty($soapHeaders)) {
-            foreach($soapHeaders as $soapHeaderName => $soapHeaderData) {
+            foreach ($soapHeaders as $soapHeaderName => $soapHeaderData) {
                 $soapHeaders[$soapHeaderName] = $this->mapper->transformData($wsdlPackage, sprintf('setSoapHeader%s', ucfirst($soapHeaderName)), $soapHeaders);
             }
         }
@@ -44,20 +44,20 @@ class ServiceCaller
         ];
         // create service
         $service = new ServiceDecorator($inspector->getServicesOperation($operationName)->getReflection()->getDeclaringClass()->newInstanceArgs([
-            $options
+            $options,
         ]));
         // set soap headers
-        foreach($soapHeaders as $soapHeaderName => $soapHeaderData) {
+        foreach ($soapHeaders as $soapHeaderName => $soapHeaderData) {
             $setSoapHeaderMethod = sprintf('setSoapheader%s', ucfirst($soapHeaderName));
             call_user_func_array([
                 $service,
-                $setSoapHeaderMethod
+                $setSoapHeaderMethod,
             ], $soapHeaderData);
         }
         // call operation
         call_user_func_array([
             $service,
-            $operationName
+            $operationName,
         ], $parameters);
         return $service;
     }

@@ -9,9 +9,9 @@
         <br />
         <div class="load-struct-details">
             <div class="load">
-                <button data-ng-disabled="ctrl.loadingStructDetails" data-ng-click="ctrl.loadStructDetails($event,'{{ full_name }}','{{ struct_type|split('\\')|join('$') }}')" class="not-loading-struct-details btn btn-default" title="{{ 'execute.struct.details.note'|trans }}">
+                <a data-ng-disabled="ctrl.loadingStructDetails" data-ng-click="ctrl.loadStructDetails($event,'{{ full_name }}','{{ struct_type|split('\\')|join('$') }}')" class="not-loading-struct-details btn btn-default" title="{{ 'execute.struct.details.note'|trans }}">
                     <span>{{ 'execute.struct.details.load'|trans({'%name%':'','%type%':struct_type}) }}</span>
-                </button>
+                </a>
                 <div class="sk-spinner sk-spinner-three-bounce loading-struct-details">
                     <div class="sk-bounce1"></div>
                     <div class="sk-bounce2"></div>

@@ -16,6 +16,7 @@ use AppBundle\Repository\VoteRepository;
 use AppBundle\ClassInspector\Inspector;
 use AppBundle\Entity\WsdlPackage;
 use AppBundle\Form\DataToStructMapper;
+use AppBundle\ServiceType\ServiceCaller;
 
 trait Controller
 {
@@ -151,6 +152,13 @@ trait Controller
     public function getDataToStructMapper()
     {
         return $this->get('providr.package_data_mapper');
+    }
+    /**
+     * @return ServiceCaller
+     */
+    public function gePackageCaller()
+    {
+        return $this->get('providr.package_caller');
     }
     /**
      * @param Object|array $entity

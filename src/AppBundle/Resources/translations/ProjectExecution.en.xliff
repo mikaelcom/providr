@@ -113,6 +113,15 @@
                 <source>execute.struct.abstract.details.note</source>
                 <target>Choose the type of the parameter you want to send that must inherit from the abstract class %struct_type%</target>
             </trans-unit>
+            <!-- Execution results -->
+            <trans-unit id="execution.requests.title">
+                <source>execution.requests.title</source>
+                <target>Requests information</target>
+            </trans-unit>
+            <trans-unit id="execution.responses.title">
+                <source>execution.responses.title</source>
+                <target>Responses information</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

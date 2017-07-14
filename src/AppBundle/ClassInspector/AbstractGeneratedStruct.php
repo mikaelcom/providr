@@ -284,18 +284,19 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
     public function getDefaultValue($useBasicType = false)
     {
         if (!isset($this->defaultValue) || $useBasicType) {
+            $type = str_replace('[]', '', $this->getType());
             if ($this->isArrayOfValues() && !$useBasicType) {
-                $defaultValue = [];
-            } elseif ($this->getType() === 'bool' || $this->getType() === 'boolean') {
+                $defaultValue = null;
+            } elseif ($type === 'bool' || $type === 'boolean') {
                 $defaultValue = false;
-            } elseif ($this->getType() === 'int' || $this->getType() === 'float') {
+            } elseif ($type === 'int' || $type === 'float') {
                 $defaultValue = null;
             } else {
                 $defaultValue = '';
             }
             $this->defaultValue = $this->getDocCommentValue('default', $defaultValue);
             if (!empty($this->defaultValue)) {
-                switch ($this->getType()) {
+                switch ($type) {
                     case 'bool':
                     case 'boolean':
                         $this->defaultValue = (bool) ($this->defaultValue === 'true' || $this->defaultValue === true);

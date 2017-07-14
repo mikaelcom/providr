@@ -6,18 +6,23 @@
     /**
      * Project parts
      */
-    ExecutionController.$inject = ['$scope', '$compile', '$q'];
-    function ExecutionController($scope, $compile, $q) {
+    ExecutionController.$inject = ['$scope', '$compile', '$q', '$location', '$sce'];
+    function ExecutionController($scope, $compile, $q, $location, $sce) {
         var vm = this;
         /**
          * visible methods
          */
         vm.loadStructDetails = loadStructDetails;
         vm.removeStructDetails = removeStructDetails;
+        vm.submitForm = submitForm;
         /**
          * PUBLIC properties
          */
         vm.loadingStructDetails = false;
+        vm.form = {};
+        vm.requestResponseReceived = false;
+        vm.response = {};
+        vm.sendingRequest = false;
         /**
          * PRIVATE methods
          */
@@ -34,7 +39,7 @@
             var parent = angular.element(event.target).closest('.load-struct-details');
             parent.addClass('loading');
             parent.removeClass('loaded').find('.display').html('');
-            $.get('execution/formpart', {
+            $.get($location.absUrl() + '/formpart', {
                 struct_type: parameterType,
                 field_name: parameterName
             }).done(handleResponse).fail(handleError).always(always);
@@ -61,6 +66,32 @@
             event.preventDefault();
             var parent = angular.element(event.target).closest('.load-struct-details');
             parent.removeClass('loaded').find('.display').html('');
+        }
+        function submitForm(event) {
+            var defer = $q.defer();
+            event.preventDefault();
+            vm.sendingRequest = true;
+            vm.requestResponseReceived = false;
+            vm.response = {};
+            $.post($location.absUrl() + '/request', angular.element(event.target).serialize()).done(handleResponse).fail(handleError).always(always);
+
+            function handleResponse(data) {
+                vm.requestResponseReceived = true;
+                vm.response = data;
+                defer.resolve();
+            }
+
+            function handleError() {
+                defer.reject();
+            }
+
+            function always() {
+                vm.sendingRequest = false;
+                $scope.$apply();
+                defer.resolve();
+            }
+
+            return defer.promise;
         }
     }
 

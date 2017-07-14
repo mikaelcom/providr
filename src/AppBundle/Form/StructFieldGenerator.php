@@ -46,7 +46,7 @@ class StructFieldGenerator
         } elseif ($struct instanceof Property && $struct->isValueAnEnumerationValue()) {
             $fieldType = ChoiceType::class;
         } else {
-            switch ($struct->getType()) {
+            switch (str_replace('[]', '', $struct->getType())) {
                 case 'float':
                     $fieldType = NumberType::class;
                     break;

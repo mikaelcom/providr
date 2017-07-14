@@ -324,7 +324,6 @@ $(document).ready(function() {
         });
     });
     $('.viewer.codemirror').each(function() {
-        var div = this;
         this.codeMirror = CodeMirror.fromTextArea(this, {
             mode: $(this).data('mode'),
             lineNumbers: true,

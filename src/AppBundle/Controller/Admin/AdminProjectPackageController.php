@@ -24,6 +24,8 @@ use AppBundle\ClassInspector\StructEnum;
 use AppBundle\Form\Field\StructType;
 use AppBundle\ClassInspector\Property;
 use AppBundle\Form\StructFieldGenerator;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use WsdlToPhp\PackageBase\AbstractSoapClientBase;
 
 /**
  * @Route("/admin/project/{id}/version/{versionId}/package", requirements={"id":"\d+","versionId":"\d+"})
@@ -134,19 +136,14 @@ class AdminProjectPackageController extends AdminController
     public function viewExecutionAction(Request $request)
     {
         $package = $this->getPackage($request);
-        $packageFile = $this->getWsdlPackageFile()->getPackageFile($package);
         $classInspector = $this->getPackageInspector($package);
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', [
             'tab' => 'execution',
             'operations' => $classInspector->getServicesOperations(),
-            '_operation' => $request->query->get('operation'),
-            'form' => $packageFile->loadVendorAutoloadFile() && $request->query->get('operation') ? $this->createExecutionForm($classInspector, $request->query->get('operation'))
-                ->getForm()
-                ->createView() : null,
         ]);
     }
     /**
-     * @Route("/{packageId}/execution/formpart", name="admin_view_project_package_execution_formpart", requirements={"packageId":"\d+"}), condition="request.isXmlHttpRequest()")
+     * @Route("/{packageId}/execution/{operation}/formpart", name="admin_view_project_package_execution_operation_formpart", requirements={"packageId":"\d+","operation":".*"}), condition="request.isXmlHttpRequest()")
      * @Method({"GET"})
      */
     public function viewExecutionFormPartAction(Request $request)
@@ -178,37 +175,54 @@ class AdminProjectPackageController extends AdminController
         ]));
     }
     /**
-     * @Route("/{packageId}/execution", name="admin_post_project_package_execution", requirements={"packageId":"\d+"})
+     * @Route("/{packageId}/execution/{operation}/request", name="admin_view_project_package_execution_operation_request", requirements={"packageId":"\d+","operation":".*"}), condition="request.isXmlHttpRequest()")
      * @Method({"POST"})
      */
-    public function postExecutionAction(Request $request)
+    public function postExecutionRequestAction(Request $request, $operation)
     {
         $package = $this->getPackage($request);
-        $this->getWsdlPackageFile()->getPackageFile($package)->loadVendorAutoloadFile();
+        $this->setWsdl($package->getWsdlVersion()
+            ->getWsdl())
+            ->setWsdlVersion($package->getWsdlVersion())
+            ->setWsdlPackage($package);
         $classInspector = $this->getPackageInspector($package);
-        $form = $this->createExecutionForm($classInspector, $request->query->get('operation'))->getForm();
+        $form = $this->createExecutionForm($classInspector, $operation)->getForm();
         $form->handleRequest($request);
-        $cloner = new VarCloner();
-        $data = $cloner->cloneVar($form->getData());
-        $htmlDumper = new HtmlDumper();
-        $htmlDumper->dump($data, null, [
-            'maxDepth' => 100,
-        ]);
-        $parametersState = $this->getDataToStructMapper()->transformData($package, $request->query->get('operation'), $form->getData()['parameters']);
-        $data = $cloner->cloneVar($parametersState);
-        $htmlDumper->dump($data, null, [
-            'maxDepth' => 100,
-        ]);
-        if (isset($form->getData()['soapheaders'])) {
-            foreach (array_keys($form->getData()['soapheaders']) as $soapHeaderName) {
-                $soapHeadersState = $this->getDataToStructMapper()->transformData($package, sprintf('setSoapHeader%s', ucfirst($soapHeaderName)), $form->getData()['soapheaders']);
-                $data = $cloner->cloneVar($soapHeadersState);
-                $htmlDumper->dump($data, null, [
-                    'maxDepth' => 100,
-                ]);
-            }
+        /** @var AbstractSoapClientBase $service */
+        try {
+            $service = $this->gePackageCaller()->callOperation($package, $operation, $form->getData());
+            return new JsonResponse([
+                'lastXmlResponse' => trim($service->getLastResponse()),
+                'lastXmlRequest' => trim($service->getLastRequest()),
+                'lastHeadersResponse' => trim($service->getLastRequestHeaders()),
+                'lastHeadersRequest' => trim($service->getLastResponseHeaders()),
+            ]);
+        } catch (\InvalidArgumentException $e) {
+            return new JsonResponse([
+                'lastXmlResponse' => '',
+                'lastXmlRequest' => '',
+                'lastHeadersResponse' => '',
+                'lastHeadersRequest' => '',
+                'error' => $e->getTrace(),
+            ]);
         }
-        return new Response();
+    }
+    /**
+     * @Route("/{packageId}/execution/{operation}", name="admin_view_project_package_execution_operation", requirements={"packageId":"\d+","operation":".*"})
+     * @Method({"GET"})
+     */
+    public function viewExecutionOperationAction(Request $request, $operation)
+    {
+        $package = $this->getPackage($request);
+        $classInspector = $this->getPackageInspector($package);
+        return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', [
+            'tab' => 'execution',
+            'operations' => $classInspector->getServicesOperations(),
+            '_operation' => $operation,
+            'form' => $this->createExecutionForm($classInspector, $operation)
+                ->getForm()
+                ->createView(),
+        ]);
     }
     /**
      * @Route("/{packageId}/file/{fileName}/download", name="admin_download_project_package_file", requirements={"packageId":"\d+","fileName":".*"})

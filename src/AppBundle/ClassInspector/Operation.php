@@ -39,6 +39,13 @@ class Operation extends AbstractInspectorAware
         $this->method = $method;
     }
     /**
+     * @return \ReflectionMethod
+     */
+    public function getReflection()
+    {
+        return $this->method;
+    }
+    /**
      * @return string
      */
     public function getName()

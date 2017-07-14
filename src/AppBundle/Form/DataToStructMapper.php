@@ -23,6 +23,13 @@ class DataToStructMapper
         $this->inspector = $inspector;
     }
     /**
+     * @return Inspector
+     */
+    public function getInspector()
+    {
+        return $this->inspector;
+    }
+    /**
      * @param WsdlPackage $wsdlPackage
      * @param string $operationName
      * @param mixed[] $data
