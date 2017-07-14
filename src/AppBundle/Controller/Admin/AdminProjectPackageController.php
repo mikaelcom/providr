@@ -194,8 +194,8 @@ class AdminProjectPackageController extends AdminController
             return new JsonResponse([
                 'lastXmlResponse' => trim($service->getLastResponse()),
                 'lastXmlRequest' => trim($service->getLastRequest()),
-                'lastHeadersResponse' => trim($service->getLastRequestHeaders()),
-                'lastHeadersRequest' => trim($service->getLastResponseHeaders()),
+                'lastHeadersResponse' => trim($service->getLastResponseHeaders()),
+                'lastHeadersRequest' => trim($service->getLastRequestHeaders()),
             ]);
         } catch (\InvalidArgumentException $e) {
             return new JsonResponse([

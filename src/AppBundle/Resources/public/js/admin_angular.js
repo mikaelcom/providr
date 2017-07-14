@@ -20,8 +20,8 @@
 
         return directive;
     }
-    CodeMirrorController.$inject = ['$element', '$timeout', '$scope'];
-    function CodeMirrorController($element, $timeout, $scope) {
+    CodeMirrorController.$inject = ['$element', '$timeout'];
+    function CodeMirrorController($element, $timeout) {
         var vm = this;
         var codeMirror = null;
         vm.options = vm.options || {};
