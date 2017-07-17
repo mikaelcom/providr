@@ -173,3 +173,7 @@ body.admin_user_billing_upgrade .method-form ul {
 .tab-execution code-mirror > .CodeMirror {
     border: none;
 }
+
+.tab-execution .operations-list {
+    max-height: 508px;
+}

@@ -126,7 +126,7 @@ $(document).ready(function() {
     });
 
     // Initialize slimscroll for right sidebar
-    $('.sidebar-container').slimScroll({
+    $('.sidebar-container, .slimscroll').slimScroll({
         height: '100%',
         railOpacity: 0.4,
         wheelStep: 10
