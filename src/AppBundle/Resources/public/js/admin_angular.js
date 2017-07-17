@@ -32,7 +32,7 @@
          * the timeout allows to avoid having empty code mirror if code mirror is hidden at first then displayed
          * when hidden, code mirror does not fill the zone with the content as it does not find the element properly
          */
-        $timeout(activate, 0);
+        $timeout(activate, 50);
         function activate() {
             codeMirror = CodeMirror($element.get(0), {
                 mode: vm.mode,

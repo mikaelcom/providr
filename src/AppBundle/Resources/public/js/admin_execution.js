@@ -12,6 +12,7 @@
         /**
          * visible methods
          */
+        vm.editRequest = editRequest;
         vm.loadStructDetails = loadStructDetails;
         vm.removeStructDetails = removeStructDetails;
         vm.submitForm = submitForm;
@@ -32,6 +33,9 @@
         /**
          * PUBLIC methods
          */
+        function editRequest() {
+            vm.requestResponseReceived = false;
+        }
         function loadStructDetails(event, parameterName, parameterType) {
             var defer = $q.defer();
             event.preventDefault();
@@ -47,6 +51,7 @@
             function handleResponse(data) {
                 var content = $compile(data)($scope);
                 parent.find('.display').html(content);
+                angular.element('input[type=text], input[type=number], input[type=password], input[type=password], select', parent).first().focus();
                 parent.addClass('loaded');
             }
 
@@ -87,6 +92,7 @@
 
             function always() {
                 vm.sendingRequest = false;
+                window.scrollTo(0, 0);
                 $scope.$apply();
                 defer.resolve();
             }
@@ -127,6 +133,7 @@
             var fieldHtml = $compile(fieldPrototype.replace(/__name__label__/g, label + ' n°' + (fields.length + 1) + '&nbsp;<a href="#" class="remove-duplicated text-danger"><i class="fa fa-minus"></i></a>').replace(/__name__/g, fields.length).replace(/__unicity__/g, fields.length + '_field'))($scope);
             var newField = angular.element(fieldHtml);
             newField.insertBefore($element.find('> .duplicable-link'));
+            angular.element('input[type=text], input[type=number], input[type=password], input[type=password], select', newField).first().focus();
             fields.push(newField);
             $element.find('> .duplicable-link').blur();
             $element.find('> .form-group > .control-label > .remove-duplicated').unbind('click').click(deleteField);

@@ -122,6 +122,10 @@
                 <source>execution.responses.title</source>
                 <target>Responses information</target>
             </trans-unit>
+            <trans-unit id="execute.operation.request.edit">
+                <source>execute.operation.request.edit</source>
+                <target>Edit request</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>
