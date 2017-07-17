@@ -10,8 +10,6 @@ use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Form\FormBuilder;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
-use Symfony\Component\VarDumper\Dumper\HtmlDumper;
-use Symfony\Component\VarDumper\Cloner\VarCloner;
 use AppBundle\Entity\WsdlVersion;
 use AppBundle\Entity\PackageCreation;
 use AppBundle\ClassInspector\Inspector;
