@@ -125,6 +125,21 @@ class StructFieldGenerator
             $defaultOptions['attr']['minlength'] = $minLength;
             $defaultOptions['required'] = true;
         }
+        $maxLength = $struct->getMaxLength();
+        if ($maxLength > 0) {
+            $defaultOptions['attr']['placeholder'] .= sprintf(', maxlength: %s', $maxLength);
+            $defaultOptions['attr']['title'] .= sprintf(', maxlength: %s', $maxLength);
+            $defaultOptions['attr']['maxlength'] = $maxLength;
+            $defaultOptions['required'] = true;
+        }
+        $length = $struct->getLength();
+        if ($length > 0) {
+            $defaultOptions['attr']['placeholder'] .= sprintf(', length: %s', $length);
+            $defaultOptions['attr']['title'] .= sprintf(', length: %s', $length);
+            $defaultOptions['attr']['maxlength'] = $length;
+            $defaultOptions['attr']['minlength'] = $length;
+            $defaultOptions['required'] = true;
+        }
         // label is dynamically set with angular with the remove link
         if ($useBasicType) {
             unset($defaultOptions['label']);
