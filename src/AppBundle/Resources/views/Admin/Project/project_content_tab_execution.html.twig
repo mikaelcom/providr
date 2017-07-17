@@ -3,15 +3,20 @@
 {% trans_default_domain 'ProjectExecution' %}
 
 {% block execution_content %}
-<div class="ibox-content" data-ng-controller="ExecutionController as ctrl">
+<div class="ibox-content">
+    <div class="alert alert-danger">
+        <a href="#" class="btn btn-xs btn-danger pull-right"><i class="fa fa-comment"></i>&nbsp;Feedback</a>
+        <p>This feature is Free while it's being developed. As it is under development, bugs can occur or improvements could be made based on your feedback.</p>
+        <p>Feel free to give your feedback about anything you have in mind.</p>
+    </div>
     <div class="col-lg-2">
         <div class="row">
             <h3>{{ 'operations.title'|trans }}</h3>
-            <ul class="folder-list">
+            <ul class="folder-list operations-list slimscroll">
                 {% for operation in operations %}
                 <li>
                     <a href="{{ _ctrl.getUrl('view_project_package_execution_operation', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,operation:operation.getName()}) }}" title="{{ 'operation.title'|trans({'%name%':operation.getName()}) }}">
-                        <i class="fa fa-play"></i>
+                        <small class="fa fa-play"></small>
                         {% if _operation is defined and _operation == operation.getName() %}<strong class="text-navy">{% endif %}
                         {{ operation.getName() }}
                         {% if _operation is defined and _operation == operation.getName() %}</strong>{% endif %}
@@ -21,11 +26,11 @@
             </ul>
         </div>
     </div>
-    <div class="col-lg-10">
+    <div class="col-lg-10" data-ng-controller="ExecutionController as ctrl">
         {% if _operation is defined %}
             <h3>
                 <span>{{ 'execute.operation.title'|trans({'%name%':_operation})|raw }}</span>
-                <a target="_blank" href="{{ _ctrl.getClassUrl(operations[_operation].getFileName()) }}" title="{{ 'execute.operation.explore'|trans({'%name%':_operation}) }}">
+                <a target="_blank" href="{{ _ctrl.getClassUrl(operations[_operation].getFileName()) }}#operation={{ _operation }}" title="{{ 'execute.operation.explore'|trans({'%name%':_operation}) }}">
                     <i class="fa fa-external-link text-info"></i>
                 </a>
             </h3>
@@ -40,7 +45,7 @@
                     {% if form is not empty %}
                         {{ form_widget(form._token) }}
                         {{ form_widget(form.submit, {attr:{'data-ng-hide':'ctrl.sendingRequest'}}) }}
-                        <div class="sk-spinner sk-spinner-three-bounce loading-struct-details pull-right" data-ng-show="ctrl.sendingRequest">
+                        <div class="sk-spinner sk-spinner-three-bounce loading-struct-details pull-right ng-hide" data-ng-show="ctrl.sendingRequest">
                             <div class="sk-bounce1"></div>
                             <div class="sk-bounce2"></div>
                             <div class="sk-bounce3"></div>
