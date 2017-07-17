@@ -25,6 +25,10 @@ class SoapHeader extends AbstractGeneratedStruct
      */
     protected $class;
     /**
+     * @var string[]
+     */
+    protected $enumerationValues;
+    /**
      * @param Inspector $inspector
      * @param string $name
      * @param string $namespace
@@ -38,7 +42,13 @@ class SoapHeader extends AbstractGeneratedStruct
         $this->namespace = $namespace;
         $this->classname = $classname;
         $this->required = $required;
-        $this->class = new Struct($this->inspector, $this->inspector->getStructClass($classname));
+        if ($this->inspector->getStructClass($classname)) {
+            $this->class = new Struct($this->inspector, $this->inspector->getStructClass($classname));
+        } elseif ($this->inspector->getEnumClass($classname)) {
+            $this->class = new StructEnum($this->inspector, $this->inspector->getEnumClass($classname));
+        } elseif ($this->inspector->getArrayClass($classname)) {
+            $this->class = new StructArray($this->inspector, $this->inspector->getArrayClass($classname));
+        }
     }
     /**
      * {@inheritDoc}
@@ -79,5 +89,24 @@ class SoapHeader extends AbstractGeneratedStruct
     public function getType()
     {
         return $this->class->getType();
+    }
+    /**
+     * @return array
+     */
+    public function getUsedEnumerationValues()
+    {
+        if (!isset($this->enumerationValues)) {
+            $values = [];
+            $enumerationClass = $this->class->getReflection();
+            if ($enumerationClass instanceof \ReflectionClass) {
+                $constants = $enumerationClass->getConstants();
+                foreach ($constants as $value) {
+                    $values[$value] = $value;
+                }
+            }
+            asort($values);
+            $this->enumerationValues = $values;
+        }
+        return $this->enumerationValues;
     }
 }
