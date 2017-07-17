@@ -26,6 +26,12 @@ class ServiceCaller
         $this->mapper = $mapper;
         $this->container = $container;
     }
+    /**
+     * @param WsdlPackage $wsdlPackage
+     * @param string $operationName
+     * @param array $formData
+     * @return ServiceDecorator
+     */
     public function callOperation(WsdlPackage $wsdlPackage, $operationName, array $formData)
     {
         $inspector = $this->mapper->getInspector()->setWsdlPackage($wsdlPackage);
@@ -38,12 +44,12 @@ class ServiceCaller
         }
         if (!empty($soapHeaders)) {
             foreach ($soapHeaders as $soapHeaderName => $soapHeaderData) {
-                $soapHeaders[$soapHeaderName] = $this->mapper->transformData($wsdlPackage, sprintf('setSoapHeader%s', ucfirst($soapHeaderName)), $soapHeaders);
+                $soapHeaders[$soapHeaderName] = $this->mapper->transformData($wsdlPackage, sprintf('setSoapHeader%s', ucfirst($soapHeaderName)), $soapHeaderData);
             }
         }
         // options
         $options = [
-            AbstractSoapClientBase::WSDL_URL => $wsdlPackage->getWsdlVersion()->getUri() ?? $wsdlPackage->getWsdlVersion()->getFile(),
+            AbstractSoapClientBase::WSDL_URL => $this->mapper->getInspector()->getWsdlPackageFile()->getWsdlVersionFile()->getWsdlPath(),
             AbstractSoapClientBase::WSDL_TRACE => true,
             AbstractSoapClientBase::WSDL_LOGIN => $wsdlPackage->getOptionValue(GeneratorOptions::BASIC_LOGIN),
             AbstractSoapClientBase::WSDL_PASSWORD => $wsdlPackage->getOptionValue(GeneratorOptions::BASIC_PASSWORD),
