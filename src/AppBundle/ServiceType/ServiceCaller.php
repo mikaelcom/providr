@@ -6,6 +6,7 @@ use AppBundle\Form\DataToStructMapper;
 use AppBundle\Entity\WsdlPackage;
 use WsdlToPhp\PackageBase\AbstractSoapClientBase;
 use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
+use Symfony\Component\DependencyInjection\Container;
 
 class ServiceCaller
 {
@@ -14,11 +15,16 @@ class ServiceCaller
      */
     protected $mapper;
     /**
+     * @var Container
+     */
+    protected $container;
+    /**
      * @param DataToStructMapper $mapper
      */
-    public function __construct(DataToStructMapper $mapper)
+    public function __construct(DataToStructMapper $mapper, Container $container)
     {
         $this->mapper = $mapper;
+        $this->container = $container;
     }
     public function callOperation(WsdlPackage $wsdlPackage, $operationName, array $formData)
     {
@@ -42,6 +48,19 @@ class ServiceCaller
             AbstractSoapClientBase::WSDL_LOGIN => $wsdlPackage->getOptionValue(GeneratorOptions::BASIC_LOGIN),
             AbstractSoapClientBase::WSDL_PASSWORD => $wsdlPackage->getOptionValue(GeneratorOptions::BASIC_PASSWORD),
         ];
+        // proxy settings
+        if ($this->container->getParameter('proxy.host')) {
+            $options[AbstractSoapClientBase::WSDL_PROXY_HOST] = $this->container->getParameter('proxy.host');
+        }
+        if ($this->container->getParameter('proxy.port')) {
+            $options[AbstractSoapClientBase::WSDL_PROXY_PORT] = $this->container->getParameter('proxy.port');
+        }
+        if ($this->container->getParameter('proxy.login')) {
+            $options[AbstractSoapClientBase::WSDL_PROXY_LOGIN] = $this->container->getParameter('proxy.login');
+        }
+        if ($this->container->getParameter('proxy.password')) {
+            $options[AbstractSoapClientBase::WSDL_PROXY_PASSWORD] = $this->container->getParameter('proxy.password');
+        }
         // create service
         $service = new ServiceDecorator($inspector->getServicesOperation($operationName)->getReflection()->getDeclaringClass()->newInstanceArgs([
             $options,
