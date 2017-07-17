@@ -327,6 +327,20 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
         return (int) $this->getDocCommentValue('minLength', 0);
     }
     /**
+     * @return int
+     */
+    public function getMaxLength()
+    {
+        return (int) $this->getDocCommentValue('maxLength', 0);
+    }
+    /**
+     * @return int
+     */
+    public function getLength()
+    {
+        return (int) $this->getDocCommentValue('length', 0);
+    }
+    /**
      * @param string $name
      * @param string $fallback
      * @return string
