@@ -43,7 +43,7 @@ class StructFieldGenerator
             $fieldType = StructAbstractType::class;
         } elseif ($struct->isStructClass() || $struct->isArrayClass()) {
             $fieldType = StructType::class;
-        } elseif ($struct instanceof Property && $struct->isValueAnEnumerationValue()) {
+        } elseif (($struct instanceof Property && $struct->isValueAnEnumerationValue()) || $struct->isEnumClass()) {
             $fieldType = ChoiceType::class;
         } else {
             switch (str_replace('[]', '', $struct->getType())) {
@@ -89,7 +89,7 @@ class StructFieldGenerator
             $options['_ctrl'] = $controller;
             $options['struct_type'] = self::getCleanedStructType($struct);
             $options['struct_file'] = $struct->getFileName();
-        } elseif ($struct instanceof Property && $struct->isValueAnEnumerationValue()) {
+        } elseif (($struct instanceof Property && $struct->isValueAnEnumerationValue()) || $struct->isEnumClass()) {
             $options['choices'] = $struct->getUsedEnumerationValues();
         } else {
             // to do
