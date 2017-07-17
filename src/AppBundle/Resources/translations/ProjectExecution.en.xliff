@@ -30,7 +30,7 @@
             </trans-unit>
             <trans-unit id="operation.title">
                 <source>operation.title</source>
-                <target>Operation named "%name%"</target>
+                <target>Operation named %name%</target>
             </trans-unit>
             <!-- Execution -->
             <trans-unit id="__name__label__">
@@ -47,7 +47,7 @@
             </trans-unit>
             <trans-unit id="execute.operation.title">
                 <source>execute.operation.title</source>
-                <target><![CDATA[Execute operation: <span class="text-navy">%name%</span>]]></target>
+                <target><![CDATA[Execute operation <span class="text-navy">%name%</span>]]></target>
             </trans-unit>
             <trans-unit id="execute.operation.explore">
                 <source>execute.operation.explore</source>
