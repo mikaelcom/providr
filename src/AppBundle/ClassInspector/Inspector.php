@@ -38,6 +38,13 @@ class Inspector
         return $this;
     }
     /**
+     * @return WsdlPackageContainerAwareFile
+     */
+    public function getWsdlPackageFile()
+    {
+        return $this->packageFile;
+    }
+    /**
      * @return \ReflectionClass[]
      */
     public function getServiceClasses()
