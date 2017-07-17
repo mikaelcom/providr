@@ -57,4 +57,42 @@ class ServiceDecorator
         }
         return $error;
     }
+    /**
+     * @param string $asDomDocument
+     * @return mixed
+     */
+    public function getLastResponse($asDomDocument = false)
+    {
+        return $this->getLast(__FUNCTION__, $asDomDocument);
+    }
+    /**
+     * @param string $asDomDocument
+     * @return mixed
+     */
+    public function getLastRequest($asDomDocument = false)
+    {
+        return $this->getLast(__FUNCTION__, $asDomDocument);
+    }
+    /**
+     * Catch exception on invalid XML
+     * @param string $method
+     * @param string $asDomDocument
+     * @return mixed
+     */
+    protected function getLast($method, $asDomDocument = false)
+    {
+        $formatedXml = '';
+        try {
+            $formatedXml = call_user_func_array([
+                $this->service,
+                $method,
+            ], [$asDomDocument]);
+        } catch (\InvalidArgumentException $e) {
+            $domException = new \DOMDocument();
+            $domException->formatOutput = true;
+            $domException->appendChild($domException->createElement('Exception', $e->getMessage()));
+            $formatedXml = $domException->saveXML();
+        }
+        return $formatedXml;
+    }
 }
