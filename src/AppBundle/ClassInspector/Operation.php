@@ -114,7 +114,10 @@ class Operation extends AbstractInspectorAware
             $parsedSoapHeaders = $this->getParsedSoapHeadersDeclarations();
             if (array_key_exists(self::SOAP_HEADER_NAMES, $parsedSoapHeaders)) {
                 foreach ($parsedSoapHeaders[self::SOAP_HEADER_NAMES] as $index => $parsedSoapHeaderName) {
-                    $soapHeaders[] = new SoapHeader($this->inspector, $parsedSoapHeaderName, $parsedSoapHeaders[self::SOAP_HEADER_NAMESPACES][$index], $parsedSoapHeaders[self::SOAP_HEADER_TYPES][$index], $parsedSoapHeaders[self::SOAP_HEADERS][$index] === 'required');
+                    $namespace = array_key_exists($index, $parsedSoapHeaders[self::SOAP_HEADER_NAMESPACES]) ? $parsedSoapHeaders[self::SOAP_HEADER_NAMESPACES][$index] : '';
+                    $type = array_key_exists($index, $parsedSoapHeaders[self::SOAP_HEADER_TYPES]) ? $parsedSoapHeaders[self::SOAP_HEADER_TYPES][$index] : '';
+                    $required = array_key_exists($index, $parsedSoapHeaders[self::SOAP_HEADERS]) ? $parsedSoapHeaders[self::SOAP_HEADERS][$index] === 'required' : false;
+                    $soapHeaders[] = new SoapHeader($this->inspector, $parsedSoapHeaderName, $namespace, $type, $required);
                 }
             }
             $this->soapHeaders = $soapHeaders;
