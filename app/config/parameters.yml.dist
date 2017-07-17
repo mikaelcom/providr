@@ -26,4 +26,7 @@ parameters:
     ga.id:             UA-XXXXXXX-XX
 
     # Payment
-    payment:		   ~
+    payment:           ~
+
+    # Proxy
+    proxy:           ~
