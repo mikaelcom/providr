@@ -34,7 +34,15 @@ class Parameter extends AbstractGeneratedStruct
      */
     public function getType()
     {
-        return $this->parameter->getType();
+        $type = $this->parameter->getType();
+        if (is_null($type)) {
+            $annotations = $this->operation->getAnnotation($this->operation->getReflection());
+            $matches = [];
+            if (preg_match(sprintf('/@param\s(.*)\s\$%s\n/i', $this->getName()), $annotations, $matches)) {
+                $type = $matches[1];
+            }
+        }
+        return $type;
     }
     /**
      * @return Parameter
