@@ -289,19 +289,33 @@ class AdminProjectPackageController extends AdminController
                     ],
                     'translation_domain' => 'ProjectExecution',
                 ]);
+                /**
+                 * Soap headers
+                 */
                 if (count($soapHeaders) > 0) {
-                    $soapHeadersfieldsForm = $form->create('soapheaders', null, [
+                    $soapHeadersFieldsForm = $form->create('soapheaders', null, [
                         'compound' => true,
                         'translation_domain' => false,
                     ]);
                     foreach ($soapHeaders as $soapHeader) {
-                        $this->addFieldsFromParameter($soapHeadersfieldsForm, $soapHeader, $soapHeader->getName(), false);
+                        $this->addFieldsFromParameter($soapHeadersFieldsForm, $soapHeader, $soapHeader->getName());
                     }
-                    $form->add($soapHeadersfieldsForm);
+                    $form->add($soapHeadersFieldsForm);
                 }
+                /**
+                 * Soap parameters
+                 */
+                $parametersFieldsForm = $form->create('parameters', null, [
+                    'compound' => true,
+                    'translation_domain' => false,
+                ]);
                 foreach ($parameters as $parameter) {
-                    $this->addFieldsFromParameter($form, $parameter);
+                    $this->addFieldsFromParameter($parametersFieldsForm, $parameter, $parameter->getName());
                 }
+                $form->add($parametersFieldsForm);
+                /**
+                 * Submit button
+                 */
                 $form->add('submit', SubmitType::class, [
                     'attr' => [
                         'class' => 'btn btn-primary pull-right',
@@ -317,7 +331,7 @@ class AdminProjectPackageController extends AdminController
      * @param AbstractGeneratedStruct $struct
      * @param string $baseFormName
      */
-    protected function addFieldsFromParameter(FormBuilder $form, AbstractGeneratedStruct $struct, $baseFormName = 'parameters', $displayLabel = true)
+    protected function addFieldsFromParameter(FormBuilder $form, AbstractGeneratedStruct $struct, $baseFormName)
     {
         /** @var StructFieldGenerator $structFieldGenerator */
         $structFieldGenerator = $this->get('providr.struct_field_generator');
@@ -347,20 +361,9 @@ class AdminProjectPackageController extends AdminController
             foreach ($struct->getProperties() as $property) {
                 $structFieldGenerator->addStructToForm($fieldsForm, $property, $this);
             }
+            $form->add($fieldsForm);
         } else {
-            $options = [
-                'compound' => true,
-                'translation_domain' => false,
-            ];
-            if (!$displayLabel) {
-                $options['translation_domain'] = false;
-                $options['label_attr'] = [
-                    'class' => 'hidden',
-                ];
-            }
-            $fieldsForm = $form->create($baseFormName, null, $options);
-            $structFieldGenerator->addStructToForm($fieldsForm, $struct, $this);
+            $structFieldGenerator->addStructToForm($form, $struct, $this);
         }
-        $form->add($fieldsForm);
     }
 }
