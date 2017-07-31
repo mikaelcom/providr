@@ -36,3 +36,4 @@ parameters:
     
     # ES
     es_enabled:      true
+    es_password: 		 null
