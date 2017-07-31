@@ -59,3 +59,10 @@ services:
             - { name: "kernel.event_listener", event: "payment.invoice.paid", method: "onInvoicePaid" }
             - { name: "kernel.event_listener", event: "payment.invoice.unpaid", method: "onInvoiceUnPaid" }
             - { name: "kernel.event_listener", event: "payment.subscription.created", method: "onSubscriptionCreated" }
+    # Soap request listener
+    providr.soap_request_listener:
+        class: AppBundle\EventListener\SoapRequestListener
+        arguments: ['@providr.es_soap_request']
+        tags:
+            - { name: "kernel.event_listener", event: "soap.request.before", method: "onBeforeSendRequest" }
+            - { name: "kernel.event_listener", event: "soap.request.after", method: "onAfterSendRequest" }

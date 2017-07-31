@@ -117,3 +117,25 @@ sonata_admin:
         handler: sonata.admin.security.handler.role
     templates:
         user_block: AppBundle:Sonata:Block/user_block.html.twig
+
+# ElasticSearch
+fos_elastica:
+    clients:
+        default: { host: localhost, port: 9200 }
+    indexes:
+        app:
+            index_name: providr_%kernel.environment%
+            types:
+                soap_request:
+                    properties:
+                        packageId: ~
+                        serviceName: ~
+                        operationName: ~
+                        soapOptions: ~
+                        soapHeaders: ~
+                        httpHeaders: ~
+                        soapParameters: ~
+                        xmlRequest: ~
+                        headersRequest: ~
+                        xmlResponse: ~
+                        headersResponse: ~

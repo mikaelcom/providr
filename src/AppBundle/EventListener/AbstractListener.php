@@ -10,12 +10,13 @@ use AppBundle\Repository\WsdlPackageRepository;
 use AppBundle\Repository\WsdlVersionRepository;
 use AppBundle\Repository\WsdlRepository;
 use AppBundle\Repository\UserRepository;
-use Symfony\Component\DependencyInjection\Container;
 use AppBundle\Email\Emailer;
 use AppBundle\Email\UserEmailer;
 use AppBundle\Ping\Pingomatic;
 use AppBundle\Repository\InvoiceRepository;
+use AppBundle\Elastic\Type;
 use Monolog\Logger;
+use Symfony\Component\DependencyInjection\Container;
 
 abstract class AbstractListener
 {

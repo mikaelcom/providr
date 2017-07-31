@@ -7,6 +7,8 @@ use AppBundle\Entity\WsdlPackage;
 use WsdlToPhp\PackageBase\AbstractSoapClientBase;
 use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
 use Symfony\Component\DependencyInjection\Container;
+use AppBundle\Event\SoapBeforeRequestEvent;
+use AppBundle\Event\SoapAfterRequestEvent;
 
 class ServiceCaller
 {
@@ -36,14 +38,22 @@ class ServiceCaller
     {
         $inspector = $this->mapper->getInspector()->setWsdlPackage($wsdlPackage);
         // base data
-        $parameters = array_key_exists('parameters', $formData) ? $formData['parameters'] : [];
-        $soapHeaders = array_key_exists('soapheaders', $formData) ? $formData['soapheaders'] : [];
+        $parametersData = array_key_exists('parameters', $formData) ? $formData['parameters'] : [];
+        $parameters = [];
+        $soapHeadersData = array_key_exists('soapheaders', $formData) ? $formData['soapheaders'] : [];
+        $soapHeaders = [];
+        $esRequestId = implode('_', [
+            $wsdlPackage->getWsdlVersion()->getWsdl()->getId(),
+            $wsdlPackage->getWsdlVersion()->getId(),
+            $wsdlPackage->getId(),
+            time(),
+        ]);
         // transformed data
-        if (!empty($parameters)) {
-            $parameters = $this->mapper->transformData($wsdlPackage, $operationName, $parameters);
+        if (!empty($parametersData)) {
+            $parameters = $this->mapper->transformData($wsdlPackage, $operationName, $parametersData);
         }
-        if (!empty($soapHeaders)) {
-            foreach ($soapHeaders as $soapHeaderName => $soapHeaderData) {
+        if (!empty($soapHeadersData)) {
+            foreach ($soapHeadersData as $soapHeaderName => $soapHeaderData) {
                 $soapHeaders[$soapHeaderName] = $this->mapper->transformData($wsdlPackage, sprintf('setSoapHeader%s', ucfirst($soapHeaderName)), $soapHeaderData);
             }
         }
@@ -68,9 +78,12 @@ class ServiceCaller
             $options[AbstractSoapClientBase::WSDL_PROXY_PASSWORD] = $this->container->getParameter('proxy.password');
         }
         // create service
-        $service = new ServiceDecorator($inspector->getServicesOperation($operationName)->getReflection()->getDeclaringClass()->newInstanceArgs([
+        $serviceClass = $inspector->getServicesOperation($operationName)->getReflection()->getDeclaringClass();
+        $service = new ServiceDecorator($serviceClass->newInstanceArgs([
             $options,
         ]));
+        // send event before request
+        $this->container->get('event_dispatcher')->dispatch(SoapBeforeRequestEvent::NAME, new SoapBeforeRequestEvent($esRequestId, $wsdlPackage, $serviceClass->getName(), $operationName, [], $soapHeadersData, [], $parametersData));
         // set soap headers
         foreach ($soapHeaders as $soapHeaderName => $soapHeaderData) {
             $setSoapHeaderMethod = sprintf('setSoapheader%s', ucfirst($soapHeaderName));
@@ -84,6 +97,8 @@ class ServiceCaller
             $service,
             $operationName,
         ], $parameters);
+        // send event after request
+        $this->container->get('event_dispatcher')->dispatch(SoapAfterRequestEvent::NAME, new SoapAfterRequestEvent($esRequestId, $service));
         return $service;
     }
 }
