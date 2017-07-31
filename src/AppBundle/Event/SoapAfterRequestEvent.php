@@ -2,8 +2,8 @@
 
 namespace AppBundle\Event;
 
-use WsdlToPhp\PackageBase\AbstractSoapClientBase;
 use Symfony\Component\EventDispatcher\Event;
+use AppBundle\ServiceType\ServiceDecorator;
 
 class SoapAfterRequestEvent extends Event
 {
@@ -20,7 +20,7 @@ class SoapAfterRequestEvent extends Event
      * @param string|number $esDocumentId
      * @param AbstractSoapClientBase $service
      */
-    public function __construct($esDocumentId, AbstractSoapClientBase $service)
+    public function __construct($esDocumentId, ServiceDecorator $service)
     {
         $this->setEsDocumentId($esDocumentId)->setService($service);
     }
