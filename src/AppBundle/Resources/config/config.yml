@@ -121,11 +121,7 @@ sonata_admin:
 # ElasticSearch
 fos_elastica:
     clients:
-        default:
-            host: localhost
-            port: 9200
-            username: 'providr'
-            password: '%es_password%'
+        default: { host: localhost, port: 9200, username: 'providr', password: '%es_password%' }
     indexes:
         app:
             index_name: providr_%kernel.environment%
