@@ -14,7 +14,6 @@ use AppBundle\Email\Emailer;
 use AppBundle\Email\UserEmailer;
 use AppBundle\Ping\Pingomatic;
 use AppBundle\Repository\InvoiceRepository;
-use AppBundle\Elastic\Type;
 use Monolog\Logger;
 use Symfony\Component\DependencyInjection\Container;
 

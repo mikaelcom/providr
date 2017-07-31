@@ -29,7 +29,10 @@ parameters:
     payment:           ~
 
     # Proxy
-    proxy:           null
+    proxy.host:           null
+    proxy.port:           null
+    proxy.login:          null
+    proxy.password:       null
     
     # ES
     es_enabled:      true
