@@ -3,8 +3,9 @@
 namespace AppBundle\Event;
 
 use AppBundle\Entity\WsdlPackage;
+use Symfony\Component\EventDispatcher\Event;
 
-class SoapBeforeRequestEvent
+class SoapBeforeRequestEvent extends Event
 {
     const NAME = 'soap.request.before';
     /**

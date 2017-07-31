@@ -3,8 +3,9 @@
 namespace AppBundle\Event;
 
 use WsdlToPhp\PackageBase\AbstractSoapClientBase;
+use Symfony\Component\EventDispatcher\Event;
 
-class SoapAfterRequestEvent
+class SoapAfterRequestEvent extends Event
 {
     const NAME = 'soap.request.after';
     /**
