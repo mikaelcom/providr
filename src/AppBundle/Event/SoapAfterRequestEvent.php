@@ -29,7 +29,7 @@ class SoapAfterRequestEvent extends Event
      */
     public function getEsDocumentId()
     {
-        return $this->esDocument;
+        return $this->esDocumentId;
     }
     /**
      * @param EsDocument $esDocument
