@@ -13,12 +13,12 @@ class SoapAfterRequestEvent extends Event
      */
     protected $esDocumentId;
     /**
-     * @var AbstractSoapClientBase $service
+     * @var ServiceDecorator $service
      */
     protected $service;
     /**
      * @param string|number $esDocumentId
-     * @param AbstractSoapClientBase $service
+     * @param ServiceDecorator $service
      */
     public function __construct($esDocumentId, ServiceDecorator $service)
     {
@@ -48,10 +48,10 @@ class SoapAfterRequestEvent extends Event
         return $this->service;
     }
     /**
-     * @param AbstractSoapClientBase $service
+     * @param ServiceDecorator $service
      * @return SoapResponseEvent
      */
-    public function setService(AbstractSoapClientBase $service)
+    public function setService(ServiceDecorator$service)
     {
         $this->service = $service;
         return $this;
