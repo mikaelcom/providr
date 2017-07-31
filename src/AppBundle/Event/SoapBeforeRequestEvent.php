@@ -52,7 +52,9 @@ class SoapBeforeRequestEvent extends Event
      */
     public function __construct($esDocumentId, WsdlPackage $package, $serviceName, $operationName, array $soapOptions, array $soapHeaders, array $httpHeaders, array $soapParameters)
     {
-        $this->setPackage($package)
+        $this
+            ->setEsDocumentId($esDocumentId)
+            ->setPackage($package)
             ->setServiceName($serviceName)
             ->setOperationName($operationName)
             ->setSoapOptions($soapOptions)
