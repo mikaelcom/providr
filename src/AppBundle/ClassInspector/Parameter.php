@@ -3,9 +3,8 @@
 namespace AppBundle\ClassInspector;
 
 use TokenReflection\ReflectionParameter;
-use TokenReflection\ReflectionClass;
 
-class Parameter extends AbstractInspectorAware
+class Parameter extends AbstractGeneratedStruct
 {
     /**
      * @var ReflectionParameter
@@ -40,47 +39,10 @@ class Parameter extends AbstractInspectorAware
         return $this->parameter->getOriginalTypeHint();
     }
     /**
-     * @return ReflectionClass|null
+     * @return Parameter
      */
-    public function getStructClass()
+    public function getParameter()
     {
-        return $this->inspector->getStructClass($this->getType());
-    }
-    /**
-     * @return boolean
-     */
-    public function isStructClass()
-    {
-        return $this->getStructClass() instanceof ReflectionClass;
-    }
-    /**
-     * @return ReflectionClass|null
-     */
-    public function getEnumClass()
-    {
-        return $this->inspector->getEnumClass($this->getType());
-    }
-    /**
-     * @return boolean
-     */
-    public function isEnumClass()
-    {
-        $enumClass = $this->getEnumClass();
-        return ($enumClass instanceof ReflectionClass) && count($enumClass->getOwnConstants()) > 0;
-    }
-    /**
-     * @return ReflectionClass|null
-     */
-    public function getArrayClass()
-    {
-        return $this->inspector->getArrayClass($this->getType());
-    }
-    /**
-     * @return boolean
-     */
-    public function isArrayClass()
-    {
-        $arrayClass = $this->getArrayClass();
-        return $arrayClass instanceof ReflectionClass && $arrayClass->hasOwnMethod('getAttributeName');
+        return $this;
     }
 }

@@ -2,17 +2,20 @@
 
 <div class="panel panel-default">
     <div class="panel-heading">
+        <!-- 
         <div class="pull-right">
             <i class="fa fa-info-circle"></i>
         </div>
+         -->
         <h5 class="panel-title">
             <a data-toggle="collapse" data-parent="#accordion" href="#collapseParameters">{{ 'execution.settings.parameters.title'|trans }}</a>
         </h5>
     </div>
-    <div id="collapseParameters" class="panel-collapse collapse">
+    <div id="collapseParameters" class="panel-collapse collapse in">
         <div class="panel-body">
             <div class="row">
                 <div class="col-md-12">
+                    {{ form_widget(form.getForm().createView()) }}
                 </div>
             </div>
         </div>
