@@ -124,18 +124,33 @@ fos_elastica:
         default: { host: localhost, port: 9200, username: 'providr', password: '%es_password%' }
     indexes:
         app:
-            index_name: providr_%kernel.environment%
+            index_name: providr-%kernel.environment%-YYYY.MM.DD
             types:
                 soap_request:
                     properties:
-                        packageId: ~
-                        serviceName: ~
-                        operationName: ~
-                        soapOptions: ~
-                        soapHeaders: ~
-                        httpHeaders: ~
-                        soapParameters: ~
-                        xmlRequest: ~
-                        headersRequest: ~
-                        xmlResponse: ~
-                        headersResponse: ~
+                        '@timestamp':
+                            type: date
+                        packageId:
+                            type: integer
+                        serviceName:
+                            type: keyword
+                        operationName:
+                            type: keyword
+                        soapOptions:
+                            type: object
+                        soapHeaders:
+                            type: object
+                        httpHeaders:
+                            type: object
+                        soapParameters:
+                            type: object
+                        xmlRequest:
+                            type: text
+                            index: false
+                        xmlResponse:
+                            type: text
+                            index: false
+                        headersRequest:
+                            type: object
+                        headersResponse:
+                            type: object
