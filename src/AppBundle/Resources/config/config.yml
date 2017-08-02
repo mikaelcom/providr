@@ -124,7 +124,7 @@ fos_elastica:
         default: { host: localhost, port: 9200, username: 'providr', password: '%es_password%' }
     indexes:
         app:
-            index_name: providr-%kernel.environment%-YYYY.MM.DD
+            index_name: providr-%kernel.environment%-yyyy.mm.dd
             types:
                 soap_request:
                     properties:
