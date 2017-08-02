@@ -1,5 +1,8 @@
 # Releases
 
+## 1.3.1 - 2017-08-02
+- Update vendor dependencies
+
 ## 1.3.0 - 2017-05-04
 - Improve admin panel
 - WIP on Execution tab
