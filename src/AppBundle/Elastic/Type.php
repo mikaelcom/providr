@@ -3,7 +3,6 @@
 namespace AppBundle\Elastic;
 
 use Elastica\Type as EsType;
-use Elastica\Document as EsDocument;
 
 class Type
 {
@@ -25,10 +24,10 @@ class Type
      * @param string|number $id
      * @return EsDocument
      */
-    public function add($data, $id = '')
+    public function add(array $data, $id = '')
     {
         if ($this->enabled) {
-            $document = new EsDocument($id, $data);
+            $document = new Document($id, $data);
             $this->type->addDocument($document);
             $this->type->getIndex()->refresh();
             return $document;
@@ -39,10 +38,10 @@ class Type
      * @param mixed $data
      * @return EsDocument
      */
-    public function update($id, $data)
+    public function update($id, array $data)
     {
         if ($this->enabled) {
-            $document = new EsDocument($id, $data);
+            $document = new Document($id, $data);
             $this->type->updateDocument($document);
             $this->type->getIndex()->refresh();
             return $document;
