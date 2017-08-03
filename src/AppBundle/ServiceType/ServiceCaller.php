@@ -65,16 +65,16 @@ class ServiceCaller
             AbstractSoapClientBase::WSDL_PASSWORD => $wsdlPackage->getOptionValue(GeneratorOptions::BASIC_PASSWORD),
         ];
         // proxy settings
-        if ($this->container->getParameter('proxy.host')) {
+        if ($this->container->hasParameter('proxy.host')) {
             $options[AbstractSoapClientBase::WSDL_PROXY_HOST] = $this->container->getParameter('proxy.host');
         }
-        if ($this->container->getParameter('proxy.port')) {
+        if ($this->container->hasParameter('proxy.port')) {
             $options[AbstractSoapClientBase::WSDL_PROXY_PORT] = $this->container->getParameter('proxy.port');
         }
-        if ($this->container->getParameter('proxy.login')) {
+        if ($this->container->hasParameter('proxy.login')) {
             $options[AbstractSoapClientBase::WSDL_PROXY_LOGIN] = $this->container->getParameter('proxy.login');
         }
-        if ($this->container->getParameter('proxy.password')) {
+        if ($this->container->hasParameter('proxy.password')) {
             $options[AbstractSoapClientBase::WSDL_PROXY_PASSWORD] = $this->container->getParameter('proxy.password');
         }
         // create service
