@@ -136,7 +136,7 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
             } elseif ($this->isStructClass()) {
                 $filePath = $this->getStructClass()->getFileName();
             }
-            $this->fileName = str_replace($this->inspector->getBasePath(), '', $filePath);
+            $this->fileName = str_replace(realpath($this->inspector->getBasePath()) . DIRECTORY_SEPARATOR, '', realpath($filePath));
         }
         return $this->fileName;
     }
