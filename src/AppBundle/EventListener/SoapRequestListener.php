@@ -34,7 +34,7 @@ class SoapRequestListener extends AbstractListener
             'soapHeaders' => $event->getSoapHeaders(),
             'httpHeaders' => $event->getHttpHeaders(),
             'soapParameters' => $event->getSoapParameters(),
-            'sentAt' => $event->getSentAt()->format(\DateTime::ISO8601),
+            '@sentAt' => $event->getSentAt()->format(\DateTime::ISO8601),
         ], $event->getEsDocumentId());
     }
     /**
@@ -47,7 +47,7 @@ class SoapRequestListener extends AbstractListener
             'xmlResponse' => $event->getService()->getLastResponse(),
             'headersRequest' => $event->getService()->getLastRequestHeaders(true),
             'headersResponse' => $event->getService()->getLastResponseHeaders(true),
-            'receivedAt' => $event->getSentAt()->format(\DateTime::ISO8601),
+            '@receivedAt' => $event->getReceivedAt()->format(\DateTime::ISO8601),
         ]);
     }
 }

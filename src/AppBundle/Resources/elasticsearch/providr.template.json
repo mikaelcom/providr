@@ -1,6 +1,6 @@
 {
     "providr": {
-        "order":0,
+        "order": 0,
         "template": "providr-*",
         "settings": {
             "index": {
