@@ -82,8 +82,6 @@ class ServiceCaller
         $service = new ServiceDecorator($serviceClass->newInstanceArgs([
             $options,
         ]));
-        // send event before request
-        $this->container->get('event_dispatcher')->dispatch(SoapBeforeRequestEvent::NAME, new SoapBeforeRequestEvent($esRequestId, $wsdlPackage, $serviceClass->getName(), $operationName, [], $soapHeadersData, [], $parametersData));
         // set soap headers
         foreach ($soapHeaders as $soapHeaderName => $soapHeaderData) {
             $setSoapHeaderMethod = sprintf('setSoapheader%s', ucfirst($soapHeaderName));
@@ -92,6 +90,8 @@ class ServiceCaller
                 $setSoapHeaderMethod,
             ], $soapHeaderData);
         }
+        // send event before request
+        $this->container->get('event_dispatcher')->dispatch(SoapBeforeRequestEvent::NAME, new SoapBeforeRequestEvent($esRequestId, $wsdlPackage, $serviceClass->getName(), $operationName, [], $soapHeadersData, [], $parametersData));
         // call operation
         call_user_func_array([
             $service,
