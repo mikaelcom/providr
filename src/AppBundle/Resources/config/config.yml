@@ -148,6 +148,11 @@ fos_elastica:
                             type: keyword
                         operationName:
                             type: keyword
+                        soapParameters:
+                            type: object
+                            enabled: false
+                        onError:
+                            type: boolean
                         xmlRequest:
                             type: text
                             index: false
@@ -156,6 +161,7 @@ fos_elastica:
                             index: false
                         headersRequest:
                             type: object
+                            enabled: false
                             properties:
                                 Connection:
                                     type: keyword
@@ -171,6 +177,7 @@ fos_elastica:
                                     type: keyword
                         headersResponse:
                             type: object
+                            enabled: false
                             properties:
                                 Cache-Control:
                                     type: keyword
@@ -182,3 +189,6 @@ fos_elastica:
                                     type: date
                                 Server:
                                     type: keyword
+                                Date:
+                                    type: date
+                                    format: "E, d M Y H:m:s 'GMT'"

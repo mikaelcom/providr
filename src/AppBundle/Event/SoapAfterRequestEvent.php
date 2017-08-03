@@ -21,6 +21,10 @@ class SoapAfterRequestEvent extends Event
      */
     protected $receivedAt;
     /**
+     * @var bool
+     */
+    protected $onError;
+    /**
      * @param string|number $esDocumentId
      * @param ServiceDecorator $service
      */
@@ -28,7 +32,7 @@ class SoapAfterRequestEvent extends Event
     {
         $dateTime = new \DateTime();
         $dateTime->setTimezone(new \DateTimeZone(date_default_timezone_get()));
-        $this->setEsDocumentId($esDocumentId)->setService($service)->setReceivedAt($dateTime);
+        $this->setEsDocumentId($esDocumentId)->setService($service)->setReceivedAt($dateTime)->setOnError($service->getError() instanceof \SoapFault);
     }
     /**
      * @return the $esDocumentId
@@ -71,11 +75,27 @@ class SoapAfterRequestEvent extends Event
     }
     /**
      * @param \DateTime $receivedAt
-     * @return
+     * @return SoapAfterRequestEvent
      */
     public function setReceivedAt(\DateTime $receivedAt)
     {
         $this->receivedAt = $receivedAt;
+        return $this;
+    }
+    /**
+     * @return the $onError
+     */
+    public function getOnError()
+    {
+        return $this->onError;
+    }
+    /**
+     * @param boolean $onError
+     * @return SoapAfterRequestEvent
+     */
+    public function setOnError($onError)
+    {
+        $this->onError = $onError;
         return $this;
     }
 }

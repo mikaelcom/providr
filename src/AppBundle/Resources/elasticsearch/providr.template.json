@@ -11,15 +11,15 @@
                 },
                 "refresh_interval": "5s",
                 "number_of_shards": "1",
-                "number_of_replicas": "1"
+                "number_of_replicas": "0"
             }
         },
         "mappings": {
             "_default_": {
                 "_all": {
-                    "norms":false
+                    "norms": false
                 },
-                "date_detection":false,
+                "date_detection": false,
                 "properties": {
                     "@timestamp": {
                         "type": "date"
@@ -45,15 +45,24 @@
                     "operationName": {
                         "type": "keyword"
                     },
+                    "soapParameters": {
+                        "type": "object",
+                        "enabled": false
+                    },
+                    "onError": {
+                        "type": "boolean"
+                    },
                     "xmlRequest": {
                         "type": "text",
-                        "index":false
+                        "index": false
                     },
                     "xmlResponse": {
                         "type": "text",
-                        "index":false
+                        "index": false
                     },
                     "headersRequest": {
+                        "type": "object",
+                        "enabled": false,
                         "properties": {
                             "Connection": {
                                 "type": "keyword"
@@ -72,10 +81,15 @@
                             },
                             "User-Agent": {
                                 "type": "keyword"
+                            },
+                            "Authorization": {
+                                "type": "keyword"
                             }
                         }
                     },
                     "headersResponse": {
+                        "type": "object",
+                        "enabled": false,
                         "properties": {
                             "Cache-Control": {
                                 "type": "keyword"
@@ -88,6 +102,10 @@
                             },
                             "Server": {
                                 "type": "keyword"
+                            },
+                            "Date": {
+                                "type": "date",
+                                "format": "E, d M Y H:m:s 'GMT'"
                             }
                         }
                     }

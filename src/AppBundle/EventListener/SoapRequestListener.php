@@ -47,6 +47,7 @@ class SoapRequestListener extends AbstractListener
             'xmlResponse' => $event->getService()->getLastResponse(),
             'headersRequest' => $event->getService()->getLastRequestHeaders(true),
             'headersResponse' => $event->getService()->getLastResponseHeaders(true),
+            'onError' => $event->getOnError(),
             '@receivedAt' => $event->getReceivedAt()->format(\DateTime::ISO8601),
         ]);
     }
