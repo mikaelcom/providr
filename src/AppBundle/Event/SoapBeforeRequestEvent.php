@@ -41,6 +41,10 @@ class SoapBeforeRequestEvent extends Event
      */
     protected $soapParameters;
     /**
+     * @var \DateTime
+     */
+    protected $sentAt;
+    /**
      * @param string $esDocumentId
      * @param WsdlPackage $package
      * @param string $serviceName
@@ -52,15 +56,17 @@ class SoapBeforeRequestEvent extends Event
      */
     public function __construct($esDocumentId, WsdlPackage $package, $serviceName, $operationName, array $soapOptions, array $soapHeaders, array $httpHeaders, array $soapParameters)
     {
-        $this
-            ->setEsDocumentId($esDocumentId)
+        $dateTime = new \DateTime();
+        $dateTime->setTimezone(new \DateTimeZone(date_default_timezone_get()));
+        $this->setEsDocumentId($esDocumentId)
             ->setPackage($package)
             ->setServiceName($serviceName)
             ->setOperationName($operationName)
             ->setSoapOptions($soapOptions)
             ->setSoapHeaders($soapHeaders)
             ->setHttpHeaders($httpHeaders)
-            ->setSoapParameters($soapParameters);
+            ->setSoapParameters($soapParameters)
+            ->setSentAt($dateTime);
     }
     /**
      * @return the $esDocumentId
@@ -71,7 +77,7 @@ class SoapBeforeRequestEvent extends Event
     }
     /**
      * @param string $esDocumentId
-     * @return
+     * @return SoapBeforeRequestEvent
      */
     public function setEsDocumentId($esDocumentId)
     {
@@ -87,7 +93,7 @@ class SoapBeforeRequestEvent extends Event
     }
     /**
      * @param WsdlPackage $package
-     * @return
+     * @return SoapBeforeRequestEvent
      */
     public function setPackage(WsdlPackage $package)
     {
@@ -103,7 +109,7 @@ class SoapBeforeRequestEvent extends Event
     }
     /**
      * @param string $serviceName
-     * @return
+     * @return SoapBeforeRequestEvent
      */
     public function setServiceName($serviceName)
     {
@@ -119,7 +125,7 @@ class SoapBeforeRequestEvent extends Event
     }
     /**
      * @param string $operationName
-     * @return
+     * @return SoapBeforeRequestEvent
      */
     public function setOperationName($operationName)
     {
@@ -135,7 +141,7 @@ class SoapBeforeRequestEvent extends Event
     }
     /**
      * @param array $soapOptions
-     * @return
+     * @return SoapBeforeRequestEvent
      */
     public function setSoapOptions(array $soapOptions)
     {
@@ -151,7 +157,7 @@ class SoapBeforeRequestEvent extends Event
     }
     /**
      * @param array $soapHeaders
-     * @return
+     * @return SoapBeforeRequestEvent
      */
     public function setSoapHeaders(array $soapHeaders)
     {
@@ -167,7 +173,7 @@ class SoapBeforeRequestEvent extends Event
     }
     /**
      * @param array $httpHeaders
-     * @return
+     * @return SoapBeforeRequestEvent
      */
     public function setHttpHeaders(array $httpHeaders)
     {
@@ -183,11 +189,27 @@ class SoapBeforeRequestEvent extends Event
     }
     /**
      * @param array $soapParameters
-     * @return
+     * @return SoapBeforeRequestEvent
      */
     public function setSoapParameters(array $soapParameters)
     {
         $this->soapParameters = $soapParameters;
+        return $this;
+    }
+    /**
+     * @return the $sentAt
+     */
+    public function getSentAt()
+    {
+        return $this->sentAt;
+    }
+    /**
+     * @param \DateTime $sentAt
+     * @return SoapBeforeRequestEvent
+     */
+    public function setSentAt(\DateTime $sentAt)
+    {
+        $this->sentAt = $sentAt;
         return $this;
     }
 }

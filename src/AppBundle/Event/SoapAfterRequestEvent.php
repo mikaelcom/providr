@@ -17,12 +17,18 @@ class SoapAfterRequestEvent extends Event
      */
     protected $service;
     /**
+     * @var \DateTime
+     */
+    protected $receivedAt;
+    /**
      * @param string|number $esDocumentId
      * @param ServiceDecorator $service
      */
     public function __construct($esDocumentId, ServiceDecorator $service)
     {
-        $this->setEsDocumentId($esDocumentId)->setService($service);
+        $dateTime = new \DateTime();
+        $dateTime->setTimezone(new \DateTimeZone(date_default_timezone_get()));
+        $this->setEsDocumentId($esDocumentId)->setService($service)->setReceivedAt($dateTime);
     }
     /**
      * @return the $esDocumentId
@@ -33,7 +39,7 @@ class SoapAfterRequestEvent extends Event
     }
     /**
      * @param EsDocument $esDocument
-     * @return SoapResponseEvent
+     * @return SoapAfterRequestEvent
      */
     public function setEsDocumentId($esDocumentId)
     {
@@ -49,11 +55,27 @@ class SoapAfterRequestEvent extends Event
     }
     /**
      * @param ServiceDecorator $service
-     * @return SoapResponseEvent
+     * @return SoapAfterRequestEvent
      */
-    public function setService(ServiceDecorator$service)
+    public function setService(ServiceDecorator $service)
     {
         $this->service = $service;
+        return $this;
+    }
+    /**
+     * @return the $receivedAt
+     */
+    public function getReceivedAt()
+    {
+        return $this->receivedAt;
+    }
+    /**
+     * @param \DateTime $receivedAt
+     * @return
+     */
+    public function setReceivedAt(\DateTime $receivedAt)
+    {
+        $this->receivedAt = $receivedAt;
         return $this;
     }
 }
