@@ -24,6 +24,12 @@
                     "@timestamp": {
                         "type": "date"
                     },
+                    "@sentAt": {
+                        "type": "date"
+                    },
+                    "@receivedAt": {
+                        "type": "date"
+                    },
                     "wsdlId": {
                         "type": "integer"
                     },
