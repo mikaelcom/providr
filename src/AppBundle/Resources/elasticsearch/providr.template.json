@@ -1,67 +1,94 @@
 {
-  "providr": {
-    "order": 0,
-    "template": "providr-*",
-    "settings": {
-      "index": {
-        "mapping": {
-          "total_fields": {
-            "limit": "10000"
-          }
-        },
-        "refresh_interval": "5s",
-        "number_of_shards": "1",
-        "number_of_replicas": "1"
-      }
-    },
-    "mappings": {
-      "_default_": {
-        "_all": {
-          "norms": false
-        },
-        "date_detection": false,
-        "properties": {
-            "@timestamp": {
-                "type": "date"
-            },
-            "packageId": {
-                "type": "integer"
-            },
-            "serviceName": {
-                "type": "keyword"
-            },
-            "operationName": {
-                "type": "keyword"
-            },
-            "soapOptions": {
-                "type": "object"
-            },
-            "soapHeaders": {
-                "type": "object"
-            },
-            "httpHeaders": {
-                "type": "object"
-            },
-            "soapParameters": {
-                "type": "object"
-            },
-            "xmlRequest": {
-                "type": "text",
-                "index": false
-            },
-            "xmlResponse": {
-                "type": "text",
-                "index": false
-            },
-            "headersRequest": {
-                "type": "object"
-            },
-            "headersResponse": {
-                "type": "object"
+    "providr": {
+        "order":0,
+        "template": "providr-*",
+        "settings": {
+            "index": {
+                "mapping": {
+                    "total_fields": {
+                        "limit": "10000"
+                    }
+                },
+                "refresh_interval": "5s",
+                "number_of_shards": "1",
+                "number_of_replicas": "1"
             }
+        },
+        "mappings": {
+            "_default_": {
+                "_all": {
+                    "norms":false
+                },
+                "date_detection":false,
+                "properties": {
+                    "@timestamp": {
+                        "type": "date"
+                    },
+                    "wsdlId": {
+                        "type": "integer"
+                    },
+                    "versionId": {
+                        "type": "integer"
+                    },
+                    "packageId": {
+                        "type": "integer"
+                    },
+                    "serviceName": {
+                        "type": "keyword"
+                    },
+                    "operationName": {
+                        "type": "keyword"
+                    },
+                    "xmlRequest": {
+                        "type": "text",
+                        "index":false
+                    },
+                    "xmlResponse": {
+                        "type": "text",
+                        "index":false
+                    },
+                    "headersRequest": {
+                        "properties": {
+                            "Connection": {
+                                "type": "keyword"
+                            },
+                            "Content-Length": {
+                                "type": "short"
+                            },
+                            "Content-Type": {
+                                "type": "keyword"
+                            },
+                            "Host": {
+                                "type": "keyword"
+                            },
+                            "SOAPAction": {
+                                "type": "keyword"
+                            },
+                            "User-Agent": {
+                                "type": "keyword"
+                            }
+                        }
+                    },
+                    "headersResponse": {
+                        "properties": {
+                            "Cache-Control": {
+                                "type": "keyword"
+                            },
+                            "Content-Length": {
+                                "type": "short"
+                            },
+                            "Content-Type": {
+                                "type": "keyword"
+                            },
+                            "Server": {
+                                "type": "keyword"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "aliases": {
         }
-      }
-    },
-    "aliases": {}
-  }
+    }
 }

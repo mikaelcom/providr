@@ -121,7 +121,11 @@ sonata_admin:
 # ElasticSearch
 fos_elastica:
     clients:
-        default: { host: localhost, port: 9200, username: 'providr', password: '%es_password%' }
+        default:
+            host: localhost
+            port: 9200
+            username: 'providr'
+            password: '%es_password%'
     indexes:
         app:
             index_name: providr-%kernel.environment%-yyyy.mm.dd
@@ -130,20 +134,16 @@ fos_elastica:
                     properties:
                         '@timestamp':
                             type: date
+                        wsdlId:
+                            type: integer
+                        versionId:
+                            type: integer
                         packageId:
                             type: integer
                         serviceName:
                             type: keyword
                         operationName:
                             type: keyword
-                        soapOptions:
-                            type: object
-                        soapHeaders:
-                            type: object
-                        httpHeaders:
-                            type: object
-                        soapParameters:
-                            type: object
                         xmlRequest:
                             type: text
                             index: false
@@ -152,5 +152,29 @@ fos_elastica:
                             index: false
                         headersRequest:
                             type: object
+                            properties:
+                                Connection:
+                                    type: keyword
+                                Content-Length:
+                                    type: short
+                                Content-Type:
+                                    type: keyword
+                                Host:
+                                    type: keyword
+                                SOAPAction:
+                                    type: keyword
+                                User-Agent:
+                                    type: keyword
                         headersResponse:
                             type: object
+                            properties:
+                                Cache-Control:
+                                    type: keyword
+                                Content-Length:
+                                    type: short
+                                Content-Type:
+                                    type: keyword
+                                Date:
+                                    type: date
+                                Server:
+                                    type: keyword
