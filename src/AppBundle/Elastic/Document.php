@@ -6,12 +6,15 @@ use Elastica\Document as EsDocument;
 
 class Document extends EsDocument
 {
-    public function __construct($id = '', $data = [], $type = '', $index = '')
+    /**
+     * @return Document
+     */
+    public function initTimestamp()
     {
         /** @var \DateTime $timestamp */
         $timestamp = new \DateTime();
         $timestamp->setTimezone(new \DateTimeZone(date_default_timezone_get()));
-        $data['@timestamp'] = $timestamp->format(\DateTime::ISO8601);
-        parent::__construct($id,$data,$type,$index);
+        $this->_data['@timestamp'] = $timestamp->format(\DateTime::ISO8601);
+        return $this;
     }
 }

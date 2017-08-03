@@ -28,6 +28,7 @@ class Type
     {
         if ($this->enabled) {
             $document = new Document($id, $data);
+            $document->initTimestamp();
             $this->type->addDocument($document);
             $this->type->getIndex()->refresh();
             return $document;
