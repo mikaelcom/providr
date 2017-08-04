@@ -431,6 +431,10 @@
                 <source>entity.feedback.comment</source>
                 <target>Comment</target>
             </trans-unit>
+            <trans-unit id="entity.feedback.referer">
+                <source>entity.feedback.referer</source>
+                <target>Referer</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

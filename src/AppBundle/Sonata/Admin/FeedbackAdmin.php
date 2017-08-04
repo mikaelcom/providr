@@ -16,7 +16,7 @@ class FeedbackAdmin extends AbstractAdmin
     protected function configureDatagridFilters(DatagridMapper $datagridMapper)
     {
         $datagridMapper->add('user', null, [
-            'label' => 'entity.feedback.user'
+            'label' => 'entity.feedback.user',
         ]);
     }
     protected function configureListFields(ListMapper $listMapper)
@@ -25,7 +25,7 @@ class FeedbackAdmin extends AbstractAdmin
             'label' => 'entity.feedback.user',
             'route' => [
                 'name' => 'show',
-            ]
+            ],
         ])
             ->add('subject', null, [
             'label' => 'entity.feedback.subject',
@@ -37,34 +37,34 @@ class FeedbackAdmin extends AbstractAdmin
             'label' => 'entity.createdAt',
         ])
             ->add('_action', 'actions', [
-                'actions' => [
-                    'delete' => [],
-                    'show' => [],
-                ],
+            'actions' => [
+                'delete' => [],
+                'show' => [],
+            ],
             'label' => 'entities.action',
         ]);
     }
     public function configureShowFields(ShowMapper $showMapper)
     {
         $showMapper->with('entity.feedback')
-        ->add('user', null, [
+            ->add('user', null, [
             'label' => 'entity.feedback.user',
             'route' => [
                 'name' => 'show',
             ],
         ])
-        ->add('subject', null, [
+            ->add('subject', null, [
             'label' => 'entity.feedback.subject',
         ])
-        ->add('comment', null, [
+            ->add('comment', null, [
             'label' => 'entity.feedback.comment',
         ])
-        ->add('referer', null, [
+            ->add('referer', null, [
             'label' => 'entity.feedback.referer',
         ])
-        ->add('createdAt', null, [
+            ->add('createdAt', null, [
             'label' => 'entity.createdAt',
         ])
-        ->end();
+            ->end();
     }
 }
