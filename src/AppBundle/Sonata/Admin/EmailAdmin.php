@@ -62,6 +62,9 @@ class EmailAdmin extends AbstractAdmin
             ->add('createdAt', null, [
             'label' => 'entity.createdAt',
         ])
+            ->add('updatedAt', null, [
+            'label' => 'entity.updatedAt',
+        ])
             ->add('sent', null, [
             'label' => 'entity.email.sent',
         ])

@@ -23,6 +23,10 @@
                 <source>entity.createdAt</source>
                 <target>Created At</target>
             </trans-unit>
+            <trans-unit id="entity.updatedAt">
+                <source>entity.updatedAt</source>
+                <target>Updated At</target>
+            </trans-unit>
             <trans-unit id="entity.toDelete">
                 <source>entity.toDelete</source>
                 <target>Delete</target>
@@ -54,6 +58,10 @@
             <trans-unit id="entity.vote">
                 <source>entity.vote</source>
                 <target>Vote</target>
+            </trans-unit>
+            <trans-unit id="entity.feedback">
+                <source>entity.feedback</source>
+                <target>Feedback</target>
             </trans-unit>
             <!-- Email -->
             <trans-unit id="Email List">
@@ -393,6 +401,35 @@
             <trans-unit id="entity.vote.email">
                 <source>entity.vote.email</source>
                 <target>Email</target>
+            </trans-unit>
+            <!-- Feedback -->
+            <trans-unit id="Feedback List">
+                <source>Feedback List</source>
+                <target>Feedback List</target>
+            </trans-unit>
+            <trans-unit id="Feedback Create">
+                <source>Feedback Create</source>
+                <target>Create new Feedback</target>
+            </trans-unit>
+            <trans-unit id="entity.feedback.new">
+                <source>entity.feedback.new</source>
+                <target>New feedback</target>
+            </trans-unit>
+            <trans-unit id="entity.feedback.edit">
+                <source>entity.feedback.edit</source>
+                <target>Edit feedback</target>
+            </trans-unit>
+            <trans-unit id="entity.feedback.subject">
+                <source>entity.feedback.subject</source>
+                <target>Subject</target>
+            </trans-unit>
+            <trans-unit id="entity.feedback.user">
+                <source>entity.feedback.user</source>
+                <target>User</target>
+            </trans-unit>
+            <trans-unit id="entity.feedback.comment">
+                <source>entity.feedback.comment</source>
+                <target>Comment</target>
             </trans-unit>
         </body>
     </file>

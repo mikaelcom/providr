@@ -96,6 +96,9 @@ class InvoiceAdmin extends AbstractAdmin
             ->add('createdAt', null, [
             'label' => 'entity.createdAt',
         ])
+            ->add('updatedAt', null, [
+            'label' => 'entity.updatedAt',
+        ])
             ->add('_action', 'actions', [
             'actions' => [
                 'show' => [],

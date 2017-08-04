@@ -63,6 +63,9 @@ class WsdlVersionAdmin extends AbstractAdmin
             ->add('createdAt', null, [
             'label' => 'entity.createdAt',
         ])
+            ->add('updatedAt', null, [
+            'label' => 'entity.updatedAt',
+        ])
             ->add('toDelete', null, [
             'label' => 'entity.toDelete',
         ])

@@ -45,6 +45,13 @@ class Feedback extends Entity
      */
     private $referer;
     /**
+     * @return string
+     */
+    public function __toString()
+    {
+        return $this->subject;
+    }
+    /**
      * Get id
      *
      * @return integer

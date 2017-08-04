@@ -49,7 +49,7 @@ class WsdlPackageAdmin extends AbstractAdmin
             ->add('generationEndedAt', null, [
             'label' => 'entity.package.generation.ended.at',
         ])
-            ->add('generationDuration', null, [
+            ->add('generationDuration', 'integer', [
             'label' => 'entity.package.generation.duration',
         ])
             ->add('generatedFiles', null, [
