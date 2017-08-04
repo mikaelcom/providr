@@ -37,14 +37,34 @@ class FeedbackAdmin extends AbstractAdmin
             'label' => 'entity.createdAt',
         ])
             ->add('_action', 'actions', [
-            'actions' => [
-                'delete' => [],
-            ],
+                'actions' => [
+                    'delete' => [],
+                    'show' => [],
+                ],
             'label' => 'entities.action',
         ]);
     }
     public function configureShowFields(ShowMapper $showMapper)
     {
-        $showMapper->end();
+        $showMapper->with('entity.feedback')
+        ->add('user', null, [
+            'label' => 'entity.feedback.user',
+            'route' => [
+                'name' => 'show',
+            ],
+        ])
+        ->add('subject', null, [
+            'label' => 'entity.feedback.subject',
+        ])
+        ->add('comment', null, [
+            'label' => 'entity.feedback.comment',
+        ])
+        ->add('referer', null, [
+            'label' => 'entity.feedback.referer',
+        ])
+        ->add('createdAt', null, [
+            'label' => 'entity.createdAt',
+        ])
+        ->end();
     }
 }
