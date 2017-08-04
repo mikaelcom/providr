@@ -24,6 +24,7 @@ use AppBundle\ClassInspector\Property;
 use AppBundle\Form\StructFieldGenerator;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use WsdlToPhp\PackageBase\AbstractSoapClientBase;
+use AppBundle\Form\Type\FeedbackFormType;
 
 /**
  * @Route("/admin/project/{id}/version/{versionId}/package", requirements={"id":"\d+","versionId":"\d+"})
@@ -138,6 +139,7 @@ class AdminProjectPackageController extends AdminController
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', [
             'tab' => 'execution',
             'operations' => $classInspector->getServicesOperations(),
+            'feedback_form' => $this->createForm(FeedbackFormType::class)->createView()
         ]);
     }
     /**
