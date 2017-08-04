@@ -3,8 +3,8 @@
     /**
      * Feedback parts
      */
-    FeedbackController.$inject = ['$q'];
-    function FeedbackController($q) {
+    FeedbackController.$inject = ['$q', '$scope', '$timeout'];
+    function FeedbackController($q, $scope, $timeout) {
         var vm = this;
         /**
          * visible methods
@@ -13,40 +13,54 @@
         /**
          * PUBLIC properties
          */
-        vm.form = {};
-        vm.response = {};
+        vm.onValid = false;
+        vm.onError = false;
         vm.sendingRequest = false;
         /**
          * PRIVATE methods
          */
-        activate();
-        function activate() {
+        function reset(event) {
+            vm.sendingRequest = false;
+            vm.onError = false;
+            vm.onValid = false;
+            angular.element('.form-group > input[type=text], .form-group > textarea', event.target).val('');
+            $scope.$apply();
+        }
+        function autoClose(event) {
+            $timeout(function() {
+                angular.element('button[type=reset]', event.target).click();
+                reset(event);
+            }, 1500);
         }
         /**
          * PUBLIC methods
          */
         function submitForm(event) {
             var defer = $q.defer();
-            event.preventDefault();
             vm.sendingRequest = true;
-            vm.response = {};
-            console.log(angular.element(event.target).serialize());
+            vm.onError = false;
+            vm.onValid = false;
+            event.preventDefault();
+            $.post(event.target.action, angular.element(event.target).serialize()).done(handleResponse).fail(handleError).always(always);
 
             function handleResponse(data) {
-                vm.requestResponseReceived = true;
-                vm.response = data;
-                defer.resolve();
+                if (data === true) {
+                    vm.onValid = true;
+                    autoClose(event);
+                    defer.resolve();
+                } else {
+                    handleError();
+                }
             }
 
             function handleError() {
+                vm.onError = true;
+                autoClose(event);
                 defer.reject();
             }
 
             function always() {
-                vm.sendingRequest = false;
-                window.scrollTo(0, 0);
                 $scope.$apply();
-                defer.resolve();
             }
 
             return defer.promise;

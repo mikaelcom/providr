@@ -139,11 +139,11 @@ class AdminProjectPackageController extends AdminController
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', [
             'tab' => 'execution',
             'operations' => $classInspector->getServicesOperations(),
-            'feedback_form' => $this->createForm(FeedbackFormType::class)->createView()
+            'feedback_form' => $this->createForm(FeedbackFormType::class)->createView(),
         ]);
     }
     /**
-     * @Route("/{packageId}/execution/{operation}/formpart", name="admin_view_project_package_execution_operation_formpart", requirements={"packageId":"\d+","operation":".*"}), condition="request.isXmlHttpRequest()")
+     * @Route("/{packageId}/execution/{operation}/formpart", name="admin_view_project_package_execution_operation_formpart", requirements={"packageId":"\d+","operation":".*"}, condition="request.isXmlHttpRequest()")
      * @Method({"GET"})
      */
     public function viewExecutionFormPartAction(Request $request)
@@ -175,7 +175,7 @@ class AdminProjectPackageController extends AdminController
         ]));
     }
     /**
-     * @Route("/{packageId}/execution/{operation}/request", name="admin_view_project_package_execution_operation_request", requirements={"packageId":"\d+","operation":".*"}), condition="request.isXmlHttpRequest()")
+     * @Route("/{packageId}/execution/{operation}/request", name="admin_view_project_package_execution_operation_request", requirements={"packageId":"\d+","operation":".*"}, condition="request.isXmlHttpRequest()")
      * @Method({"POST"})
      */
     public function postExecutionRequestAction(Request $request, $operation)
@@ -222,6 +222,7 @@ class AdminProjectPackageController extends AdminController
             'form' => $this->createExecutionForm($classInspector, $operation)
                 ->getForm()
                 ->createView(),
+            'feedback_form' => $this->createForm(FeedbackFormType::class)->createView(),
         ]);
     }
     /**

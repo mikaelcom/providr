@@ -177,4 +177,12 @@ trait Controller
         }
         $em->flush();
     }
+    /**
+     * @param string $name
+     * @param string $event
+     */
+    protected function dispatchEvent($name, $event)
+    {
+        return $this->get('event_dispatcher')->dispatch($name, $event);
+    }
 }

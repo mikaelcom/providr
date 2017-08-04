@@ -12,6 +12,7 @@ use FOS\UserBundle\Model\UserInterface;
 
 class Emailer
 {
+    const ADMIN_EMAIL = 'support@providr.io';
     /**
      * @var Container $container
      */
@@ -69,6 +70,18 @@ class Emailer
     }
     /**
      * @throws \Swift_TransportException
+     * @param string $subject
+     * @param string $tpl
+     * @param array $values
+     * @param UserInterface $user
+     * @return bool
+     */
+    public function sendAdminTplLater($subject, $tpl, array $values, UserInterface $user = null)
+    {
+        return $this->send($this->getEmail(self::ADMIN_EMAIL, $subject, $this->container->get('templating')->render($tpl, $values), $user), false);
+    }
+    /**
+     * @throws \Swift_TransportException
      * @param string $recipient
      * @param string $subject
      * @param string $content
@@ -78,6 +91,17 @@ class Emailer
     public function sendLater($recipient, $subject, $content, UserInterface $user = null)
     {
         return $this->send($this->getEmail($recipient, $subject, $content, $user), false);
+    }
+    /**
+     * @throws \Swift_TransportException
+     * @param string $subject
+     * @param string $content
+     * @param UserInterface $user
+     * @return bool
+     */
+    public function sendAdminLater($subject, $content, UserInterface $user = null)
+    {
+        return $this->send($this->getEmail(self::ADMIN_EMAIL, $subject, $content, $user), false);
     }
     /**
      * @throws \Swift_TransportException

@@ -1,0 +1,10 @@
+{% extends 'AppBundle:Email:base.html.twig' %}
+
+{% block content %}
+    <p>Subject: {{ feedback.subject }}</p>
+    <p>Comment: {{ feedback.comment }}</p>
+    <p>Referer: {{ feedback.referer }}</p>
+    {% if feedback.user %}
+        <p>User: {{ feedback.user.displayName() }}</p>
+    {% endif %}
+{% endblock content %}

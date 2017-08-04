@@ -126,6 +126,11 @@
                 <source>execute.operation.request.edit</source>
                 <target>Edit request</target>
             </trans-unit>
+            <!-- Feedback -->
+            <trans-unit id="feedback.title">
+                <source>feedback.title</source>
+                <target>Feedback</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

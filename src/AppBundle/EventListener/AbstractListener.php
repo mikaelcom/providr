@@ -35,7 +35,7 @@ abstract class AbstractListener
      * @param Container $container
      * @param AbstractContainerAwareFile $file
      */
-    public function __construct(Container $container = null, AbstractContainerAwareFile $file = null)
+    public function __construct(Container $container, AbstractContainerAwareFile $file = null)
     {
         $this->container = $container;
         $this->registry = $container->get('doctrine');

@@ -6,6 +6,8 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\Extension\Core\Type\ResetType;
 
 class FeedbackFormType extends AbstractType
 {
@@ -29,6 +31,16 @@ class FeedbackFormType extends AbstractType
                 'rows' => 5,
                 'placeholder' => 'feedback.comment.placeholder',
                 'class' => 'form-control',
+            ],
+        ])->add('submit', SubmitType::class, [
+            'label_format' => 'feedback.submit.title',
+            'attr' => [
+                'class' => 'btn btn-primary',
+            ],
+        ])->add('cancel', ResetType::class, [
+            'label_format' => 'feedback.cancel.title',
+            'attr' => [
+                'class' => 'btn btn-white',
             ],
         ]);
     }

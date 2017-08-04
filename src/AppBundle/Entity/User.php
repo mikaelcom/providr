@@ -153,6 +153,12 @@ class User extends FOSUSer
      */
     private $invoices;
     /**
+     * @var ArrayCollection $invoices
+     * @ORM\OneToMany(targetEntity="\AppBundle\Entity\Feedback", mappedBy="user")
+     * @ORM\OrderBy({"createdAt" = "DESC"})
+     */
+    private $feedbacks;
+    /**
      * User constructor
      */
     public function __construct()
@@ -161,6 +167,7 @@ class User extends FOSUSer
         $this->wsdls = new ArrayCollection();
         $this->emails = new ArrayCollection();
         $this->invoices = new ArrayCollection();
+        $this->feedbacks = new ArrayCollection();
     }
     /**
      * @ORM\PrePersist
@@ -852,5 +859,35 @@ class User extends FOSUSer
     public function getBillingPlanEndAt()
     {
         return $this->billingPlanEndAt;
+    }
+    /**
+     * Add feedback
+     *
+     * @param \AppBundle\Entity\Feedback $feedback
+     *
+     * @return User
+     */
+    public function addFeedback(\AppBundle\Entity\Feedback $feedback)
+    {
+        $this->feedbacks[] = $feedback;
+        return $this;
+    }
+    /**
+     * Remove feedback
+     *
+     * @param \AppBundle\Entity\Feedback $feedback
+     */
+    public function removeFeedback(\AppBundle\Entity\Feedback $feedback)
+    {
+        $this->feedbacks->removeElement($feedback);
+    }
+    /**
+     * Get feedbacks
+     *
+     * @return \Doctrine\Common\Collections\Collection
+     */
+    public function getFeedbacks()
+    {
+        return $this->feedbacks;
     }
 }

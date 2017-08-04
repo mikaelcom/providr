@@ -14,4 +14,3 @@ class AppCompilerPass implements CompilerPassInterface
         $definition->setClass(Client::class);
     }
 }
-

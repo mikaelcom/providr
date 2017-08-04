@@ -53,6 +53,7 @@
                 parent.find('.display').html(content);
                 angular.element('input[type=text], input[type=number], input[type=password], input[type=password], select', parent).first().focus();
                 parent.addClass('loaded');
+                defer.resolve();
             }
 
             function handleError() {
@@ -63,7 +64,6 @@
                 vm.loadingStructDetails = false;
                 parent.removeClass('loading');
                 $scope.$apply();
-                defer.resolve();
             }
             return defer.promise;
         }
@@ -94,7 +94,6 @@
                 vm.sendingRequest = false;
                 window.scrollTo(0, 0);
                 $scope.$apply();
-                defer.resolve();
             }
 
             return defer.promise;

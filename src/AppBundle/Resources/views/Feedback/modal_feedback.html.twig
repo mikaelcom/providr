@@ -1,0 +1,32 @@
+<div class="modal inmodal" id="feedback-modal">
+    <div class="modal-dialog" data-ng-controller="FeedbackController as ctrl" data-ng-init="ctrl.init()">
+        <div class="modal-content animated fadeIn">
+            {{ form_start(form, {'attr':{'data-ng-controller':'FeedbackController as ctrl','data-ng-submit':'ctrl.submitForm($event)','action':url('send_ajax_feedback')}}) }}
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">
+                        <span aria-hidden="true">×</span>
+                        <span class="sr-only">{{ 'feedback.close'|trans }}</span>
+                    </button>
+                    <i class="fa fa-comment modal-icon"></i>
+                    <h4 class="modal-title">{{ 'feedback.title'|trans }}</h4>
+                    <small class="font-bold">{{ 'feedback.note'|trans }}</small>
+                </div>
+                <div class="modal-body">
+                    {{ form_row(form.subject, {'attr':{'data-ng-disabled':'ctrl.sendingRequest || ctrl.onValid || ctrl.onError'}}) }}
+                    {{ form_row(form.comment, {'attr':{'data-ng-disabled':'ctrl.sendingRequest || ctrl.onValid || ctrl.onError'}}) }}
+                </div>
+                <div class="modal-footer">
+                    {{ form_widget(form.cancel, {'attr':{'data-dismiss':'modal','data-ng-show':'!ctrl.sendingRequest && !ctrl.onValid && !ctrl.onError'}}) }}
+                    {{ form_widget(form.submit, {'attr':{'data-ng-show':'!ctrl.sendingRequest && !ctrl.onValid && !ctrl.onError'}}) }}
+                    <div class="sk-spinner sk-spinner-three-bounce loading-struct-details pull-right ng-hide" data-ng-show="ctrl.sendingRequest && !ctrl.onValid && !ctrl.onError">
+                        <div class="sk-bounce1"></div>
+                        <div class="sk-bounce2"></div>
+                        <div class="sk-bounce3"></div>
+                    </div>
+                    <div class="alert alert-danger ng-hide" data-ng-show="ctrl.onError">{{ 'feedback.send.error'|trans }}</div>
+                    <div class="alert alert-success ng-hide" data-ng-show="ctrl.onValid">{{ 'feedback.send.success'|trans }}</div>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
