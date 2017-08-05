@@ -79,7 +79,7 @@ class Property extends AbstractGeneratedStruct
         $setterAnnotations = $this->getSetterMethodUsesAnnotations();
         foreach ($setterAnnotations as $setterAnnotation) {
             $matches = [];
-            preg_match('/(\\\\EnumType\\\\.*)::valueIsValid/', $setterAnnotation, $matches);
+            preg_match('/(.*)::valueIsValid/', $setterAnnotation, $matches);
             if (count($matches) === 2) {
                 $usedEnumerationClass = $matches[1];
                 break;
