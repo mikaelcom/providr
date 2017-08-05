@@ -10,6 +10,9 @@ ng\:form{
 .ng-anchor {
     position:absolute;
 }
+input:-webkit-autofill, textarea:-webkit-autofill, select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 500px white inset;
+}
 
 body[class*="admin_new_project"] textarea#content {
     display: block !important;
