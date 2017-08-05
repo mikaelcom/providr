@@ -36,7 +36,7 @@ class FeedbackController extends Controller
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $feedback->setUser($this->getUser())->setReferer($request->headers->get('referer'));
-            $this->persistAndFlush($feedback);
+            $this->persistAndFlush($form->getData());
             $this->dispatchEvent(NewFeedbackEvent::NAME, new NewFeedbackEvent($feedback));
             return true;
         }
