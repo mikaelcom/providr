@@ -3,8 +3,8 @@
     /**
      * Feedback parts
      */
-    FeedbackController.$inject = ['$q', '$scope', '$timeout'];
-    function FeedbackController($q, $scope, $timeout) {
+    FeedbackController.$inject = ['$q', '$scope', '$timeout', '$location'];
+    function FeedbackController($q, $scope, $timeout, $location) {
         var vm = this;
         /**
          * visible methods
@@ -36,6 +36,8 @@
          * PUBLIC methods
          */
         function submitForm(event) {
+            gaEvent('feedback', 'submit', $location.absUrl());
+            gaTimingStart('feedback', 'submit');
             var defer = $q.defer();
             vm.sendingRequest = true;
             vm.onError = false;
@@ -45,6 +47,7 @@
 
             function handleResponse(data) {
                 if (data === true) {
+                    gaEvent('feedback', 'submit-success', $location.absUrl());
                     vm.onValid = true;
                     autoClose(event);
                     defer.resolve();
@@ -57,10 +60,12 @@
                 vm.onError = true;
                 autoClose(event);
                 defer.reject();
+                gaEvent('feedback', 'submit-error', $location.absUrl());
             }
 
             function always() {
                 $scope.$apply();
+                gaTimingEnd('feedback', 'submit');
             }
 
             return defer.promise;

@@ -84,18 +84,3 @@ var cbpAnimatedHeader = (function() {
 
 // Activate WOW.js plugin for animation on scrol
 new WOW().init();
-
-// send event
-function gaEvent(cat, action, label, value) {
-    typeof ga === 'function' ? ga('send', 'event', cat, action, label, value) : null;
-}
-
-var gaTimings = {};
-function gaTimingStart(category, label) {
-    gaTimings[[category, label].join('|')] = moment();
-}
-function gaTimingEnd(category, label, extraLabel) {
-    if (typeof gaTimings[[category, label].join('|')] !== 'undefined') {
-        typeof ga === 'function' ? ga('send', 'timing', category, label, moment.duration(moment().diff(gaTimings[[category, label].join('|')])).asMilliseconds(), extraLabel) : null;
-    }
-}

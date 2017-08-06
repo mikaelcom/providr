@@ -58,6 +58,7 @@ assetic:
                 - 'assets/vendor/clipboard/dist/clipboard.min.js'
                 - 'assets/vendor/moment/min/moment.min.js'
                 - 'assets/vendor/moment/min/moment-with-locales.min.js'
+                - 'bundles/app/js/ga.js'
                 - 'bundles/app/js/providr.js'
                 - 'bundles/app/js/feature_voting.js'
         admin_stylesheets:
@@ -94,6 +95,7 @@ assetic:
                 - 'assets/vendor/angular/angular.min.js'
                 - 'assets/vendor/moment/min/moment.min.js'
                 - 'assets/vendor/moment/min/moment-with-locales.min.js'
+                - 'bundles/app/js/ga.js'
                 - 'bundles/app/js/admin_angular.js'
                 - 'bundles/app/js/admin_billing.js'
                 - 'bundles/app/js/admin_project.js'
