@@ -69,9 +69,9 @@
                                             </div>
                                         </div>
                                         <div class="panel-footer text-center">
-                                            <a class="btn btn-white" href="{{ _ctrl.getUrl('user_billing') }}" data-ng-if="!ctrl.submitted">{{ 'cancel'|trans }}</a>
-                                            <button class="btn btn-primary" type="submit" data-ng-disabled="!ctrl.canUpgrade()" data-ng-click="ctrl.submitPayment($event)" data-ng-if="!ctrl.submitted">{{ 'upgrade.submit'|trans }}</button>
-                                            <div class="sk-spinner sk-spinner-three-bounce" data-ng-if="ctrl.submitted">
+                                            <a class="btn btn-white" href="{{ _ctrl.getUrl('user_billing') }}" data-ng-show="!ctrl.submitted">{{ 'cancel'|trans }}</a>
+                                            <button class="btn btn-primary" type="submit" data-ng-disabled="!ctrl.canUpgrade()" data-ng-click="ctrl.submitPayment($event)" data-ng-show="!ctrl.submitted">{{ 'upgrade.submit'|trans }}</button>
+                                            <div class="sk-spinner sk-spinner-three-bounce ng-hide" data-ng-show="ctrl.submitted">
                                                 <div class="sk-bounce1"></div>
                                                 <div class="sk-bounce2"></div>
                                                 <div class="sk-bounce3"></div>
@@ -95,9 +95,9 @@
                                         </div>
                                         <div class="panel-body">{{ 'upgrade.free.note'|trans({'%date%':user.getBillingPlanEndAt()|date})|raw }}</div>
                                         <div class="panel-footer text-center">
-                                            <a class="btn btn-white" href="{{ _ctrl.getUrl('user_billing') }}" data-ng-if="!ctrl.submitted">{{ 'cancel'|trans }}</a>
-                                            <button class="btn btn-primary" type="submit" data-ng-click="ctrl.submitPayment($event)" data-ng-if="!ctrl.submitted">{{ 'proceed'|trans }}</button>
-                                            <div class="sk-spinner sk-spinner-three-bounce" data-ng-if="ctrl.submitted">
+                                            <a class="btn btn-white" href="{{ _ctrl.getUrl('user_billing') }}" data-ng-show="!ctrl.submitted">{{ 'cancel'|trans }}</a>
+                                            <button class="btn btn-primary" type="submit" data-ng-click="ctrl.submitPayment($event)" data-ng-show="!ctrl.submitted">{{ 'proceed'|trans }}</button>
+                                            <div class="sk-spinner sk-spinner-three-bounce ng-hide" data-ng-show="ctrl.submitted">
                                                 <div class="sk-bounce1"></div>
                                                 <div class="sk-bounce2"></div>
                                                 <div class="sk-bounce3"></div>

@@ -34,7 +34,7 @@
                                     <div class="col-sm-10">
                                         {{ form_widget(form.mode, {attr:{'data-ng-model':'ctrl.mode','data-ng-change':'ctrl.onModeChanged()'}}) }}
                                         {% for mode in form.mode.vars.choices %}
-                                            <div data-ng-if="ctrl.mode=='{{ mode.value }}'">
+                                            <div data-ng-show="ctrl.mode=='{{ mode.value }}'" class="ng-hide">
                                                 <span class="text-navy help-block m-b-none">{{ ('project.mode.'~mode.value~'.note')|trans }}</span>
                                                 {% if not(user.canCreateProjectInMode(mode.value)) and _ctrl.getLinkForProjectInMode(mode.value) != '' %}
                                                     <br /><a href="{{ _ctrl.getLinkForProjectInMode(mode.value) }}" class="btn btn-danger">

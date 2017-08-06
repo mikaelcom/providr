@@ -4,8 +4,8 @@
 
 {% block execution_content %}
 <div class="ibox-content">
-    <div class="alert alert-danger">
-        <a href="#feedback-modal" class="btn btn-xs btn-danger pull-right" data-toggle="modal"><i class="fa fa-comment"></i>&nbsp;{{ 'feedback.title'|trans }}</a>
+    <div class="alert alert-warning">
+        <a href="#feedback-modal" class="btn btn-xs btn-warning pull-right" data-toggle="modal"><i class="fa fa-comment"></i>&nbsp;{{ 'feedback.title'|trans }}</a>
         <p>This feature is Free while it's being developed. As it is under development, bugs can occur or improvements could be made based on your feedback.</p>
         <p>Feel free to give your feedback about anything you have in mind.</p>
         {% include 'AppBundle:Feedback:modal_feedback.html.twig' with {form:feedback_form} %}

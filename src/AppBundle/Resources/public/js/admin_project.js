@@ -28,6 +28,7 @@
                 nextButton.attr('href', nextButton.attr('href') + '-disabled');
                 nextButtonParent.addClass('disabled');
             }
+            gaEvent('project-mode-changed', angular.element('#form_mode option:selected').html(), canCreate);
         }
     }
 })();

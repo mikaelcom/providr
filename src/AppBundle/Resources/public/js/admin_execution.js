@@ -37,6 +37,8 @@
             vm.requestResponseReceived = false;
         }
         function loadStructDetails(event, parameterName, parameterType) {
+            gaEvent('load-struct-details', $location.absUrl(), [parameterName, parameterType].join('_'));
+            gaTimingStart('load-struct-details', $location.absUrl());
             var defer = $q.defer();
             event.preventDefault();
             vm.loadingStructDetails = true;
@@ -54,9 +56,11 @@
                 angular.element('input[type=text], input[type=number], input[type=password], input[type=password], select', parent).first().focus();
                 parent.addClass('loaded');
                 defer.resolve();
+                gaEvent('load-struct-details-success', $location.absUrl(), [parameterName, parameterType].join('_'));
             }
 
             function handleError() {
+                gaEvent('load-struct-details-error', $location.absUrl(), [parameterName, parameterType].join('_'));
                 defer.reject();
             }
 
@@ -64,6 +68,7 @@
                 vm.loadingStructDetails = false;
                 parent.removeClass('loading');
                 $scope.$apply();
+                gaTimingEnd('load-struct-details', $location.absUrl(), [parameterName, parameterType].join('_'));
             }
             return defer.promise;
         }
@@ -73,6 +78,8 @@
             parent.removeClass('loaded').find('.display').html('');
         }
         function submitForm(event) {
+            gaEvent('submit-execution', $location.absUrl());
+            gaTimingStart('submit-execution', $location.absUrl());
             var defer = $q.defer();
             event.preventDefault();
             vm.sendingRequest = true;
@@ -84,16 +91,19 @@
                 vm.requestResponseReceived = true;
                 vm.response = data;
                 defer.resolve();
+                gaEvent('submit-execution', $location.absUrl(), 'success');
             }
 
             function handleError() {
                 defer.reject();
+                gaEvent('submit-execution', $location.absUrl(), 'error');
             }
 
             function always() {
                 vm.sendingRequest = false;
                 window.scrollTo(0, 0);
                 $scope.$apply();
+                gaTimingEnd('submit-execution', $location.absUrl());
             }
 
             return defer.promise;
@@ -113,8 +123,8 @@
 
         return directive;
     }
-    DuplicableFieldController.$inject = ['$element', '$attrs', '$compile', '$scope'];
-    function DuplicableFieldController($element, $attrs, $compile, $scope) {
+    DuplicableFieldController.$inject = ['$element', '$attrs', '$compile', '$scope', '$location'];
+    function DuplicableFieldController($element, $attrs, $compile, $scope, $location) {
         var vm = this;
         var fields = [];
         var fieldPrototype = $attrs.prototype;
@@ -136,15 +146,14 @@
             fields.push(newField);
             $element.find('> .duplicable-link').blur();
             $element.find('> .form-group > .control-label > .remove-duplicated').unbind('click').click(deleteField);
+            gaEvent('add-field', $location.absUrl());
         }
         function deleteField(event) {
             event ? event.preventDefault() : null;
             var field = fields.pop();
             field.remove();
+            gaEvent('delete-field', $location.absUrl());
         }
-        /**
-         * PUBLIC methods
-         */
     }
 
     /**
@@ -186,6 +195,8 @@
             function selectedStructLoaded() {
                 $element.removeAttr('disabled');
             }
+
+            gaEvent('change-selected-struct', $location.absUrl(), selectedStruct);
         }
     }
 })();

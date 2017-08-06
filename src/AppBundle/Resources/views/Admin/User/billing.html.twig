@@ -17,7 +17,7 @@
                     </div>
                     <div class="ibox-content">
                         <div class="col-xs-12 col-md-4 col-md-offset-2">
-                            <div class="panel panel-{{ user.isPublicPlan() ? 'primary' : 'default' }}">
+                            <div class="panel panel-{{ not(user.canHavePrivateProject()) ? 'primary' : 'default' }}">
                                 <div class="panel-heading">
                                     <h4>{{ 'plan.public.title'|trans }}</h4>
                                 </div>
@@ -26,16 +26,16 @@
                                     <p>{{ 'plan.public.description'|trans|raw }}</p>
                                 </div>
                                 <div class="panel-footer text-center">
-                                    {% if user.isPublicPlan() %}
-                                        <span class="btn btn-default disabled">{{ 'plan.public.current'|trans }}</span>
-                                    {% else %}
+                                    {% if user.canHavePrivateProject() %}
                                         <a href="{{ _ctrl.getUrl('user_billing_upgrade', {plan:constant('AppBundle\\Entity\\User::PLAN_PUBLIC')}) }}" class="btn btn-primary">{{ 'plan.public.change'|trans }}</a>
+                                    {% else %}
+                                        <span class="btn btn-default disabled">{{ 'plan.public.current'|trans }}</span>
                                     {% endif %}
                                 </div>
                             </div>
                         </div>
                         <div class="col-xs-12 col-md-4">
-                            <div class="panel panel-{{ user.isPrivatePlan() ? 'primary' : 'default' }}">
+                            <div class="panel panel-{{ user.canHavePrivateProject() ? 'primary' : 'default' }}">
                                 <div class="panel-heading">
                                     <h4>{{ 'plan.private.title'|trans }}</h4>
                                 </div>
@@ -44,10 +44,10 @@
                                     <p>{{ 'plan.private.description'|trans|raw }}</p>
                                 </div>
                                 <div class="panel-footer text-center">
-                                    {% if user.isPublicPlan() %}
-                                        <a href="{{ _ctrl.getUrl('user_billing_upgrade', {plan:constant('AppBundle\\Entity\\User::PLAN_PRIVATE')}) }}" class="btn btn-primary">{{ 'plan.private.change'|trans }}</a>
+                                    {% if user.canHavePrivateProject() %}
+                                    <span class="btn btn-default disabled">{{ 'plan.private.current'|trans }}</span>
                                     {% else %}
-                                        <span class="btn btn-default disabled">{{ 'plan.private.current'|trans }}</span>
+                                        <a href="{{ _ctrl.getUrl('user_billing_upgrade', {plan:constant('AppBundle\\Entity\\User::PLAN_PRIVATE')}) }}" class="btn btn-primary">{{ 'plan.private.change'|trans }}</a>
                                     {% endif %}
                                 </div>
                             </div>

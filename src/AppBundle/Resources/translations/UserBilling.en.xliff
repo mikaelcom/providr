@@ -227,7 +227,7 @@
             </trans-unit>
             <trans-unit id="upgrade.stripe.note">
                 <source>upgrade.stripe.note</source>
-                <target><![CDATA[<ul><li>Your credit card information are <strong class="text-navy">not sent or stored on our servers</strong>.</li>
+                <target><![CDATA[<ul><li>Your credit card information are <strong class="text-navy">not sent nor stored on our servers</strong>.</li>
                 <li>They are only <strong class="text-navy">securely sent to the payment solution <a href="https://stripe.com" target="_blank">Stripe</a></strong>.</li>
                 <li>By clicking the <strong class="text-navy">Upgrade your plan</strong> button, the payment and the subscription will be executed immediately.</li></ul>]]></target>
             </trans-unit>

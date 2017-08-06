@@ -14,6 +14,7 @@
          * callbacak for confirmation button
          */
         function voteForFeatureResult() {
+            gaTimingStart('vote-for-feature', type);
             $.post({
                 url: $('.bootbox #voteForFeature-form').attr('action'),
                 data: $('.bootbox #voteForFeature-form').serialize()
@@ -23,6 +24,7 @@
          * callback when vote is saved with success
          */
         function handleVoteForFeature(response, status) {
+            gaTimingEnd('vote-for-feature', type);
             if (status === 'success' && typeof response.content === 'object') {
                 var index = '';
                 for (index in response.content) {

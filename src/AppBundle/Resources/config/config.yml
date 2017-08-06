@@ -56,6 +56,8 @@ assetic:
                 - 'assets/vendor/codemirror/mode/markdown/markdown.js'
                 - 'assets/vendor/codemirror/mode/clike/clike.js'
                 - 'assets/vendor/clipboard/dist/clipboard.min.js'
+                - 'assets/vendor/moment/min/moment.min.js'
+                - 'assets/vendor/moment/min/moment-with-locales.min.js'
                 - 'bundles/app/js/providr.js'
                 - 'bundles/app/js/feature_voting.js'
         admin_stylesheets:
@@ -90,6 +92,8 @@ assetic:
                 - 'assets/vendor/codemirror/mode/clike/clike.js'
                 - 'assets/vendor/clipboard/dist/clipboard.min.js'
                 - 'assets/vendor/angular/angular.min.js'
+                - 'assets/vendor/moment/min/moment.min.js'
+                - 'assets/vendor/moment/min/moment-with-locales.min.js'
                 - 'bundles/app/js/admin_angular.js'
                 - 'bundles/app/js/admin_billing.js'
                 - 'bundles/app/js/admin_project.js'
@@ -102,8 +106,6 @@ assetic:
     filters:
         cssrewrite: ~
         # uglifyjs2: ~
-
-
 
 # sonata
 sonata_block:
