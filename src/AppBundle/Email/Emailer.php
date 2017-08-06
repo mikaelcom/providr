@@ -12,7 +12,7 @@ use FOS\UserBundle\Model\UserInterface;
 
 class Emailer
 {
-    const ADMIN_EMAIL = 'delsol.mikael@gmail.com';
+    const ADMIN_EMAIL = 'support@providr.io';
     /**
      * @var Container $container
      */
