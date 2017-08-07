@@ -78,7 +78,7 @@
             parent.removeClass('loaded').find('.display').html('');
         }
         function submitForm(event) {
-            gaEvent('submit-execution', $location.absUrl());
+            gaEvent('submit-execution', $location.absUrl(), 'sent');
             gaTimingStart('submit-execution', $location.absUrl());
             var defer = $q.defer();
             event.preventDefault();
@@ -94,8 +94,23 @@
                 gaEvent('submit-execution', $location.absUrl(), 'success');
             }
 
-            function handleError() {
+            function handleError(response) {
                 defer.reject();
+                if (response && response.responseJSON) {
+                    swal({
+                        title: 'Error',
+                        text: response.responseJSON.errorMessage,
+                        type: 'error',
+                        confirmButtonColor: '#DD6B55'
+                    });
+                } else {
+                    swal({
+                        title: 'Error',
+                        text: 'An unexpected error occured. Please check your parameters and retry after. We\'ve been informed of this error. We\'ll try to get back to you as soon as possible.',
+                        type: 'error',
+                        confirmButtonColor: '#DD6B55'
+                    });
+                }
                 gaEvent('submit-execution', $location.absUrl(), 'error');
             }
 
@@ -172,8 +187,8 @@
 
         return directive;
     }
-    StructAbstractSelectorController.$inject = ['$element'];
-    function StructAbstractSelectorController($element) {
+    StructAbstractSelectorController.$inject = ['$element', '$location'];
+    function StructAbstractSelectorController($element, $location) {
         var vm = this;
         /**
          * PRIVATE methods
@@ -183,11 +198,12 @@
             $element.unbind('change').bind('change', changeSelectedStruct);
         }
         function changeSelectedStruct(event) {
-            var selectedStruct = angular.element(this).val().replace(/\\/g, '$');
+            var selectedStruct = angular.element(this).val();
             var fieldName = this.name;
             if (selectedStruct !== '') {
                 $element.attr('disabled', 'disabled');
-                vm.ctrl.loadStructDetails(event, fieldName, selectedStruct).then(selectedStructLoaded);
+                angular.element('#' + $(this).data('input-id')).val(selectedStruct);
+                vm.ctrl.loadStructDetails(event, fieldName, selectedStruct.replace(/\\/g, '$')).then(selectedStructLoaded);
             } else {
                 vm.ctrl.removeStructDetails(event);
             }
