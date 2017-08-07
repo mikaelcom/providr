@@ -54,7 +54,9 @@ class ServiceCaller
         }
         if (!empty($soapHeadersData)) {
             foreach ($soapHeadersData as $soapHeaderName => $soapHeaderData) {
-                $soapHeaders[$soapHeaderName] = $this->mapper->transformData($wsdlPackage, sprintf('setSoapHeader%s', ucfirst($soapHeaderName)), $soapHeaderData);
+                $soapHeaders[$soapHeaderName] = $this->mapper->transformData($wsdlPackage, sprintf('setSoapHeader%s', ucfirst($soapHeaderName)), [
+                    $soapHeaderName => $soapHeaderData,
+                ]);
             }
         }
         // options
