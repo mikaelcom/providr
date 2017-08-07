@@ -32,6 +32,8 @@ class AppKernel extends Kernel
 
             // Elastic Search
             new FOS\ElasticaBundle\FOSElasticaBundle(),
+            // Sentry
+            new Sentry\SentryBundle\SentryBundle(),
         ];
 
         if (in_array($this->getEnvironment(), ['dev', 'test'], true)) {

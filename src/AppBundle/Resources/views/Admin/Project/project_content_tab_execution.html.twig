@@ -35,7 +35,7 @@
             </a>
             <h3>
                 <span>{{ 'execute.operation.title'|trans({'%name%':_operation})|raw }}</span>
-                <a target="_blank" href="{{ _ctrl.getClassUrl(operations[_operation].getFileName()) }}#operation={{ _operation }}" title="{{ 'execute.operation.explore'|trans({'%name%':_operation}) }}">
+                <a target="_blank" href="{{ _ctrl.getClassUrl(operations[_operation].getFileName()) }}#operation={{ _operation }}" title="{{ 'execute.operation.explore'|trans({'%name%':_operation}) }}" class="ga-event" data-ga-category="operation" data-ga-action="click-link" data-ga-label="{{ _operation }}">
                     <i class="fa fa-external-link text-info"></i>
                 </a>
             </h3>

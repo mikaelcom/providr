@@ -93,6 +93,8 @@ assetic:
                 - 'assets/vendor/codemirror/mode/clike/clike.js'
                 - 'assets/vendor/clipboard/dist/clipboard.min.js'
                 - 'assets/vendor/angular/angular.min.js'
+                - 'assets/vendor/raven-js/dist/raven.js'
+                - 'assets/vendor/raven-js/dist/plugins/angular.js'
                 - 'assets/vendor/moment/min/moment.min.js'
                 - 'assets/vendor/moment/min/moment-with-locales.min.js'
                 - 'bundles/app/js/ga.js'
@@ -197,3 +199,7 @@ fos_elastica:
                                 Date:
                                     type: date
                                     format: "E, d M Y H:m:s 'GMT'"
+
+# Sentry
+sentry:
+    dsn: "https://d8abc2b55aa94f77b5520a05b18f6b09:eadb3a2fa15649ae8959bbf9d61f9b9f@sentry.io/200050"

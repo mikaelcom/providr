@@ -1,5 +1,10 @@
 (function() {
-    var module = angular.module('providr', []);
+    Raven
+        .config('https://d8abc2b55aa94f77b5520a05b18f6b09@sentry.io/200050')
+        .addPlugin(Raven.Plugins.Angular)
+        .install();
+
+    var module = angular.module('providr', ['ngRaven']);
     module.directive('codeMirror', codeMirror);
 
     /**
