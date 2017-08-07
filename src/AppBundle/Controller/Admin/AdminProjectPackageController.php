@@ -199,12 +199,10 @@ class AdminProjectPackageController extends AdminController
             ]);
         } catch (\InvalidArgumentException $e) {
             return new JsonResponse([
-                'lastXmlResponse' => '',
-                'lastXmlRequest' => '',
-                'lastHeadersResponse' => '',
-                'lastHeadersRequest' => '',
                 'error' => $e->getTrace(),
-            ]);
+                'errorMessage' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ], Response::HTTP_BAD_REQUEST);
         }
     }
     /**
