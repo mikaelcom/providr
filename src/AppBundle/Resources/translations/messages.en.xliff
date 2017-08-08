@@ -186,6 +186,10 @@
                 <source>feedback.submit.title</source>
                 <target>Send</target>
             </trans-unit>
+            <trans-unit id="email.feedback.new">
+-                <source>email.feedback.new</source>
+-                <target>New feedback</target>
+-            </trans-unit>
             <trans-unit id="feedback.send.success">
                 <source>feedback.send.success</source>
                 <target>Your message has been sent successfully, thanks.</target>
