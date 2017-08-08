@@ -116,11 +116,11 @@
             <!-- Execution results -->
             <trans-unit id="execution.requests.title">
                 <source>execution.requests.title</source>
-                <target>Requests information</target>
+                <target>Request information</target>
             </trans-unit>
             <trans-unit id="execution.responses.title">
                 <source>execution.responses.title</source>
-                <target>Responses information</target>
+                <target>Response information</target>
             </trans-unit>
             <trans-unit id="execute.operation.request.edit">
                 <source>execute.operation.request.edit</source>
