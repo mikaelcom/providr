@@ -435,6 +435,10 @@
                 <source>entity.feedback.referer</source>
                 <target>Referer</target>
             </trans-unit>
+            <trans-unit id="entity.feedback.type">
+                <source>entity.feedback.type</source>
+                <target>Type</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

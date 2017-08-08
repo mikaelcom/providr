@@ -8,7 +8,7 @@
         <a href="#feedback-modal" class="btn btn-xs btn-warning pull-right ga-event" data-toggle="modal" data-ga-category="feedback" data-ga-action="open" data-ga-label="project_execution"><i class="fa fa-comment"></i>&nbsp;{{ 'feedback.title'|trans }}</a>
         <p>This feature is Free while it's being developed. As it is under development, bugs can occur or improvements could be made based on your feedback.</p>
         <p>Feel free to give your feedback about anything you have in mind.</p>
-        {% include 'AppBundle:Feedback:modal_feedback.html.twig' with {form:feedback_form} %}
+        {% include 'AppBundle:Feedback:modal_feedback.html.twig' with {form:forms.getFeedbackForm()} %}
     </div>
     <div class="col-lg-2">
         <div class="row">

@@ -8,9 +8,17 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\ResetType;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 
 class FeedbackFormType extends AbstractType
 {
+    public function configureOptions(OptionsResolver $resolver)
+    {
+        $resolver->setDefaults([
+            'feedback_type' => '',
+        ]);
+    }
     /**
      * {@inheritDoc}
      * @see \Symfony\Component\Form\AbstractType::buildForm()
@@ -18,30 +26,35 @@ class FeedbackFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
         $builder->add('subject', TextType::class, [
-            'label_format' => 'feedback.subject.title',
+            'label_format' => sprintf('%s.subject.title', $options['feedback_type']),
             'attr' => [
-                'placeholder' => 'feedback.subject.placeholder',
+                'placeholder' => sprintf('%s.subject.placeholder', $options['feedback_type']),
                 'class' => 'form-control',
             ],
             'error_bubbling' => true,
         ])->add('comment', TextareaType::class, [
             'error_bubbling' => true,
-            'label_format' => 'feedback.comment.title',
+            'label_format' => sprintf('%s.comment.title', $options['feedback_type']),
             'attr' => [
                 'rows' => 5,
-                'placeholder' => 'feedback.comment.placeholder',
+                'placeholder' => sprintf('%s.comment.placeholder', $options['feedback_type']),
                 'class' => 'form-control',
             ],
         ])->add('submit', SubmitType::class, [
-            'label_format' => 'feedback.submit.title',
+            'label_format' => sprintf('%s.submit.title', $options['feedback_type']),
             'attr' => [
                 'class' => 'btn btn-primary',
             ],
         ])->add('cancel', ResetType::class, [
-            'label_format' => 'feedback.cancel.title',
+            'label_format' => sprintf('%s.cancel.title', $options['feedback_type']),
             'attr' => [
                 'class' => 'btn btn-white',
             ],
+        ])->add('type', HiddenType::class, [
+            'data' => $options['feedback_type'],
+            'attr' => [
+                'id' => 'feedback-type',
+            ]
         ]);
     }
 }

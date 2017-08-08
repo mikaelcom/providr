@@ -25,6 +25,8 @@ twig:
         - 'AppBundle:Form:struct_abstract_type_field.html.twig'
         - 'AppBundle:Form:form_fields.html.twig'
         - 'SonataCoreBundle:Form:datepicker.html.twig'
+    globals:
+        forms: "@providr.forms"
 
 assetic:
     assets:

@@ -1,4 +1,5 @@
-<div class="modal inmodal" id="feedback-modal">
+{% set type = form.children.type.vars.value %}
+<div class="modal inmodal" id="{{ type }}-modal">
     <div class="modal-dialog" data-ng-controller="FeedbackController as ctrl" data-ng-init="ctrl.init()">
         <div class="modal-content animated fadeIn">
             {{ form_start(form, {'attr':{'data-ng-controller':'FeedbackController as ctrl','data-ng-submit':'ctrl.submitForm($event)','action':url('send_ajax_feedback')}}) }}
@@ -8,8 +9,8 @@
                         <span class="sr-only">{{ 'feedback.close'|trans }}</span>
                     </button>
                     <i class="fa fa-comment modal-icon"></i>
-                    <h4 class="modal-title">{{ 'feedback.title'|trans }}</h4>
-                    <small class="font-bold">{{ 'feedback.note'|trans }}</small>
+                    <h4 class="modal-title">{{ (type~'.title')|trans }}</h4>
+                    <small class="font-bold">{{ (type~'.note')|trans }}</small>
                 </div>
                 <div class="modal-body">
                     {{ form_row(form.subject, {'attr':{'data-ng-disabled':'ctrl.sendingRequest || ctrl.onValid || ctrl.onError'}}) }}

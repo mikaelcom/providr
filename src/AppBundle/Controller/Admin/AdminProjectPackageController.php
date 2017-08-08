@@ -139,7 +139,6 @@ class AdminProjectPackageController extends AdminController
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', [
             'tab' => 'execution',
             'operations' => $classInspector->getServicesOperations(),
-            'feedback_form' => $this->createForm(FeedbackFormType::class)->createView(),
         ]);
     }
     /**
@@ -220,7 +219,6 @@ class AdminProjectPackageController extends AdminController
             'form' => $this->createExecutionForm($classInspector, $operation)
                 ->getForm()
                 ->createView(),
-            'feedback_form' => $this->createForm(FeedbackFormType::class)->createView(),
         ]);
     }
     /**

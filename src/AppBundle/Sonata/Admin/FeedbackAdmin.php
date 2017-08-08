@@ -27,6 +27,9 @@ class FeedbackAdmin extends AbstractAdmin
                 'name' => 'show',
             ],
         ])
+            ->add('type', null, [
+            'label' => 'entity.feedback.type',
+        ])
             ->add('subject', null, [
             'label' => 'entity.feedback.subject',
         ])
@@ -52,6 +55,9 @@ class FeedbackAdmin extends AbstractAdmin
             'route' => [
                 'name' => 'show',
             ],
+        ])
+            ->add('type', null, [
+            'label' => 'entity.feedback.type',
         ])
             ->add('subject', null, [
             'label' => 'entity.feedback.subject',

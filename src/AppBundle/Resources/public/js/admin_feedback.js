@@ -30,13 +30,13 @@
             $timeout(function() {
                 angular.element('button[type=reset]', event.target).click();
                 reset(event);
-            }, 1500);
+            }, 3000);
         }
         /**
          * PUBLIC methods
          */
         function submitForm(event) {
-            gaEvent('feedback', 'submit', $location.absUrl());
+            gaEvent(angular.element('#feedback_form_type', event.target).val(), 'submit', $location.absUrl());
             gaTimingStart('feedback', 'submit');
             var defer = $q.defer();
             vm.sendingRequest = true;
@@ -60,12 +60,12 @@
                 vm.onError = true;
                 autoClose(event);
                 defer.reject();
-                gaEvent('feedback', 'submit-error', $location.absUrl());
+                gaEvent(angular.element('#feedback_form_type', event.target).val(), 'submit-error', $location.absUrl());
             }
 
             function always() {
                 $scope.$apply();
-                gaTimingEnd('feedback', 'submit');
+                gaTimingEnd(angular.element('#feedback_form_type', event.target).val(), 'submit');
             }
 
             return defer.promise;

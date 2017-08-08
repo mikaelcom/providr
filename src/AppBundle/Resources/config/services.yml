@@ -91,3 +91,7 @@ services:
     providr.es_soap_request:
         class: AppBundle\Elastic\Type
         arguments: ['@fos_elastica.index.app.soap_request', '%es_enabled%']
+    # Forms
+    providr.forms:
+        class: AppBundle\Form\Service
+        arguments: ['@request_stack', '@form.factory']
