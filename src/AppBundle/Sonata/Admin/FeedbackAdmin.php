@@ -17,6 +17,8 @@ class FeedbackAdmin extends AbstractAdmin
     {
         $datagridMapper->add('user', null, [
             'label' => 'entity.feedback.user',
+        ])->add('type', null, [
+            'label' => 'entity.feedback.type',
         ]);
     }
     protected function configureListFields(ListMapper $listMapper)

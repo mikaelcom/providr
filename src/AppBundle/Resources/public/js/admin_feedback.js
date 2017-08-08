@@ -36,9 +36,10 @@
          * PUBLIC methods
          */
         function submitForm(event) {
-            gaEvent(angular.element('#feedback_form_type', event.target).val(), 'submit', $location.absUrl());
-            gaTimingStart('feedback', 'submit');
+            var type = angular.element('#feedback_form_type', event.target).val();
             var defer = $q.defer();
+            gaEvent(type, 'submit', $location.absUrl());
+            gaTimingStart('feedback', 'submit');
             vm.sendingRequest = true;
             vm.onError = false;
             vm.onValid = false;
@@ -47,7 +48,7 @@
 
             function handleResponse(data) {
                 if (data === true) {
-                    gaEvent('feedback', 'submit-success', $location.absUrl());
+                    gaEvent(type, 'submit-success', $location.absUrl());
                     vm.onValid = true;
                     autoClose(event);
                     defer.resolve();
@@ -60,12 +61,12 @@
                 vm.onError = true;
                 autoClose(event);
                 defer.reject();
-                gaEvent(angular.element('#feedback_form_type', event.target).val(), 'submit-error', $location.absUrl());
+                gaEvent(type, 'submit-error', $location.absUrl());
             }
 
             function always() {
                 $scope.$apply();
-                gaTimingEnd(angular.element('#feedback_form_type', event.target).val(), 'submit');
+                gaTimingEnd(type, 'submit');
             }
 
             return defer.promise;
