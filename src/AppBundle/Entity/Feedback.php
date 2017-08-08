@@ -22,7 +22,7 @@ class Feedback extends Entity
     protected $id;
     /**
      * @var User $user
-     * @ORM\ManyToOne(inversedBy="feedbacks", targetEntity="\AppBundle\Entity\User")
+     * @ORM\ManyToOne(inversedBy="feedbacks", targetEntity="User")
      * @ORM\JoinColumn(name="userId", referencedColumnName="id", onDelete="cascade", nullable=true)
      */
     private $user;
@@ -44,6 +44,12 @@ class Feedback extends Entity
      * @ORM\Column(type="string", nullable=true)
      */
     private $referer;
+    /**
+     * @var string $type
+     *
+     * @ORM\Column(type="string", options={"default":"feedback"})
+     */
+    private $type;
     /**
      * @return string
      */
@@ -189,11 +195,11 @@ class Feedback extends Entity
     /**
      * Set user
      *
-     * @param \AppBundle\Entity\User $user
+     * @param User $user
      *
      * @return Feedback
      */
-    public function setUser(\AppBundle\Entity\User $user = null)
+    public function setUser(User $user = null)
     {
         $this->user = $user;
         return $this;
@@ -201,10 +207,27 @@ class Feedback extends Entity
     /**
      * Get user
      *
-     * @return \AppBundle\Entity\User
+     * @return User
      */
     public function getUser()
     {
         return $this->user;
+    }
+    /**
+     * @return the $type
+     */
+    public function getType()
+    {
+        return $this->type;
+    }
+    /**
+     * @param string $type
+     *
+     * @return Feedback
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+        return $this;
     }
 }
