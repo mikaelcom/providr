@@ -159,6 +159,9 @@ fos_elastica:
                             type: keyword
                         operationName:
                             type: keyword
+                        soapHeaders:
+                            type: object
+                            enabled: false
                         soapParameters:
                             type: object
                             enabled: false

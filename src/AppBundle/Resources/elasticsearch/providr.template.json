@@ -45,6 +45,10 @@
                     "operationName": {
                         "type": "keyword"
                     },
+                    "soapHeaders": {
+                        "type": "object",
+                        "enabled": false
+                    },
                     "soapParameters": {
                         "type": "object",
                         "enabled": false
