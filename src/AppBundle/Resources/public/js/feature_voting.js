@@ -14,7 +14,7 @@
          * callbacak for confirmation button
          */
         function voteForFeatureResult() {
-            gaTimingStart('vote-for-feature', type);
+            gaTimingStart('vote', 'vote-for-feature');
             $.post({
                 url: $('.bootbox #voteForFeature-form').attr('action'),
                 data: $('.bootbox #voteForFeature-form').serialize()
@@ -24,13 +24,13 @@
          * callback when vote is saved with success
          */
         function handleVoteForFeature(response, status) {
-            gaTimingEnd('vote-for-feature', type);
+            gaTimingEnd('vote', 'vote-for-feature', type);
             if (status === 'success' && typeof response.content === 'object') {
                 var index = '';
                 for (index in response.content) {
                     $('.features > div > div > div .voting[data-type="' + index + '"] span').text(response.content[index]);
                 }
-                gaEvent('vote', 'voted-feature', type, 2);
+                gaEvent('vote', 'vote-for-feature', type, 2);
             }
         }
         /**
@@ -51,7 +51,7 @@
                 }
             }
         });
-        gaEvent('vote', 'clicked-feature', type, 1);
+        gaEvent('vote', 'click-on-feature', type, 1);
         return false;
     }
     $('.features > div > div > div .voting').click(voteForFeature);

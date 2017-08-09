@@ -35,14 +35,16 @@
          */
         function editRequest() {
             vm.requestResponseReceived = false;
+            gaEvent('execution', 'edit-request');
         }
         function loadStructDetails(event, parameterName, parameterType) {
-            gaEvent('load-struct-details', $location.absUrl(), [parameterName, parameterType].join('_'));
-            gaTimingStart('load-struct-details', $location.absUrl());
             var defer = $q.defer();
+            var parent = angular.element(event.target).closest('.load-struct-details');
+            var trackLabel = [parameterName, parameterType].join('_');
+            gaEvent('execution', 'load-struct-details', trackLabel);
+            gaTimingStart('execution', 'load-struct-details');
             event.preventDefault();
             vm.loadingStructDetails = true;
-            var parent = angular.element(event.target).closest('.load-struct-details');
             parent.addClass('loading');
             parent.removeClass('loaded').find('.display').html('');
             $.get($location.absUrl() + '/formpart', {
@@ -56,11 +58,11 @@
                 angular.element('input[type=text], input[type=number], input[type=password], input[type=password], select', parent).first().focus();
                 parent.addClass('loaded');
                 defer.resolve();
-                gaEvent('load-struct-details-success', $location.absUrl(), [parameterName, parameterType].join('_'));
+                gaEvent('execution', 'load-struct-details-success', trackLabel);
             }
 
             function handleError() {
-                gaEvent('load-struct-details-error', $location.absUrl(), [parameterName, parameterType].join('_'));
+                gaEvent('execution', 'load-struct-details-error', trackLabel);
                 defer.reject();
             }
 
@@ -68,30 +70,31 @@
                 vm.loadingStructDetails = false;
                 parent.removeClass('loading');
                 $scope.$apply();
-                gaTimingEnd('load-struct-details', $location.absUrl(), [parameterName, parameterType].join('_'));
+                gaTimingEnd('execution', 'load-struct-details', trackLabel);
             }
             return defer.promise;
         }
-        function removeStructDetails(event) {
+        function removeStructDetails(event, fieldName, fieldType) {
             event.preventDefault();
+            gaEvent('execution', 'remove-struct-details', [fieldName, fieldType].join('_'));
             var parent = angular.element(event.target).closest('.load-struct-details');
             parent.removeClass('loaded').find('.display').html('');
         }
         function submitForm(event) {
-            gaEvent('submit-execution', $location.absUrl(), 'sent');
-            gaTimingStart('submit-execution', $location.absUrl());
+            gaEvent('execution', 'submit');
+            gaTimingStart('execution', 'submit-execution');
             var defer = $q.defer();
             event.preventDefault();
             vm.sendingRequest = true;
             vm.requestResponseReceived = false;
             vm.response = {};
-            $.post($location.absUrl() + '/request', angular.element(event.target).serialize()).done(handleResponse).fail(handleError).always(always);
+            $.post(angular.element(event.target).attr('action'), angular.element(event.target).serialize()).done(handleResponse).fail(handleError).always(always);
 
             function handleResponse(data) {
                 vm.requestResponseReceived = true;
                 vm.response = data;
                 defer.resolve();
-                gaEvent('submit-execution', $location.absUrl(), 'success');
+                gaEvent('execution', 'submit-success');
             }
 
             function handleError(response) {
@@ -106,19 +109,19 @@
                 } else {
                     swal({
                         title: 'Error',
-                        text: 'An unexpected error occured. Please check your parameters and retry after. We\'ve been informed of this error. We\'ll try to get back to you as soon as possible.',
+                        text: 'An unexpected error occured. Please check your parameters and retry after. We\'ve been informed of this error. We\'ll contact you as soon as possible.',
                         type: 'error',
                         confirmButtonColor: '#DD6B55'
                     });
                 }
-                gaEvent('submit-execution', $location.absUrl(), 'error');
+                gaEvent('execution', 'submit-error');
             }
 
             function always() {
                 vm.sendingRequest = false;
                 window.scrollTo(0, 0);
                 $scope.$apply();
-                gaTimingEnd('submit-execution', $location.absUrl());
+                gaTimingEnd('execution', 'submit-execution');
             }
 
             return defer.promise;
@@ -161,13 +164,13 @@
             fields.push(newField);
             $element.find('> .duplicable-link').blur();
             $element.find('> .form-group > .control-label > .remove-duplicated').unbind('click').click(deleteField);
-            gaEvent('add-field', $location.absUrl());
+            gaEvent('execution', 'add-field', $attrs.id);
         }
         function deleteField(event) {
             event ? event.preventDefault() : null;
             var field = fields.pop();
             field.remove();
-            gaEvent('delete-field', $location.absUrl());
+            gaEvent('execution', 'delete-field', $attrs.id);
         }
     }
 
@@ -212,7 +215,7 @@
                 $element.removeAttr('disabled');
             }
 
-            gaEvent('change-selected-struct', $location.absUrl(), selectedStruct);
+            gaEvent('execution', 'change-selected-struct', selectedStruct);
         }
     }
 })();

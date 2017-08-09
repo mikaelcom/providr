@@ -5,8 +5,8 @@
 {% block execution_content %}
 <div class="ibox-content">
     <div class="alert alert-warning">
-        <a href="#feedback-modal" class="btn btn-xs btn-warning pull-right ga-event" data-toggle="modal" data-ga-category="feedback" data-ga-action="open" data-ga-label="project_execution"><i class="fa fa-comment"></i>&nbsp;{{ 'feedback.title'|trans }}</a>
-        <p>This feature is Free while it's being developed. As it is under development, bugs can occur or improvements could be made based on your feedback.</p>
+        <a href="#feedback-modal" class="btn btn-xs btn-warning pull-right ga-event" data-toggle="modal" data-ga-category="feedback" data-ga-action="open" data-ga-label="feedback"><i class="fa fa-comment"></i>&nbsp;{{ 'feedback.title'|trans }}</a>
+        <p>This feature is Free while it's under development. As it is under development, bugs can occur or improvements could be made based on your feedback.</p>
         <p>Feel free to give your feedback about anything you have in mind.</p>
         {% include 'AppBundle:Feedback:modal_feedback.html.twig' with {form:forms.getFeedbackForm()} %}
     </div>
@@ -35,11 +35,11 @@
             </a>
             <h3>
                 <span>{{ 'execute.operation.title'|trans({'%name%':_operation})|raw }}</span>
-                <a target="_blank" href="{{ _ctrl.getClassUrl(operations[_operation].getFileName()) }}#operation={{ _operation }}" title="{{ 'execute.operation.explore'|trans({'%name%':_operation}) }}" class="ga-event" data-ga-category="operation" data-ga-action="click-link" data-ga-label="{{ _operation }}">
+                <a target="_blank" href="{{ _ctrl.getClassUrl(operations[_operation].getFileName()) }}#operation={{ _operation }}" title="{{ 'execute.operation.explore'|trans({'%name%':_operation}) }}" class="ga-event" data-ga-category="execution" data-ga-action="explore-operation" data-ga-label="{{ _operation }}">
                     <i class="fa fa-external-link text-info"></i>
                 </a>
             </h3>
-            <form method="post" action="{{ _ctrl.getUrl('view_project_package_execution_operation', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,operation:_operation}) }}" enctype="multipart/form-data" class="form-vertical" data-ng-submit="ctrl.submitForm($event)" name="ctrl.form" data-ng-hide="ctrl.requestResponseReceived">
+            <form method="post" action="{{ _ctrl.getUrl('view_project_package_execution_operation_request', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,operation:_operation}) }}" enctype="multipart/form-data" class="form-vertical" data-ng-submit="ctrl.submitForm($event)" name="ctrl.form" data-ng-hide="ctrl.requestResponseReceived">
                 <div class="panel-group" id="accordion">
                     {# include 'AppBundle:Admin:Project/project_content_tab_execution_panel_general.html.twig' #}
                     {% include 'AppBundle:Admin:Project/project_content_tab_execution_panel_soap_headers.html.twig' %}
