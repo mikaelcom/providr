@@ -24,7 +24,6 @@ use AppBundle\ClassInspector\Property;
 use AppBundle\Form\StructFieldGenerator;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use WsdlToPhp\PackageBase\AbstractSoapClientBase;
-use AppBundle\Form\Type\FeedbackFormType;
 
 /**
  * @Route("/admin/project/{id}/version/{versionId}/package", requirements={"id":"\d+","versionId":"\d+"})
