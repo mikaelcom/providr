@@ -101,6 +101,7 @@ assetic:
                 - 'assets/vendor/moment/min/moment.min.js'
                 - 'assets/vendor/moment/min/moment-with-locales.min.js'
                 - 'assets/vendor/sweetalert/dist/sweetalert.min.js'
+                - 'assets/vendor/jquery-smooth-scroll/jquery.smooth-scroll.min.js'
                 - 'bundles/app/js/ga.js'
                 - 'bundles/app/js/admin_angular.js'
                 - 'bundles/app/js/admin_billing.js'
