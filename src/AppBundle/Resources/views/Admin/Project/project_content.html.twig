@@ -3,35 +3,33 @@
 {% trans_default_domain 'Project' %}
 
 {% block project_head %}
-    <div class="row border-bottom white-bg page-heading">
-        <div class="col-xs-12">
-            <h2>
-                {% if entity.isPrivate() %}<i class="fa fa-lock text-warning" data-toggle="tooltip" data-placement="right" title="{{ 'project.mode.1.note'|trans }}"></i>{% endif %}
-                <span>{{ entity.displayName() }}</span>
-            </h2>
-            <ol class="breadcrumb">
-                <li>
-                    <a href="{{ _ctrl.getUrl('projects') }}">Projects</a>
-                </li>
-                <li>
-                    <a href="{{ _ctrl.getUrl('view_project', {id:entity.id}) }}">{{ entity.displayName() }}</a>
-                </li>
-                {% if (dirname is not empty or filename is not empty) and entityPackage is not empty and entityPackage.isGenerated() %}
-                    {% set parentDir = entityPackageFile.getParentDir(dirname ? dirname:filename) %}
-                    {% set dirs = (dirname ? dirname:filename)|split('/') %}
-                    {% for index,dir in dirs %}
-                        {% if index==dirs|length-1 and filename is not empty %}
-                            {% set href = _ctrl.getUrl('view_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:dirs|slice(0,index+1)|join('/')}) %}
-                        {% else %}
-                            {% set href = _ctrl.getUrl('view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:dirs|slice(0,index+1)|join('/')}) %}
-                        {% endif %}
-                        <li>
-                            <a href="{{ href }}">{{ dir }}</a>
-                        </li>
-                    {% endfor %}
-                {% endif %}
-            </ol>
-        </div>
+    <div class="row border-bottom white-bg dashboard-header">
+        <h2>
+            {% if entity.isPrivate() %}<i class="fa fa-lock text-warning" data-toggle="tooltip" data-placement="right" title="{{ 'project.mode.1.note'|trans }}"></i>{% endif %}
+            <span>{{ entity.displayName() }}</span>
+        </h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="{{ _ctrl.getUrl('projects') }}">Projects</a>
+            </li>
+            <li>
+                <a href="{{ _ctrl.getUrl('view_project', {id:entity.id}) }}">{{ entity.displayName() }}</a>
+            </li>
+            {% if (dirname is not empty or filename is not empty) and entityPackage is not empty and entityPackage.isGenerated() %}
+                {% set parentDir = entityPackageFile.getParentDir(dirname ? dirname:filename) %}
+                {% set dirs = (dirname ? dirname:filename)|split('/') %}
+                {% for index,dir in dirs %}
+                    {% if index==dirs|length-1 and filename is not empty %}
+                        {% set href = _ctrl.getUrl('view_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:dirs|slice(0,index+1)|join('/')}) %}
+                    {% else %}
+                        {% set href = _ctrl.getUrl('view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:dirs|slice(0,index+1)|join('/')}) %}
+                    {% endif %}
+                    <li>
+                        <a href="{{ href }}">{{ dir }}</a>
+                    </li>
+                {% endfor %}
+            {% endif %}
+        </ol>
     </div>
 {% endblock project_head %}
 
