@@ -64,7 +64,7 @@ class Operation extends AbstractInspectorAware
      */
     public function getFileName()
     {
-        return str_replace($this->inspector->getBasePath(), '', $this->method->getFileName());
+        return str_replace(realpath($this->inspector->getBasePath()), '', realpath($this->method->getFileName()));
     }
     /**
      * @return string[]
