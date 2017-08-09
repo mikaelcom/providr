@@ -6,8 +6,8 @@
 <div class="ibox-content">
     <div class="alert alert-warning">
         <a href="#feedback-modal" class="btn btn-xs btn-warning pull-right ga-event" data-toggle="modal" data-ga-category="feedback" data-ga-action="open" data-ga-label="feedback"><i class="fa fa-comment"></i>&nbsp;{{ 'feedback.title'|trans }}</a>
-        <p>This feature is Free while it's under development. As it is under development, bugs can occur or improvements could be made based on your feedback.</p>
-        <p>Feel free to give your feedback about anything you have in mind.</p>
+        <p>This feature is Free while it's under development. As it is under development, bugs can occur. But the good news is that improvements can be made based on your feedback!</p>
+        <p>Therefore, feel free to give your feedback about anything you have in mind.</p>
         {% include 'AppBundle:Feedback:modal_feedback.html.twig' with {form:forms.getFeedbackForm()} %}
     </div>
     <div class="col-lg-2">
