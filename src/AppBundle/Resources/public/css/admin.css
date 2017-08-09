@@ -180,3 +180,7 @@ body.admin_user_billing_upgrade .method-form ul {
 .tab-execution .operations-list {
     max-height: 508px;
 }
+
+*[data-toggle="modal"]:focus {
+    outline: none;
+}
