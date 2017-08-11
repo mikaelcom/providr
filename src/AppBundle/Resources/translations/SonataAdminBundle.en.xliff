@@ -185,6 +185,10 @@
                 <source>entity.user.paypal.customerid</source>
                 <target>PayPal customer ID</target>
             </trans-unit>
+            <trans-unit id="entity.user.wsdls">
+                <source>entity.user.wsdls</source>
+                <target>Wsdls</target>
+            </trans-unit>
             <!-- Wsdl -->
             <trans-unit id="Wsdl List">
                 <source>Wsdl List</source>
@@ -234,6 +238,10 @@
                 <source>entity.wsdl.wsdl</source>
                 <target>Wsdl</target>
             </trans-unit>
+            <trans-unit id="entity.wsdl.versions">
+                <source>entity.wsdl.versions</source>
+                <target>Versions</target>
+            </trans-unit>
             <!-- WsdlVersion -->
             <trans-unit id="Wsdl Version List">
                 <source>Wsdl Version List</source>
@@ -250,6 +258,10 @@
             <trans-unit id="entity.version.edit">
                 <source>entity.version.edit</source>
                 <target>Edit wsdl version</target>
+            </trans-unit>
+            <trans-unit id="entity.version.packages">
+                <source>entity.version.packages</source>
+                <target>Packages</target>
             </trans-unit>
             <!-- WsdlPackage -->
             <trans-unit id="Wsdl Package List">

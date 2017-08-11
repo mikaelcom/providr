@@ -54,7 +54,7 @@ class FeedbackFormType extends AbstractType
             'data' => $options['feedback_type'],
             'attr' => [
                 'id' => 'feedback-type',
-            ]
+            ],
         ]);
     }
 }

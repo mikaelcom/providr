@@ -160,6 +160,13 @@ class UserAdmin extends AbstractAdmin
             ->add('payPalCustomerId', null, [
             'label' => 'entity.user.paypal.customerid',
         ])
-            ->end();
+        ->end()
+        ->with('entity.user.projects')
+        ->add('wsdls', 'sonata_type_collection', [], [
+            'edit' => 'inline',
+            'inline' => 'table',
+            'sortable' => 'position',
+        ])
+        ->end();
     }
 }

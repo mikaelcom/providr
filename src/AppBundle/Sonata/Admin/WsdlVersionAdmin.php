@@ -94,6 +94,13 @@ class WsdlVersionAdmin extends AbstractAdmin
             ->add('content', null, [
             'label' => 'entity.wsdl.content',
         ])
+            ->end()
+            ->with('entity.version.packages')
+            ->add('packages', 'sonata_type_collection', [], [
+            'edit' => 'inline',
+            'inline' => 'table',
+            'sortable' => 'position',
+        ])
             ->end();
     }
 }

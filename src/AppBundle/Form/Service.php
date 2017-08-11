@@ -33,7 +33,7 @@ class Service
     public function getSupportForm($data = null)
     {
         return $this->formFactory->create(FeedbackFormType::class, $data, [
-            'feedback_type' => 'support'
+            'feedback_type' => 'support',
         ])->createView();
     }
     /**
@@ -43,7 +43,7 @@ class Service
     public function getFeedbackForm($data = null)
     {
         return $this->formFactory->create(FeedbackFormType::class, $data, [
-            'feedback_type' => 'feedback'
+            'feedback_type' => 'feedback',
         ])->createView();
     }
 }
