@@ -86,6 +86,11 @@ class WsdlPackage
      */
     protected $downloadCount = 0;
     /**
+     * @var int $docGeneratedAt
+     * @ORM\Column(type="datetime", nullable=true)
+     */
+    protected $docGeneratedAt;
+    /**
      * @ORM\PrePersist
      */
     public function setMeta()
@@ -585,5 +590,21 @@ class WsdlPackage
     public function getDownloadCount()
     {
         return $this->downloadCount;
+    }
+    /**
+     * @return \DateTime the $docGeneratedAt
+     */
+    public function getDocGeneratedAt()
+    {
+        return $this->docGeneratedAt;
+    }
+    /**
+     * @param \DateTime $docGeneratedAt
+     * @return WsdlPackage
+     */
+    public function setDocGeneratedAt($docGeneratedAt)
+    {
+        $this->docGeneratedAt = $docGeneratedAt;
+        return $this;
     }
 }
