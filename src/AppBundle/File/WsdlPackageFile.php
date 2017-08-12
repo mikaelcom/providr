@@ -116,9 +116,7 @@ class WsdlPackageFile extends AbstractFile
         $docDir = $this->getDocDir();
         $filePath = realpath(sprintf('%s/%s', $docDir, $fileName));
         if (file_exists($filePath)) {
-            $matches = [];
-            preg_match("#<\s*?body\b[^>]*>(.*?)</body\b[^>]*>#s", file_get_contents($filePath), $matches);
-            $docContent = $matches[1];
+            $docContent = file_get_contents($filePath);
         }
         return $docContent;
     }
