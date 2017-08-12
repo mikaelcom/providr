@@ -16,7 +16,7 @@
                     {% endif %}
                     {% if _ctrl.isGranted('documentation') %}
                         <li class="{{ tab == 'documentation' ? 'active':'' }}">
-                            <a href="{{ _ctrl.getUrl('view_project_package_documentation', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Documentation</a>
+                            <a href="{{ _ctrl.getUrl('view_project_package_documentation', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:'index.html'}) }}">Documentation</a>
                         </li>
                     {% endif %}
                     {% if _ctrl.isGranted('options') %}
