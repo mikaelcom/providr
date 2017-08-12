@@ -25,6 +25,7 @@ class SoapRequestListener extends AbstractListener
     public function onBeforeSendRequest(SoapBeforeRequestEvent $event)
     {
         $this->type->add([
+            'userId' => $event->getPackage()->getWsdlVersion()->getWsdl()->getUser()->getId(),
             'wsdlId' => $event->getPackage()->getWsdlVersion()->getWsdl()->getId(),
             'versionId' => $event->getPackage()->getWsdlVersion()->getId(),
             'packageId' => $event->getPackage()->getId(),

@@ -150,6 +150,8 @@ fos_elastica:
                             type: date
                         '@receivedAt':
                             type: date
+                        userId:
+                            type: integer
                         wsdlId:
                             type: integer
                         versionId:

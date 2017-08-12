@@ -30,6 +30,9 @@
                     "@receivedAt": {
                         "type": "date"
                     },
+                    "userId": {
+                        "type": "integer"
+                    },
                     "wsdlId": {
                         "type": "integer"
                     },
