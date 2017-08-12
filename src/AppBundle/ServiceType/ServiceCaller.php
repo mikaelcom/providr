@@ -43,6 +43,7 @@ class ServiceCaller
         $soapHeadersData = array_key_exists('soapheaders', $formData) ? $formData['soapheaders'] : [];
         $soapHeaders = [];
         $esRequestId = implode('_', [
+            $wsdlPackage->getWsdlVersion()->getWsdl()->getUser()->getId(),
             $wsdlPackage->getWsdlVersion()->getWsdl()->getId(),
             $wsdlPackage->getWsdlVersion()->getId(),
             $wsdlPackage->getId(),
