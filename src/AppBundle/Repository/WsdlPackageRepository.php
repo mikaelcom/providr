@@ -126,6 +126,26 @@ class WsdlPackageRepository extends EntityRepository
             ->getResult();
     }
     /**
+     * Find waiting packages
+     * @return WsdlPackage[]
+     */
+    public function findPackagesWithoutDoc()
+    {
+        return $this->createQueryBuilder('p')
+            ->join('p.wsdlVersion', 'v')
+            ->join('v.wsdl', 'w')
+            ->where('p.docGeneratedAt IS NULL')
+            ->andWhere('p.state = :state')
+            ->andWhere(sprintf('p.%s != :delete', WsdlPackage::$deleteFieldName))
+            ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
+            ->andWhere(sprintf('v.%s != :delete', WsdlVersion::$deleteFieldName))
+            ->setParameter('delete', WsdlPackage::$toBeDeleted)
+            ->setParameter('state', WsdlPackage::STATE_GENERATED)
+            ->orderBy('p.createdAt', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+    /**
      * Mark as being generated
      * @param WsdlPackage[] $packages
      * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
@@ -137,11 +157,23 @@ class WsdlPackageRepository extends EntityRepository
             ->set('p.state', WsdlPackage::STATE_GENERATING)
             ->where('p.id IN (:id)')
             ->setParameter('id', array_map(function (WsdlPackage $package) {
-                return $package->getId();
-            }, $packages))
+            return $package->getId();
+        }, $packages))
             ->getQuery()
             ->execute();
     }
+    /**
+     * Mark as being generated
+     * @param WsdlPackage $package
+     * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
+     */
+    public function markPackageDocAsGenerated(WsdlPackage $package)
+    {
+        //return $this->updatePackage($package->setDocGeneratedAt(new \DateTime()));
+    }
+    /**
+     * @param WsdlPackage $package
+     */
     protected function updatePackage(WsdlPackage $package)
     {
         $this->getEntityManager()->persist($package);
