@@ -2,7 +2,6 @@
 
 namespace AppBundle\Sami;
 
-use Sami\Sami;
 use Symfony\Component\Console\Output\OutputInterface;
 use AppBundle\File\WsdlPackageContainerAwareFile;
 use Symfony\Component\Process\Process;
