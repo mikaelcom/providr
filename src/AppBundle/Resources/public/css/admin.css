@@ -181,6 +181,10 @@ body.admin_user_billing_upgrade .method-form ul {
     max-height: 508px;
 }
 
+.tab-documentation .file-manager {
+    max-height: 655px;
+}
+
 *[data-toggle="modal"]:focus {
     outline: none;
 }
