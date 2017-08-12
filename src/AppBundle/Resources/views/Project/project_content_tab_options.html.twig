@@ -1,16 +1,26 @@
 <div class="ibox-content">
     <h2>Options used to generate this package</h2>
-    <dl class="dl-vertical">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Option</th>
+                <th>Value</th>
+            </tr>
+        </thead>
         {% for name,value in entityPackage.options %}
             {% if name not in ['basic_login','basic_password'] %}
-                <dt>{{ (name~'.title')|trans({}, 'GeneratorOptions') }}</dt>
-                {% if name in ['add_comments','namespace_prefix','prefix','suffix','structs_folder','enums_folder','arrays_folder','services_folder'] %}
-                    {% set value = entityPackage.getOptionValue(name) %}
-                    <dd>{{ (value ? value : '<em>Empty</em>')|raw }}</dd>
-                {% else %}
-                    <dd>{{ (name~'.option.'~entityPackage.getOptionValue(name)~'.label')|trans({}, 'GeneratorOptions') }}</dd>
-                {% endif %}
+                <tr>
+                    <td>
+                        <strong>{{ (name~'.title')|trans({}, 'GeneratorOptions') }}</strong>
+                    </td>
+                    {% if name in ['add_comments','namespace_prefix','prefix','suffix','structs_folder','enums_folder','arrays_folder','services_folder'] %}
+                        {% set value = entityPackage.getOptionValue(name) %}
+                        <td>{{ (value ? value : '<em>Empty</em>')|raw }}</td>
+                    {% else %}
+                        <td>{{ (name~'.option.'~entityPackage.getOptionValue(name)~'.label')|trans({}, 'GeneratorOptions') }}</td>
+                    {% endif %}
+                </tr>
             {% endif %}
         {% endfor %}
-    </dl>
+    </table>
 </div>

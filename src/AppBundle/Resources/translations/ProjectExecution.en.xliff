@@ -39,7 +39,7 @@
             </trans-unit>
             <trans-unit id="execution.title">
                 <source>execution.title</source>
-                <target>Execution</target>
+                <target>Send requests</target>
             </trans-unit>
             <trans-unit id="execution.note">
                 <source>execution.note</source>
