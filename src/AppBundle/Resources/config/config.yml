@@ -27,6 +27,8 @@ twig:
         - 'SonataCoreBundle:Form:datepicker.html.twig'
     globals:
         forms: "@providr.forms"
+        ga_tracking: '%ga.id%'
+        product_version: '1.2.0'
 
 assetic:
     assets:

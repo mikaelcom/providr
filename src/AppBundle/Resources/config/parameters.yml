@@ -29,8 +29,3 @@ parameters:
     payment.methods: ['stripe','paypal']
     payment.periodicities: ['monthly','yearly']
     payment.periodicities_factor: [1,12]
-
-twig:
-    globals:
-        ga_tracking:     '%ga.id%'
-        product_version: '1.2.0'
