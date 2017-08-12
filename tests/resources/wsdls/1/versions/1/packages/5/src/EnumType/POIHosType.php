@@ -45,11 +45,11 @@ class POIHosType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_ALL,
             self::VALUE_TRUCK_SERVICE_HO_S,
             self::VALUE_REST_AREA_HO_S,
-        );
+        ];
     }
     /**
      * Method returning the class name

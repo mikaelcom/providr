@@ -27,7 +27,7 @@ class ArrayOfStateCountry extends AbstractStructArrayBase
      * @uses ArrayOfStateCountry::setStateCountry()
      * @param \StructType\StateCountry[] $stateCountry
      */
-    public function __construct(array $stateCountry = array())
+    public function __construct(array $stateCountry = [])
     {
         $this
             ->setStateCountry($stateCountry);
@@ -51,7 +51,7 @@ class ArrayOfStateCountry extends AbstractStructArrayBase
      * @param \StructType\StateCountry[] $stateCountry
      * @return \ArrayType\ArrayOfStateCountry
      */
-    public function setStateCountry(array $stateCountry = array())
+    public function setStateCountry(array $stateCountry = [])
     {
         foreach ($stateCountry as $arrayOfStateCountryStateCountryItem) {
             // validation for constraint: itemType

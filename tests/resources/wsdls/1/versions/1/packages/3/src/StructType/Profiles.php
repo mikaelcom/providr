@@ -28,7 +28,7 @@ class Profiles extends AbstractStructBase
      * @uses Profiles::setCaptureProfile()
      * @param \Capture\StructType\CaptureProfileType[] $captureProfile
      */
-    public function __construct(array $captureProfile = array())
+    public function __construct(array $captureProfile = [])
     {
         $this
             ->setCaptureProfile($captureProfile);
@@ -47,7 +47,7 @@ class Profiles extends AbstractStructBase
      * @param \Capture\StructType\CaptureProfileType[] $captureProfile
      * @return \Capture\StructType\Profiles
      */
-    public function setCaptureProfile(array $captureProfile = array())
+    public function setCaptureProfile(array $captureProfile = [])
     {
         foreach ($captureProfile as $profilesCaptureProfileItem) {
             // validation for constraint: itemType

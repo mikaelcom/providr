@@ -27,7 +27,7 @@ class ArrayOfBirimTipleriDVO extends AbstractStructArrayBase
      * @uses ArrayOfBirimTipleriDVO::setBirimTipleriDVO()
      * @param \StructType\BirimTipleriDVO[] $birimTipleriDVO
      */
-    public function __construct(array $birimTipleriDVO = array())
+    public function __construct(array $birimTipleriDVO = [])
     {
         $this
             ->setBirimTipleriDVO($birimTipleriDVO);
@@ -51,7 +51,7 @@ class ArrayOfBirimTipleriDVO extends AbstractStructArrayBase
      * @param \StructType\BirimTipleriDVO[] $birimTipleriDVO
      * @return \ArrayType\ArrayOfBirimTipleriDVO
      */
-    public function setBirimTipleriDVO(array $birimTipleriDVO = array())
+    public function setBirimTipleriDVO(array $birimTipleriDVO = [])
     {
         foreach ($birimTipleriDVO as $arrayOfBirimTipleriDVOBirimTipleriDVOItem) {
             // validation for constraint: itemType

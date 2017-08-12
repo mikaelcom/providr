@@ -39,10 +39,10 @@ class ActionType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_SAVE,
             self::VALUE_DELETE,
-        );
+        ];
     }
     /**
      * Method returning the class name

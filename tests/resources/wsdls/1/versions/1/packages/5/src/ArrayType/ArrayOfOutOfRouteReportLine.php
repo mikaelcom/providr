@@ -27,7 +27,7 @@ class ArrayOfOutOfRouteReportLine extends AbstractStructArrayBase
      * @uses ArrayOfOutOfRouteReportLine::setOutOfRouteReportLine()
      * @param \StructType\OutOfRouteReportLine[] $outOfRouteReportLine
      */
-    public function __construct(array $outOfRouteReportLine = array())
+    public function __construct(array $outOfRouteReportLine = [])
     {
         $this
             ->setOutOfRouteReportLine($outOfRouteReportLine);
@@ -51,7 +51,7 @@ class ArrayOfOutOfRouteReportLine extends AbstractStructArrayBase
      * @param \StructType\OutOfRouteReportLine[] $outOfRouteReportLine
      * @return \ArrayType\ArrayOfOutOfRouteReportLine
      */
-    public function setOutOfRouteReportLine(array $outOfRouteReportLine = array())
+    public function setOutOfRouteReportLine(array $outOfRouteReportLine = [])
     {
         foreach ($outOfRouteReportLine as $arrayOfOutOfRouteReportLineOutOfRouteReportLineItem) {
             // validation for constraint: itemType

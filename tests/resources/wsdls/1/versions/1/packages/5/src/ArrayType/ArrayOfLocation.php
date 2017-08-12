@@ -27,7 +27,7 @@ class ArrayOfLocation extends AbstractStructArrayBase
      * @uses ArrayOfLocation::setLocation()
      * @param \StructType\Location[] $location
      */
-    public function __construct(array $location = array())
+    public function __construct(array $location = [])
     {
         $this
             ->setLocation($location);
@@ -51,7 +51,7 @@ class ArrayOfLocation extends AbstractStructArrayBase
      * @param \StructType\Location[] $location
      * @return \ArrayType\ArrayOfLocation
      */
-    public function setLocation(array $location = array())
+    public function setLocation(array $location = [])
     {
         foreach ($location as $arrayOfLocationLocationItem) {
             // validation for constraint: itemType

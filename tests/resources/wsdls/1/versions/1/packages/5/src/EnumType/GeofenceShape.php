@@ -39,10 +39,10 @@ class GeofenceShape
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_CIRCLE,
             self::VALUE_POLYGON,
-        );
+        ];
     }
     /**
      * Method returning the class name

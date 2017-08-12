@@ -81,6 +81,14 @@ class WsdlPackageFile extends AbstractFile
         return sprintf('%s/composer.json', $this->getPackageDir());
     }
     /**
+     * vendor/autoload.php file path
+     * @return string
+     */
+    public function getVendorAutoloadPath()
+    {
+        return sprintf('%s/vendor/autoload.php', $this->getPackageDir());
+    }
+    /**
      * @param string $path
      * @return \Symfony\Component\Finder\Finder|\Symfony\Component\Finder\SplFileInfo[]
      */
@@ -101,10 +109,10 @@ class WsdlPackageFile extends AbstractFile
         }
         $content = file_get_contents($filePath);
         if ($highlight) {
-            $content = str_replace(array(
+            $content = str_replace([
                 '<code>',
                 '</code>',
-            ), '', highlight_string($content, true));
+            ], '', highlight_string($content, true));
         }
         return $content;
     }
@@ -114,7 +122,8 @@ class WsdlPackageFile extends AbstractFile
      */
     public function getFiles($from = '')
     {
-        return (new Finder())->in(sprintf('%s/%s', $this->getPackageDir(), $from))->depth(0)->sortByName();
+        $dir = sprintf('%s/%s', $this->getPackageDir(), $from);
+        return is_dir($dir) ? (new Finder())->in($dir)->depth(0)->sortByName() : [];
     }
     /**
      * @throws UndefinedPropertyException
@@ -192,6 +201,13 @@ class WsdlPackageFile extends AbstractFile
     /**
      * @return boolean
      */
+    public function isVendorAutoloadFileCreated()
+    {
+        return realpath($this->getVendorAutoloadPath()) !== false;
+    }
+    /**
+     * @return boolean
+     */
     public function isTutorialFileCreated()
     {
         return realpath($this->getTutorialPath()) !== false;
@@ -202,6 +218,17 @@ class WsdlPackageFile extends AbstractFile
     public function isZipFileCreated()
     {
         return realpath($this->getZipPath()) !== false;
+    }
+    /**
+     * @return boolean
+     */
+    public function loadVendorAutoloadFile()
+    {
+        if ($this->isVendorAutoloadFileCreated()) {
+            require_once $this->getVendorAutoloadPath();
+            return true;
+        }
+        return false;
     }
     /**
      * @param WsdlPackage $package

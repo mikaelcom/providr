@@ -27,7 +27,7 @@ class ArrayOfRouteLabelOptions extends AbstractStructArrayBase
      * @uses ArrayOfRouteLabelOptions::setRouteLabelOptions()
      * @param \StructType\RouteLabelOptions[] $routeLabelOptions
      */
-    public function __construct(array $routeLabelOptions = array())
+    public function __construct(array $routeLabelOptions = [])
     {
         $this
             ->setRouteLabelOptions($routeLabelOptions);
@@ -51,7 +51,7 @@ class ArrayOfRouteLabelOptions extends AbstractStructArrayBase
      * @param \StructType\RouteLabelOptions[] $routeLabelOptions
      * @return \ArrayType\ArrayOfRouteLabelOptions
      */
-    public function setRouteLabelOptions(array $routeLabelOptions = array())
+    public function setRouteLabelOptions(array $routeLabelOptions = [])
     {
         foreach ($routeLabelOptions as $arrayOfRouteLabelOptionsRouteLabelOptionsItem) {
             // validation for constraint: itemType

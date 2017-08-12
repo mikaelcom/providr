@@ -20,9 +20,9 @@ abstract class AbstractControllerTest extends TestCase
      * @param array $parameters
      * @return Crawler
      */
-    protected function sendRequest($method, $uri, $content = null, array $parameters = array())
+    protected function sendRequest($method, $uri, $content = null, array $parameters = [])
     {
         $this->client = self::createClient();
-        return $this->client->request($method, sprintf('%s://%s%s', $this->container->getParameter('router.request_context.scheme'), $this->container->getParameter('router.request_context.host'), $uri), $parameters, array(), array(), $content);
+        return $this->client->request($method, sprintf('%s://%s%s', $this->container->getParameter('router.request_context.scheme'), $this->container->getParameter('router.request_context.host'), $uri), $parameters, [], [], $content);
     }
 }

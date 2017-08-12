@@ -26,4 +26,14 @@ parameters:
     ga.id:             UA-XXXXXXX-XX
 
     # Payment
-    payment:		   ~
+    payment:           ~
+
+    # Proxy
+    proxy.host:           null
+    proxy.port:           null
+    proxy.login:          null
+    proxy.password:       null
+    
+    # ES
+    es_enabled:      true
+    es_password: 		 null

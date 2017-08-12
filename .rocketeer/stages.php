@@ -12,11 +12,11 @@ return [
     // Like /var/www/yourapp/staging and /var/www/yourapp/production
     'stages'  => [
         'production',
-        'develop'
+        'develop',
     ],
 
     // The default stage to execute tasks on when --stage is not provided
     // Falsey means all of them
-    'default' => 'production',
+    'default' => 'develop',
 
 ];

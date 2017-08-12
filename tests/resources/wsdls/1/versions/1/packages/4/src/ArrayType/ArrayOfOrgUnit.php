@@ -27,7 +27,7 @@ class ArrayOfOrgUnit extends AbstractStructArrayBase
      * @uses ArrayOfOrgUnit::setOrgUnit()
      * @param \StructType\OrgUnit[] $orgUnit
      */
-    public function __construct(array $orgUnit = array())
+    public function __construct(array $orgUnit = [])
     {
         $this
             ->setOrgUnit($orgUnit);
@@ -51,7 +51,7 @@ class ArrayOfOrgUnit extends AbstractStructArrayBase
      * @param \StructType\OrgUnit[] $orgUnit
      * @return \ArrayType\ArrayOfOrgUnit
      */
-    public function setOrgUnit(array $orgUnit = array())
+    public function setOrgUnit(array $orgUnit = [])
     {
         foreach ($orgUnit as $arrayOfOrgUnitOrgUnitItem) {
             // validation for constraint: itemType

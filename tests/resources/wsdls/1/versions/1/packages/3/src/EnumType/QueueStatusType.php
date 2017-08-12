@@ -45,11 +45,11 @@ class QueueStatusType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_STARTED,
             self::VALUE_STOPPED,
             self::VALUE_LOCKED,
-        );
+        ];
     }
     /**
      * Method returning the class name

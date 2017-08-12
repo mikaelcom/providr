@@ -29,7 +29,7 @@ class QueryJobRequestByIDType extends QueryJobRequestType
      * @uses QueryJobRequestByIDType::setJobID()
      * @param string[] $jobID
      */
-    public function __construct(array $jobID = array())
+    public function __construct(array $jobID = [])
     {
         $this
             ->setJobID($jobID);
@@ -48,7 +48,7 @@ class QueryJobRequestByIDType extends QueryJobRequestType
      * @param string[] $jobID
      * @return \Capture\StructType\QueryJobRequestByIDType
      */
-    public function setJobID(array $jobID = array())
+    public function setJobID(array $jobID = [])
     {
         foreach ($jobID as $queryJobRequestByIDTypeJobIDItem) {
             // validation for constraint: itemType

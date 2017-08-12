@@ -39,10 +39,10 @@ class BitRateModeType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_CONSTANT,
             self::VALUE_VARIABLE,
-        );
+        ];
     }
     /**
      * Method returning the class name

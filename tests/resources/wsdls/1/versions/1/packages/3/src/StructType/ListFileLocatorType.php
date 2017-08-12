@@ -28,7 +28,7 @@ class ListFileLocatorType extends BMEssenceLocatorType
      * @uses ListFileLocatorType::setFile()
      * @param string[] $file
      */
-    public function __construct(array $file = array())
+    public function __construct(array $file = [])
     {
         $this
             ->setFile($file);
@@ -47,7 +47,7 @@ class ListFileLocatorType extends BMEssenceLocatorType
      * @param string[] $file
      * @return \Capture\StructType\ListFileLocatorType
      */
-    public function setFile(array $file = array())
+    public function setFile(array $file = [])
     {
         foreach ($file as $listFileLocatorTypeFileItem) {
             // validation for constraint: itemType

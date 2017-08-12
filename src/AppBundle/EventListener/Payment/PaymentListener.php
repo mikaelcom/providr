@@ -43,10 +43,10 @@ class PaymentListener extends AbstractPaymentListener
                 if (!empty($subscription) && $subscription === $user->getBillingPlanToken()) {
                     $user->setBillingPlanIsPaid(true);
                 }
-                $this->persistAndFlush(array(
+                $this->persistAndFlush([
                     $invoice,
                     $user,
-                ));
+                ]);
             }
         }
     }
@@ -81,9 +81,9 @@ class PaymentListener extends AbstractPaymentListener
         $user = $this->getEventUser($event);
         $invoice = null;
         if ($user instanceof User) {
-            $params = array_merge($event->getInvoiceIdentificationFields(), array(
+            $params = array_merge($event->getInvoiceIdentificationFields(), [
                 'user' => $user,
-            ));
+            ]);
             $invoice = $this->getInvoiceRepository()->findOneBy($params);
             if (!$invoice instanceof Invoice) {
                 $invoice = new Invoice();

@@ -69,7 +69,7 @@ class JobCommandType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_CANCEL,
             self::VALUE_PAUSE,
             self::VALUE_RESUME,
@@ -77,7 +77,7 @@ class JobCommandType
             self::VALUE_STOP,
             self::VALUE_CLEANUP,
             self::VALUE_MODIFY_PRIORITY,
-        );
+        ];
     }
     /**
      * Method returning the class name

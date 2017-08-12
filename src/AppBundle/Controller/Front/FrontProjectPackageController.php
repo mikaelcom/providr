@@ -40,9 +40,9 @@ class FrontProjectPackageController extends FrontController
     public function viewOptionsAction(Request $request)
     {
         $package = $this->getWsdlPackageRepository()->findOnePublicByIds($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'));
-        return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', array(
+        return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', [
             'tab' => 'options',
-        ));
+        ]);
     }
     /**
      * @Route("/dir/{dirName}", name="public_view_project_package_directory", requirements={"dirName":".*"})
@@ -51,11 +51,11 @@ class FrontProjectPackageController extends FrontController
     {
         $dirName = $request->attributes->get('dirName');
         if (empty($dirName)) {
-            return $this->redirectToRoute('public_view_project_package', array(
+            return $this->redirectToRoute('public_view_project_package', [
                 'id' => $request->attributes->getInt('id'),
                 'versionId' => $request->attributes->getInt('versionId'),
                 'packageId' => $request->attributes->getInt('packageId'),
-            ), Response::HTTP_MOVED_PERMANENTLY);
+            ], Response::HTTP_MOVED_PERMANENTLY);
         }
         $package = $this->getWsdlPackageRepository()->findOnePublicByIds($request->attributes->getInt('id'), $request->attributes->getInt('versionId'), $request->attributes->getInt('packageId'));
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, $dirName);

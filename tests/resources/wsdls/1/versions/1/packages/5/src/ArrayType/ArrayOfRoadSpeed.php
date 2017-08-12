@@ -27,7 +27,7 @@ class ArrayOfRoadSpeed extends AbstractStructArrayBase
      * @uses ArrayOfRoadSpeed::setRoadSpeed()
      * @param \StructType\RoadSpeed[] $roadSpeed
      */
-    public function __construct(array $roadSpeed = array())
+    public function __construct(array $roadSpeed = [])
     {
         $this
             ->setRoadSpeed($roadSpeed);
@@ -51,7 +51,7 @@ class ArrayOfRoadSpeed extends AbstractStructArrayBase
      * @param \StructType\RoadSpeed[] $roadSpeed
      * @return \ArrayType\ArrayOfRoadSpeed
      */
-    public function setRoadSpeed(array $roadSpeed = array())
+    public function setRoadSpeed(array $roadSpeed = [])
     {
         foreach ($roadSpeed as $arrayOfRoadSpeedRoadSpeedItem) {
             // validation for constraint: itemType

@@ -42,6 +42,16 @@ services:
     providr.user_emailer:
         class: AppBundle\Email\UserEmailer
         arguments: ['@service_container','@doctrine']
+    # package inspector, data mapper, service caller
+    providr.package_inspector:
+        class: AppBundle\ClassInspector\Inspector
+        arguments: ['@providr.wsdl_package_file', '@filesystem']
+    providr.package_data_mapper:
+        class: AppBundle\Form\DataToStructMapper
+        arguments: ['@providr.package_inspector']
+    providr.package_caller:
+        class: AppBundle\ServiceType\ServiceCaller
+        arguments: ['@providr.package_data_mapper', '@service_container']
     # exception controller
     providr.exception_controller:
         class: AppBundle\Controller\ExceptionController
@@ -74,3 +84,14 @@ services:
     providr.stripe_payment:
         class: AppBundle\Payment\Stripe\StripePayment
         arguments: ['@providr.stripe_manager']
+    # stripe payment
+    providr.struct_field_generator:
+        class: AppBundle\Form\StructFieldGenerator
+    # ElasticSearch
+    providr.es_soap_request:
+        class: AppBundle\Elastic\Type
+        arguments: ['@fos_elastica.index.app.soap_request', '%es_enabled%']
+    # Forms
+    providr.forms:
+        class: AppBundle\Form\Service
+        arguments: ['@request_stack', '@form.factory']

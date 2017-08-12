@@ -18,7 +18,8 @@
          */
         // on mode changed
         function onModeChanged(element) {
-            var canCreate = parseInt(angular.element('#form_mode option:selected').data('can-create')) === 1;
+            var canCreateValue = parseInt(angular.element('#form_mode option:selected').data('can-create'));
+            var canCreate = canCreateValue === 1;
             var nextButton = angular.element('.actions a[href="#next"],.actions a[href="#next-disabled"]');
             var nextButtonParent = nextButton.parent();
             if (canCreate) {
@@ -28,6 +29,7 @@
                 nextButton.attr('href', nextButton.attr('href') + '-disabled');
                 nextButtonParent.addClass('disabled');
             }
+            gaEvent('project', 'change-mode', angular.element('#form_mode option:selected').html(), canCreateValue);
         }
     }
 })();

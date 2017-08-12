@@ -25,7 +25,7 @@ class DescriptionsType extends AbstractStructBase
      * @uses DescriptionsType::setDescription()
      * @param \Capture\StructType\DescriptionType_1[] $description
      */
-    public function __construct(array $description = array())
+    public function __construct(array $description = [])
     {
         $this
             ->setDescription($description);
@@ -44,7 +44,7 @@ class DescriptionsType extends AbstractStructBase
      * @param \Capture\StructType\DescriptionType_1[] $description
      * @return \Capture\StructType\DescriptionsType
      */
-    public function setDescription(array $description = array())
+    public function setDescription(array $description = [])
     {
         foreach ($description as $descriptionsTypeDescriptionItem) {
             // validation for constraint: itemType

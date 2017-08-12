@@ -27,7 +27,7 @@ class ArrayOfDetailReportLeg extends AbstractStructArrayBase
      * @uses ArrayOfDetailReportLeg::setDetailReportLeg()
      * @param \StructType\DetailReportLeg[] $detailReportLeg
      */
-    public function __construct(array $detailReportLeg = array())
+    public function __construct(array $detailReportLeg = [])
     {
         $this
             ->setDetailReportLeg($detailReportLeg);
@@ -51,7 +51,7 @@ class ArrayOfDetailReportLeg extends AbstractStructArrayBase
      * @param \StructType\DetailReportLeg[] $detailReportLeg
      * @return \ArrayType\ArrayOfDetailReportLeg
      */
-    public function setDetailReportLeg(array $detailReportLeg = array())
+    public function setDetailReportLeg(array $detailReportLeg = [])
     {
         foreach ($detailReportLeg as $arrayOfDetailReportLegDetailReportLegItem) {
             // validation for constraint: itemType

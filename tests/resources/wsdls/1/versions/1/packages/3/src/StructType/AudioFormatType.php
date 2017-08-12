@@ -115,7 +115,7 @@ class AudioFormatType extends FormatType
      * @param int $sampleSize
      * @param string $sampleType
      */
-    public function __construct($samplingRate = null, \Capture\StructType\CodecType $audioEncoding = null, \Capture\StructType\TrackConfiguration $trackConfiguration = null, array $audioTrack = array(), $channels = null, $bitRate = null, $bitRateMode = null, $sampleSize = null, $sampleType = null)
+    public function __construct($samplingRate = null, \Capture\StructType\CodecType $audioEncoding = null, \Capture\StructType\TrackConfiguration $trackConfiguration = null, array $audioTrack = [], $channels = null, $bitRate = null, $bitRateMode = null, $sampleSize = null, $sampleType = null)
     {
         $this
             ->setSamplingRate($samplingRate)
@@ -196,7 +196,7 @@ class AudioFormatType extends FormatType
      * @param \Capture\StructType\BMTrackType[] $audioTrack
      * @return \Capture\StructType\AudioFormatType
      */
-    public function setAudioTrack(array $audioTrack = array())
+    public function setAudioTrack(array $audioTrack = [])
     {
         foreach ($audioTrack as $audioFormatTypeAudioTrackItem) {
             // validation for constraint: itemType

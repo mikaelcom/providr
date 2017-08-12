@@ -1,0 +1,27 @@
+{% trans_default_domain 'ProjectExecution' %}
+
+{% block struct_widget %}
+    {% spaceless %}
+        <abbr class="text-navy" title="{{ 'execute.struct.type.title'|trans({'%name%':name,'%type%':struct_type}) }}">{{ struct_type }}</abbr>
+        <a target="_blank" onclick="gaEvent('execution','explore-struct','{{ struct_type|split('\\')|join('$') }}')" href="{{ _ctrl.getClassUrl(struct_file) }}" title="{{ 'execute.struct.type.explore'|trans({'%name%':name,'%type%':struct_type}) }}">
+            <i class="fa fa-external-link text-info"></i>
+        </a>
+        <br />
+        <div class="load-struct-details">
+            <div class="load">
+                <a data-ng-disabled="ctrl.loadingStructDetails" data-ng-click="ctrl.loadStructDetails($event,'{{ full_name }}','{{ struct_type|split('\\')|join('$') }}')" class="not-loading-struct-details btn btn-default" title="{{ 'execute.struct.details.note'|trans }}">
+                    <span>{{ 'execute.struct.details.load'|trans({'%name%':'','%type%':struct_type}) }}</span>
+                </a>
+                <div class="sk-spinner sk-spinner-three-bounce loading-struct-details">
+                    <div class="sk-bounce1"></div>
+                    <div class="sk-bounce2"></div>
+                    <div class="sk-bounce3"></div>
+                </div>
+            </div>
+            <a class="remove text-danger" data-ng-click="ctrl.removeStructDetails($event,'{{ full_name }}','{{ struct_type|split('\\')|join('$') }}')" title="{{ 'execute.struct.details.remove'|trans({'%name%':name}) }}">
+                <i class="fa fa-trash"></i>
+            </a>
+            <div class="display"></div>
+        </div>
+    {% endspaceless %}
+{% endblock %}

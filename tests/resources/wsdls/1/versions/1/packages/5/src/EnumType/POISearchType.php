@@ -45,11 +45,11 @@ class POISearchType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_FUEL_STOP,
             self::VALUE_HO_S,
             self::VALUE_GENERIC,
-        );
+        ];
     }
     /**
      * Method returning the class name

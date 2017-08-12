@@ -99,7 +99,7 @@ class MapRegion
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_NA,
             self::VALUE_BERMUDA,
             self::VALUE_CANADA,
@@ -112,7 +112,7 @@ class MapRegion
             self::VALUE_AF,
             self::VALUE_SA,
             self::VALUE_AS,
-        );
+        ];
     }
     /**
      * Method returning the class name

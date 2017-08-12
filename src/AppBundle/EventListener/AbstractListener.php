@@ -10,12 +10,12 @@ use AppBundle\Repository\WsdlPackageRepository;
 use AppBundle\Repository\WsdlVersionRepository;
 use AppBundle\Repository\WsdlRepository;
 use AppBundle\Repository\UserRepository;
-use Symfony\Component\DependencyInjection\Container;
 use AppBundle\Email\Emailer;
 use AppBundle\Email\UserEmailer;
 use AppBundle\Ping\Pingomatic;
 use AppBundle\Repository\InvoiceRepository;
 use Monolog\Logger;
+use Symfony\Component\DependencyInjection\Container;
 
 abstract class AbstractListener
 {
@@ -35,7 +35,7 @@ abstract class AbstractListener
      * @param Container $container
      * @param AbstractContainerAwareFile $file
      */
-    public function __construct(Container $container = null, AbstractContainerAwareFile $file = null)
+    public function __construct(Container $container, AbstractContainerAwareFile $file = null)
     {
         $this->container = $container;
         $this->registry = $container->get('doctrine');
@@ -99,11 +99,11 @@ abstract class AbstractListener
     protected function persistAndFlush($entity)
     {
         $em = $this->registry->getManager();
-        $entities = array();
+        $entities = [];
         if (is_array($entity)) {
             $entities = $entity;
         } else {
-            $entities = array($entity);
+            $entities = [$entity];
         }
         foreach ($entities as $entity) {
             $em->persist($entity);

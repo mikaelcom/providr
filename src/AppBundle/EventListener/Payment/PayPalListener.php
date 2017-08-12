@@ -59,11 +59,11 @@ class PayPalListener extends PaymentListener
             $user = $this->getUserRepository()->findOneByPayPalCustomerId($event->getCustomerId());
             if ($user instanceof User && $user->getBillingPlanToken()) {
                 // ensure invoice exists as it should have been created during the subscription process
-                $invoice = $this->getInvoiceRepository()->findOneBy(array(
+                $invoice = $this->getInvoiceRepository()->findOneBy([
                     'user' => $user,
                     'payPalToken' => $paymentToken,
                     'plan' => $plan,
-                ));
+                ]);
                 if ($invoice instanceof Invoice) {
                     $event->setSubscriptionToken($user->getBillingPlanToken());
                 }

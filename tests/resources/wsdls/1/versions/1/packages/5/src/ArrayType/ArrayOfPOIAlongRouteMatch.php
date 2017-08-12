@@ -27,7 +27,7 @@ class ArrayOfPOIAlongRouteMatch extends AbstractStructArrayBase
      * @uses ArrayOfPOIAlongRouteMatch::setPOIAlongRouteMatch()
      * @param \StructType\POIAlongRouteMatch[] $pOIAlongRouteMatch
      */
-    public function __construct(array $pOIAlongRouteMatch = array())
+    public function __construct(array $pOIAlongRouteMatch = [])
     {
         $this
             ->setPOIAlongRouteMatch($pOIAlongRouteMatch);
@@ -51,7 +51,7 @@ class ArrayOfPOIAlongRouteMatch extends AbstractStructArrayBase
      * @param \StructType\POIAlongRouteMatch[] $pOIAlongRouteMatch
      * @return \ArrayType\ArrayOfPOIAlongRouteMatch
      */
-    public function setPOIAlongRouteMatch(array $pOIAlongRouteMatch = array())
+    public function setPOIAlongRouteMatch(array $pOIAlongRouteMatch = [])
     {
         foreach ($pOIAlongRouteMatch as $arrayOfPOIAlongRouteMatchPOIAlongRouteMatchItem) {
             // validation for constraint: itemType

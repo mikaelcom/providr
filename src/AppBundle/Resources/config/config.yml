@@ -18,7 +18,15 @@ fos_user:
 twig:
     exception_controller:  providr.exception_controller:showExceptionAction
     form_themes:
+        # Bootsrap 3 form theme
+        - 'bootstrap_3_layout.html.twig'
+        # Custom fields
+        - 'AppBundle:Form:struct_type_field.html.twig'
+        - 'AppBundle:Form:struct_abstract_type_field.html.twig'
+        - 'AppBundle:Form:form_fields.html.twig'
         - 'SonataCoreBundle:Form:datepicker.html.twig'
+    globals:
+        forms: "@providr.forms"
 
 assetic:
     assets:
@@ -50,6 +58,9 @@ assetic:
                 - 'assets/vendor/codemirror/mode/markdown/markdown.js'
                 - 'assets/vendor/codemirror/mode/clike/clike.js'
                 - 'assets/vendor/clipboard/dist/clipboard.min.js'
+                - 'assets/vendor/moment/min/moment.min.js'
+                - 'assets/vendor/moment/min/moment-with-locales.min.js'
+                - 'bundles/app/js/ga.js'
                 - 'bundles/app/js/providr.js'
                 - 'bundles/app/js/feature_voting.js'
         admin_stylesheets:
@@ -58,6 +69,7 @@ assetic:
                 - 'assets/vendor/metisMenu/dist/metisMenu.min.css'
                 - 'assets/vendor/font-awesome/css/font-awesome.min.css'
                 - 'assets/vendor/codemirror/lib/codemirror.css'
+                - 'assets/vendor/sweetalert/dist/sweetalert.css'
                 - 'bundles/app/css/animate.css'
                 - 'bundles/app/css/plugins/jquery.steps.css'
                 - 'bundles/app/css/admin_theme.css'
@@ -84,10 +96,18 @@ assetic:
                 - 'assets/vendor/codemirror/mode/clike/clike.js'
                 - 'assets/vendor/clipboard/dist/clipboard.min.js'
                 - 'assets/vendor/angular/angular.min.js'
+                - 'assets/vendor/raven-js/dist/raven.js'
+                - 'assets/vendor/raven-js/dist/plugins/angular.js'
+                - 'assets/vendor/moment/min/moment.min.js'
+                - 'assets/vendor/moment/min/moment-with-locales.min.js'
+                - 'assets/vendor/sweetalert/dist/sweetalert.min.js'
+                - 'assets/vendor/jquery-smooth-scroll/jquery.smooth-scroll.min.js'
+                - 'bundles/app/js/ga.js'
                 - 'bundles/app/js/admin_angular.js'
                 - 'bundles/app/js/admin_billing.js'
                 - 'bundles/app/js/admin_project.js'
                 - 'bundles/app/js/admin_execution.js'
+                - 'bundles/app/js/admin_feedback.js'
                 - 'bundles/app/js/admin.js'
                 
     debug:          '%kernel.debug%'
@@ -95,8 +115,6 @@ assetic:
     filters:
         cssrewrite: ~
         # uglifyjs2: ~
-
-
 
 # sonata
 sonata_block:
@@ -111,3 +129,85 @@ sonata_admin:
         handler: sonata.admin.security.handler.role
     templates:
         user_block: AppBundle:Sonata:Block/user_block.html.twig
+
+# ElasticSearch
+fos_elastica:
+    clients:
+        default:
+            host: localhost
+            port: 9200
+            username: 'providr'
+            password: '%es_password%'
+    indexes:
+        app:
+            index_name: providr-%kernel.environment%-yyyy.mm.dd
+            types:
+                soap_request:
+                    properties:
+                        '@timestamp':
+                            type: date
+                        '@sentAt':
+                            type: date
+                        '@receivedAt':
+                            type: date
+                        wsdlId:
+                            type: integer
+                        versionId:
+                            type: integer
+                        packageId:
+                            type: integer
+                        serviceName:
+                            type: keyword
+                        operationName:
+                            type: keyword
+                        soapHeaders:
+                            type: object
+                            enabled: false
+                        soapParameters:
+                            type: object
+                            enabled: false
+                        onError:
+                            type: boolean
+                        xmlRequest:
+                            type: text
+                            index: false
+                        xmlResponse:
+                            type: text
+                            index: false
+                        headersRequest:
+                            type: object
+                            enabled: false
+                            properties:
+                                Connection:
+                                    type: keyword
+                                Content-Length:
+                                    type: short
+                                Content-Type:
+                                    type: keyword
+                                Host:
+                                    type: keyword
+                                SOAPAction:
+                                    type: keyword
+                                User-Agent:
+                                    type: keyword
+                        headersResponse:
+                            type: object
+                            enabled: false
+                            properties:
+                                Cache-Control:
+                                    type: keyword
+                                Content-Length:
+                                    type: short
+                                Content-Type:
+                                    type: keyword
+                                Date:
+                                    type: date
+                                Server:
+                                    type: keyword
+                                Date:
+                                    type: date
+                                    format: "E, d M Y H:m:s 'GMT'"
+
+# Sentry
+sentry:
+    dsn: "https://d8abc2b55aa94f77b5520a05b18f6b09:eadb3a2fa15649ae8959bbf9d61f9b9f@sentry.io/200050"

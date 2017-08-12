@@ -1,3 +1,19 @@
+[ng\:cloak],[ng-cloak],[data-ng-cloak],[x-ng-cloak],.ng-cloak,.x-ng-cloak,.ng-hide:not(.ng-hide-animate) {
+    display:none !important;
+}
+ng\:form{
+    display:block;
+}
+.ng-animate-shim {
+    visibility:hidden;
+}
+.ng-anchor {
+    position:absolute;
+}
+input:-webkit-autofill, textarea:-webkit-autofill, select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 500px white inset;
+}
+
 body[class*="admin_new_project"] textarea#content {
     display: block !important;
     height: 0;
@@ -76,8 +92,95 @@ body.admin_user_billing_upgrade .method-form ul {
     white-space: nowrap;
 }
 
+/**
+ * Execute
+ */
+.tab-execution abbr[title] {
+    border-bottom: none;
+    margin-right: 5px;
+}
+
+.tab-execution label.required:after {
+    display: inline-block;
+    content: '*';
+    color: #a94442;
+    margin-left: 2px;
+}
+
 .tab-execution .folder-list li a {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.tab-execution .top-level > #form_parameters:first-of-type > .form-group:first-of-type > label.hidden {
+    display: block!important;
+}
+
+.tab-execution .top-level > #form_parameters:first-of-type > .form-group > div[id*=form_parameters_]:first-of-type {
+    padding: 10px;
+    border: dashed #CCCCCC 1px;
+}
+
+.tab-execution .load-struct-details {
+    position: relative;
+}
+
+.tab-execution .load-struct-details > .load > .loading-struct-details, .tab-execution .load-struct-details > .load-abstract > .loading-struct-details, .tab-execution .load-struct-details.loading > .load > .not-loading-struct-details {
+    display: none;
+}
+
+.tab-execution .load-struct-details.loading > .load > .loading-struct-details, .tab-execution .load-struct-details.loading > .load-abstract > .loading-struct-details, .tab-execution .load-struct-details > .load > .not-loading-struct-details {
+    display: inline-block;
+}
+
+.tab-execution .load-struct-details.loaded > .load {
+    display: none;
+}
+
+.tab-execution .load-struct-details .remove {
+    display: none;
+}
+
+.tab-execution .load-struct-details.loaded > .remove {
+    display: inline-block;
+    position: absolute;
+    right: 10px;
+}
+
+.tab-execution .load-struct-details.loaded {
+    padding: 10px;
+    border: dashed #CCCCCC 1px;
+}
+
+.tab-execution .duplicable-link, .tab-execution .duplicable-link:hover {
+    display: block;
+    text-align: center;
+    width: 100%;
+    font-size: 15px;
+    color: inherit;
+}
+
+.tab-execution div[data-duplicable-field="1"] > .form-group > .control-label > .remove-duplicated {
+    display: none;
+}
+
+.tab-execution div[data-duplicable-field="1"] > .form-group:last-of-type:not(:first-child) > .control-label > .remove-duplicated {
+    display: inline-block;
+}
+
+.tab-execution .checkbox label {
+    font-weight: 700;
+}
+
+.tab-execution code-mirror > .CodeMirror {
+    border: none;
+}
+
+.tab-execution .operations-list {
+    max-height: 508px;
+}
+
+*[data-toggle="modal"]:focus {
+    outline: none;
 }

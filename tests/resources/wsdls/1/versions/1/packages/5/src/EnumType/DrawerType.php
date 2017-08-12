@@ -189,7 +189,7 @@ class DrawerType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_AIRPORTS,
             self::VALUE_AVOID_FAVOR,
             self::VALUE_CITY,
@@ -217,7 +217,7 @@ class DrawerType
             self::VALUE_WATER,
             self::VALUE_EXIT_LABEL,
             self::VALUE_POLYGON_LABEL,
-        );
+        ];
     }
     /**
      * Method returning the class name

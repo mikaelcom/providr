@@ -59,10 +59,10 @@ class Email extends Entity
      */
     public function __toString()
     {
-        return implode(' - ', array(
+        return implode(' - ', [
             $this->getRecipient(),
             $this->getSubject(),
-        ));
+        ]);
     }
     /**
      * Get id

@@ -39,10 +39,10 @@ class ErrorType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_WARNING,
             self::VALUE_EXCEPTION,
-        );
+        ];
     }
     /**
      * Method returning the class name

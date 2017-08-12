@@ -51,12 +51,12 @@ class StopLabelType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_NAME,
             self::VALUE_NUMBER,
             self::VALUE_BOTH,
             self::VALUE_NONE,
-        );
+        ];
     }
     /**
      * Method returning the class name

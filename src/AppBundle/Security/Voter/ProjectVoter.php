@@ -22,9 +22,9 @@ class ProjectVoter extends AbstractProjectVoter
      */
     protected function supports($attribute, $subject)
     {
-        return in_array($attribute, array(
+        return in_array($attribute, [
             self::ACCESS_PRIVATE_PROJECT,
-        ), true);
+        ], true);
     }
     /**
      * {@inheritDoc}

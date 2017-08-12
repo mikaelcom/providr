@@ -57,13 +57,13 @@ class PriorityType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_LOW,
             self::VALUE_MEDIUM,
             self::VALUE_HIGH,
             self::VALUE_URGENT,
             self::VALUE_IMMEDIATE,
-        );
+        ];
     }
     /**
      * Method returning the class name

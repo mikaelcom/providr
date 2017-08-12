@@ -34,9 +34,9 @@ class StripeEventTest extends AbstractPaymentEventTest
      */
     public function testGetUserIdentificationFields()
     {
-        $customerFields = array(
+        $customerFields = [
             'stripeCustomerId' => 'cus_9zyfQC4f3gkCgh',
-        );
+        ];
         $this->assertSame($customerFields, $this->getEvent('event.invoice.payment_succeeded.json')->getUserIdentificationFields());
         $this->assertSame($customerFields, $this->getEvent('event.invoice.created.json')->getUserIdentificationFields());
         $this->assertSame($customerFields, $this->getEvent('event.charge.succeeded.json')->getUserIdentificationFields());
@@ -48,10 +48,10 @@ class StripeEventTest extends AbstractPaymentEventTest
      */
     public function testGetInvoiceIdentificationFields()
     {
-        $invoiceFields = array(
+        $invoiceFields = [
             'token' => 'in_19fyiWB3ccCMeUb2kCcPIfEx',
             'paymentMethod' => StripeManager::METHOD,
-        );
+        ];
         $this->assertSame($invoiceFields, $this->getEvent('event.invoice.payment_succeeded.json')->getInvoiceIdentificationFields());
         $this->assertSame($invoiceFields, $this->getEvent('event.invoice.created.json')->getInvoiceIdentificationFields());
     }
@@ -102,6 +102,6 @@ class StripeEventTest extends AbstractPaymentEventTest
      */
     public function getEvent($eventResource)
     {
-        return new StripeEvent(Event::constructFrom(json_decode($this->getResourceContent($eventResource), true), array()));
+        return new StripeEvent(Event::constructFrom(json_decode($this->getResourceContent($eventResource), true), []));
     }
 }

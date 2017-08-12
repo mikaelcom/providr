@@ -149,6 +149,88 @@
                 <source>vote.email.placeholder</source>
                 <target>any@domain.com</target>
             </trans-unit>
+            <!-- feedback -->
+            <trans-unit id="feedback.title">
+                <source>feedback.title</source>
+                <target>Feedback</target>
+            </trans-unit>
+            <trans-unit id="feedback.note">
+                <source>feedback.note</source>
+                <target>Feedback is much appreciated. We take them with great attention.</target>
+            </trans-unit>
+            <trans-unit id="feedback.close">
+                <source>feedback.close</source>
+                <target>Close</target>
+            </trans-unit>
+            <trans-unit id="feedback.subject.title">
+                <source>feedback.subject.title</source>
+                <target>Subject</target>
+            </trans-unit>
+            <trans-unit id="feedback.subject.placeholder">
+                <source>feedback.subject.placeholder</source>
+                <target>enter the subject</target>
+            </trans-unit>
+            <trans-unit id="feedback.comment.title">
+                <source>feedback.comment.title</source>
+                <target>Comment</target>
+            </trans-unit>
+            <trans-unit id="feedback.comment.placeholder">
+                <source>feedback.comment.placeholder</source>
+                <target>enter the comment</target>
+            </trans-unit>
+            <trans-unit id="feedback.cancel.title">
+                <source>feedback.cancel.title</source>
+                <target>Cancel</target>
+            </trans-unit>
+            <trans-unit id="feedback.submit.title">
+                <source>feedback.submit.title</source>
+                <target>Send</target>
+            </trans-unit>
+            <trans-unit id="email.feedback.new">
+                <source>email.feedback.new</source>
+                <target>New feedback</target>
+            </trans-unit>
+            <trans-unit id="feedback.send.success">
+                <source>feedback.send.success</source>
+                <target>Your message has been sent successfully, thanks.</target>
+            </trans-unit>
+            <trans-unit id="feedback.send.error">
+                <source>feedback.send.error</source>
+                <target>An error has occurred, please retry later.</target>
+            </trans-unit>
+            <!-- support -->
+            <trans-unit id="support.title">
+                <source>support.title</source>
+                <target>Support</target>
+            </trans-unit>
+            <trans-unit id="support.note">
+                <source>support.note</source>
+                <target>Please be as precise as possible. In any case, we'll contact you as soon as possible.</target>
+            </trans-unit>
+            <trans-unit id="support.subject.title">
+                <source>support.subject.title</source>
+                <target>Subject</target>
+            </trans-unit>
+            <trans-unit id="support.subject.placeholder">
+                <source>support.subject.placeholder</source>
+                <target>enter the subject</target>
+            </trans-unit>
+            <trans-unit id="support.comment.title">
+                <source>support.comment.title</source>
+                <target>Comment</target>
+            </trans-unit>
+            <trans-unit id="support.comment.placeholder">
+                <source>support.comment.placeholder</source>
+                <target>enter the comment</target>
+            </trans-unit>
+            <trans-unit id="support.cancel.title">
+                <source>support.cancel.title</source>
+                <target>Cancel</target>
+            </trans-unit>
+            <trans-unit id="support.submit.title">
+                <source>support.submit.title</source>
+                <target>Send</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

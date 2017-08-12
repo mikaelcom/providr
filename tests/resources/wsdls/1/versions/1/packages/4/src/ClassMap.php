@@ -12,7 +12,7 @@ class ClassMap
      */
     final public static function get()
     {
-        return array(
+        return [
             'ArrayOfstring' => '\\ArrayType\\ArrayOfstring',
             'ArrayOfKeyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1' => '\\ArrayType\\ArrayOfKeyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1',
             'KeyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1' => '\\StructType\\KeyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1',
@@ -329,6 +329,6 @@ class ClassMap
             'Get_IAS_PERSONEL_GOREVLERResponse' => '\\StructType\\Get_IAS_PERSONEL_GOREVLERResponse',
             'GetPersonelTakipCihazlari' => '\\StructType\\GetPersonelTakipCihazlari',
             'GetPersonelTakipCihazlariResponse' => '\\StructType\\GetPersonelTakipCihazlariResponse',
-        );
+        ];
     }
 }

@@ -12,7 +12,7 @@ class ClassMap
      */
     final public static function get()
     {
-        return array(
+        return [
             'ArrayOfKeyValuePairOfstringstring' => '\\ArrayType\\ArrayOfKeyValuePairOfstringstring',
             'KeyValuePairOfstringstring' => '\\StructType\\KeyValuePairOfstringstring',
             'ArrayOfint' => '\\ArrayType\\ArrayOfint',
@@ -315,6 +315,6 @@ class ClassMap
             'ArrayOfRouteMatrixInfo' => '\\ArrayType\\ArrayOfRouteMatrixInfo',
             'RouteMatrixInfo' => '\\StructType\\RouteMatrixInfo',
             'AuthHeader' => '\\StructType\\AuthHeader',
-        );
+        ];
     }
 }

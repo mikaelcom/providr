@@ -81,7 +81,7 @@ class JobStatusType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_QUEUED,
             self::VALUE_RUNNING,
             self::VALUE_PAUSED,
@@ -91,7 +91,7 @@ class JobStatusType
             self::VALUE_FAILED,
             self::VALUE_CLEANED,
             self::VALUE_UNKNOWN,
-        );
+        ];
     }
     /**
      * Method returning the class name

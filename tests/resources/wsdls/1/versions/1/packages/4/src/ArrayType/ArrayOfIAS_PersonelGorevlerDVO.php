@@ -27,7 +27,7 @@ class ArrayOfIAS_PersonelGorevlerDVO extends AbstractStructArrayBase
      * @uses ArrayOfIAS_PersonelGorevlerDVO::setIAS_PersonelGorevlerDVO()
      * @param \StructType\IAS_PersonelGorevlerDVO[] $iAS_PersonelGorevlerDVO
      */
-    public function __construct(array $iAS_PersonelGorevlerDVO = array())
+    public function __construct(array $iAS_PersonelGorevlerDVO = [])
     {
         $this
             ->setIAS_PersonelGorevlerDVO($iAS_PersonelGorevlerDVO);
@@ -51,7 +51,7 @@ class ArrayOfIAS_PersonelGorevlerDVO extends AbstractStructArrayBase
      * @param \StructType\IAS_PersonelGorevlerDVO[] $iAS_PersonelGorevlerDVO
      * @return \ArrayType\ArrayOfIAS_PersonelGorevlerDVO
      */
-    public function setIAS_PersonelGorevlerDVO(array $iAS_PersonelGorevlerDVO = array())
+    public function setIAS_PersonelGorevlerDVO(array $iAS_PersonelGorevlerDVO = [])
     {
         foreach ($iAS_PersonelGorevlerDVO as $arrayOfIAS_PersonelGorevlerDVOIAS_PersonelGorevlerDVOItem) {
             // validation for constraint: itemType

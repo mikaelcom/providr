@@ -27,7 +27,7 @@ class ArrayOfDetailReportLine extends AbstractStructArrayBase
      * @uses ArrayOfDetailReportLine::setDetailReportLine()
      * @param \StructType\DetailReportLine[] $detailReportLine
      */
-    public function __construct(array $detailReportLine = array())
+    public function __construct(array $detailReportLine = [])
     {
         $this
             ->setDetailReportLine($detailReportLine);
@@ -51,7 +51,7 @@ class ArrayOfDetailReportLine extends AbstractStructArrayBase
      * @param \StructType\DetailReportLine[] $detailReportLine
      * @return \ArrayType\ArrayOfDetailReportLine
      */
-    public function setDetailReportLine(array $detailReportLine = array())
+    public function setDetailReportLine(array $detailReportLine = [])
     {
         foreach ($detailReportLine as $arrayOfDetailReportLineDetailReportLineItem) {
             // validation for constraint: itemType

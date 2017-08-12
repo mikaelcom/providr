@@ -162,7 +162,7 @@ class BmContentDescriptionType extends AbstractStructBase
      * @param string $version
      * @param string $lang
      */
-    public function __construct(array $title = array(), array $alternativeTitle = array(), array $creator = array(), array $subject = array(), array $description = array(), array $publisher = array(), array $contributor = array(), array $date = array(), array $type = array(), array $identifier = array(), array $language = array(), array $coverage = array(), array $rights = array(), $version = null, $lang = null)
+    public function __construct(array $title = [], array $alternativeTitle = [], array $creator = [], array $subject = [], array $description = [], array $publisher = [], array $contributor = [], array $date = [], array $type = [], array $identifier = [], array $language = [], array $coverage = [], array $rights = [], $version = null, $lang = null)
     {
         $this
             ->setTitle($title)
@@ -195,7 +195,7 @@ class BmContentDescriptionType extends AbstractStructBase
      * @param \Capture\StructType\TextElementType[] $title
      * @return \Capture\StructType\BmContentDescriptionType
      */
-    public function setTitle(array $title = array())
+    public function setTitle(array $title = [])
     {
         foreach ($title as $bmContentDescriptionTypeTitleItem) {
             // validation for constraint: itemType
@@ -235,7 +235,7 @@ class BmContentDescriptionType extends AbstractStructBase
      * @param \Capture\StructType\TitleType[] $alternativeTitle
      * @return \Capture\StructType\BmContentDescriptionType
      */
-    public function setAlternativeTitle(array $alternativeTitle = array())
+    public function setAlternativeTitle(array $alternativeTitle = [])
     {
         foreach ($alternativeTitle as $bmContentDescriptionTypeAlternativeTitleItem) {
             // validation for constraint: itemType
@@ -275,7 +275,7 @@ class BmContentDescriptionType extends AbstractStructBase
      * @param \Capture\StructType\EntityType[] $creator
      * @return \Capture\StructType\BmContentDescriptionType
      */
-    public function setCreator(array $creator = array())
+    public function setCreator(array $creator = [])
     {
         foreach ($creator as $bmContentDescriptionTypeCreatorItem) {
             // validation for constraint: itemType
@@ -315,7 +315,7 @@ class BmContentDescriptionType extends AbstractStructBase
      * @param \Capture\StructType\SubjectType[] $subject
      * @return \Capture\StructType\BmContentDescriptionType
      */
-    public function setSubject(array $subject = array())
+    public function setSubject(array $subject = [])
     {
         foreach ($subject as $bmContentDescriptionTypeSubjectItem) {
             // validation for constraint: itemType
@@ -355,7 +355,7 @@ class BmContentDescriptionType extends AbstractStructBase
      * @param \Capture\StructType\DescriptionType[] $description
      * @return \Capture\StructType\BmContentDescriptionType
      */
-    public function setDescription(array $description = array())
+    public function setDescription(array $description = [])
     {
         foreach ($description as $bmContentDescriptionTypeDescriptionItem) {
             // validation for constraint: itemType
@@ -395,7 +395,7 @@ class BmContentDescriptionType extends AbstractStructBase
      * @param \Capture\StructType\EntityType[] $publisher
      * @return \Capture\StructType\BmContentDescriptionType
      */
-    public function setPublisher(array $publisher = array())
+    public function setPublisher(array $publisher = [])
     {
         foreach ($publisher as $bmContentDescriptionTypePublisherItem) {
             // validation for constraint: itemType
@@ -435,7 +435,7 @@ class BmContentDescriptionType extends AbstractStructBase
      * @param \Capture\StructType\EntityType[] $contributor
      * @return \Capture\StructType\BmContentDescriptionType
      */
-    public function setContributor(array $contributor = array())
+    public function setContributor(array $contributor = [])
     {
         foreach ($contributor as $bmContentDescriptionTypeContributorItem) {
             // validation for constraint: itemType
@@ -475,7 +475,7 @@ class BmContentDescriptionType extends AbstractStructBase
      * @param \Capture\StructType\DateType[] $date
      * @return \Capture\StructType\BmContentDescriptionType
      */
-    public function setDate(array $date = array())
+    public function setDate(array $date = [])
     {
         foreach ($date as $bmContentDescriptionTypeDateItem) {
             // validation for constraint: itemType
@@ -515,7 +515,7 @@ class BmContentDescriptionType extends AbstractStructBase
      * @param \Capture\StructType\TypeType[] $type
      * @return \Capture\StructType\BmContentDescriptionType
      */
-    public function setType(array $type = array())
+    public function setType(array $type = [])
     {
         foreach ($type as $bmContentDescriptionTypeTypeItem) {
             // validation for constraint: itemType
@@ -555,7 +555,7 @@ class BmContentDescriptionType extends AbstractStructBase
      * @param \Capture\StructType\IdentifierType[] $identifier
      * @return \Capture\StructType\BmContentDescriptionType
      */
-    public function setIdentifier(array $identifier = array())
+    public function setIdentifier(array $identifier = [])
     {
         foreach ($identifier as $bmContentDescriptionTypeIdentifierItem) {
             // validation for constraint: itemType
@@ -595,7 +595,7 @@ class BmContentDescriptionType extends AbstractStructBase
      * @param \Capture\StructType\LanguageType[] $language
      * @return \Capture\StructType\BmContentDescriptionType
      */
-    public function setLanguage(array $language = array())
+    public function setLanguage(array $language = [])
     {
         foreach ($language as $bmContentDescriptionTypeLanguageItem) {
             // validation for constraint: itemType
@@ -635,7 +635,7 @@ class BmContentDescriptionType extends AbstractStructBase
      * @param \Capture\StructType\CoverageType[] $coverage
      * @return \Capture\StructType\BmContentDescriptionType
      */
-    public function setCoverage(array $coverage = array())
+    public function setCoverage(array $coverage = [])
     {
         foreach ($coverage as $bmContentDescriptionTypeCoverageItem) {
             // validation for constraint: itemType
@@ -675,7 +675,7 @@ class BmContentDescriptionType extends AbstractStructBase
      * @param \Capture\StructType\RightsType[] $rights
      * @return \Capture\StructType\BmContentDescriptionType
      */
-    public function setRights(array $rights = array())
+    public function setRights(array $rights = [])
     {
         foreach ($rights as $bmContentDescriptionTypeRightsItem) {
             // validation for constraint: itemType

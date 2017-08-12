@@ -39,9 +39,9 @@ class Pingomatic
      */
     public function sendPackage(WsdlPackage $package)
     {
-        return $this->send('AppBundle:Pingomatic:wsdl_package.xml.twig', array(
+        return $this->send('AppBundle:Pingomatic:wsdl_package.xml.twig', [
             'package' => $package,
-        ));
+        ]);
     }
     /**
      * @param string $tpl

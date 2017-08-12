@@ -51,12 +51,12 @@ class LoginResponseCodes
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_LRC_ERROR,
             self::VALUE_LRC_OK,
             self::VALUE_LRC_INVALID_UP,
             self::VALUE_LRC_NOT_REGISTERED,
-        );
+        ];
     }
     /**
      * Method returning the class name

@@ -39,10 +39,10 @@ class SourceType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_CONTROLLABLE,
             self::VALUE_UNCONTROLLED,
-        );
+        ];
     }
     /**
      * Method returning the class name

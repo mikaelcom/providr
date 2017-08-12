@@ -62,7 +62,7 @@ class AddressType extends AbstractStructBase
      * @param string $addressDeliveryCode
      * @param \Capture\StructType\Country $country
      */
-    public function __construct(array $addressLine = array(), \Capture\StructType\TextElementType $addressTownCity = null, \Capture\StructType\TextElementType $addressCountyState = null, $addressDeliveryCode = null, \Capture\StructType\Country $country = null)
+    public function __construct(array $addressLine = [], \Capture\StructType\TextElementType $addressTownCity = null, \Capture\StructType\TextElementType $addressCountyState = null, $addressDeliveryCode = null, \Capture\StructType\Country $country = null)
     {
         $this
             ->setAddressLine($addressLine)
@@ -85,7 +85,7 @@ class AddressType extends AbstractStructBase
      * @param \Capture\StructType\TextElementType[] $addressLine
      * @return \Capture\StructType\AddressType
      */
-    public function setAddressLine(array $addressLine = array())
+    public function setAddressLine(array $addressLine = [])
     {
         foreach ($addressLine as $addressTypeAddressLineItem) {
             // validation for constraint: itemType

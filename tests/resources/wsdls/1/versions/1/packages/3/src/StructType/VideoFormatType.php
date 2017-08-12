@@ -152,7 +152,7 @@ class VideoFormatType extends FormatType
      * @param string $scanningOrder
      * @param bool $noiseFilter
      */
-    public function __construct(\Capture\StructType\LengthType $displayWidth = null, \Capture\StructType\LengthType $displayHeight = null, \Capture\StructType\RationalType $frameRate = null, \Capture\StructType\RationalType $aspectRatio = null, \Capture\StructType\CodecType $videoEncoding = null, array $videoTrack = array(), $bitRate = null, $bitRateMode = null, $lines = null, $scanningFormat = null, $scanningOrder = null, $noiseFilter = null)
+    public function __construct(\Capture\StructType\LengthType $displayWidth = null, \Capture\StructType\LengthType $displayHeight = null, \Capture\StructType\RationalType $frameRate = null, \Capture\StructType\RationalType $aspectRatio = null, \Capture\StructType\CodecType $videoEncoding = null, array $videoTrack = [], $bitRate = null, $bitRateMode = null, $lines = null, $scanningFormat = null, $scanningOrder = null, $noiseFilter = null)
     {
         $this
             ->setDisplayWidth($displayWidth)
@@ -272,7 +272,7 @@ class VideoFormatType extends FormatType
      * @param \Capture\StructType\BMTrackType[] $videoTrack
      * @return \Capture\StructType\VideoFormatType
      */
-    public function setVideoTrack(array $videoTrack = array())
+    public function setVideoTrack(array $videoTrack = [])
     {
         foreach ($videoTrack as $videoFormatTypeVideoTrackItem) {
             // validation for constraint: itemType

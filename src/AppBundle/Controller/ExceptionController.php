@@ -19,10 +19,10 @@ class ExceptionController extends Controller
     }
     public function showExceptionAction(FlattenException $exception)
     {
-        if (in_array($exception->getStatusCode(), array(
+        if (in_array($exception->getStatusCode(), [
             403,
             404,
-        ))) {
+        ])) {
             return $this->render(sprintf('AppBundle:Exception:error%s.html.twig', $exception->getStatusCode()));
         }
         return $this->render('AppBundle:Exception:error.html.twig');

@@ -69,7 +69,7 @@ class HashFunctionTypes
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_CRC_32,
             self::VALUE_CRC_64,
             self::VALUE_MD_5,
@@ -77,7 +77,7 @@ class HashFunctionTypes
             self::VALUE_SHA_256,
             self::VALUE_SHA_384,
             self::VALUE_SHA_512,
-        );
+        ];
     }
     /**
      * Method returning the class name

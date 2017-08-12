@@ -27,7 +27,7 @@ class ArrayOfError extends AbstractStructArrayBase
      * @uses ArrayOfError::setError()
      * @param \StructType\Error[] $error
      */
-    public function __construct(array $error = array())
+    public function __construct(array $error = [])
     {
         $this
             ->setError($error);
@@ -51,7 +51,7 @@ class ArrayOfError extends AbstractStructArrayBase
      * @param \StructType\Error[] $error
      * @return \ArrayType\ArrayOfError
      */
-    public function setError(array $error = array())
+    public function setError(array $error = [])
     {
         foreach ($error as $arrayOfErrorErrorItem) {
             // validation for constraint: itemType

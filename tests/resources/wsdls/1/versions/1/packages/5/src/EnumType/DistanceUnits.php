@@ -39,10 +39,10 @@ class DistanceUnits
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_MILES,
             self::VALUE_KILOMETERS,
-        );
+        ];
     }
     /**
      * Method returning the class name

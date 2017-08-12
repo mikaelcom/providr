@@ -57,13 +57,13 @@ class LegendType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_SCALE_OF_MILES,
             self::VALUE_ROUTE_LEGEND,
             self::VALUE_ROAD_LEGEND,
             self::VALUE_HAZ_MAT_LEGEND,
             self::VALUE_TRAFFIC_LEGEND,
-        );
+        ];
     }
     /**
      * Method returning the class name

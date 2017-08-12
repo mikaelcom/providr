@@ -27,7 +27,7 @@ class ArrayOfGetYemekListesiResponse extends AbstractStructArrayBase
      * @uses ArrayOfGetYemekListesiResponse::setGetYemekListesiResponse()
      * @param \StructType\GetYemekListesiResponse[] $getYemekListesiResponse
      */
-    public function __construct(array $getYemekListesiResponse = array())
+    public function __construct(array $getYemekListesiResponse = [])
     {
         $this
             ->setGetYemekListesiResponse($getYemekListesiResponse);
@@ -51,7 +51,7 @@ class ArrayOfGetYemekListesiResponse extends AbstractStructArrayBase
      * @param \StructType\GetYemekListesiResponse[] $getYemekListesiResponse
      * @return \ArrayType\ArrayOfGetYemekListesiResponse
      */
-    public function setGetYemekListesiResponse(array $getYemekListesiResponse = array())
+    public function setGetYemekListesiResponse(array $getYemekListesiResponse = [])
     {
         foreach ($getYemekListesiResponse as $arrayOfGetYemekListesiResponseGetYemekListesiResponseItem) {
             // validation for constraint: itemType

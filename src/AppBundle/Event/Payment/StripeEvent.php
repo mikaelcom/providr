@@ -125,9 +125,9 @@ class StripeEvent extends AbstractPaymentEvent
      */
     public function getUserIdentificationFields()
     {
-        return array(
+        return [
             'stripeCustomerId' => $this->getCustomerId(),
-        );
+        ];
     }
     /**
      * {@inheritDoc}
@@ -135,10 +135,10 @@ class StripeEvent extends AbstractPaymentEvent
      */
     public function getInvoiceIdentificationFields()
     {
-        return array(
+        return [
             'token' => $this->getInvoiceToken(),
             'paymentMethod' => StripeManager::METHOD,
-        );
+        ];
     }
     /**
      * {@inheritDoc}

@@ -31,7 +31,7 @@ trait Timestampable
     /**
      * @ORM\PreUpdate()
      */
-    public function setCreatedAtOnPreUpdate()
+    public function setUpdatedAtOnPreUpdate()
     {
         $this->updatedAt = new \DateTime();
     }

@@ -27,7 +27,7 @@ class ArrayOfOgun extends AbstractStructArrayBase
      * @uses ArrayOfOgun::setOgun()
      * @param \StructType\Ogun[] $ogun
      */
-    public function __construct(array $ogun = array())
+    public function __construct(array $ogun = [])
     {
         $this
             ->setOgun($ogun);
@@ -51,7 +51,7 @@ class ArrayOfOgun extends AbstractStructArrayBase
      * @param \StructType\Ogun[] $ogun
      * @return \ArrayType\ArrayOfOgun
      */
-    public function setOgun(array $ogun = array())
+    public function setOgun(array $ogun = [])
     {
         foreach ($ogun as $arrayOfOgunOgunItem) {
             // validation for constraint: itemType

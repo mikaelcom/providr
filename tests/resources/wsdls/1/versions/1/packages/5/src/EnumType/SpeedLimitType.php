@@ -51,12 +51,12 @@ class SpeedLimitType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_DEFAULT,
             self::VALUE_HISTORIC,
             self::VALUE_PREMIUM,
             self::VALUE_NAVTEQ,
-        );
+        ];
     }
     /**
      * Method returning the class name

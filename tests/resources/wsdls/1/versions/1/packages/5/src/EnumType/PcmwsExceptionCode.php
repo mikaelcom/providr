@@ -633,7 +633,7 @@ class PcmwsExceptionCode
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_SUCCESS,
             self::VALUE_LEGACY_ERROR,
             self::VALUE_INTRNL_FAIL,
@@ -735,7 +735,7 @@ class PcmwsExceptionCode
             self::VALUE_STOP_LIMIT_EXCEEDED,
             self::VALUE_NO_ALLOWED_INTERPS,
             self::VALUE_INVALID_INTERP,
-        );
+        ];
     }
     /**
      * Method returning the class name

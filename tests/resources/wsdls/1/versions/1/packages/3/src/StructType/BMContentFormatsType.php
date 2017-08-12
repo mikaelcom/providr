@@ -25,7 +25,7 @@ class BMContentFormatsType extends AbstractStructBase
      * @uses BMContentFormatsType::setBmContentFormat()
      * @param \Capture\StructType\BMContentFormatType[] $bmContentFormat
      */
-    public function __construct(array $bmContentFormat = array())
+    public function __construct(array $bmContentFormat = [])
     {
         $this
             ->setBmContentFormat($bmContentFormat);
@@ -44,7 +44,7 @@ class BMContentFormatsType extends AbstractStructBase
      * @param \Capture\StructType\BMContentFormatType[] $bmContentFormat
      * @return \Capture\StructType\BMContentFormatsType
      */
-    public function setBmContentFormat(array $bmContentFormat = array())
+    public function setBmContentFormat(array $bmContentFormat = [])
     {
         foreach ($bmContentFormat as $bMContentFormatsTypeBmContentFormatItem) {
             // validation for constraint: itemType

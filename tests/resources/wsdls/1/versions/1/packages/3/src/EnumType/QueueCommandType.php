@@ -63,14 +63,14 @@ class QueueCommandType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_STATUS,
             self::VALUE_CLEAR,
             self::VALUE_STOP,
             self::VALUE_START,
             self::VALUE_LOCK,
             self::VALUE_UNLOCK,
-        );
+        ];
     }
     /**
      * Method returning the class name

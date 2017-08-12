@@ -39,10 +39,10 @@ class HoSScheduleType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_USFED_607_LH,
             self::VALUE_USFED_708_LH,
-        );
+        ];
     }
     /**
      * Method returning the class name

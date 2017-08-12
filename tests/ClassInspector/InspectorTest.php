@@ -78,14 +78,14 @@ class InspectorTest extends TestCase
         $methods = array_map(function (Operation $operation) {
             return $operation->getName();
         }, $ins->getServicesOperations());
-        $this->assertSame(array(
+        $this->assertSame([
             'capture',
             'manageJob',
             'manageQueue',
             'notifyCaptureResult',
             'notifyFault',
             'queryJob',
-        ), $methods);
+        ], $methods);
     }
     /**
      *
@@ -115,7 +115,7 @@ class InspectorTest extends TestCase
         $methods = array_map(function (Operation $operation) {
             return $operation->getName();
         }, $ins->getServicesOperations());
-        $this->assertSame(array(
+        $this->assertSame([
             'AddPersonOrgUnits',
             'AuthCheck',
             'AuthMobilApp',
@@ -198,7 +198,7 @@ class InspectorTest extends TestCase
             'WebSitesiSorgulaByUrl',
             'WebSitesiUstUrlGetir',
             'YetkiAl',
-        ), $methods);
+        ], $methods);
     }
     /**
      *
@@ -209,7 +209,7 @@ class InspectorTest extends TestCase
         $methods = array_map(function (Operation $operation) {
             return $operation->getName();
         }, $ins->getServicesOperations());
-        $this->assertSame(array(
+        $this->assertSame([
             'AboutService',
             'CreateRouteSyncMessage',
             'GenerateDriveTimePolygon',
@@ -233,7 +233,7 @@ class InspectorTest extends TestCase
             'SetAvoidFavor',
             'SetCustomPlaces',
             'SetRoadSpeeds',
-        ), $methods);
+        ], $methods);
     }
     /**
      *
@@ -288,12 +288,12 @@ class InspectorTest extends TestCase
     {
         $ins = new Inspector($this->getPcMilerPackageFile());
         $declarations = $ins->getServicesOperation('AboutService')->getSoapHeadersDeclarations();
-        $this->assertSame(array(
+        $this->assertSame([
             '- SOAPHeaderNames : AuthHeader',
             '- SOAPHeaderNamespaces : http://pcmiler.alk.com/APIs/v1.0',
             '- SOAPHeaderTypes : \StructType\AuthHeader',
             '- SOAPHeaders : required',
-        ), $declarations);
+        ], $declarations);
     }
     /**
      *
@@ -302,20 +302,20 @@ class InspectorTest extends TestCase
     {
         $ins = new Inspector($this->getPcMilerPackageFile());
         $declarations = $ins->getServicesOperation('AboutService')->getParsedSoapHeadersDeclarations();
-        $this->assertSame(array(
-            'SOAPHeaderNames' => array(
+        $this->assertSame([
+            'SOAPHeaderNames' => [
                 'AuthHeader',
-            ),
-            'SOAPHeaderNamespaces' => array(
+            ],
+            'SOAPHeaderNamespaces' => [
                 'http://pcmiler.alk.com/APIs/v1.0',
-            ),
-            'SOAPHeaderTypes' => array(
+            ],
+            'SOAPHeaderTypes' => [
                 '\StructType\AuthHeader',
-            ),
-            'SOAPHeaders' => array(
+            ],
+            'SOAPHeaders' => [
                 'required',
-            ),
-        ), $declarations);
+            ],
+        ], $declarations);
     }
     /**
      *
@@ -436,9 +436,9 @@ class InspectorTest extends TestCase
             $setPropertyMethod = $class->hasMethod($setProperty) ? $class->getMethod($setProperty) : null;
             $uses = $setPropertyMethod ? $setPropertyMethod->getAnnotation('uses') : null;
             if (!is_array($vars)) {
-                $vars = array(
+                $vars = [
                     $vars,
-                );
+                ];
             }
             foreach ($vars as $var) {
                 if ($broker->hasClass($var)) {

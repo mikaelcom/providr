@@ -39,10 +39,10 @@ class ETAETDType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_ARRIVAL,
             self::VALUE_DEPART,
-        );
+        ];
     }
     /**
      * Method returning the class name

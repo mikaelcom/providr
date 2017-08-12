@@ -27,7 +27,7 @@ class ArrayOfStopReportLine extends AbstractStructArrayBase
      * @uses ArrayOfStopReportLine::setStopReportLine()
      * @param \StructType\StopReportLine[] $stopReportLine
      */
-    public function __construct(array $stopReportLine = array())
+    public function __construct(array $stopReportLine = [])
     {
         $this
             ->setStopReportLine($stopReportLine);
@@ -51,7 +51,7 @@ class ArrayOfStopReportLine extends AbstractStructArrayBase
      * @param \StructType\StopReportLine[] $stopReportLine
      * @return \ArrayType\ArrayOfStopReportLine
      */
-    public function setStopReportLine(array $stopReportLine = array())
+    public function setStopReportLine(array $stopReportLine = [])
     {
         foreach ($stopReportLine as $arrayOfStopReportLineStopReportLineItem) {
             // validation for constraint: itemType

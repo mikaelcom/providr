@@ -57,13 +57,13 @@ class WeatherAlertSeverity
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_EXTREME,
             self::VALUE_SEVERE,
             self::VALUE_MODERATE,
             self::VALUE_MINOR,
             self::VALUE_UNKNOWN,
-        );
+        ];
     }
     /**
      * Method returning the class name

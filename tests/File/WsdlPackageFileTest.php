@@ -36,4 +36,42 @@ class WsdlPackageFileTest extends TestCase
         $package = $this->getPackage()->setId(2);
         $this->assertFalse(is_readable($this->getPackageFile($package)->getComposerPath()));
     }
+    /**
+     *
+     */
+    public function testGetVendorAutoloadPath()
+    {
+        $package = $this->getPackage()->setId(3);
+        $this->assertIsReadable($this->getPackageFile($package)->getVendorAutoloadPath());
+    }
+    /**
+     *
+     */
+    public function testIsVendorAutoloadFileCreatedExists()
+    {
+        $package = $this->getPackage()->setId(3);
+        $this->assertTrue($this->getPackageFile($package)->isVendorAutoloadFileCreated());
+    }
+    /**
+     *
+     */
+    public function testIsVendorAutoloadFileCreatedDoesNotExist()
+    {
+        $this->assertFalse($this->getPackageFile($this->getPackage())->isVendorAutoloadFileCreated());
+    }
+    /**
+     *
+     */
+    public function testLoadAutoloadFileCreatedExists()
+    {
+        $package = $this->getPackage()->setId(3);
+        $this->assertTrue($this->getPackageFile($package)->loadVendorAutoloadFile());
+    }
+    /**
+     *
+     */
+    public function testLoadVendorAutoloadFileCreatedDoesNotExist()
+    {
+        $this->assertFalse($this->getPackageFile($this->getPackage())->loadVendorAutoloadFile());
+    }
 }

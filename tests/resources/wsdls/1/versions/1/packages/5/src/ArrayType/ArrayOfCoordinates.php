@@ -27,7 +27,7 @@ class ArrayOfCoordinates extends AbstractStructArrayBase
      * @uses ArrayOfCoordinates::setCoordinates()
      * @param \StructType\Coordinates[] $coordinates
      */
-    public function __construct(array $coordinates = array())
+    public function __construct(array $coordinates = [])
     {
         $this
             ->setCoordinates($coordinates);
@@ -51,7 +51,7 @@ class ArrayOfCoordinates extends AbstractStructArrayBase
      * @param \StructType\Coordinates[] $coordinates
      * @return \ArrayType\ArrayOfCoordinates
      */
-    public function setCoordinates(array $coordinates = array())
+    public function setCoordinates(array $coordinates = [])
     {
         foreach ($coordinates as $arrayOfCoordinatesCoordinatesItem) {
             // validation for constraint: itemType

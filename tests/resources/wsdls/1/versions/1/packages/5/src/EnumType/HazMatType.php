@@ -69,7 +69,7 @@ class HazMatType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_NONE,
             self::VALUE_GENERAL,
             self::VALUE_CAUSTIC,
@@ -77,7 +77,7 @@ class HazMatType
             self::VALUE_FLAMMABLE,
             self::VALUE_INHALANTS,
             self::VALUE_RADIOACTIVE,
-        );
+        ];
     }
     /**
      * Method returning the class name

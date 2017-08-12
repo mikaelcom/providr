@@ -10,8 +10,8 @@ use Symfony\Component\Validator\Constraint;
 class AddComments extends Constraint
 {
     const ADD_COMMENTS_ERROR = 'error.xml';
-    protected static $errorNames = array(
+    protected static $errorNames = [
         self::ADD_COMMENTS_ERROR => 'ADD_COMMENTS_ERROR',
-    );
+    ];
     public $message = 'error.xml';
 }

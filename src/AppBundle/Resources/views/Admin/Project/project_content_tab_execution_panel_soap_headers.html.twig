@@ -1,20 +1,20 @@
 {% trans_default_domain 'ProjectExecution' %}
 
-<div class="panel panel-default">
-    <div class="panel-heading">
-        <div class="pull-right">
-            <i class="fa fa-info-circle"></i>
+{% if form is not empty and form.soapheaders is defined %}
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">
+                <a data-toggle="collapse" data-parent="#accordion" href="#collapseSoapHeaders">{{ 'execution.settings.soapheaders.title'|trans }}</a>
+            </h5>
         </div>
-        <h5 class="panel-title">
-            <a data-toggle="collapse" data-parent="#accordion" href="#collapseSoapHeaders">{{ 'execution.settings.soapheaders.title'|trans }}</a>
-        </h5>
-    </div>
-    <div id="collapseSoapHeaders" class="panel-collapse collapse">
-        <div class="panel-body">
+        <div id="collapseSoapHeaders" class="panel-collapse collapse in">
+            <div class="panel-body">
             <div class="row">
-                <div class="col-md-12">
+                <div class="col-md-12 top-level">
+                    {{ form_widget(form.soapheaders) }}
                 </div>
             </div>
         </div>
+        </div>
     </div>
-</div>
+{% endif %}

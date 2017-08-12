@@ -1,3 +1,7 @@
+.landing-page .contact {
+    background-image: none;
+}
+
 .alert.alert-danger.errors {
     font-size: 90%;
     padding: 10px;

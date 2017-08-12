@@ -153,7 +153,7 @@ class ContactDetailsType extends AbstractStructBase
      * @param string $typeLink
      * @param string $typeLanguage
      */
-    public function __construct($name = null, $givenName = null, $familyName = null, array $otherGivenName = array(), $suffix = null, $salutation = null, array $username = array(), \Capture\StructType\TextElementType $occupation = null, array $details = array(), array $stageName = array(), array $relatedContacts = array(), $contactId = null, $typeLabel = null, $typeDefinition = null, $typeLink = null, $typeLanguage = null)
+    public function __construct($name = null, $givenName = null, $familyName = null, array $otherGivenName = [], $suffix = null, $salutation = null, array $username = [], \Capture\StructType\TextElementType $occupation = null, array $details = [], array $stageName = [], array $relatedContacts = [], $contactId = null, $typeLabel = null, $typeDefinition = null, $typeLink = null, $typeLanguage = null)
     {
         $this
             ->setName($name)
@@ -253,7 +253,7 @@ class ContactDetailsType extends AbstractStructBase
      * @param string[] $otherGivenName
      * @return \Capture\StructType\ContactDetailsType
      */
-    public function setOtherGivenName(array $otherGivenName = array())
+    public function setOtherGivenName(array $otherGivenName = [])
     {
         foreach ($otherGivenName as $contactDetailsTypeOtherGivenNameItem) {
             // validation for constraint: itemType
@@ -337,7 +337,7 @@ class ContactDetailsType extends AbstractStructBase
      * @param \Capture\StructType\TextElementType[] $username
      * @return \Capture\StructType\ContactDetailsType
      */
-    public function setUsername(array $username = array())
+    public function setUsername(array $username = [])
     {
         foreach ($username as $contactDetailsTypeUsernameItem) {
             // validation for constraint: itemType
@@ -395,7 +395,7 @@ class ContactDetailsType extends AbstractStructBase
      * @param \Capture\StructType\DetailsType[] $details
      * @return \Capture\StructType\ContactDetailsType
      */
-    public function setDetails(array $details = array())
+    public function setDetails(array $details = [])
     {
         foreach ($details as $contactDetailsTypeDetailsItem) {
             // validation for constraint: itemType
@@ -435,7 +435,7 @@ class ContactDetailsType extends AbstractStructBase
      * @param \Capture\StructType\TextElementType[] $stageName
      * @return \Capture\StructType\ContactDetailsType
      */
-    public function setStageName(array $stageName = array())
+    public function setStageName(array $stageName = [])
     {
         foreach ($stageName as $contactDetailsTypeStageNameItem) {
             // validation for constraint: itemType
@@ -475,7 +475,7 @@ class ContactDetailsType extends AbstractStructBase
      * @param \Capture\StructType\EntityType[] $relatedContacts
      * @return \Capture\StructType\ContactDetailsType
      */
-    public function setRelatedContacts(array $relatedContacts = array())
+    public function setRelatedContacts(array $relatedContacts = [])
     {
         foreach ($relatedContacts as $contactDetailsTypeRelatedContactsItem) {
             // validation for constraint: itemType

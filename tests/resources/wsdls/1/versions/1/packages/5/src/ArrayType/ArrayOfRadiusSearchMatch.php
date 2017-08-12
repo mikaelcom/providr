@@ -27,7 +27,7 @@ class ArrayOfRadiusSearchMatch extends AbstractStructArrayBase
      * @uses ArrayOfRadiusSearchMatch::setRadiusSearchMatch()
      * @param \StructType\RadiusSearchMatch[] $radiusSearchMatch
      */
-    public function __construct(array $radiusSearchMatch = array())
+    public function __construct(array $radiusSearchMatch = [])
     {
         $this
             ->setRadiusSearchMatch($radiusSearchMatch);
@@ -51,7 +51,7 @@ class ArrayOfRadiusSearchMatch extends AbstractStructArrayBase
      * @param \StructType\RadiusSearchMatch[] $radiusSearchMatch
      * @return \ArrayType\ArrayOfRadiusSearchMatch
      */
-    public function setRadiusSearchMatch(array $radiusSearchMatch = array())
+    public function setRadiusSearchMatch(array $radiusSearchMatch = [])
     {
         foreach ($radiusSearchMatch as $arrayOfRadiusSearchMatchRadiusSearchMatchItem) {
             // validation for constraint: itemType

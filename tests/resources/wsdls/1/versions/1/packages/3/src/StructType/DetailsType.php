@@ -91,7 +91,7 @@ class DetailsType extends AbstractStructBase
      * @param string $typeLink
      * @param string $typeLanguage
      */
-    public function __construct(array $emailAddress = array(), $webAddress = null, \Capture\StructType\AddressType $address = null, $telephoneNumber = null, $mobileTelephoneNumber = null, $typeLabel = null, $typeDefinition = null, $typeLink = null, $typeLanguage = null)
+    public function __construct(array $emailAddress = [], $webAddress = null, \Capture\StructType\AddressType $address = null, $telephoneNumber = null, $mobileTelephoneNumber = null, $typeLabel = null, $typeDefinition = null, $typeLink = null, $typeLanguage = null)
     {
         $this
             ->setEmailAddress($emailAddress)
@@ -118,7 +118,7 @@ class DetailsType extends AbstractStructBase
      * @param string[] $emailAddress
      * @return \Capture\StructType\DetailsType
      */
-    public function setEmailAddress(array $emailAddress = array())
+    public function setEmailAddress(array $emailAddress = [])
     {
         foreach ($emailAddress as $detailsTypeEmailAddressItem) {
             // validation for constraint: itemType

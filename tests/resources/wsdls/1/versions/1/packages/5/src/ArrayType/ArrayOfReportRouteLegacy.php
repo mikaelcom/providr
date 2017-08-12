@@ -27,7 +27,7 @@ class ArrayOfReportRouteLegacy extends AbstractStructArrayBase
      * @uses ArrayOfReportRouteLegacy::setReportRouteLegacy()
      * @param \StructType\ReportRouteLegacy[] $reportRouteLegacy
      */
-    public function __construct(array $reportRouteLegacy = array())
+    public function __construct(array $reportRouteLegacy = [])
     {
         $this
             ->setReportRouteLegacy($reportRouteLegacy);
@@ -51,7 +51,7 @@ class ArrayOfReportRouteLegacy extends AbstractStructArrayBase
      * @param \StructType\ReportRouteLegacy[] $reportRouteLegacy
      * @return \ArrayType\ArrayOfReportRouteLegacy
      */
-    public function setReportRouteLegacy(array $reportRouteLegacy = array())
+    public function setReportRouteLegacy(array $reportRouteLegacy = [])
     {
         foreach ($reportRouteLegacy as $arrayOfReportRouteLegacyReportRouteLegacyItem) {
             // validation for constraint: itemType

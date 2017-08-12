@@ -6,13 +6,16 @@ $finder = PhpCsFixer\Finder::create()
     ->in(__DIR__ . '/tests');
 
 return PhpCsFixer\Config::create()
-	->setUsingCache(false)
-    ->setRules(array(
+    ->setUsingCache(false)
+    ->setRules([
         '@PSR2' => true,
+        'array_syntax' => [
+            'syntax' => 'short'
+        ],
         'binary_operator_spaces' => true,
         'no_whitespace_in_blank_line' => true,
         'ternary_operator_spaces' => true,
         'cast_spaces' => true,
         'trailing_comma_in_multiline_array' => true
-	))
+    ])
     ->setFinder($finder);

@@ -60,7 +60,7 @@ class FaultType extends AbstractStructBase
      * @param string $detail
      * @param \Capture\StructType\InnerFaultType[] $innerFault
      */
-    public function __construct($code = null, $description = null, $detail = null, array $innerFault = array())
+    public function __construct($code = null, $description = null, $detail = null, array $innerFault = [])
     {
         $this
             ->setCode($code)
@@ -151,7 +151,7 @@ class FaultType extends AbstractStructBase
      * @param \Capture\StructType\InnerFaultType[] $innerFault
      * @return \Capture\StructType\FaultType
      */
-    public function setInnerFault(array $innerFault = array())
+    public function setInnerFault(array $innerFault = [])
     {
         foreach ($innerFault as $faultTypeInnerFaultItem) {
             // validation for constraint: itemType

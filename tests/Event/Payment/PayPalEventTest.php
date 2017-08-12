@@ -31,9 +31,9 @@ class PayPalEventTest extends AbstractPaymentEventTest
      */
     public function testGetUserIdentificationFields()
     {
-        $customerFields = array(
+        $customerFields = [
             'payPalCustomerId' => '4PXXP33VJPHMN',
-        );
+        ];
         $this->assertSame($customerFields, $this->getEvent('event.express_checkout.completed.json')->getUserIdentificationFields());
     }
     /**
@@ -41,10 +41,10 @@ class PayPalEventTest extends AbstractPaymentEventTest
      */
     public function testGetInvoiceIdentificationFields()
     {
-        $customerFields = array(
+        $customerFields = [
             'payPalToken' => 'EC-2Y561436EV9708402',
             'paymentMethod' => PayPalManager::METHOD,
-        );
+        ];
         $this->assertSame($customerFields, $this->getEvent('event.express_checkout.completed.json')->getInvoiceIdentificationFields());
     }
     /**

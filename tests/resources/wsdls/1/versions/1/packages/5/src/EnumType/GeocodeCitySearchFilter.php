@@ -39,10 +39,10 @@ class GeocodeCitySearchFilter
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_CITIES_WITH_ZIPS,
             self::VALUE_CITY_CENTERS_ONLY,
-        );
+        ];
     }
     /**
      * Method returning the class name

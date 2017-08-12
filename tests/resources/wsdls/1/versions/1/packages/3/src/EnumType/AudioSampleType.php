@@ -39,10 +39,10 @@ class AudioSampleType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_FLOAT,
             self::VALUE_INTEGER,
-        );
+        ];
     }
     /**
      * Method returning the class name

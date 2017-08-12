@@ -27,7 +27,7 @@ class ArrayOfAvoidFavorSet extends AbstractStructArrayBase
      * @uses ArrayOfAvoidFavorSet::setAvoidFavorSet()
      * @param \StructType\AvoidFavorSet[] $avoidFavorSet
      */
-    public function __construct(array $avoidFavorSet = array())
+    public function __construct(array $avoidFavorSet = [])
     {
         $this
             ->setAvoidFavorSet($avoidFavorSet);
@@ -51,7 +51,7 @@ class ArrayOfAvoidFavorSet extends AbstractStructArrayBase
      * @param \StructType\AvoidFavorSet[] $avoidFavorSet
      * @return \ArrayType\ArrayOfAvoidFavorSet
      */
-    public function setAvoidFavorSet(array $avoidFavorSet = array())
+    public function setAvoidFavorSet(array $avoidFavorSet = [])
     {
         foreach ($avoidFavorSet as $arrayOfAvoidFavorSetAvoidFavorSetItem) {
             // validation for constraint: itemType
