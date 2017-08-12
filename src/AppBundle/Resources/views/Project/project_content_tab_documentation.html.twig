@@ -1,7 +1,8 @@
 <div class="ibox-content">
-    {% if entityPackage is not empty and entityPackage.docGeneratedAt %}
+    {#% if entityPackage is not empty and entityPackage.docGenerationEndedAt %#}
         <div class="doc">
             {{ entityPackageFile.getDocFileContent(docFileName)|raw }}
         </div>
-    {% endif %}
+        <script type="text/javascript">{{ entityPackageFile.getDocFileContent('sami.js')|raw }}</script>
+    {#% endif %#}
 </div>

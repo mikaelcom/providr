@@ -40,12 +40,12 @@ class WsdlPackage
      */
     protected $trace;
     /**
-     * @var float $generationStartedAt
+     * @var \DateTime $generationStartedAt
      * @ORM\Column(type="datetime", nullable=true)
      */
     protected $generationStartedAt;
     /**
-     * @var float $generationEndedAt
+     * @var \DateTime $generationEndedAt
      * @ORM\Column(type="datetime", nullable=true)
      */
     protected $generationEndedAt;
@@ -86,10 +86,20 @@ class WsdlPackage
      */
     protected $downloadCount = 0;
     /**
-     * @var int $docGeneratedAt
+     * @var \DateTime $docGenerationStartedAt
      * @ORM\Column(type="datetime", nullable=true)
      */
-    protected $docGeneratedAt;
+    protected $docGenerationStartedAt;
+    /**
+     * @var \DateTime $docGenerationEndedAt
+     * @ORM\Column(type="datetime", nullable=true)
+     */
+    protected $docGenerationEndedAt;
+    /**
+     * @var float $docGenerationDuration
+     * @ORM\Column(type="float", nullable=true, options={"default":-1})
+     */
+    protected $docGenerationDuration;
     /**
      * @ORM\PrePersist
      */
@@ -592,19 +602,51 @@ class WsdlPackage
         return $this->downloadCount;
     }
     /**
-     * @return \DateTime the $docGeneratedAt
+     * @return the $docGenerationStartedAt
      */
-    public function getDocGeneratedAt()
+    public function getDocGenerationStartedAt()
     {
-        return $this->docGeneratedAt;
+        return $this->docGenerationStartedAt;
     }
     /**
-     * @param \DateTime $docGeneratedAt
+     * @param \DateTime $docGenerationStartedAt
      * @return WsdlPackage
      */
-    public function setDocGeneratedAt($docGeneratedAt)
+    public function setDocGenerationStartedAt($docGenerationStartedAt)
     {
-        $this->docGeneratedAt = $docGeneratedAt;
+        $this->docGenerationStartedAt = $docGenerationStartedAt;
+        return $this;
+    }
+    /**
+     * @return the $docGenerationEndedAt
+     */
+    public function getDocGenerationEndedAt()
+    {
+        return $this->docGenerationEndedAt;
+    }
+    /**
+     * @param \DateTime $docGenerationEndedAt
+     * @return WsdlPackage
+     */
+    public function setDocGenerationEndedAt($docGenerationEndedAt)
+    {
+        $this->docGenerationEndedAt = $docGenerationEndedAt;
+        return $this;
+    }
+    /**
+     * @return the $docGenerationDuration
+     */
+    public function getDocGenerationDuration()
+    {
+        return $this->docGenerationDuration;
+    }
+    /**
+     * @param number $docGenerationDuration
+     * @return WsdlPackage
+     */
+    public function setDocGenerationDuration($docGenerationDuration)
+    {
+        $this->docGenerationDuration = $docGenerationDuration;
         return $this;
     }
 }

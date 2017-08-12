@@ -134,7 +134,7 @@ class WsdlPackageRepository extends EntityRepository
         return $this->createQueryBuilder('p')
             ->join('p.wsdlVersion', 'v')
             ->join('v.wsdl', 'w')
-            ->where('p.docGeneratedAt IS NULL')
+            ->where('p.docGenerationEndedAt IS NULL')
             ->andWhere('p.state = :state')
             ->andWhere(sprintf('p.%s != :delete', WsdlPackage::$deleteFieldName))
             ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
@@ -163,15 +163,6 @@ class WsdlPackageRepository extends EntityRepository
             ->execute();
     }
     /**
-     * Mark as being generated
-     * @param WsdlPackage $package
-     * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
-     */
-    public function markPackageDocAsGenerated(WsdlPackage $package)
-    {
-        //return $this->updatePackage($package->setDocGeneratedAt(new \DateTime()));
-    }
-    /**
      * @param WsdlPackage $package
      */
     protected function updatePackage(WsdlPackage $package)
@@ -192,6 +183,16 @@ class WsdlPackageRepository extends EntityRepository
     /**
      * Update generation started at
      * @param WsdlPackage $package
+     * @param \DateTime $startedAt
+     * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
+     */
+    public function updatePackageDocGenerationStartedAt(WsdlPackage $package, \DateTime $startedAt)
+    {
+        return $this->updatePackage($package->setDocGenerationStartedAt($startedAt));
+    }
+    /**
+     * Update generation ended at
+     * @param WsdlPackage $package
      * @param \DateTime $endedAt
      * @param float $duration
      * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
@@ -205,6 +206,17 @@ class WsdlPackageRepository extends EntityRepository
             ->setGeneratedFolders($foldersCount)
             ->setGeneratedSize($size)
             ->setState(WsdlPackage::STATE_GENERATED));
+    }
+    /**
+     * Update doc generation ended at
+     * @param WsdlPackage $package
+     * @param \DateTime $endedAt
+     * @param float $duration
+     * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
+     */
+    public function updatePackageDocGenerationEndedAt(WsdlPackage $package, \DateTime $endedAt, $duration)
+    {
+        return $this->updatePackage($package->setDocGenerationEndedAt($endedAt)->setDocGenerationDuration($duration));
     }
     /**
      * @param WsdlPackage $package
