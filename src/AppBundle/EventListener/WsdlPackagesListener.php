@@ -6,6 +6,8 @@ use AppBundle\Event\PackagesBeingGeneratedEvent;
 use AppBundle\Event\PackageGenerationStartsEvent;
 use AppBundle\Event\PackageGenerationEndsEvent;
 use AppBundle\Event\PackageGenerationFailsEvent;
+use AppBundle\Event\PackageDocGenerationStartsEvent;
+use AppBundle\Event\PackageDocGenerationEndsEvent;
 
 class WsdlPackagesListener extends AbstractListener
 {
@@ -42,5 +44,19 @@ class WsdlPackagesListener extends AbstractListener
     {
         $this->getPackageRepository()->updatePackageGenerationFailed($event->package, $event->at, $event->exception->getMessage());
         $this->getUserEmailer()->sendFailedPackageGenerationEmail($event->package);
+    }
+    /**
+     * @param PackageDocGenerationStartsEvent $event
+     */
+    public function onPackageDocGenerationStarts(PackageDocGenerationStartsEvent $event)
+    {
+        $this->getPackageRepository()->updatePackageDocGenerationStartedAt($event->package, $event->at);
+    }
+    /**
+     * @param PackageGenerationEndsEvent $event
+     */
+    public function onPackageDocGenerationEnds(PackageDocGenerationEndsEvent $event)
+    {
+        $this->getPackageRepository()->updatePackageDocGenerationEndedAt($event->package, $event->at, $event->duration);
     }
 }
