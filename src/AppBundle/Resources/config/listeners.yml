@@ -12,6 +12,8 @@ services:
             - { name: "kernel.event_listener", event: "package.generation.starts", method: "onPackageGenerationStarts" }
             - { name: "kernel.event_listener", event: "package.generation.ends", method: "onPackageGenerationEnds" }
             - { name: "kernel.event_listener", event: "package.generation.fails", method: "onPackageGenerationFails" }
+            - { name: "kernel.event_listener", event: "package.doc.generation.starts", method: "onPackageDocGenerationStarts" }
+            - { name: "kernel.event_listener", event: "package.doc.generation.ends", method: "onPackageDocGenerationEnds" }
     # console events
     providr.console_exception_listener:
         class: AppBundle\EventListener\ConsoleListener
