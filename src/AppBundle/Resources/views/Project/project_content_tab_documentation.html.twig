@@ -1,3 +1,7 @@
 <div class="ibox-content">
-    <p>Under construction</p>
+    {% if entityPackage is not empty and entityPackage.docGeneratedAt %}
+        <div class="doc">
+            {{ entityPackageFile.getDocFileContent(docFileName)|raw }}
+        </div>
+    {% endif %}
 </div>
