@@ -5,6 +5,8 @@ namespace AppBundle\Command;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\InputInterface;
 use AppBundle\Entity\WsdlPackage;
+use AppBundle\Event\PackageDocGenerationStartsEvent;
+use AppBundle\Event\PackageDocGenerationEndsEvent;
 
 class GenerateSamiCommand extends AbstractCommand
 {
@@ -34,12 +36,17 @@ class GenerateSamiCommand extends AbstractCommand
             }
         }
     }
+    /**
+     * @param WsdlPackage $package
+     */
     protected function generatePackageDoc(WsdlPackage $package)
     {
         $this->writeln(sprintf('About to generate doc for package #%s named %s', $package->getId(), $package->displayName()));
+        $this->dispatchEvent(PackageDocGenerationStartsEvent::NAME, new PackageDocGenerationStartsEvent($package, new \DateTime()));
+        $startsAt = microtime(true);
         $result = $this->getSami()->generate($this->getWsdlPackageContainerAwareFile($package), $this->output);
         if ((int) $result === 0) {
-            $this->getWsdlPackageRepository()->markPackageDocAsGenerated($package);
+            $this->dispatchEvent(PackageDocGenerationEndsEvent::NAME, new PackageDocGenerationEndsEvent($package, new \DateTime(), microtime(true) - $startsAt));
         }
     }
 }
