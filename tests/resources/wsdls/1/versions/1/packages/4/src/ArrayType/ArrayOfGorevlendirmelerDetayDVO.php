@@ -27,7 +27,7 @@ class ArrayOfGorevlendirmelerDetayDVO extends AbstractStructArrayBase
      * @uses ArrayOfGorevlendirmelerDetayDVO::setGorevlendirmelerDetayDVO()
      * @param \StructType\GorevlendirmelerDetayDVO[] $gorevlendirmelerDetayDVO
      */
-    public function __construct(array $gorevlendirmelerDetayDVO = array())
+    public function __construct(array $gorevlendirmelerDetayDVO = [])
     {
         $this
             ->setGorevlendirmelerDetayDVO($gorevlendirmelerDetayDVO);
@@ -51,7 +51,7 @@ class ArrayOfGorevlendirmelerDetayDVO extends AbstractStructArrayBase
      * @param \StructType\GorevlendirmelerDetayDVO[] $gorevlendirmelerDetayDVO
      * @return \ArrayType\ArrayOfGorevlendirmelerDetayDVO
      */
-    public function setGorevlendirmelerDetayDVO(array $gorevlendirmelerDetayDVO = array())
+    public function setGorevlendirmelerDetayDVO(array $gorevlendirmelerDetayDVO = [])
     {
         foreach ($gorevlendirmelerDetayDVO as $arrayOfGorevlendirmelerDetayDVOGorevlendirmelerDetayDVOItem) {
             // validation for constraint: itemType

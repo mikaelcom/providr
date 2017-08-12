@@ -27,7 +27,7 @@ class ArrayOfGetWebSiteYoneticileriResponse extends AbstractStructArrayBase
      * @uses ArrayOfGetWebSiteYoneticileriResponse::setGetWebSiteYoneticileriResponse()
      * @param \StructType\GetWebSiteYoneticileriResponse[] $getWebSiteYoneticileriResponse
      */
-    public function __construct(array $getWebSiteYoneticileriResponse = array())
+    public function __construct(array $getWebSiteYoneticileriResponse = [])
     {
         $this
             ->setGetWebSiteYoneticileriResponse($getWebSiteYoneticileriResponse);
@@ -51,7 +51,7 @@ class ArrayOfGetWebSiteYoneticileriResponse extends AbstractStructArrayBase
      * @param \StructType\GetWebSiteYoneticileriResponse[] $getWebSiteYoneticileriResponse
      * @return \ArrayType\ArrayOfGetWebSiteYoneticileriResponse
      */
-    public function setGetWebSiteYoneticileriResponse(array $getWebSiteYoneticileriResponse = array())
+    public function setGetWebSiteYoneticileriResponse(array $getWebSiteYoneticileriResponse = [])
     {
         foreach ($getWebSiteYoneticileriResponse as $arrayOfGetWebSiteYoneticileriResponseGetWebSiteYoneticileriResponseItem) {
             // validation for constraint: itemType

@@ -15,7 +15,7 @@ class ClassMap
      */
     final public static function get()
     {
-        return array(
+        return [
             'bmContentDescriptionType' => '\\Capture\\StructType\\BmContentDescriptionType',
             'titleType' => '\\Capture\\StructType\\TitleType',
             'identifierType' => '\\Capture\\StructType\\IdentifierType',
@@ -151,6 +151,6 @@ class ClassMap
             'CaptureFaultType' => '\\Capture\\StructType\\CaptureFaultType',
             'CaptureNotificationType' => '\\Capture\\StructType\\CaptureNotificationType',
             'CaptureFaultNotificationType' => '\\Capture\\StructType\\CaptureFaultNotificationType',
-        );
+        ];
     }
 }

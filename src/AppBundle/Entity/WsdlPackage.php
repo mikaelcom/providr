@@ -28,7 +28,7 @@ class WsdlPackage
      * @var string $name
      * @ORM\Column(type="string", length=100)
      */
-    protected $name;
+    protected $name = '';
     /**
      * @var integer $state
      * @ORM\Column(type="integer", options={"default":-1})

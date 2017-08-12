@@ -27,7 +27,7 @@ class ArrayOfArrayOfWeatherAlertEvent extends AbstractStructArrayBase
      * @uses ArrayOfArrayOfWeatherAlertEvent::setArrayOfWeatherAlertEvent()
      * @param \ArrayType\ArrayOfWeatherAlertEvent[] $arrayOfWeatherAlertEvent
      */
-    public function __construct(array $arrayOfWeatherAlertEvent = array())
+    public function __construct(array $arrayOfWeatherAlertEvent = [])
     {
         $this
             ->setArrayOfWeatherAlertEvent($arrayOfWeatherAlertEvent);
@@ -51,7 +51,7 @@ class ArrayOfArrayOfWeatherAlertEvent extends AbstractStructArrayBase
      * @param \ArrayType\ArrayOfWeatherAlertEvent[] $arrayOfWeatherAlertEvent
      * @return \ArrayType\ArrayOfArrayOfWeatherAlertEvent
      */
-    public function setArrayOfWeatherAlertEvent(array $arrayOfWeatherAlertEvent = array())
+    public function setArrayOfWeatherAlertEvent(array $arrayOfWeatherAlertEvent = [])
     {
         foreach ($arrayOfWeatherAlertEvent as $arrayOfArrayOfWeatherAlertEventArrayOfWeatherAlertEventItem) {
             // validation for constraint: itemType

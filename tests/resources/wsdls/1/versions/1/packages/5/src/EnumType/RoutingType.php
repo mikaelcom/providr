@@ -45,11 +45,11 @@ class RoutingType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_PRACTICAL,
             self::VALUE_SHORTEST,
             self::VALUE_FASTEST,
-        );
+        ];
     }
     /**
      * Method returning the class name

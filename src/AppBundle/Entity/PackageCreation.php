@@ -59,7 +59,7 @@ class PackageCreation
     {
         $optionsInstance = Options::instance(self::getDefaultOptionsFilePath());
         $options = $optionsInstance->toFullArray();
-        return array(
+        return [
             Options::CATEGORY => $options[Options::CATEGORY],
             Options::GATHER_METHODS => $options[Options::GATHER_METHODS],
             Options::GENERIC_CONSTANTS_NAME => $options[Options::GENERIC_CONSTANTS_NAME],
@@ -75,7 +75,7 @@ class PackageCreation
             Options::ARRAYS_FOLDER => $options[Options::ARRAYS_FOLDER],
             Options::ENUMS_FOLDER => $options[Options::ENUMS_FOLDER],
             Options::SERVICES_FOLDER => $options[Options::SERVICES_FOLDER],
-        );
+        ];
     }
     public static function getDefaultOptionsFilePath()
     {
@@ -90,12 +90,12 @@ class PackageCreation
     }
     public static function isRequired($name)
     {
-        return in_array($name, array(
+        return in_array($name, [
             Options::STRUCTS_FOLDER,
             Options::ARRAYS_FOLDER,
             Options::ENUMS_FOLDER,
             Options::SERVICES_FOLDER,
-        ), true);
+        ], true);
     }
     /**
      * @param string $option
@@ -111,7 +111,7 @@ class PackageCreation
     public function optionsToArray()
     {
         $options = self::getAllowedOptions();
-        $array = array();
+        $array = [];
         foreach (array_keys($options) as $name) {
             $array[$name] = $this->{self::getOptionField($name)};
         }

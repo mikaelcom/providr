@@ -27,7 +27,7 @@ class ArrayOfReverseGeoCoord extends AbstractStructArrayBase
      * @uses ArrayOfReverseGeoCoord::setReverseGeoCoord()
      * @param \StructType\ReverseGeoCoord[] $reverseGeoCoord
      */
-    public function __construct(array $reverseGeoCoord = array())
+    public function __construct(array $reverseGeoCoord = [])
     {
         $this
             ->setReverseGeoCoord($reverseGeoCoord);
@@ -51,7 +51,7 @@ class ArrayOfReverseGeoCoord extends AbstractStructArrayBase
      * @param \StructType\ReverseGeoCoord[] $reverseGeoCoord
      * @return \ArrayType\ArrayOfReverseGeoCoord
      */
-    public function setReverseGeoCoord(array $reverseGeoCoord = array())
+    public function setReverseGeoCoord(array $reverseGeoCoord = [])
     {
         foreach ($reverseGeoCoord as $arrayOfReverseGeoCoordReverseGeoCoordItem) {
             // validation for constraint: itemType

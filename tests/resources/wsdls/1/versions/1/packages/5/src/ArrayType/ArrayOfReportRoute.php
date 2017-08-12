@@ -27,7 +27,7 @@ class ArrayOfReportRoute extends AbstractStructArrayBase
      * @uses ArrayOfReportRoute::setReportRoute()
      * @param \StructType\ReportRoute[] $reportRoute
      */
-    public function __construct(array $reportRoute = array())
+    public function __construct(array $reportRoute = [])
     {
         $this
             ->setReportRoute($reportRoute);
@@ -51,7 +51,7 @@ class ArrayOfReportRoute extends AbstractStructArrayBase
      * @param \StructType\ReportRoute[] $reportRoute
      * @return \ArrayType\ArrayOfReportRoute
      */
-    public function setReportRoute(array $reportRoute = array())
+    public function setReportRoute(array $reportRoute = [])
     {
         foreach ($reportRoute as $arrayOfReportRouteReportRouteItem) {
             // validation for constraint: itemType

@@ -123,23 +123,23 @@ class PayPalPayment extends AbstractPayment
         $set = $this->getManager()->getSetCaller();
         $req = $this->getManager()->getSetExpressCheckoutRequest();
         $request = $req->getSetExpressCheckoutRequest();
-        $params = array(
+        $params = [
             'method' => $upgradePlan->getBillingMethod(),
             'periodicity' => $upgradePlan->getBillingPeriodicity(),
             'plan' => $upgradePlan->getBillingPlan(),
-        );
+        ];
         $cancelUrl = $this->getManager()->getRouting()->generate('admin_user_billing_upgrade_cancelpaypalpayment', $params, Router::ABSOLUTE_URL);
         $returnUrl = $this->getManager()->getRouting()->generate('admin_user_billing_upgrade_confirmpaypalpayment', $params, Router::ABSOLUTE_URL);
         // configure checkout
         $details = new SetExpressCheckoutRequestDetailsType();
         $paymentDetails = new PaymentDetailsType();
         $paymentDetails->setItemTotal(new BasicAmountType(CurrencyCodeType::VALUE_EUR, '0'))->setPaymentAction(PaymentActionCodeType::VALUE_SALE)->setNotifyURL($this->getIpnUrl());
-        $paymentDetails = array(
+        $paymentDetails = [
             $paymentDetails,
-        );
-        $billingAgreements = array(
+        ];
+        $billingAgreements = [
             new BillingAgreementDetailsType(BillingCodeType::VALUE_RECURRING_PAYMENTS, $upgradePlan->getDescription(), MerchantPullPaymentCodeType::VALUE_INSTANT_ONLY),
-        );
+        ];
         $details->setBillingAgreementDetails($billingAgreements)
             ->setBrandName('Providr.IO')
             ->setCpp_cart_border_color('1ab394')
@@ -210,9 +210,9 @@ class PayPalPayment extends AbstractPayment
      */
     public function dumpSettings()
     {
-        return array(
+        return [
             'version' => $this->getVersion(),
-        );
+        ];
     }
     /**
      * @return string

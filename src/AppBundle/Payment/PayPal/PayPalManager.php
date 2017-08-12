@@ -110,9 +110,9 @@ class PayPalManager extends AbstractPaymentManager
     public function getDoExpressCheckoutPaymentRequest(GetExpressCheckoutDetailsResponseType $details, UpgradePlan $plan)
     {
         $req = new DoExpressCheckoutPaymentReq();
-        $paymentDetails = new DoExpressCheckoutPaymentRequestDetailsType(PaymentActionCodeType::VALUE_SALE, $plan->getPaymentToken(), $plan->getUser()->getPayPalCustomerId(), null, null, array(
+        $paymentDetails = new DoExpressCheckoutPaymentRequestDetailsType(PaymentActionCodeType::VALUE_SALE, $plan->getPaymentToken(), $plan->getUser()->getPayPalCustomerId(), null, null, [
             $this->getPaymentDetails($details, $plan),
-        ));
+        ]);
         return $req->setDoExpressCheckoutPaymentRequest($this->initiateRequest(new DoExpressCheckoutPaymentRequestType($paymentDetails)));
     }
     /**
@@ -150,10 +150,10 @@ class PayPalManager extends AbstractPaymentManager
      */
     protected function initiateCaller($callerClass)
     {
-        $caller = new $callerClass(array(
+        $caller = new $callerClass([
             AbstractSoapClientBase::WSDL_CLASSMAP => ClassMap::get(),
             AbstractSoapClientBase::WSDL_URL => $this->getSetting('wsdlUrl'),
-        ));
+        ]);
         $credentials = new CustomSecurityHeaderType();
         $userIdPassword = new UserIdPasswordType();
         $userIdPassword->setPassword($this->getSetting('password'))->setSignature($this->getSetting('signature'))->setUsername($this->getSetting('username'));
@@ -166,9 +166,9 @@ class PayPalManager extends AbstractPaymentManager
      */
     protected function initiateRequest(AbstractRequestType $request)
     {
-        return $request->setVersion($this->getSetting('version'))->setDetailLevel(array(
+        return $request->setVersion($this->getSetting('version'))->setDetailLevel([
             DetailLevelCodeType::VALUE_RETURN_ALL,
-        ));
+        ]);
     }
     /**
      * @param AbstractSoapClientBase $caller
@@ -226,11 +226,11 @@ class PayPalManager extends AbstractPaymentManager
         /** @var PaymentDetailsType $paymentDetails */
         $paymentDetails = $details->getGetExpressCheckoutDetailsResponseDetails()->getPaymentDetails();
         $paymentDetails = array_shift($paymentDetails);
-        $paymentDetails->setShipToAddress(null)->setNotifyURL($this->getIpnUrl())->setCustom(json_encode(array(
+        $paymentDetails->setShipToAddress(null)->setNotifyURL($this->getIpnUrl())->setCustom(json_encode([
             PayPalEvent::PLAN_TOKEN_KEY => $plan->getUser()->getPlanValue($plan->getBillingPlan()),
             PayPalEvent::PAYMENT_TOKEN_KEY => $plan->getPaymentToken(),
             PayPalEvent::PROVIDR_PAYPAL_IPN_EVENT => true,
-        )));
+        ]));
         return clone $paymentDetails;
     }
 }

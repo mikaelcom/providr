@@ -27,7 +27,7 @@ class ArrayOfIdariGorevTurleriDVO extends AbstractStructArrayBase
      * @uses ArrayOfIdariGorevTurleriDVO::setIdariGorevTurleriDVO()
      * @param \StructType\IdariGorevTurleriDVO[] $idariGorevTurleriDVO
      */
-    public function __construct(array $idariGorevTurleriDVO = array())
+    public function __construct(array $idariGorevTurleriDVO = [])
     {
         $this
             ->setIdariGorevTurleriDVO($idariGorevTurleriDVO);
@@ -51,7 +51,7 @@ class ArrayOfIdariGorevTurleriDVO extends AbstractStructArrayBase
      * @param \StructType\IdariGorevTurleriDVO[] $idariGorevTurleriDVO
      * @return \ArrayType\ArrayOfIdariGorevTurleriDVO
      */
-    public function setIdariGorevTurleriDVO(array $idariGorevTurleriDVO = array())
+    public function setIdariGorevTurleriDVO(array $idariGorevTurleriDVO = [])
     {
         foreach ($idariGorevTurleriDVO as $arrayOfIdariGorevTurleriDVOIdariGorevTurleriDVOItem) {
             // validation for constraint: itemType

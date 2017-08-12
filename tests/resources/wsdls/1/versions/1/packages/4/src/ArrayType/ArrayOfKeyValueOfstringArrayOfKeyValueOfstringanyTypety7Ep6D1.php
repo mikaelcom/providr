@@ -28,7 +28,7 @@ class ArrayOfKeyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1 extends Abst
      * @uses ArrayOfKeyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1::setKeyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1()
      * @param \StructType\KeyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1[] $keyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1
      */
-    public function __construct(array $keyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1 = array())
+    public function __construct(array $keyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1 = [])
     {
         $this
             ->setKeyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1($keyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1);
@@ -47,7 +47,7 @@ class ArrayOfKeyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1 extends Abst
      * @param \StructType\KeyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1[] $keyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1
      * @return \ArrayType\ArrayOfKeyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1
      */
-    public function setKeyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1(array $keyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1 = array())
+    public function setKeyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1(array $keyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1 = [])
     {
         foreach ($keyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1 as $arrayOfKeyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1KeyValueOfstringArrayOfKeyValueOfstringanyTypety7Ep6D1Item) {
             // validation for constraint: itemType

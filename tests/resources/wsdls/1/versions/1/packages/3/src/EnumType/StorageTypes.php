@@ -63,14 +63,14 @@ class StorageTypes
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_ONLINE,
             self::VALUE_OFFLINE,
             self::VALUE_HSM,
             self::VALUE_ARCHIVE,
             self::VALUE_PLAYOUT,
             self::VALUE_OTHER,
-        );
+        ];
     }
     /**
      * Method returning the class name

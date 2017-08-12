@@ -45,11 +45,11 @@ class VehicleType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_TRUCK,
             self::VALUE_LIGHT_TRUCK,
             self::VALUE_AUTO,
-        );
+        ];
     }
     /**
      * Method returning the class name

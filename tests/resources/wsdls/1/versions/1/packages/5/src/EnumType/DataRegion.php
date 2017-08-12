@@ -75,7 +75,7 @@ class DataRegion
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_UNKNOWN,
             self::VALUE_AF,
             self::VALUE_AS,
@@ -84,7 +84,7 @@ class DataRegion
             self::VALUE_OC,
             self::VALUE_SA,
             self::VALUE_ME,
-        );
+        ];
     }
     /**
      * Method returning the class name

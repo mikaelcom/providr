@@ -18,10 +18,10 @@ abstract class TestCase extends WebTestCase
     protected $container;
     public function setUp()
     {
-        self::bootKernel(array(
+        self::bootKernel([
             'environment' => 'test',
             'debug' => true,
-        ));
+        ]);
         $this->container = static::$kernel->getContainer();
     }
     /**
@@ -52,12 +52,12 @@ abstract class TestCase extends WebTestCase
     {
         $wsdl = (new Wsdl())->setId(1);
         $version = (new WsdlVersion())->setId(1)->setWsdl($wsdl);
-        return (new WsdlPackage())->setId(1)->setWsdlVersion($version)->setOptions(array(
+        return (new WsdlPackage())->setId(1)->setWsdlVersion($version)->setOptions([
             Options::STRUCTS_FOLDER => 'StructType',
             Options::SERVICES_FOLDER => 'ServiceType',
             Options::ARRAYS_FOLDER => 'ArrayType',
             Options::ENUMS_FOLDER => 'EnumType',
-        ));
+        ]);
     }
     /**
      * @return WsdlPackageFile

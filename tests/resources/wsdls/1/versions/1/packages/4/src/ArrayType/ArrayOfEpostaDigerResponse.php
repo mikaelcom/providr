@@ -27,7 +27,7 @@ class ArrayOfEpostaDigerResponse extends AbstractStructArrayBase
      * @uses ArrayOfEpostaDigerResponse::setEpostaDigerResponse()
      * @param \StructType\EpostaDigerResponse[] $epostaDigerResponse
      */
-    public function __construct(array $epostaDigerResponse = array())
+    public function __construct(array $epostaDigerResponse = [])
     {
         $this
             ->setEpostaDigerResponse($epostaDigerResponse);
@@ -51,7 +51,7 @@ class ArrayOfEpostaDigerResponse extends AbstractStructArrayBase
      * @param \StructType\EpostaDigerResponse[] $epostaDigerResponse
      * @return \ArrayType\ArrayOfEpostaDigerResponse
      */
-    public function setEpostaDigerResponse(array $epostaDigerResponse = array())
+    public function setEpostaDigerResponse(array $epostaDigerResponse = [])
     {
         foreach ($epostaDigerResponse as $arrayOfEpostaDigerResponseEpostaDigerResponseItem) {
             // validation for constraint: itemType

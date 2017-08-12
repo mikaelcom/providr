@@ -23,6 +23,10 @@
                 <source>entity.createdAt</source>
                 <target>Created At</target>
             </trans-unit>
+            <trans-unit id="entity.updatedAt">
+                <source>entity.updatedAt</source>
+                <target>Updated At</target>
+            </trans-unit>
             <trans-unit id="entity.toDelete">
                 <source>entity.toDelete</source>
                 <target>Delete</target>
@@ -54,6 +58,10 @@
             <trans-unit id="entity.vote">
                 <source>entity.vote</source>
                 <target>Vote</target>
+            </trans-unit>
+            <trans-unit id="entity.feedback">
+                <source>entity.feedback</source>
+                <target>Feedback</target>
             </trans-unit>
             <!-- Email -->
             <trans-unit id="Email List">
@@ -177,6 +185,10 @@
                 <source>entity.user.paypal.customerid</source>
                 <target>PayPal customer ID</target>
             </trans-unit>
+            <trans-unit id="entity.user.wsdls">
+                <source>entity.user.wsdls</source>
+                <target>Wsdls</target>
+            </trans-unit>
             <!-- Wsdl -->
             <trans-unit id="Wsdl List">
                 <source>Wsdl List</source>
@@ -226,6 +238,10 @@
                 <source>entity.wsdl.wsdl</source>
                 <target>Wsdl</target>
             </trans-unit>
+            <trans-unit id="entity.wsdl.versions">
+                <source>entity.wsdl.versions</source>
+                <target>Versions</target>
+            </trans-unit>
             <!-- WsdlVersion -->
             <trans-unit id="Wsdl Version List">
                 <source>Wsdl Version List</source>
@@ -242,6 +258,10 @@
             <trans-unit id="entity.version.edit">
                 <source>entity.version.edit</source>
                 <target>Edit wsdl version</target>
+            </trans-unit>
+            <trans-unit id="entity.version.packages">
+                <source>entity.version.packages</source>
+                <target>Packages</target>
             </trans-unit>
             <!-- WsdlPackage -->
             <trans-unit id="Wsdl Package List">
@@ -393,6 +413,43 @@
             <trans-unit id="entity.vote.email">
                 <source>entity.vote.email</source>
                 <target>Email</target>
+            </trans-unit>
+            <!-- Feedback -->
+            <trans-unit id="Feedback List">
+                <source>Feedback List</source>
+                <target>Feedback List</target>
+            </trans-unit>
+            <trans-unit id="Feedback Create">
+                <source>Feedback Create</source>
+                <target>Create new Feedback</target>
+            </trans-unit>
+            <trans-unit id="entity.feedback.new">
+                <source>entity.feedback.new</source>
+                <target>New feedback</target>
+            </trans-unit>
+            <trans-unit id="entity.feedback.edit">
+                <source>entity.feedback.edit</source>
+                <target>Edit feedback</target>
+            </trans-unit>
+            <trans-unit id="entity.feedback.subject">
+                <source>entity.feedback.subject</source>
+                <target>Subject</target>
+            </trans-unit>
+            <trans-unit id="entity.feedback.user">
+                <source>entity.feedback.user</source>
+                <target>User</target>
+            </trans-unit>
+            <trans-unit id="entity.feedback.comment">
+                <source>entity.feedback.comment</source>
+                <target>Comment</target>
+            </trans-unit>
+            <trans-unit id="entity.feedback.referer">
+                <source>entity.feedback.referer</source>
+                <target>Referer</target>
+            </trans-unit>
+            <trans-unit id="entity.feedback.type">
+                <source>entity.feedback.type</source>
+                <target>Type</target>
             </trans-unit>
         </body>
     </file>

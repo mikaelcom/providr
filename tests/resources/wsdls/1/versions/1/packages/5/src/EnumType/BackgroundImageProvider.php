@@ -75,7 +75,7 @@ class BackgroundImageProvider
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_DEFAULT,
             self::VALUE_SAT_1,
             self::VALUE_SAT_2,
@@ -84,7 +84,7 @@ class BackgroundImageProvider
             self::VALUE_SAT_5,
             self::VALUE_SAT_6,
             self::VALUE_ALKCURATED,
-        );
+        ];
     }
     /**
      * Method returning the class name

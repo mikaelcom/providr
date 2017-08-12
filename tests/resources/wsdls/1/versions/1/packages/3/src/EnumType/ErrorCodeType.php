@@ -239,7 +239,7 @@ class ErrorCodeType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_INF_S_00_0001,
             self::VALUE_INF_S_00_0002,
             self::VALUE_INF_S_00_0003,
@@ -275,7 +275,7 @@ class ErrorCodeType
             self::VALUE_DAT_S_00_0009,
             self::VALUE_DAT_S_00_0010,
             self::VALUE_EXT_S_00_0000,
-        );
+        ];
     }
     /**
      * Method returning the class name

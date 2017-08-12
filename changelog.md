@@ -1,5 +1,13 @@
 # Releases
 
+## 2.0.0 - 2017-08-12
+- Publish first "send requests" feature version
+- Add Hubspot tag
+- Review package options display (table)
+- Add ElasticSearch Service
+- Add Sentry
+- Add Support online and Feedback from Send request feature
+
 ## 1.3.1 - 2017-08-02
 - Update vendor dependencies
 

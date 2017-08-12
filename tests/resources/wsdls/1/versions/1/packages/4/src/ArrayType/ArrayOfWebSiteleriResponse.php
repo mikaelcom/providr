@@ -27,7 +27,7 @@ class ArrayOfWebSiteleriResponse extends AbstractStructArrayBase
      * @uses ArrayOfWebSiteleriResponse::setWebSiteleriResponse()
      * @param \StructType\WebSiteleriResponse[] $webSiteleriResponse
      */
-    public function __construct(array $webSiteleriResponse = array())
+    public function __construct(array $webSiteleriResponse = [])
     {
         $this
             ->setWebSiteleriResponse($webSiteleriResponse);
@@ -51,7 +51,7 @@ class ArrayOfWebSiteleriResponse extends AbstractStructArrayBase
      * @param \StructType\WebSiteleriResponse[] $webSiteleriResponse
      * @return \ArrayType\ArrayOfWebSiteleriResponse
      */
-    public function setWebSiteleriResponse(array $webSiteleriResponse = array())
+    public function setWebSiteleriResponse(array $webSiteleriResponse = [])
     {
         foreach ($webSiteleriResponse as $arrayOfWebSiteleriResponseWebSiteleriResponseItem) {
             // validation for constraint: itemType

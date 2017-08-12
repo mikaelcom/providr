@@ -17,131 +17,134 @@ class InvoiceAdmin extends AbstractAdmin
     {
         $formMapper->with(sprintf('entity.invoice.%s', $this->getSubject() && $this->getSubject()
             ->getId() > 0 ? 'edit' : 'new'))
-            ->add('user', EntityType::class, array(
+            ->add('user', EntityType::class, [
             'class' => 'AppBundle\Entity\User',
             'label' => 'entity.invoice.user',
-        ))
-            ->add('plan', TextType::class, array(
+        ])
+            ->add('plan', TextType::class, [
             'label' => 'entity.invoice.plan',
             'required' => false,
-        ))
-            ->add('title', TextType::class, array(
+        ])
+            ->add('title', TextType::class, [
             'label' => 'entity.invoice.title',
-        ))
-            ->add('description', TextareaType::class, array(
+        ])
+            ->add('description', TextareaType::class, [
             'label' => 'entity.invoice.description',
             'required' => false,
-        ))
-            ->add('amount', NumberType::class, array(
+        ])
+            ->add('amount', NumberType::class, [
             'label' => 'entity.invoice.amount',
             'translation_domain' => 'SonataAdminBundle',
-            'attr' => array(
+            'attr' => [
                 'placeholder' => 'entity.invoice.amount.placeholder',
-            ),
-        ))
-            ->add('token', TextType::class, array(
+            ],
+        ])
+            ->add('token', TextType::class, [
             'label' => 'entity.invoice.token',
             'required' => false,
-        ))
-            ->add('paymentMethod', TextType::class, array(
+        ])
+            ->add('paymentMethod', TextType::class, [
             'label' => 'entity.invoice.payment.method',
-        ))
-            ->add('payPaltoken', TextType::class, array(
+        ])
+            ->add('payPaltoken', TextType::class, [
             'label' => 'entity.invoice.paypal.token',
             'required' => false,
-        ))
+        ])
             ->end();
     }
     protected function configureDatagridFilters(DatagridMapper $datagridMapper)
     {
-        $datagridMapper->add('user', null, array(
+        $datagridMapper->add('user', null, [
             'label' => 'entity.invoice.user',
-        ))->add('paymentMethod', null, array(
+        ])->add('paymentMethod', null, [
             'label' => 'entity.invoice.payment.method',
-        ));
+        ]);
     }
     protected function configureListFields(ListMapper $listMapper)
     {
-        $listMapper->add('user', null, array(
+        $listMapper->add('user', null, [
             'label' => 'entity.invoice.user',
-            'route' => array(
+            'route' => [
                 'name' => 'show',
-            ),
-        ))
-            ->add('plan', null, array(
+            ],
+        ])
+            ->add('plan', null, [
             'label' => 'entity.invoice.plan',
-        ))
-            ->add('title', null, array(
+        ])
+            ->add('title', null, [
             'label' => 'entity.invoice.title',
-        ))
-            ->add('description', null, array(
+        ])
+            ->add('description', null, [
             'label' => 'entity.invoice.description',
-        ))
-            ->add('amount', null, array(
+        ])
+            ->add('amount', null, [
             'label' => 'entity.invoice.amount',
-        ))
-            ->add('status', null, array(
+        ])
+            ->add('status', null, [
             'label' => 'entity.invoice.status',
-        ))
-            ->add('token', null, array(
+        ])
+            ->add('token', null, [
             'label' => 'entity.invoice.token',
             'template' => 'AppBundle:Sonata:CRUD/list_invoice.html.twig',
-        ))
-            ->add('paymentMethod', null, array(
+        ])
+            ->add('paymentMethod', null, [
             'label' => 'entity.invoice.payment.method',
-        ))
-            ->add('payPalToken', null, array(
+        ])
+            ->add('payPalToken', null, [
             'label' => 'entity.invoice.paypal.token',
-        ))
-            ->add('createdAt', null, array(
+        ])
+            ->add('createdAt', null, [
             'label' => 'entity.createdAt',
-        ))
-            ->add('_action', 'actions', array(
-            'actions' => array(
-                'show' => array(),
-                'edit' => array(),
-                'delete' => array(),
-            ),
+        ])
+            ->add('updatedAt', null, [
+            'label' => 'entity.updatedAt',
+        ])
+            ->add('_action', 'actions', [
+            'actions' => [
+                'show' => [],
+                'edit' => [],
+                'delete' => [],
+            ],
             'label' => 'entities.action',
-        ));
+        ]);
     }
     public function configureShowFields(ShowMapper $showMapper)
     {
         $showMapper->with('entity.invoice')
-            ->add('user', null, array(
+            ->add('user', null, [
             'label' => 'entity.invoice.user',
-            'route' => array(
+            'route' => [
                 'name' => 'show',
-            ),
-        ))
-            ->add('plan', null, array(
+            ],
+        ])
+            ->add('plan', null, [
             'label' => 'entity.invoice.plan',
-        ))
-            ->add('title', null, array(
+        ])
+            ->add('title', null, [
             'label' => 'entity.invoice.title',
-        ))
-            ->add('description', null, array(
+        ])
+            ->add('description', null, [
             'label' => 'entity.invoice.description',
-        ))
-            ->add('amount', null, array(
+        ])
+            ->add('amount', null, [
             'label' => 'entity.invoice.amount',
-        ))
-            ->add('status', null, array(
+        ])
+            ->add('status', null, [
             'label' => 'entity.invoice.status',
-        ))
-            ->add('token', null, array(
+        ])
+            ->add('token', null, [
             'label' => 'entity.invoice.token',
             'template' => 'AppBundle:Sonata:CRUD/show_invoice.html.twig',
-        ))
-            ->add('paymentMethod', null, array(
+        ])
+            ->add('paymentMethod', null, [
             'label' => 'entity.invoice.payment.method',
-        ))
-            ->add('payPalToken', null, array(
+        ])
+            ->add('payPalToken', null, [
             'label' => 'entity.invoice.paypal.token',
-        ))
-            ->add('createdAt', null, array(
+        ])
+            ->add('createdAt', null, [
             'label' => 'entity.createdAt',
-        ))
+        ])
             ->end();
     }
 }

@@ -27,7 +27,7 @@ class ArrayOfBirimDVO extends AbstractStructArrayBase
      * @uses ArrayOfBirimDVO::setBirimDVO()
      * @param \StructType\BirimDVO[] $birimDVO
      */
-    public function __construct(array $birimDVO = array())
+    public function __construct(array $birimDVO = [])
     {
         $this
             ->setBirimDVO($birimDVO);
@@ -51,7 +51,7 @@ class ArrayOfBirimDVO extends AbstractStructArrayBase
      * @param \StructType\BirimDVO[] $birimDVO
      * @return \ArrayType\ArrayOfBirimDVO
      */
-    public function setBirimDVO(array $birimDVO = array())
+    public function setBirimDVO(array $birimDVO = [])
     {
         foreach ($birimDVO as $arrayOfBirimDVOBirimDVOItem) {
             // validation for constraint: itemType

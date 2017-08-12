@@ -27,7 +27,7 @@ class ArrayOfCihazlarResponse extends AbstractStructArrayBase
      * @uses ArrayOfCihazlarResponse::setCihazlarResponse()
      * @param \StructType\CihazlarResponse[] $cihazlarResponse
      */
-    public function __construct(array $cihazlarResponse = array())
+    public function __construct(array $cihazlarResponse = [])
     {
         $this
             ->setCihazlarResponse($cihazlarResponse);
@@ -51,7 +51,7 @@ class ArrayOfCihazlarResponse extends AbstractStructArrayBase
      * @param \StructType\CihazlarResponse[] $cihazlarResponse
      * @return \ArrayType\ArrayOfCihazlarResponse
      */
-    public function setCihazlarResponse(array $cihazlarResponse = array())
+    public function setCihazlarResponse(array $cihazlarResponse = [])
     {
         foreach ($cihazlarResponse as $arrayOfCihazlarResponseCihazlarResponseItem) {
             // validation for constraint: itemType

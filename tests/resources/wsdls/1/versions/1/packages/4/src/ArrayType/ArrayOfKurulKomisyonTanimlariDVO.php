@@ -27,7 +27,7 @@ class ArrayOfKurulKomisyonTanimlariDVO extends AbstractStructArrayBase
      * @uses ArrayOfKurulKomisyonTanimlariDVO::setKurulKomisyonTanimlariDVO()
      * @param \StructType\KurulKomisyonTanimlariDVO[] $kurulKomisyonTanimlariDVO
      */
-    public function __construct(array $kurulKomisyonTanimlariDVO = array())
+    public function __construct(array $kurulKomisyonTanimlariDVO = [])
     {
         $this
             ->setKurulKomisyonTanimlariDVO($kurulKomisyonTanimlariDVO);
@@ -51,7 +51,7 @@ class ArrayOfKurulKomisyonTanimlariDVO extends AbstractStructArrayBase
      * @param \StructType\KurulKomisyonTanimlariDVO[] $kurulKomisyonTanimlariDVO
      * @return \ArrayType\ArrayOfKurulKomisyonTanimlariDVO
      */
-    public function setKurulKomisyonTanimlariDVO(array $kurulKomisyonTanimlariDVO = array())
+    public function setKurulKomisyonTanimlariDVO(array $kurulKomisyonTanimlariDVO = [])
     {
         foreach ($kurulKomisyonTanimlariDVO as $arrayOfKurulKomisyonTanimlariDVOKurulKomisyonTanimlariDVOItem) {
             // validation for constraint: itemType

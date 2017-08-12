@@ -25,7 +25,7 @@ class BMObjectsType extends AbstractStructBase
      * @uses BMObjectsType::setBmObject()
      * @param \Capture\StructType\BMObjectType[] $bmObject
      */
-    public function __construct(array $bmObject = array())
+    public function __construct(array $bmObject = [])
     {
         $this
             ->setBmObject($bmObject);
@@ -44,7 +44,7 @@ class BMObjectsType extends AbstractStructBase
      * @param \Capture\StructType\BMObjectType[] $bmObject
      * @return \Capture\StructType\BMObjectsType
      */
-    public function setBmObject(array $bmObject = array())
+    public function setBmObject(array $bmObject = [])
     {
         foreach ($bmObject as $bMObjectsTypeBmObjectItem) {
             // validation for constraint: itemType

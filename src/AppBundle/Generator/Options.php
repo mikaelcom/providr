@@ -18,7 +18,7 @@ class Options extends GeneratorOptions
      */
     public function displayableOptionsToArray()
     {
-        $options = array();
+        $options = [];
         foreach ($this->toArray() as $index => $value) {
             if ($this->isDisplayable($index)) {
                 $options[$index] = $value;
@@ -40,7 +40,7 @@ class Options extends GeneratorOptions
      */
     public function isDisplayable($name)
     {
-        return in_array($name, array(
+        return in_array($name, [
             GeneratorOptions::CATEGORY,
             GeneratorOptions::GATHER_METHODS,
             GeneratorOptions::GENERIC_CONSTANTS_NAME,
@@ -56,6 +56,6 @@ class Options extends GeneratorOptions
             GeneratorOptions::ARRAYS_FOLDER,
             GeneratorOptions::ENUMS_FOLDER,
             GeneratorOptions::SERVICES_FOLDER,
-        ), true);
+        ], true);
     }
 }

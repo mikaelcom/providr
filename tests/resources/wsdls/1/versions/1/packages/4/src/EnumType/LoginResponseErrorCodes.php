@@ -69,7 +69,7 @@ class LoginResponseErrorCodes
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_LREC_NO_ERROR,
             self::VALUE_LREC_INVALID_EMAIL,
             self::VALUE_LREC_DBCONNECTION,
@@ -77,7 +77,7 @@ class LoginResponseErrorCodes
             self::VALUE_LREC_SERVICE_NOT_AVAILABLE,
             self::VALUE_LREC_MAX_LOGIN_REACHED,
             self::VALUE_LREC_NO_ROLE,
-        );
+        ];
     }
     /**
      * Method returning the class name

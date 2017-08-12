@@ -13,6 +13,10 @@ use AppBundle\File\WsdlVersionContainerAwareFile;
 use AppBundle\File\WsdlContainerAwareFile;
 use AppBundle\Entity\User;
 use AppBundle\Repository\VoteRepository;
+use AppBundle\ClassInspector\Inspector;
+use AppBundle\Entity\WsdlPackage;
+use AppBundle\Form\DataToStructMapper;
+use AppBundle\ServiceType\ServiceCaller;
 
 trait Controller
 {
@@ -22,7 +26,7 @@ trait Controller
      * @param array $parameters
      * @param Response $response
      */
-    public function render($view, array $parameters = array(), Response $response = null)
+    public function render($view, array $parameters = [], Response $response = null)
     {
         $parameters['_route'] = $this->get('request_stack')->getCurrentRequest()->get('_route');
         $parameters['_upperClass'] = static::getUpperCssClass();
@@ -107,9 +111,14 @@ trait Controller
     /**
      * @return WsdlPackageContainerAwareFile
      */
-    public function getWsdlPackageFile()
+    public function getWsdlPackageFile(WsdlPackage $wsdlPackage = null)
     {
-        return $this->get('providr.wsdl_package_file');
+        /** @var WsdlPackageContainerAwareFile $file */
+        $file = $this->get('providr.wsdl_package_file');
+        if (isset($wsdlPackage)) {
+            $file->setPackage($wsdlPackage);
+        }
+        return $file;
     }
     /**
      * @return WsdlVersionContainerAwareFile
@@ -126,20 +135,54 @@ trait Controller
         return $this->get('providr.wsdl_file');
     }
     /**
+     * @return Inspector
+     */
+    public function getPackageInspector(WsdlPackage $wsdlPackage = null)
+    {
+        /** @var Inspector $packageInspector */
+        $packageInspector = $this->get('providr.package_inspector');
+        if (isset($wsdlPackage)) {
+            $packageInspector->setWsdlPackage($wsdlPackage);
+        }
+        return $packageInspector;
+    }
+    /**
+     * @return DataToStructMapper
+     */
+    public function getDataToStructMapper()
+    {
+        return $this->get('providr.package_data_mapper');
+    }
+    /**
+     * @return ServiceCaller
+     */
+    public function gePackageCaller()
+    {
+        return $this->get('providr.package_caller');
+    }
+    /**
      * @param Object|array $entity
      */
     protected function persistAndFlush($entity)
     {
         $em = $this->getDoctrine()->getManager();
-        $entities = array();
+        $entities = [];
         if (is_array($entity)) {
             $entities = $entity;
         } else {
-            $entities = array($entity);
+            $entities = [$entity];
         }
         foreach ($entities as $entity) {
             $em->persist($entity);
         }
         $em->flush();
+    }
+    /**
+     * @param string $name
+     * @param string $event
+     */
+    protected function dispatchEvent($name, $event)
+    {
+        return $this->get('event_dispatcher')->dispatch($name, $event);
     }
 }

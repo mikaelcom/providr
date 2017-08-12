@@ -27,7 +27,7 @@ class ArrayOfPinCategory extends AbstractStructArrayBase
      * @uses ArrayOfPinCategory::setPinCategory()
      * @param \StructType\PinCategory[] $pinCategory
      */
-    public function __construct(array $pinCategory = array())
+    public function __construct(array $pinCategory = [])
     {
         $this
             ->setPinCategory($pinCategory);
@@ -51,7 +51,7 @@ class ArrayOfPinCategory extends AbstractStructArrayBase
      * @param \StructType\PinCategory[] $pinCategory
      * @return \ArrayType\ArrayOfPinCategory
      */
-    public function setPinCategory(array $pinCategory = array())
+    public function setPinCategory(array $pinCategory = [])
     {
         foreach ($pinCategory as $arrayOfPinCategoryPinCategoryItem) {
             // validation for constraint: itemType

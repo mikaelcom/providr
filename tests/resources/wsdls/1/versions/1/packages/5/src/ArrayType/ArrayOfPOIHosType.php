@@ -26,7 +26,7 @@ class ArrayOfPOIHosType extends AbstractStructArrayBase
      * @uses ArrayOfPOIHosType::setPOIHosType()
      * @param string[] $pOIHosType
      */
-    public function __construct(array $pOIHosType = array())
+    public function __construct(array $pOIHosType = [])
     {
         $this
             ->setPOIHosType($pOIHosType);
@@ -45,9 +45,9 @@ class ArrayOfPOIHosType extends AbstractStructArrayBase
      * @param string[] $pOIHosType
      * @return \ArrayType\ArrayOfPOIHosType
      */
-    public function setPOIHosType(array $pOIHosType = array())
+    public function setPOIHosType(array $pOIHosType = [])
     {
-        $invalidValues = array();
+        $invalidValues = [];
         foreach ($pOIHosType as $arrayOfPOIHosTypePOIHosTypeItem) {
             if (!\EnumType\POIHosType::valueIsValid($arrayOfPOIHosTypePOIHosTypeItem)) {
                 $invalidValues[] = var_export($arrayOfPOIHosTypePOIHosTypeItem);

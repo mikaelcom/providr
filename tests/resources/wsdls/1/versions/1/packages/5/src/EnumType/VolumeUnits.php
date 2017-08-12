@@ -39,10 +39,10 @@ class VolumeUnits
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_GALLONS,
             self::VALUE_LITERS,
-        );
+        ];
     }
     /**
      * Method returning the class name

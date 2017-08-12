@@ -141,9 +141,9 @@ class PayPalEvent extends AbstractPaymentEvent
      */
     public function getUserIdentificationFields()
     {
-        return array(
+        return [
             'payPalCustomerId' => $this->getCustomerId(),
-        );
+        ];
     }
     /**
      * {@inheritDoc}
@@ -151,10 +151,10 @@ class PayPalEvent extends AbstractPaymentEvent
      */
     public function getInvoiceIdentificationFields()
     {
-        return array(
+        return [
             'payPalToken' => $this->getPaymentToken(),
             'paymentMethod' => PayPalManager::METHOD,
-        );
+        ];
     }
     /**
      * {@inheritDoc}
@@ -236,9 +236,9 @@ class PayPalEvent extends AbstractPaymentEvent
         if (is_object($custom)) {
             $custom->{$key} = $value;
         } else {
-            $custom = array(
+            $custom = [
                 $key => $value,
-            );
+            ];
         }
         $this->event['custom'] = json_encode($custom);
         return $this;

@@ -38,7 +38,7 @@ class DataFormatType extends FormatType
      * @param \Capture\StructType\CaptioningFormatType[] $captioningFormat
      * @param \Capture\StructType\AncillaryDataFormatType[] $ancillaryDataFormat
      */
-    public function __construct(array $captioningFormat = array(), array $ancillaryDataFormat = array())
+    public function __construct(array $captioningFormat = [], array $ancillaryDataFormat = [])
     {
         $this
             ->setCaptioningFormat($captioningFormat)
@@ -58,7 +58,7 @@ class DataFormatType extends FormatType
      * @param \Capture\StructType\CaptioningFormatType[] $captioningFormat
      * @return \Capture\StructType\DataFormatType
      */
-    public function setCaptioningFormat(array $captioningFormat = array())
+    public function setCaptioningFormat(array $captioningFormat = [])
     {
         foreach ($captioningFormat as $dataFormatTypeCaptioningFormatItem) {
             // validation for constraint: itemType
@@ -98,7 +98,7 @@ class DataFormatType extends FormatType
      * @param \Capture\StructType\AncillaryDataFormatType[] $ancillaryDataFormat
      * @return \Capture\StructType\DataFormatType
      */
-    public function setAncillaryDataFormat(array $ancillaryDataFormat = array())
+    public function setAncillaryDataFormat(array $ancillaryDataFormat = [])
     {
         foreach ($ancillaryDataFormat as $dataFormatTypeAncillaryDataFormatItem) {
             // validation for constraint: itemType

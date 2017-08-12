@@ -59,7 +59,7 @@ trait WsdlFileable
     public function createWsdl()
     {
         $content = $this->wsdl->getContent();
-        $schemas = array();
+        $schemas = [];
         $message = 'exceptions.wsdl.content.empty';
         $wsdlPath = $this->getWsdlPath();
         if (empty($content)) {
@@ -100,11 +100,11 @@ trait WsdlFileable
                                     ->files();
                                 foreach ($schemaFiles as $schemaFile) {
                                     if ($schemaFile->getBasename() !== 'xml.wsdl') {
-                                        $schemas[] = array(
+                                        $schemas[] = [
                                             'name' => $schemaFile->getBasename(),
                                             'content' => $schemaFile->getContents(),
                                             'dir' => $schemaFile->getRelativePath(),
-                                        );
+                                        ];
                                     }
                                 }
                             }

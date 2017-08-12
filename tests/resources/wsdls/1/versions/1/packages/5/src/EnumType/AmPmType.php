@@ -45,11 +45,11 @@ class AmPmType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_MILITARY,
             self::VALUE_AM,
             self::VALUE_PM,
-        );
+        ];
     }
     /**
      * Method returning the class name

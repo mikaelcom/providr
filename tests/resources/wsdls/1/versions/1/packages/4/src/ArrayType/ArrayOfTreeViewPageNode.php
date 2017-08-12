@@ -27,7 +27,7 @@ class ArrayOfTreeViewPageNode extends AbstractStructArrayBase
      * @uses ArrayOfTreeViewPageNode::setTreeViewPageNode()
      * @param \StructType\TreeViewPageNode[] $treeViewPageNode
      */
-    public function __construct(array $treeViewPageNode = array())
+    public function __construct(array $treeViewPageNode = [])
     {
         $this
             ->setTreeViewPageNode($treeViewPageNode);
@@ -51,7 +51,7 @@ class ArrayOfTreeViewPageNode extends AbstractStructArrayBase
      * @param \StructType\TreeViewPageNode[] $treeViewPageNode
      * @return \ArrayType\ArrayOfTreeViewPageNode
      */
-    public function setTreeViewPageNode(array $treeViewPageNode = array())
+    public function setTreeViewPageNode(array $treeViewPageNode = [])
     {
         foreach ($treeViewPageNode as $arrayOfTreeViewPageNodeTreeViewPageNodeItem) {
             // validation for constraint: itemType

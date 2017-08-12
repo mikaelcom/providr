@@ -27,7 +27,7 @@ class ArrayOfRouteMatrixInfo extends AbstractStructArrayBase
      * @uses ArrayOfRouteMatrixInfo::setRouteMatrixInfo()
      * @param \StructType\RouteMatrixInfo[] $routeMatrixInfo
      */
-    public function __construct(array $routeMatrixInfo = array())
+    public function __construct(array $routeMatrixInfo = [])
     {
         $this
             ->setRouteMatrixInfo($routeMatrixInfo);
@@ -51,7 +51,7 @@ class ArrayOfRouteMatrixInfo extends AbstractStructArrayBase
      * @param \StructType\RouteMatrixInfo[] $routeMatrixInfo
      * @return \ArrayType\ArrayOfRouteMatrixInfo
      */
-    public function setRouteMatrixInfo(array $routeMatrixInfo = array())
+    public function setRouteMatrixInfo(array $routeMatrixInfo = [])
     {
         foreach ($routeMatrixInfo as $arrayOfRouteMatrixInfoRouteMatrixInfoItem) {
             // validation for constraint: itemType

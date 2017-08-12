@@ -44,7 +44,7 @@ class TypeType extends AbstractStructBase
      * @param \Capture\StructType\ObjectType[] $objectType
      * @param \Capture\StructType\TargetAudience[] $targetAudience
      */
-    public function __construct(array $genre = array(), array $objectType = array(), array $targetAudience = array())
+    public function __construct(array $genre = [], array $objectType = [], array $targetAudience = [])
     {
         $this
             ->setGenre($genre)
@@ -65,7 +65,7 @@ class TypeType extends AbstractStructBase
      * @param \Capture\StructType\Genre[] $genre
      * @return \Capture\StructType\TypeType
      */
-    public function setGenre(array $genre = array())
+    public function setGenre(array $genre = [])
     {
         foreach ($genre as $typeTypeGenreItem) {
             // validation for constraint: itemType
@@ -105,7 +105,7 @@ class TypeType extends AbstractStructBase
      * @param \Capture\StructType\ObjectType[] $objectType
      * @return \Capture\StructType\TypeType
      */
-    public function setObjectType(array $objectType = array())
+    public function setObjectType(array $objectType = [])
     {
         foreach ($objectType as $typeTypeObjectTypeItem) {
             // validation for constraint: itemType
@@ -145,7 +145,7 @@ class TypeType extends AbstractStructBase
      * @param \Capture\StructType\TargetAudience[] $targetAudience
      * @return \Capture\StructType\TypeType
      */
-    public function setTargetAudience(array $targetAudience = array())
+    public function setTargetAudience(array $targetAudience = [])
     {
         foreach ($targetAudience as $typeTypeTargetAudienceItem) {
             // validation for constraint: itemType

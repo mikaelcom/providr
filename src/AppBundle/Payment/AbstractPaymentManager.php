@@ -105,7 +105,7 @@ abstract class AbstractPaymentManager
      */
     private function getSettingValue($setting, $section)
     {
-        $settings = $this->settings->getValue($section, array());
+        $settings = $this->settings->getValue($section, []);
         return array_key_exists($setting, $settings) ? $settings[$setting] : null;
     }
 }

@@ -27,7 +27,7 @@ class ArrayOfHaliSahaListesiResponse extends AbstractStructArrayBase
      * @uses ArrayOfHaliSahaListesiResponse::setHaliSahaListesiResponse()
      * @param \StructType\HaliSahaListesiResponse[] $haliSahaListesiResponse
      */
-    public function __construct(array $haliSahaListesiResponse = array())
+    public function __construct(array $haliSahaListesiResponse = [])
     {
         $this
             ->setHaliSahaListesiResponse($haliSahaListesiResponse);
@@ -51,7 +51,7 @@ class ArrayOfHaliSahaListesiResponse extends AbstractStructArrayBase
      * @param \StructType\HaliSahaListesiResponse[] $haliSahaListesiResponse
      * @return \ArrayType\ArrayOfHaliSahaListesiResponse
      */
-    public function setHaliSahaListesiResponse(array $haliSahaListesiResponse = array())
+    public function setHaliSahaListesiResponse(array $haliSahaListesiResponse = [])
     {
         foreach ($haliSahaListesiResponse as $arrayOfHaliSahaListesiResponseHaliSahaListesiResponseItem) {
             // validation for constraint: itemType

@@ -15,24 +15,24 @@ class VoteAdmin extends AbstractAdmin
     }
     protected function configureDatagridFilters(DatagridMapper $datagridMapper)
     {
-        $datagridMapper->add('type', null, array(
+        $datagridMapper->add('type', null, [
             'label' => 'entity.vote.type',
-        ));
+        ]);
     }
     protected function configureListFields(ListMapper $listMapper)
     {
-        $listMapper->add('type', null, array(
+        $listMapper->add('type', null, [
             'label' => 'entity.vote.type',
-        ))->add('value', null, array(
+        ])->add('value', null, [
             'label' => 'entity.vote.value',
-        ))->add('email', null, array(
+        ])->add('email', null, [
             'label' => 'entity.vote.email',
-        ))->add('_action', 'actions', array(
-            'actions' => array(
-                'delete' => array(),
-            ),
+        ])->add('_action', 'actions', [
+            'actions' => [
+                'delete' => [],
+            ],
             'label' => 'entities.action',
-        ));
+        ]);
     }
     public function configureShowFields(ShowMapper $showMapper)
     {

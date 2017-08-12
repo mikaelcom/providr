@@ -45,11 +45,11 @@ class PointGroupDensity
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_FEW,
             self::VALUE_AVERAGE,
             self::VALUE_MOST,
-        );
+        ];
     }
     /**
      * Method returning the class name

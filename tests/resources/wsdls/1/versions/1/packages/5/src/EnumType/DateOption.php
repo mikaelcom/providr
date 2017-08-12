@@ -45,11 +45,11 @@ class DateOption
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_CURRENT,
             self::VALUE_SPECIFIC,
             self::VALUE_DAY_OF_WEEK,
-        );
+        ];
     }
     /**
      * Method returning the class name

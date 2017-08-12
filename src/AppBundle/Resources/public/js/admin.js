@@ -126,7 +126,7 @@ $(document).ready(function() {
     });
 
     // Initialize slimscroll for right sidebar
-    $('.sidebar-container').slimScroll({
+    $('.sidebar-container, .slimscroll').slimScroll({
         height: '100%',
         railOpacity: 0.4,
         wheelStep: 10
@@ -170,8 +170,13 @@ $(document).ready(function() {
     }
 
     // Move modal to body
-    // Fix Bootstrap backdrop issu with animation.css
+    // Fix Bootstrap backdrop issue with animation.css
     $('.modal').appendTo('body');
+
+    // modals: focus first input
+    $('*[id*=-modal]').on('shown.bs.modal', function(event) {
+        $('input, textarea, select', event.target).first().focus();
+    })
 
     // Full height of sidebar
     function fix_height() {
@@ -324,7 +329,6 @@ $(document).ready(function() {
         });
     });
     $('.viewer.codemirror').each(function() {
-        var div = this;
         this.codeMirror = CodeMirror.fromTextArea(this, {
             mode: $(this).data('mode'),
             lineNumbers: true,
@@ -354,9 +358,30 @@ $(document).ready(function() {
     });
 
     // manual angular initialization (due to steps wizard essentially)
-    angular.element(function() {
+    angular ? angular.element(function() {
         angular.bootstrap(document, ['providr']);
-    });
+    }) : null;
+
+    // scroll to operation
+    if (location.search.indexOf('operation') !== -1 && $('.cm-def').length > 0) {
+        var parts = location.search.replace('?', '').split('=');
+        var operationName = '';
+        parts.forEach(function(part, index) {
+            if (part === 'operation' && operationName === '') {
+                operationName = parts[index + 1];
+            }
+        });
+        if (operationName !== '') {
+            $('.cm-def').each(function() {
+                if ($(this).html() === operationName) {
+                    $.smoothScroll({
+                        scrollTarget: this,
+                        speed: 1000
+                    });
+                }
+            });
+        }
+    }
 
     //Local Storage functions
     //Set proper body class and plugins based on user configuration

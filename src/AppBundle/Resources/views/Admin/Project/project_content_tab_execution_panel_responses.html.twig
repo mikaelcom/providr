@@ -1,0 +1,37 @@
+{% trans_default_domain 'ProjectExecution' %}
+
+<div id="execution-results">
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">
+                <a data-toggle="collapse" data-parent="#execution-results" href="#collapseRequests">{{ 'execution.requests.title'|trans }}</a>
+            </h5>
+        </div>
+        <div id="collapseRequests" class="panel-collapse collapse in">
+            <div class="panel-body">
+                <div class="row">
+                    <code-mirror data-text="ctrl.response.lastHeadersRequest" data-mode="plain/text" data-options="{lineNumbers:false}" ng-if="ctrl.response.lastHeadersRequest"></code-mirror>
+                    <code-mirror data-text="ctrl.response.lastXmlRequest" data-mode="application/xml" data-options="{lineNumbers:false}" ng-if="ctrl.response.lastXmlRequest"></code-mirror>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">
+                <a data-toggle="collapse" data-parent="#execution-results" href="#collapseResponses">{{ 'execution.responses.title'|trans }}</a>
+            </h5>
+        </div>
+        <div id="collapseResponses" class="panel-collapse collapse in">
+            <div class="panel-body">
+                <div class="row">
+                    <code-mirror data-text="ctrl.response.lastHeadersResponse" data-mode="plain/text" data-options="{lineNumbers:false}" ng-if="ctrl.response.lastHeadersResponse"></code-mirror>
+                    <code-mirror data-text="ctrl.response.lastXmlResponse" data-mode="application/xml" data-options="{lineNumbers:false}" ng-if="ctrl.response.lastXmlResponse"></code-mirror>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>

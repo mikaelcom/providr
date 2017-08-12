@@ -27,7 +27,7 @@ class ArrayOfTenisKortuRezervasyonListesiResponse extends AbstractStructArrayBas
      * @uses ArrayOfTenisKortuRezervasyonListesiResponse::setTenisKortuRezervasyonListesiResponse()
      * @param \StructType\TenisKortuRezervasyonListesiResponse[] $tenisKortuRezervasyonListesiResponse
      */
-    public function __construct(array $tenisKortuRezervasyonListesiResponse = array())
+    public function __construct(array $tenisKortuRezervasyonListesiResponse = [])
     {
         $this
             ->setTenisKortuRezervasyonListesiResponse($tenisKortuRezervasyonListesiResponse);
@@ -51,7 +51,7 @@ class ArrayOfTenisKortuRezervasyonListesiResponse extends AbstractStructArrayBas
      * @param \StructType\TenisKortuRezervasyonListesiResponse[] $tenisKortuRezervasyonListesiResponse
      * @return \ArrayType\ArrayOfTenisKortuRezervasyonListesiResponse
      */
-    public function setTenisKortuRezervasyonListesiResponse(array $tenisKortuRezervasyonListesiResponse = array())
+    public function setTenisKortuRezervasyonListesiResponse(array $tenisKortuRezervasyonListesiResponse = [])
     {
         foreach ($tenisKortuRezervasyonListesiResponse as $arrayOfTenisKortuRezervasyonListesiResponseTenisKortuRezervasyonListesiResponseItem) {
             // validation for constraint: itemType

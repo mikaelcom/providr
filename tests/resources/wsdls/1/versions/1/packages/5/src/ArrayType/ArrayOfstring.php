@@ -27,7 +27,7 @@ class ArrayOfstring extends AbstractStructArrayBase
      * @uses ArrayOfstring::setString()
      * @param string[] $string
      */
-    public function __construct(array $string = array())
+    public function __construct(array $string = [])
     {
         $this
             ->setString($string);
@@ -51,7 +51,7 @@ class ArrayOfstring extends AbstractStructArrayBase
      * @param string[] $string
      * @return \ArrayType\ArrayOfstring
      */
-    public function setString(array $string = array())
+    public function setString(array $string = [])
     {
         foreach ($string as $arrayOfstringStringItem) {
             // validation for constraint: itemType

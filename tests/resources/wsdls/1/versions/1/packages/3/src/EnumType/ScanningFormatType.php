@@ -39,10 +39,10 @@ class ScanningFormatType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_INTERLACED,
             self::VALUE_PROGRESSIVE,
-        );
+        ];
     }
     /**
      * Method returning the class name

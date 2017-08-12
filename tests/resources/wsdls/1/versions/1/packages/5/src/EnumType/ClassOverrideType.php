@@ -45,11 +45,11 @@ class ClassOverrideType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_NONE,
             self::VALUE_FIFTY_THREE_FOOT,
             self::VALUE_NATIONAL_NETWORK,
-        );
+        ];
     }
     /**
      * Method returning the class name

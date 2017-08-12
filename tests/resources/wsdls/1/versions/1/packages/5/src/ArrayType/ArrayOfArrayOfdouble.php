@@ -27,7 +27,7 @@ class ArrayOfArrayOfdouble extends AbstractStructArrayBase
      * @uses ArrayOfArrayOfdouble::setArrayOfdouble()
      * @param \ArrayType\ArrayOfdouble[] $arrayOfdouble
      */
-    public function __construct(array $arrayOfdouble = array())
+    public function __construct(array $arrayOfdouble = [])
     {
         $this
             ->setArrayOfdouble($arrayOfdouble);
@@ -51,7 +51,7 @@ class ArrayOfArrayOfdouble extends AbstractStructArrayBase
      * @param \ArrayType\ArrayOfdouble[] $arrayOfdouble
      * @return \ArrayType\ArrayOfArrayOfdouble
      */
-    public function setArrayOfdouble(array $arrayOfdouble = array())
+    public function setArrayOfdouble(array $arrayOfdouble = [])
     {
         foreach ($arrayOfdouble as $arrayOfArrayOfdoubleArrayOfdoubleItem) {
             // validation for constraint: itemType

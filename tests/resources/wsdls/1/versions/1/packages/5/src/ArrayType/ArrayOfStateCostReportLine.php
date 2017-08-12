@@ -27,7 +27,7 @@ class ArrayOfStateCostReportLine extends AbstractStructArrayBase
      * @uses ArrayOfStateCostReportLine::setStateCostReportLine()
      * @param \StructType\StateCostReportLine[] $stateCostReportLine
      */
-    public function __construct(array $stateCostReportLine = array())
+    public function __construct(array $stateCostReportLine = [])
     {
         $this
             ->setStateCostReportLine($stateCostReportLine);
@@ -51,7 +51,7 @@ class ArrayOfStateCostReportLine extends AbstractStructArrayBase
      * @param \StructType\StateCostReportLine[] $stateCostReportLine
      * @return \ArrayType\ArrayOfStateCostReportLine
      */
-    public function setStateCostReportLine(array $stateCostReportLine = array())
+    public function setStateCostReportLine(array $stateCostReportLine = [])
     {
         foreach ($stateCostReportLine as $arrayOfStateCostReportLineStateCostReportLineItem) {
             // validation for constraint: itemType

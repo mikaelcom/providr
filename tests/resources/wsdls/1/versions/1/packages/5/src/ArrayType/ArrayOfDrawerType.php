@@ -26,7 +26,7 @@ class ArrayOfDrawerType extends AbstractStructArrayBase
      * @uses ArrayOfDrawerType::setDrawerType()
      * @param string[] $drawerType
      */
-    public function __construct(array $drawerType = array())
+    public function __construct(array $drawerType = [])
     {
         $this
             ->setDrawerType($drawerType);
@@ -45,9 +45,9 @@ class ArrayOfDrawerType extends AbstractStructArrayBase
      * @param string[] $drawerType
      * @return \ArrayType\ArrayOfDrawerType
      */
-    public function setDrawerType(array $drawerType = array())
+    public function setDrawerType(array $drawerType = [])
     {
-        $invalidValues = array();
+        $invalidValues = [];
         foreach ($drawerType as $arrayOfDrawerTypeDrawerTypeItem) {
             if (!\EnumType\DrawerType::valueIsValid($arrayOfDrawerTypeDrawerTypeItem)) {
                 $invalidValues[] = var_export($arrayOfDrawerTypeDrawerTypeItem);

@@ -27,7 +27,7 @@ class ArrayOfGeofence extends AbstractStructArrayBase
      * @uses ArrayOfGeofence::setGeofence()
      * @param \StructType\Geofence[] $geofence
      */
-    public function __construct(array $geofence = array())
+    public function __construct(array $geofence = [])
     {
         $this
             ->setGeofence($geofence);
@@ -51,7 +51,7 @@ class ArrayOfGeofence extends AbstractStructArrayBase
      * @param \StructType\Geofence[] $geofence
      * @return \ArrayType\ArrayOfGeofence
      */
-    public function setGeofence(array $geofence = array())
+    public function setGeofence(array $geofence = [])
     {
         foreach ($geofence as $arrayOfGeofenceGeofenceItem) {
             // validation for constraint: itemType

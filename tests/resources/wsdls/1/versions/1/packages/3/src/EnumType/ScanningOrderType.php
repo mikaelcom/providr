@@ -39,10 +39,10 @@ class ScanningOrderType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_TOP,
             self::VALUE_BOTTOM,
-        );
+        ];
     }
     /**
      * Method returning the class name

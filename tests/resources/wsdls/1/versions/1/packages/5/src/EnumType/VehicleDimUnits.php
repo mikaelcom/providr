@@ -39,10 +39,10 @@ class VehicleDimUnits
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_ENGLISH,
             self::VALUE_METRIC,
-        );
+        ];
     }
     /**
      * Method returning the class name

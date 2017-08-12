@@ -45,11 +45,11 @@ class PointSpread
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_MOST,
             self::VALUE_AVERAGE,
             self::VALUE_CLUSTER,
-        );
+        ];
     }
     /**
      * Method returning the class name

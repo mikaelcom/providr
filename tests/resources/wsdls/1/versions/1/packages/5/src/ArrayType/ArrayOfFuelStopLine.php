@@ -27,7 +27,7 @@ class ArrayOfFuelStopLine extends AbstractStructArrayBase
      * @uses ArrayOfFuelStopLine::setFuelStopLine()
      * @param \StructType\FuelStopLine[] $fuelStopLine
      */
-    public function __construct(array $fuelStopLine = array())
+    public function __construct(array $fuelStopLine = [])
     {
         $this
             ->setFuelStopLine($fuelStopLine);
@@ -51,7 +51,7 @@ class ArrayOfFuelStopLine extends AbstractStructArrayBase
      * @param \StructType\FuelStopLine[] $fuelStopLine
      * @return \ArrayType\ArrayOfFuelStopLine
      */
-    public function setFuelStopLine(array $fuelStopLine = array())
+    public function setFuelStopLine(array $fuelStopLine = [])
     {
         foreach ($fuelStopLine as $arrayOfFuelStopLineFuelStopLineItem) {
             // validation for constraint: itemType

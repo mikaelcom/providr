@@ -27,7 +27,7 @@ class ArrayOfPin extends AbstractStructArrayBase
      * @uses ArrayOfPin::setPin()
      * @param \StructType\Pin[] $pin
      */
-    public function __construct(array $pin = array())
+    public function __construct(array $pin = [])
     {
         $this
             ->setPin($pin);
@@ -51,7 +51,7 @@ class ArrayOfPin extends AbstractStructArrayBase
      * @param \StructType\Pin[] $pin
      * @return \ArrayType\ArrayOfPin
      */
-    public function setPin(array $pin = array())
+    public function setPin(array $pin = [])
     {
         foreach ($pin as $arrayOfPinPinItem) {
             // validation for constraint: itemType

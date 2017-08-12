@@ -24,7 +24,7 @@ class VoteRepository extends EntityRepository
     public function getVotesPerFeature()
     {
         $votes = $this->countVotePerType('feature');
-        $features = array();
+        $features = [];
         foreach ($votes as $vote) {
             $features[$vote['value']] = $vote['voteCount'];
         }

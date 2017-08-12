@@ -19,9 +19,9 @@ class ConsoleListener
         $exception = $event->getException();
         $message = sprintf('%s: %s (uncaught exception) at %s line %s while running console command `%s`', get_class($exception), $exception->getMessage(), $exception->getFile(), $exception->getLine(), $command->getName());
         fwrite(STDERR, sprintf('%s: %s error on console', __METHOD__, $message));
-        $this->logger->error($message, array(
+        $this->logger->error($message, [
             'exception' => $exception,
-        ));
+        ]);
     }
     public function onConsoleTerminate(ConsoleTerminateEvent $event)
     {

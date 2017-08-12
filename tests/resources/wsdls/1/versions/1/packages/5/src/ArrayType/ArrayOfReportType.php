@@ -27,7 +27,7 @@ class ArrayOfReportType extends AbstractStructArrayBase
      * @uses ArrayOfReportType::setReportType()
      * @param \StructType\ReportType[] $reportType
      */
-    public function __construct(array $reportType = array())
+    public function __construct(array $reportType = [])
     {
         $this
             ->setReportType($reportType);
@@ -51,7 +51,7 @@ class ArrayOfReportType extends AbstractStructArrayBase
      * @param \StructType\ReportType[] $reportType
      * @return \ArrayType\ArrayOfReportType
      */
-    public function setReportType(array $reportType = array())
+    public function setReportType(array $reportType = [])
     {
         foreach ($reportType as $arrayOfReportTypeReportTypeItem) {
             // validation for constraint: itemType

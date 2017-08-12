@@ -36,10 +36,10 @@ abstract class AbstractProjectController extends Controller
     /**
      * @var array
      */
-    private static $domains = array(
+    private static $domains = [
         'admin',
         'public',
-    );
+    ];
     /**
      * @throws \InvalidaArgumentException
      * @return string
@@ -63,7 +63,7 @@ abstract class AbstractProjectController extends Controller
      * @param int    $referenceType The type of reference (one of the constants in UrlGeneratorInterface)
      * @return string
      */
-    public function getUrl($route, array $args = array(), $referenceType = UrlGeneratorInterface::ABSOLUTE_URL)
+    public function getUrl($route, array $args = [], $referenceType = UrlGeneratorInterface::ABSOLUTE_URL)
     {
         return $this->generateUrl(sprintf('%s_%s', $this->domain(), $route), $args, $referenceType);
     }
@@ -83,17 +83,14 @@ abstract class AbstractProjectController extends Controller
      * @param string $dirname
      * @param string $filename
      */
-    protected function renderProject(Request $request, Wsdl $wsdl, WsdlVersion $version = null, WsdlPackage $package = null, $dirname = '', $filename = '', array $args = array())
+    protected function renderProject(Request $request, Wsdl $wsdl, WsdlVersion $version = null, WsdlPackage $package = null, $dirname = '', $filename = '', array $args = [])
     {
-        $wsdlPackageFile = $this->getWsdlPackageFile();
+        $wsdlPackageFile = $this->getWsdlPackageFile($package);
         $file = null;
-        if (isset($package)) {
-            $wsdlPackageFile->setPackage($package);
-            if (!empty($filename)) {
-                $file = $wsdlPackageFile->getFile($wsdlPackageFile->getFilePath($filename));
-            }
+        if (!empty($filename)) {
+            $file = $wsdlPackageFile->getFile($wsdlPackageFile->getFilePath($filename));
         }
-        return $this->setWsdl($wsdl)->setWsdlVersion($version)->setWsdlPackage($package)->render('AppBundle:Project:view_project.html.twig', array_merge(array(
+        return $this->setWsdl($wsdl)->setWsdlVersion($version)->setWsdlPackage($package)->render('AppBundle:Project:view_project.html.twig', array_merge([
             'entity' => $wsdl,
             'entityVersion' => $version,
             'entityPackage' => $package,
@@ -104,7 +101,7 @@ abstract class AbstractProjectController extends Controller
             'tab' => 'sources',
             'isDir' => empty($filename),
             'isFile' => !empty($filename),
-        ), $args));
+        ], $args));
     }
     /**
      * @return the $wsdl

@@ -17,146 +17,156 @@ class UserAdmin extends AbstractAdmin
     {
         $formMapper->with(sprintf('entity.user.%s', $this->getSubject() && $this->getSubject()
             ->getId() > 0 ? 'edit' : 'new'))
-            ->add('name', TextType::class, array(
+            ->add('name', TextType::class, [
             'label' => 'entity.user.name',
-        ))
-            ->add('email', EmailType::class, array(
+        ])
+            ->add('email', EmailType::class, [
             'label' => 'entity.user.email',
-        ))
-            ->add('optin', CheckboxType::class, array(
+        ])
+            ->add('optin', CheckboxType::class, [
             'label' => 'entity.user.optin',
-        ))
-            ->add('billingAddress', TextType::class, array(
+        ])
+            ->add('billingAddress', TextType::class, [
             'label' => 'entity.user.billing.address',
-        ))
-            ->add('billingZip', TextType::class, array(
+        ])
+            ->add('billingZip', TextType::class, [
             'label' => 'entity.user.billing.zip',
-        ))
-            ->add('billingCity', TextType::class, array(
+        ])
+            ->add('billingCity', TextType::class, [
             'label' => 'entity.user.billing.city',
-        ))
-            ->add('billingCountry', CountryType::class, array(
+        ])
+            ->add('billingCountry', CountryType::class, [
             'label' => 'entity.user.billing.country',
-        ))
-            ->add('billingMethod', TextType::class, array(
+        ])
+            ->add('billingMethod', TextType::class, [
             'label' => 'entity.user.billing.method',
-        ))
-            ->add('billingPlan', TextType::class, array(
+        ])
+            ->add('billingPlan', TextType::class, [
             'label' => 'entity.user.billing.plan',
-        ))
-            ->add('billingPlanIsPaid', CheckboxType::class, array(
+        ])
+            ->add('billingPlanIsPaid', CheckboxType::class, [
             'label' => 'entity.user.billing.plan.paid',
-        ))
-            ->add('billingPlanToken', TextType::class, array(
+        ])
+            ->add('billingPlanToken', TextType::class, [
             'label' => 'entity.user.billing.plan.token',
-        ))
-            ->add('billingPlanEndAt', 'sonata_type_datetime_picker', array(
+        ])
+            ->add('billingPlanEndAt', 'sonata_type_datetime_picker', [
             'label' => 'entity.user.billing.plan.end',
-        ))
-            ->add('billingPeriodicity', TextType::class, array(
+        ])
+            ->add('billingPeriodicity', TextType::class, [
             'label' => 'entity.user.billing.plan.periodicity',
-        ))
-            ->add('stripeCustomerId', TextType::class, array(
+        ])
+            ->add('stripeCustomerId', TextType::class, [
             'label' => 'entity.user.stripe.customerid',
-        ))
-            ->add('payPalCustomerId', TextType::class, array(
+        ])
+            ->add('payPalCustomerId', TextType::class, [
             'label' => 'entity.user.paypal.customerid',
-        ))
+        ])
             ->end();
     }
     protected function configureDatagridFilters(DatagridMapper $datagridMapper)
     {
-        $datagridMapper->add('email', null, array(
+        $datagridMapper->add('email', null, [
             'label' => 'entity.user.email',
-        ))->add('optin', null, array(
+        ])->add('optin', null, [
             'label' => 'entity.user.optin',
-        ))->add('stripeCustomerId', null, array(
+        ])->add('stripeCustomerId', null, [
             'label' => 'entity.user.stripe.customerid',
-        ))->add('payPalCustomerId', null, array(
+        ])->add('payPalCustomerId', null, [
             'label' => 'entity.user.stripe.customerid',
-        ));
+        ]);
     }
     protected function configureListFields(ListMapper $listMapper)
     {
-        $listMapper->add('username', null, array(
+        $listMapper->add('username', null, [
             'label' => 'entity.user.username',
-        ))->add('name', null, array(
+        ])->add('name', null, [
             'label' => 'entity.user.name',
-        ))
-            ->add('email', null, array(
+        ])
+            ->add('email', null, [
             'label' => 'entity.user.email',
-        ))
-            ->add('optin', null, array(
+        ])
+            ->add('optin', null, [
             'label' => 'entity.user.optin',
-        ))
-            ->add('createdAt', null, array(
+        ])
+            ->add('createdAt', null, [
             'label' => 'entity.createdAt',
-        ))
-            ->add('lastLogin', null, array(
+        ])
+            ->add('updatedAt', null, [
+            'label' => 'entity.updatedAt',
+        ])
+            ->add('lastLogin', null, [
             'label' => 'entity.user.lastlogin',
-        ))
-            ->add('stripeCustomerId', null, array(
+        ])
+            ->add('stripeCustomerId', null, [
             'label' => 'entity.user.stripe.customerid',
             'template' => 'AppBundle:Sonata:CRUD/list_stripe_customer.html.twig',
-        ))
-            ->add('_action', 'actions', array(
-            'actions' => array(
-                'show' => array(),
-                'edit' => array(),
-                'delete' => array(),
-            ),
+        ])
+            ->add('_action', 'actions', [
+            'actions' => [
+                'show' => [],
+                'edit' => [],
+                'delete' => [],
+            ],
             'label' => 'entities.action',
-        ));
+        ]);
     }
     public function configureShowFields(ShowMapper $showMapper)
     {
         $showMapper->with('entity.user')
-            ->add('name', null, array(
+            ->add('name', null, [
             'label' => 'entity.user.name',
-        ))
-            ->add('email', null, array(
+        ])
+            ->add('email', null, [
             'label' => 'entity.user.email',
-        ))
-            ->add('optin', null, array(
+        ])
+            ->add('optin', null, [
             'label' => 'entity.user.optin',
-        ))
-            ->add('billingAddress', null, array(
+        ])
+            ->add('billingAddress', null, [
             'label' => 'entity.user.billing.address',
-        ))
-            ->add('billingZip', null, array(
+        ])
+            ->add('billingZip', null, [
             'label' => 'entity.user.billing.zip',
-        ))
-            ->add('billingCity', null, array(
+        ])
+            ->add('billingCity', null, [
             'label' => 'entity.user.billing.city',
-        ))
-            ->add('billingCountry', null, array(
+        ])
+            ->add('billingCountry', null, [
             'label' => 'entity.user.billing.country',
-        ))
-            ->add('billingMethod', null, array(
+        ])
+            ->add('billingMethod', null, [
             'label' => 'entity.user.billing.method',
-        ))
-            ->add('billingPlan', null, array(
+        ])
+            ->add('billingPlan', null, [
             'label' => 'entity.user.billing.plan',
-        ))
-            ->add('billingPlanIsPaid', null, array(
+        ])
+            ->add('billingPlanIsPaid', null, [
             'label' => 'entity.user.billing.plan.paid',
-        ))
-            ->add('billingPlanToken', null, array(
+        ])
+            ->add('billingPlanToken', null, [
             'label' => 'entity.user.billing.plan.token',
-        ))
-            ->add('billingPlanEndAt', null, array(
+        ])
+            ->add('billingPlanEndAt', null, [
             'label' => 'entity.user.billing.plan.end',
-        ))
-            ->add('billingPeriodicity', null, array(
+        ])
+            ->add('billingPeriodicity', null, [
             'label' => 'entity.user.billing.plan.periodicity',
-        ))
-            ->add('stripeCustomerId', null, array(
+        ])
+            ->add('stripeCustomerId', null, [
             'label' => 'entity.user.stripe.customerid',
             'template' => 'AppBundle:Sonata:CRUD/show_stripe_customer.html.twig',
-        ))
-            ->add('payPalCustomerId', null, array(
+        ])
+            ->add('payPalCustomerId', null, [
             'label' => 'entity.user.paypal.customerid',
-        ))
-            ->end();
+        ])
+        ->end()
+        ->with('entity.user.projects')
+        ->add('wsdls', 'sonata_type_collection', [], [
+            'edit' => 'inline',
+            'inline' => 'table',
+            'sortable' => 'position',
+        ])
+        ->end();
     }
 }

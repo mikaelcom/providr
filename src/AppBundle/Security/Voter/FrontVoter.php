@@ -14,11 +14,11 @@ class FrontVoter extends AbstractProjectVoter
     protected function voteOnAttribute($attribute, $subject, TokenInterface $token)
     {
         if ($subject instanceof AbstractFrontController) {
-            return in_array($attribute, array(
+            return in_array($attribute, [
                 self::ACTION_DOWNLOAD,
                 self::ACTION_OPTIONS,
                 self::ACTION_SOURCES,
-            ), true);
+            ], true);
         }
         return false;
     }

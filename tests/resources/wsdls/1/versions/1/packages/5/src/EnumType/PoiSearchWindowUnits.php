@@ -39,10 +39,10 @@ class PoiSearchWindowUnits
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_MILES,
             self::VALUE_MINUTES,
-        );
+        ];
     }
     /**
      * Method returning the class name

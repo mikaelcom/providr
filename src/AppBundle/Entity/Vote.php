@@ -43,10 +43,10 @@ class Vote extends Entity
     protected $email;
     public function __toString()
     {
-        return implode(' - ', array(
+        return implode(' - ', [
             $this->type,
             $this->email,
-        ));
+        ]);
     }
     /**
      * Get id

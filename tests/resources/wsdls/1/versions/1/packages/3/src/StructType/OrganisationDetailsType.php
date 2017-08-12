@@ -100,7 +100,7 @@ class OrganisationDetailsType extends AbstractStructBase
      * @param string $typeLink
      * @param string $typeLanguage
      */
-    public function __construct(array $organisationName = array(), array $organisationCode = array(), \Capture\StructType\OrganisationDepartment $organisationDepartment = null, array $details = array(), array $contacts = array(), $organisationId = null, $typeLabel = null, $typeDefinition = null, $typeLink = null, $typeLanguage = null)
+    public function __construct(array $organisationName = [], array $organisationCode = [], \Capture\StructType\OrganisationDepartment $organisationDepartment = null, array $details = [], array $contacts = [], $organisationId = null, $typeLabel = null, $typeDefinition = null, $typeLink = null, $typeLanguage = null)
     {
         $this
             ->setOrganisationName($organisationName)
@@ -128,7 +128,7 @@ class OrganisationDetailsType extends AbstractStructBase
      * @param \Capture\StructType\TextElementType[] $organisationName
      * @return \Capture\StructType\OrganisationDetailsType
      */
-    public function setOrganisationName(array $organisationName = array())
+    public function setOrganisationName(array $organisationName = [])
     {
         foreach ($organisationName as $organisationDetailsTypeOrganisationNameItem) {
             // validation for constraint: itemType
@@ -168,7 +168,7 @@ class OrganisationDetailsType extends AbstractStructBase
      * @param string[] $organisationCode
      * @return \Capture\StructType\OrganisationDetailsType
      */
-    public function setOrganisationCode(array $organisationCode = array())
+    public function setOrganisationCode(array $organisationCode = [])
     {
         foreach ($organisationCode as $organisationDetailsTypeOrganisationCodeItem) {
             // validation for constraint: itemType
@@ -226,7 +226,7 @@ class OrganisationDetailsType extends AbstractStructBase
      * @param \Capture\StructType\DetailsType[] $details
      * @return \Capture\StructType\OrganisationDetailsType
      */
-    public function setDetails(array $details = array())
+    public function setDetails(array $details = [])
     {
         foreach ($details as $organisationDetailsTypeDetailsItem) {
             // validation for constraint: itemType
@@ -266,7 +266,7 @@ class OrganisationDetailsType extends AbstractStructBase
      * @param \Capture\StructType\EntityType[] $contacts
      * @return \Capture\StructType\OrganisationDetailsType
      */
-    public function setContacts(array $contacts = array())
+    public function setContacts(array $contacts = [])
     {
         foreach ($contacts as $organisationDetailsTypeContactsItem) {
             // validation for constraint: itemType

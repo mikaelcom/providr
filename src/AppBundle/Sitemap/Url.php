@@ -8,7 +8,7 @@ class Url
     const MEDIUM_PRIORITY = 0.8;
     const DEFAULT_PRIORITY = 0.5;
     const LOW_PRIORITY = 0.3;
-    const CHANGE_FREQUENCIES = array(
+    const CHANGE_FREQUENCIES = [
         'always',
         'hourly',
         'daily',
@@ -16,7 +16,7 @@ class Url
         'monthly',
         'yearly',
         'never',
-    );
+    ];
     const FREQUENCY_ALWAYS = 'always';
     const FREQUENCY_HOURLY = 'hourly';
     const FREQUENCY_DAILY = 'daily';

@@ -27,7 +27,7 @@ class ArrayOfAFLink extends AbstractStructArrayBase
      * @uses ArrayOfAFLink::setAFLink()
      * @param \StructType\AFLink[] $aFLink
      */
-    public function __construct(array $aFLink = array())
+    public function __construct(array $aFLink = [])
     {
         $this
             ->setAFLink($aFLink);
@@ -51,7 +51,7 @@ class ArrayOfAFLink extends AbstractStructArrayBase
      * @param \StructType\AFLink[] $aFLink
      * @return \ArrayType\ArrayOfAFLink
      */
-    public function setAFLink(array $aFLink = array())
+    public function setAFLink(array $aFLink = [])
     {
         foreach ($aFLink as $arrayOfAFLinkAFLinkItem) {
             // validation for constraint: itemType

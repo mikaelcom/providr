@@ -45,11 +45,11 @@ class TrafficType
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_CONGESTION,
             self::VALUE_ROAD_SPEED,
             self::VALUE_NEITHER,
-        );
+        ];
     }
     /**
      * Method returning the class name

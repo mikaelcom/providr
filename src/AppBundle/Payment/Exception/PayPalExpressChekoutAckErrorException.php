@@ -14,7 +14,7 @@ class PayPalExpressChekoutAckErrorException extends AbstractPaymentException
     /**
      * @var ErrorType[]
      */
-    protected $errors = array();
+    protected $errors = [];
     /**
      * @param string $message
      * @param string $code

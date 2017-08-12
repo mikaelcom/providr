@@ -52,7 +52,7 @@ class CaptureProfileType extends ProfileType
      * @param \Capture\StructType\TransferAtomType[] $transferAtom
      * @param string $outputFileNamePattern
      */
-    public function __construct(\Capture\StructType\TransformAtomType $transformAtom = null, array $transferAtom = array(), $outputFileNamePattern = null)
+    public function __construct(\Capture\StructType\TransformAtomType $transformAtom = null, array $transferAtom = [], $outputFileNamePattern = null)
     {
         $this
             ->setTransformAtom($transformAtom)
@@ -91,7 +91,7 @@ class CaptureProfileType extends ProfileType
      * @param \Capture\StructType\TransferAtomType[] $transferAtom
      * @return \Capture\StructType\CaptureProfileType
      */
-    public function setTransferAtom(array $transferAtom = array())
+    public function setTransferAtom(array $transferAtom = [])
     {
         foreach ($transferAtom as $captureProfileTypeTransferAtomItem) {
             // validation for constraint: itemType

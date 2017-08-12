@@ -123,9 +123,9 @@ abstract class AbstractCommand extends ContainerAwareCommand
      */
     protected function writeln()
     {
-        call_user_func_array(array(
+        call_user_func_array([
             $this->output,
             'writeln',
-        ), func_get_args());
+        ], func_get_args());
     }
 }

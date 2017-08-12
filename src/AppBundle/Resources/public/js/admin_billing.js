@@ -39,6 +39,7 @@
         }
         // Stripe payment submission 
         function submitStripePayment() {
+            gaTimingStart('stripe-payment', 'create-token');
             Stripe.setPublishableKey(vm.stripe.key);
             Stripe.card.createToken({
                 number: vm.stripe.number,
@@ -52,10 +53,14 @@
             }, stripeResponseHandler);
             function stripeResponseHandler(status, response) {
                 if (response.error) {
+                    gaTimingEnd('stripe-payment', 'create-token', response.error.message);
+                    gaEvent('stripe-payment', 'create-token-error', response.error.message);
                     vm.errorMessage = response.error.message;
                     vm.submitted = false;
                     $scope.$apply();
                 } else {
+                    gaTimingEnd('stripe-payment', 'create-token', 'success');
+                    gaEvent('stripe-payment', 'create-token-success', response.id);
                     // Get the token ID:
                     var token = response.id;
                     // Insert the token into the form so it gets submitted to the server:
@@ -90,6 +95,7 @@
             event.preventDefault();
             vm.errorMessage = '';
             vm.submitted = true;
+            gaEvent(vm.billingMethod + '-payment', 'submit');
             switch (vm.billingMethod) {
                 case 'stripe':
                     submitStripePayment();

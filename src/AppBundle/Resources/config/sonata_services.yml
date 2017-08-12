@@ -69,3 +69,13 @@ services:
             - ~
         calls:
             - [setTranslationDomain, [SonataAdminBundle]]
+    providr.admin.feedback:
+        class: AppBundle\Sonata\Admin\FeedbackAdmin
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: 'entities', label: 'entity.feedback', label_catalogue: 'SonataAdminBundle' }
+        arguments:
+            - ~
+            - AppBundle\Entity\Feedback
+            - ~
+        calls:
+            - [setTranslationDomain, [SonataAdminBundle]]

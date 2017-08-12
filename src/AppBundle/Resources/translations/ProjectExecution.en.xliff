@@ -30,12 +30,16 @@
             </trans-unit>
             <trans-unit id="operation.title">
                 <source>operation.title</source>
-                <target>Operation named "%name%"</target>
+                <target>Operation named %name%</target>
             </trans-unit>
             <!-- Execution -->
+            <trans-unit id="__name__label__">
+                <source>__name__label__</source>
+                <target>__name__label__</target>
+            </trans-unit>
             <trans-unit id="execution.title">
                 <source>execution.title</source>
-                <target>Execution</target>
+                <target>Send requests</target>
             </trans-unit>
             <trans-unit id="execution.note">
                 <source>execution.note</source>
@@ -43,7 +47,11 @@
             </trans-unit>
             <trans-unit id="execute.operation.title">
                 <source>execute.operation.title</source>
-                <target><![CDATA[Execute operation: <span class="text-navy">%name%</span>]]></target>
+                <target><![CDATA[Execute operation <span class="text-navy">%name%</span>]]></target>
+            </trans-unit>
+            <trans-unit id="execute.operation.explore">
+                <source>execute.operation.explore</source>
+                <target>Explore the class containing the operation %name%</target>
             </trans-unit>
             <trans-unit id="execution.settings.general.title">
                 <source>execution.settings.general.title</source>
@@ -60,6 +68,68 @@
             <trans-unit id="execution.settings.parameters.title">
                 <source>execution.settings.parameters.title</source>
                 <target>Request parameters</target>
+            </trans-unit>
+            <trans-unit id="execution.settings.parameters.errors.note">
+                <source>execution.settings.parameters.errors.note</source>
+                <target>Unable to load vendor/autoload.php file from generated package.</target>
+            </trans-unit>
+            <trans-unit id="execution.submit">
+                <source>execution.submit</source>
+                <target>Send request</target>
+            </trans-unit>
+            <trans-unit id="execute.struct.details.load">
+                <source>execute.struct.details.load</source>
+                <target>Load %name% details</target>
+            </trans-unit>
+            <trans-unit id="execute.struct.duplicate.title">
+                <source>execute.struct.duplicate.title</source>
+                <target>Add new a instance of parameter</target>
+            </trans-unit>
+            <trans-unit id="execute.struct.duplicated.remove">
+                <source>execute.struct.duplicated.remove</source>
+                <target>Remove additionnal parameter</target>
+            </trans-unit>
+            <trans-unit id="execute.struct.details.remove">
+                <source>execute.struct.details.remove</source>
+                <target>Remove %name% details</target>
+            </trans-unit>
+            <trans-unit id="execute.struct.details.note">
+                <source>execute.struct.details.note</source>
+                <target>Click to edit this parameter properties</target>
+            </trans-unit>
+            <trans-unit id="execute.struct.type.title">
+                <source>execute.struct.type.title</source>
+                <target>The parameter %name% must be an instance of %type%</target>
+            </trans-unit>
+            <trans-unit id="execute.struct.abstract.type.title">
+                <source>execute.struct.abstract.type.title</source>
+                <target>The parameter %name% must be an instance of a class that inherits from the abstract class %type%</target>
+            </trans-unit>
+            <trans-unit id="execute.struct.type.explore">
+                <source>execute.struct.type.explore</source>
+                <target>Explore class %type%</target>
+            </trans-unit>
+            <trans-unit id="execute.struct.abstract.details.note">
+                <source>execute.struct.abstract.details.note</source>
+                <target>Choose the type of the parameter you want to send that must inherit from the abstract class %struct_type%</target>
+            </trans-unit>
+            <!-- Execution results -->
+            <trans-unit id="execution.requests.title">
+                <source>execution.requests.title</source>
+                <target>Request information</target>
+            </trans-unit>
+            <trans-unit id="execution.responses.title">
+                <source>execution.responses.title</source>
+                <target>Response information</target>
+            </trans-unit>
+            <trans-unit id="execute.operation.request.edit">
+                <source>execute.operation.request.edit</source>
+                <target>Edit request</target>
+            </trans-unit>
+            <!-- Feedback -->
+            <trans-unit id="feedback.title">
+                <source>feedback.title</source>
+                <target>Feedback</target>
             </trans-unit>
         </body>
     </file>

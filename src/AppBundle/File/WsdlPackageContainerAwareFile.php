@@ -84,6 +84,13 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
         return $this->entity;
     }
     /**
+     * @return string
+     */
+    public function getPackageDir(WsdlPackage $package = null)
+    {
+        return $this->getPackageFile($package)->getPackageDir();
+    }
+    /**
      * @param WsdlPackage $package
      * @return int
      */
@@ -135,6 +142,14 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
             return $packageFile->createZipFile();
         }
         return $packageFile->getZipPath();
+    }
+    /**
+     * @param WsdlPackage $package
+     * @return boolean
+     */
+    public function loadVendorAutoloadFile(WsdlPackage $package = null)
+    {
+        return $this->getPackageFile($package)->loadVendorAutoloadFile();
     }
     /**
      * @param WsdlVersion $version

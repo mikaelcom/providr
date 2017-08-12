@@ -39,10 +39,10 @@ class Currency
      */
     public static function getValidValues()
     {
-        return array(
+        return [
             self::VALUE_US,
             self::VALUE_CDN,
-        );
+        ];
     }
     /**
      * Method returning the class name
