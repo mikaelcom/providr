@@ -17,7 +17,6 @@
                 {% for operation in operations %}
                 <li>
                     <a href="{{ _ctrl.getUrl('view_project_package_execution_operation', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,operation:operation.getName()}) }}" title="{{ 'operation.title'|trans({'%name%':operation.getName()}) }}">
-                        <small class="fa fa-play"></small>
                         {% if _operation is defined and _operation == operation.getName() %}<strong class="text-navy">{% endif %}
                         {{ operation.getName() }}
                         {% if _operation is defined and _operation == operation.getName() %}</strong>{% endif %}
@@ -63,7 +62,11 @@
             </div>
         {% else %}
             <h3>{{ 'execution.title'|trans }}</h3>
-            <p><strong class="text-navy">{{ 'execution.note'|trans }}</strong></p>
+            <div class="alert alert-info pull-left animated bounceInRight">
+                <p>
+                    <strong class="text-primary">{{ 'execution.note'|trans }}</strong>
+                </p>
+            </div>
         {% endif %}
     </div>
     <div class="clearfix"></div>

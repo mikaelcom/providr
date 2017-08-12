@@ -11,7 +11,7 @@
                 {% if entityPackage.isGenerated() %}
                     {% if _ctrl.isGranted('execution') %}
                         <li class="{{ tab == 'execution' ? 'active':'' }}">
-                            <a href="{{ _ctrl.getUrl('view_project_package_execution', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Execution</a>
+                            <a href="{{ _ctrl.getUrl('view_project_package_execution', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}">Send requests</a>
                         </li>
                     {% endif %}
                     {% if _ctrl.isGranted('documentation') %}
