@@ -4,6 +4,7 @@ namespace AppBundle\Command;
 
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Command\Command;
 use AppBundle\Entity\Wsdl;
 use AppBundle\Event\UpdateWsdlContentEvent;
 use AppBundle\Entity\WsdlVersion;
@@ -12,7 +13,7 @@ class DetectWsdlUpdateCommand extends AbstractCommand
 {
     /**
      * {@inheritDoc}
-     * @see \Symfony\Component\Console\Command\Command::configure()
+     * @see Command::configure()
      */
     protected function configure()
     {
@@ -20,7 +21,7 @@ class DetectWsdlUpdateCommand extends AbstractCommand
         $this->setName('providr:wsdl:update')->setDescription('Detect WSDL update in order to create a new version and a new package');
     }
     /**
-     * @see \Sdc\AppBundle\Command\Command::execute()
+     * @see Command::execute()
      */
     protected function execute(InputInterface $input, OutputInterface $output)
     {
