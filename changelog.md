@@ -1,5 +1,8 @@
 # Releases
 
+## 2.0.1 - 2017-08-14
+- On recurring payment validation, billingPlanEndAt date must be updated, add renewPlanEndAt method in User class
+
 ## 2.0.0 - 2017-08-12
 - Publish first "send requests" feature version
 - Add Hubspot tag

@@ -41,7 +41,7 @@ class PaymentListener extends AbstractPaymentListener
                 }
                 $subscription = $event->getSubscriptionToken();
                 if (!empty($subscription) && $subscription === $user->getBillingPlanToken()) {
-                    $user->setBillingPlanIsPaid(true);
+                    $user->setBillingPlanIsPaid(true)->renewPlanEndAt(null, new \DateTime());
                 }
                 $this->persistAndFlush([
                     $invoice,
