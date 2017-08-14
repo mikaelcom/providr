@@ -110,7 +110,7 @@ class User extends FOSUSer
      */
     private $billingPlanToken;
     /**
-     * @var string $billingEndAt
+     * @var \DateTime $billingEndAt
      * @ORM\Column(type="datetime", nullable=true, options={"default":null})
      */
     private $billingPlanEndAt;
@@ -368,6 +368,30 @@ class User extends FOSUSer
             $factor = self::PLAN_PRIVATE_YEARLY_FACTOR;
         }
         return $fee * $factor;
+    }
+    /**
+     * Allows to force billingPlanEndAt date renew based on plan periodicity
+     * @param string $periodicity
+     * @param string $fromDate
+     * @return User
+     */
+    public function renewPlanEndAt($periodicity = null, \DateTime $fromDate = null)
+    {
+        $periodicity = empty($periodicity) ? $this->billingPeriodicity : $periodicity;
+        $fromDate = empty($fromDate) ? $this->billingPlanEndAt : $fromDate;
+        $duration = 0;
+        switch ($periodicity) {
+            case UpgradePlan::PERIODICITY_MONTHLY:
+                $duration = UpgradePlan::PERIODICITY_MONTHLY_DURATION;
+                break;
+            case UpgradePlan::PERIODICITY_YEARLY:
+                $duration = UpgradePlan::PERIODICITY_YEARLY_DURATION;
+                break;
+        }
+        if ($duration > 0 && $fromDate instanceof \DateTime) {
+            $this->billingPlanEndAt = $fromDate->add(new \DateInterval(sprintf('P%dM', $duration)));
+        }
+        return $this;
     }
     /**
      * Set metaTitle
