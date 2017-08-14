@@ -111,6 +111,7 @@ assetic:
                 - 'bundles/app/js/admin_project.js'
                 - 'bundles/app/js/admin_execution.js'
                 - 'bundles/app/js/admin_feedback.js'
+                - 'bundles/app/js/admin_php_doc.js'
                 - 'bundles/app/js/admin.js'
                 
     debug:          '%kernel.debug%'
