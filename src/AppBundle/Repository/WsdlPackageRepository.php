@@ -134,7 +134,7 @@ class WsdlPackageRepository extends EntityRepository
         return $this->createQueryBuilder('p')
             ->join('p.wsdlVersion', 'v')
             ->join('v.wsdl', 'w')
-            ->where('p.docGenerationEndedAt IS NULL')
+            ->where('p.docGenerationStartedAt IS NULL')
             ->andWhere('p.state = :state')
             ->andWhere(sprintf('p.%s != :delete', WsdlPackage::$deleteFieldName))
             ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
