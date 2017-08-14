@@ -23,6 +23,14 @@ class UpgradePlan
      */
     const PERIODICITY_YEARLY = 'yearly';
     /**
+     * @var string
+     */
+    const PERIODICITY_MONTHLY_DURATION = 1;
+    /**
+     * @var string
+     */
+    const PERIODICITY_YEARLY_DURATION = 12;
+    /**
      * @var User
      */
     protected $user;

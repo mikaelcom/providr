@@ -94,7 +94,7 @@ class AdminUserBillingController extends AdminUserController
             /** @var UpgradePlan $upgradePlan */
             $upgradePlan = $form->getData();
             try {
-                $upgradePlan->getUser()->setBillingPlanEndAt($this->getNextPaymentDate($upgradePlan->getBillingPeriodicity()));
+                $upgradePlan->getUser()->renewPlanEndAt($upgradePlan->getBillingPeriodicity(), new \DateTime());
                 $response = $this->getPaymentServiceForMethod($upgradePlan->getBillingMethod())->proceedSubscription($upgradePlan);
                 /**
                  * update user as data may have been updated
