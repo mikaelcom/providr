@@ -83,10 +83,6 @@ body[class*="_view_project"] .project-content .ibox-content.file-content {
     border: none;
 }
 
-body[class*="view_project_package_options"] .project-content.tab-options dd:not(:last-child ) {
-    margin-bottom: 15px;
-}
-
 body[class*="_view_project"].landing-page .project-content .nav>li>a {
     padding: 10px 20px 10px 25px;
 }
