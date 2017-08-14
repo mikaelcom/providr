@@ -1,11 +1,18 @@
 (function() {
-    Raven
-        .config('https://d8abc2b55aa94f77b5520a05b18f6b09@sentry.io/200050')
-        .addPlugin(Raven.Plugins.Angular)
-        .install();
+    Raven.config('https://d8abc2b55aa94f77b5520a05b18f6b09@sentry.io/200050').addPlugin(Raven.Plugins.Angular).install();
 
     var module = angular.module('providr', ['ngRaven']);
     module.directive('codeMirror', codeMirror);
+    module.config(locationConfiguration);
+
+    locationConfiguration.$inject = ['$locationProvider'];
+    function locationConfiguration($locationProvider) {
+        $locationProvider.html5Mode({
+            enabled: true,
+            requireBase: false,
+            rewriteLinks: false
+        }).hashPrefix('');
+    }
 
     /**
      * Code mirror field
