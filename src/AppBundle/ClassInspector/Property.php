@@ -52,6 +52,9 @@ class Property extends AbstractGeneratedStruct
     {
         return $this->parameter;
     }
+    /**
+     * @return \ReflectionMethod
+     */
     public function getSetterMethod()
     {
         return $this->property->getDeclaringClass()->getMethod('set' . ucfirst($this->getName()));
