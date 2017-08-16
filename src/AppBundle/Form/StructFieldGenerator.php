@@ -37,7 +37,7 @@ class StructFieldGenerator
         $fieldType = TextType::class;
         if ($struct->isArrayOfValues() && !$useBasicType) {
             $fieldType = CollectionType::class;
-        } elseif (stripos($struct->getType(), 'password') !== false) {
+        } elseif (stripos($struct->getType(), 'password') !== false || stripos($struct->getName(), 'password') !== false) {
             $fieldType = PasswordType::class;
         } elseif ($struct->isAbstractClass()) {
             $fieldType = StructAbstractType::class;
@@ -78,7 +78,7 @@ class StructFieldGenerator
             $options['entry_type'] = $this->getFieldType($struct, true);
             $options['entry_options'] = $this->getFieldOptions($struct, $controller, true);
             unset($options['attr']['title'], $options['attr']['placeholder'], $options['label']);
-        } elseif (stripos($struct->getType(), 'password') !== false) {
+        } elseif (stripos($struct->getType(), 'password') !== false || stripos($struct->getName(), 'password') !== false) {
             // to do
         } elseif ($struct->isAbstractClass()) {
             $options['_ctrl'] = $controller;
