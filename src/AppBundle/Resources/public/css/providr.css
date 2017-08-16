@@ -143,3 +143,7 @@ body.public_view_user_profile .table>tbody>tr:first-child>td {
     -webkit-animation-name: tada;
     animation-name: tada;
 }
+
+.modal .btn-primary.confirmVote {
+    padding: 6px 12px;
+}
