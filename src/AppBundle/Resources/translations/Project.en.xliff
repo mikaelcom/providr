@@ -154,7 +154,7 @@
             <!-- Project documentation -->
             <trans-unit id="project.documentation.notgenerated">
                 <source>project.documentation.notgenerated</source>
-                <target>Not yet generated</target>
+                <target>Documentation has not been generated yet. Documentation is generated once during the night. Please come back later :).</target>
             </trans-unit>
         </body>
     </file>
