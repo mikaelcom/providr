@@ -41,6 +41,23 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
         return $this->getPackageFile($package)->getComposerPath();
     }
     /**
+     * @param WsdlPackage $package
+     * @return string
+     */
+    public function getDocDir(WsdlPackage $package = null)
+    {
+        return $this->getPackageFile($package)->getDocDir();
+    }
+    /**
+     * @param string $fileName
+     * @param WsdlPackage $package
+     * @return string
+     */
+    public function getDocFileContent($fileName, WsdlPackage $package = null)
+    {
+        return $this->getPackageFile($package)->getDocFileContent($fileName);
+    }
+    /**
      * {@inheritDoc}
      * @see \AppBundle\File\AbstractFile::getDir()
      */
@@ -121,6 +138,19 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
     public function getPackageSize(WsdlPackage $package = null)
     {
         return $this->getPackageFile($package)->getSize($this->getPackageDir(), 'src');
+    }
+    /**
+     * Takes care of creating the package ZIP archive on the fly if it does exist already
+     * @param WsdlPackage $package
+     * @return string
+     */
+    public function getSamiPath(WsdlPackage $package = null)
+    {
+        $packageFile = $this->getPackageFile($package);
+        if (!$packageFile->isSamiFileCreated()) {
+            $packageFile->createSamiFile();
+        }
+        return $packageFile->getSamiPath();
     }
     /**
      * @param WsdlPackage $package

@@ -1,3 +1,11 @@
+{% trans_default_domain 'Project' %}
+
 <div class="ibox-content">
-    <p>Under construction</p>
+    {% if entityPackage is not empty and entityPackage.docGenerationEndedAt %}
+        <div class="doc" data-php-doc="true">
+            {{ entityPackageFile.getDocFileContent(docFileName)|raw }}
+        </div>
+    {% else %}
+        <div class="alert alert-info">{{ 'project.documentation.notgenerated'|trans }}</div>
+    {% endif %}
 </div>

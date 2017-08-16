@@ -5,6 +5,7 @@ namespace AppBundle\Command;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Filesystem\Exception\IOException;
+use Symfony\Component\Console\Command\Command;
 use AppBundle\Event\PackagesBeingGeneratedEvent;
 use AppBundle\Event\PackageGenerationStartsEvent;
 use AppBundle\Event\PackageGenerationEndsEvent;
@@ -31,7 +32,7 @@ class GeneratePackageCommand extends AbstractCommand
         $this->setName('providr:generate:package')->setDescription('Generate providr\'s packages');
     }
     /**
-     * @see \Sdc\AppBundle\Command\Command::execute()
+     * @see Command::execute()
      */
     protected function execute(InputInterface $input, OutputInterface $output)
     {

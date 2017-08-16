@@ -4,6 +4,7 @@ namespace AppBundle\Command;
 
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Command\Command;
 use AppBundle\Entity\Wsdl;
 use AppBundle\Entity\WsdlVersion;
 use AppBundle\Entity\WsdlPackage;
@@ -15,7 +16,7 @@ class DeleteDataCommand extends AbstractCommand
 {
     /**
      * {@inheritDoc}
-     * @see \Symfony\Component\Console\Command\Command::configure()
+     * @see Command::configure()
      */
     protected function configure()
     {
@@ -23,7 +24,7 @@ class DeleteDataCommand extends AbstractCommand
         $this->setName('providr:delete:data')->setDescription('Delete providr\'s data');
     }
     /**
-     * @see \Sdc\AppBundle\Command\Command::execute()
+     * @see Command::execute()
      */
     protected function execute(InputInterface $input, OutputInterface $output)
     {

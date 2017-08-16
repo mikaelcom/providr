@@ -151,6 +151,11 @@
                 <source>project.versions.packages</source>
                 <target>Versions: %versions%, Packages: %packages%</target>
             </trans-unit>
+            <!-- Project documentation -->
+            <trans-unit id="project.documentation.notgenerated">
+                <source>project.documentation.notgenerated</source>
+                <target>Documentation has not been generated yet. Documentation is generated once during the night. Please come back later :).</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

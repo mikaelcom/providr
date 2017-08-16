@@ -126,6 +126,26 @@ class WsdlPackageRepository extends EntityRepository
             ->getResult();
     }
     /**
+     * Find waiting packages
+     * @return WsdlPackage[]
+     */
+    public function findPackagesWithoutDoc()
+    {
+        return $this->createQueryBuilder('p')
+            ->join('p.wsdlVersion', 'v')
+            ->join('v.wsdl', 'w')
+            ->where('p.docGenerationStartedAt IS NULL')
+            ->andWhere('p.state = :state')
+            ->andWhere(sprintf('p.%s != :delete', WsdlPackage::$deleteFieldName))
+            ->andWhere(sprintf('w.%s != :delete', Wsdl::$deleteFieldName))
+            ->andWhere(sprintf('v.%s != :delete', WsdlVersion::$deleteFieldName))
+            ->setParameter('delete', WsdlPackage::$toBeDeleted)
+            ->setParameter('state', WsdlPackage::STATE_GENERATED)
+            ->orderBy('p.createdAt', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+    /**
      * Mark as being generated
      * @param WsdlPackage[] $packages
      * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
@@ -137,11 +157,14 @@ class WsdlPackageRepository extends EntityRepository
             ->set('p.state', WsdlPackage::STATE_GENERATING)
             ->where('p.id IN (:id)')
             ->setParameter('id', array_map(function (WsdlPackage $package) {
-                return $package->getId();
-            }, $packages))
+            return $package->getId();
+        }, $packages))
             ->getQuery()
             ->execute();
     }
+    /**
+     * @param WsdlPackage $package
+     */
     protected function updatePackage(WsdlPackage $package)
     {
         $this->getEntityManager()->persist($package);
@@ -160,6 +183,16 @@ class WsdlPackageRepository extends EntityRepository
     /**
      * Update generation started at
      * @param WsdlPackage $package
+     * @param \DateTime $startedAt
+     * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
+     */
+    public function updatePackageDocGenerationStartedAt(WsdlPackage $package, \DateTime $startedAt)
+    {
+        return $this->updatePackage($package->setDocGenerationStartedAt($startedAt));
+    }
+    /**
+     * Update generation ended at
+     * @param WsdlPackage $package
      * @param \DateTime $endedAt
      * @param float $duration
      * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
@@ -173,6 +206,17 @@ class WsdlPackageRepository extends EntityRepository
             ->setGeneratedFolders($foldersCount)
             ->setGeneratedSize($size)
             ->setState(WsdlPackage::STATE_GENERATED));
+    }
+    /**
+     * Update doc generation ended at
+     * @param WsdlPackage $package
+     * @param \DateTime $endedAt
+     * @param float $duration
+     * @return mixed|\Doctrine\DBAL\Driver\Statement|NULL
+     */
+    public function updatePackageDocGenerationEndedAt(WsdlPackage $package, \DateTime $endedAt, $duration)
+    {
+        return $this->updatePackage($package->setDocGenerationEndedAt($endedAt)->setDocGenerationDuration($duration));
     }
     /**
      * @param WsdlPackage $package

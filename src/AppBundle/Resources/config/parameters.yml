@@ -9,11 +9,12 @@ parameters:
     email.from_name:  'Providr.IO'
 
     #wsdls
-    web_directory: '%kernel.root_dir%/../web'
-    upload_directory: '%web_directory%/../web/uploads'
+    web_directory: '%kernel.project_dir%/web'
+    upload_directory: '%kernel.project_dir%/web/uploads'
     wsdl_directory: 'wsdls'
     wsdl_versions_directory: 'versions'
     wsdl_packages_directory: 'packages'
+    sami: '%php_path% %kernel.project_dir%/src/AppBundle/Resources/sami/bin/sami.phar -q'
 
     # pingomatic
     # see https://inkplant.com/code/blog-ping

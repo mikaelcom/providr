@@ -17,6 +17,8 @@ use AppBundle\Entity\WsdlVersion;
 use AppBundle\Entity\WsdlPackage;
 use AppBundle\File\WsdlFile;
 use AppBundle\File\WsdlVersionFile;
+use AppBundle\Sami\Service as SamiService;
+use AppBundle\File\WsdlPackageContainerAwareFile;
 
 abstract class AbstractCommand extends ContainerAwareCommand
 {
@@ -85,6 +87,13 @@ abstract class AbstractCommand extends ContainerAwareCommand
         return $this->get('providr.emailer');
     }
     /**
+     * @return SamiService
+     */
+    protected function getSami()
+    {
+        return $this->get('providr.sami');
+    }
+    /**
      * @param Wsdl $wsdl
      * @return WsdlFile
      */
@@ -109,6 +118,15 @@ abstract class AbstractCommand extends ContainerAwareCommand
     protected function getWsdlPackageFile(WsdlPackage $wsdlPackage, WsdlVersionFile $versionFile)
     {
         return $this->get('providr.basic_wsdl_package_file')->setPackage($wsdlPackage)->setWsdlVersionFile($versionFile);
+    }
+    /**
+     * @param WsdlPackage $wsdlPackage
+     * @param WsdlVersionFile $versionFile
+     * @return WsdlPackageContainerAwareFile
+     */
+    protected function getWsdlPackageContainerAwareFile(WsdlPackage $wsdlPackage)
+    {
+        return $this->get('providr.wsdl_package_file')->setPackage($wsdlPackage);
     }
     /**
      * @param string $id
