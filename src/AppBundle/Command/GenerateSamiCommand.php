@@ -10,8 +10,6 @@ use AppBundle\Event\PackageDocGenerationEndsEvent;
 
 class GenerateSamiCommand extends AbstractCommand
 {
-    const MODE_ALL = 'all';
-    const MODE_PACKAGE = 'package';
     /**
      * {@inheritDoc}
      * @see \Symfony\Component\Console\Command\Command::configure()
