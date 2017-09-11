@@ -190,7 +190,7 @@ body.admin_user_billing_upgrade .method-form ul {
     -webkit-transition: all 0.25s; /* Safari 3.1 to 6.0 */
     transition: all 0.25s;
 }
-.tab-documentation #left-column .file-manager .folder-list li.opened .fa.fa-play {
+.tab-documentation #left-column .file-manager .folder-list li.opened > .hd > .fa.fa-play {
     -ms-transform: rotate(90deg); /* IE 9 */
     -webkit-transform: rotate(90deg); /* Chrome, Safari, Opera */
     transform: rotate(90deg);
