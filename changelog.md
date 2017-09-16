@@ -1,5 +1,8 @@
 # Releases
 
+## 2.0.2 - 2017-09-17
+- Update dependencies versions such as wsdltophp/packagegenerator to 2.8.5
+
 ## 2.0.1 - 2017-08-14
 - On recurring payment validation, billingPlanEndAt date must be updated, add renewPlanEndAt method in User class
 
