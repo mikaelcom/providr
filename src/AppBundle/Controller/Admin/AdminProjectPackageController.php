@@ -117,14 +117,15 @@ class AdminProjectPackageController extends AdminController
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, $dirName);
     }
     /**
-     * @Route("/{packageId}/documentation", name="admin_view_project_package_documentation", requirements={"packageId":"\d+"})
+     * @Route("/{packageId}/documentation/{fileName}", name="admin_view_project_package_documentation", requirements={"packageId":"\d+","fileName":".*"})
      * @Method({"GET"})
      */
-    public function viewDocumentationAction(Request $request)
+    public function viewDocumentationAction(Request $request, $fileName)
     {
         $package = $this->getPackage($request);
         return $this->renderProject($request, $package->getWsdlVersion()->getWsdl(), $package->getWsdlVersion(), $package, '', '', [
             'tab' => 'documentation',
+            'docFileName' => $fileName,
         ]);
     }
     /**

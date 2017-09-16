@@ -41,6 +41,8 @@ class Parameter extends AbstractGeneratedStruct
             if (preg_match(sprintf('/@param\s(.*)\s\$%s\n/i', $this->getName()), $annotations, $matches)) {
                 $type = $matches[1];
             }
+        } elseif ($type instanceof \ReflectionType) {
+            $type = $type->__toString();
         }
         return $type;
     }

@@ -95,3 +95,7 @@ services:
     providr.forms:
         class: AppBundle\Form\Service
         arguments: ['@request_stack', '@form.factory']
+    # Process Sami
+    providr.sami:
+        class: AppBundle\Sami\Service
+        arguments: ['%sami%']

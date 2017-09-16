@@ -49,10 +49,6 @@ body[class*="_view_project"] .project-content .ibox-content.file-content {
     border: none;
 }
 
-body[class*="view_project_package_options"] .project-content.tab-options dd:not(:last-child ) {
-    margin-bottom: 15px;
-}
-
 .stripe-logo {
     background-image: url(../images/payment/cards.png);
     background-color: transparent;
@@ -183,4 +179,81 @@ body.admin_user_billing_upgrade .method-form ul {
 
 *[data-toggle="modal"]:focus {
     outline: none;
+}
+
+.tab-documentation #left-column .file-manager hr {
+    margin-top: 18px;
+}
+
+.tab-documentation #left-column .file-manager .folder-list li .fa.fa-play {
+    display: inline-block;
+    -webkit-transition: all 0.25s; /* Safari 3.1 to 6.0 */
+    transition: all 0.25s;
+}
+.tab-documentation #left-column .file-manager .folder-list li.opened > .hd > .fa.fa-play {
+    -ms-transform: rotate(90deg); /* IE 9 */
+    -webkit-transform: rotate(90deg); /* Chrome, Safari, Opera */
+    transform: rotate(90deg);
+}
+
+.tab-documentation #left-column .file-manager .folder-list li.opened > div > a {
+    font-weight: bold;
+}
+
+.tab-documentation #left-column .file-manager .folder-list li .bd {
+    display: none;
+}
+
+.tab-documentation #left-column .file-manager .folder-list li a {
+    display: inline-block;
+}
+
+.tab-documentation #left-column .file-manager .folder-list li.not-matching {
+    display: none;
+}
+
+.tab-documentation #left-column .file-manager .folder-list li a[href="#"] {
+    cursor: default;
+}
+
+.tab-documentation #left-column .file-manager .folder-list li a.selected {
+    color: #1ab394!important;
+    font-weight: bold;
+}
+
+.tab-documentation #left-column .file-manager .folder-list li a.selected i {
+    color: #1ab394!important;
+}
+
+.tab-documentation #right-column #method-details .location {
+    font-size: x-small;
+    font-style: italic;
+}
+
+.tab-documentation #right-column #method-details .method-item {
+    padding: 0px 5px;
+}
+
+.tab-documentation #right-column #method-details .method-item:hover {
+    background-color: rgba(232, 231, 231, 0.35);
+}
+
+.tab-documentation #right-column #method-details .method-item span.code {
+    line-height: 1.3;
+    background-color: #EEEEEE;
+    display: block;
+    padding: 10px 5px;
+}
+
+.tab-documentation #right-column #method-details .method-item .table {
+    margin-bottom: 5px;
+}
+
+.tab-documentation #right-column #page-content .page-header {
+    margin-top: 0;
+}
+
+.tab-documentation #right-column #page-content a abbr {
+    border-bottom: none;
+    cursor: pointer;
 }

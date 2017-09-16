@@ -4,6 +4,7 @@ namespace AppBundle\Command;
 
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Command\Command;
 use Doctrine\Common\Collections\ArrayCollection;
 
 class SendEmailsCommand extends AbstractCommand
@@ -14,7 +15,7 @@ class SendEmailsCommand extends AbstractCommand
     private $emails;
     /**
      * {@inheritDoc}
-     * @see \Symfony\Component\Console\Command\Command::configure()
+     * @see Command::configure()
      */
     protected function configure()
     {
@@ -22,7 +23,7 @@ class SendEmailsCommand extends AbstractCommand
         $this->setName('providr:send:emails')->setDescription('Send providr\'s emails');
     }
     /**
-     * @see \Sdc\AppBundle\Command\Command::execute()
+     * @see Command::execute()
      */
     protected function execute(InputInterface $input, OutputInterface $output)
     {

@@ -83,10 +83,6 @@ body[class*="_view_project"] .project-content .ibox-content.file-content {
     border: none;
 }
 
-body[class*="view_project_package_options"] .project-content.tab-options dd:not(:last-child ) {
-    margin-bottom: 15px;
-}
-
 body[class*="_view_project"].landing-page .project-content .nav>li>a {
     padding: 10px 20px 10px 25px;
 }
@@ -146,4 +142,8 @@ body.public_view_user_profile .table>tbody>tr:first-child>td {
     color: #1ab394;
     -webkit-animation-name: tada;
     animation-name: tada;
+}
+
+.modal .btn-primary.confirmVote {
+    padding: 6px 12px;
 }

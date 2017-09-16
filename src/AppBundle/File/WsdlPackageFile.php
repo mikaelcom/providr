@@ -8,9 +8,12 @@ use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 use Composer\Package\Archiver\ZipArchiver;
 use Symfony\Component\Filesystem\Exception\IOException;
+use WsdlToPhp\PhpGenerator\Component\PhpFile;
+use AppBundle\Sami\ConfigFile;
 
 class WsdlPackageFile extends AbstractFile
 {
+    const DOC_DIR = 'doc';
     /**
      * @var WsdlPackage
      */
@@ -24,7 +27,17 @@ class WsdlPackageFile extends AbstractFile
      */
     public function createZipFile()
     {
-        return (new ZipArchiver())->archive($this->getPackageDir(), $this->getZipPath(), 'zip');
+        return (new ZipArchiver())->archive($this->getPackageDir(), $this->getZipPath(), 'zip', [
+            self::DOC_DIR,
+        ]);
+    }
+    /**
+     * @return string
+     */
+    public function createSamiFile()
+    {
+        $phpFile = new ConfigFile($this);
+        return $this->fs->dumpFile($this->getSamiPath(), $phpFile->toString());
     }
     /**
      * @throws IOException
@@ -81,6 +94,33 @@ class WsdlPackageFile extends AbstractFile
         return sprintf('%s/composer.json', $this->getPackageDir());
     }
     /**
+     * doc directory path
+     * @return string
+     */
+    public function getDocDir()
+    {
+        $docDir = sprintf('%s/%s', $this->getPackageDir(), self::DOC_DIR);
+        if (!$this->fs->exists($docDir)) {
+            $this->fs->mkdir($docDir);
+        }
+        return $docDir;
+    }
+    /**
+     * doc directory path
+     * @param string $fileName
+     * @return string
+     */
+    public function getDocFileContent($fileName)
+    {
+        $docContent = '';
+        $docDir = $this->getDocDir();
+        $filePath = realpath(sprintf('%s/%s', $docDir, $fileName));
+        if (file_exists($filePath)) {
+            $docContent = file_get_contents($filePath);
+        }
+        return $docContent;
+    }
+    /**
      * vendor/autoload.php file path
      * @return string
      */
@@ -123,7 +163,7 @@ class WsdlPackageFile extends AbstractFile
     public function getFiles($from = '')
     {
         $dir = sprintf('%s/%s', $this->getPackageDir(), $from);
-        return is_dir($dir) ? (new Finder())->in($dir)->depth(0)->sortByName() : [];
+        return is_dir($dir) ? (new Finder())->in($dir)->exclude(self::DOC_DIR)->depth(0)->sortByName() : [];
     }
     /**
      * @throws UndefinedPropertyException
@@ -165,6 +205,14 @@ class WsdlPackageFile extends AbstractFile
         return $this->getSize($this->getPackageDir(), 'src');
     }
     /**
+     * Sami file path
+     * @return string
+     */
+    public function getSamiPath()
+    {
+        return sprintf('%s/../sami-%s.php', $this->getPackageDir(), $this->package->getId());
+    }
+    /**
      * tutorial.php file path
      * @return string
      */
@@ -201,9 +249,9 @@ class WsdlPackageFile extends AbstractFile
     /**
      * @return boolean
      */
-    public function isVendorAutoloadFileCreated()
+    public function isSamiFileCreated()
     {
-        return realpath($this->getVendorAutoloadPath()) !== false;
+        return realpath($this->getSamiPath()) !== false;
     }
     /**
      * @return boolean
@@ -211,6 +259,13 @@ class WsdlPackageFile extends AbstractFile
     public function isTutorialFileCreated()
     {
         return realpath($this->getTutorialPath()) !== false;
+    }
+    /**
+     * @return boolean
+     */
+    public function isVendorAutoloadFileCreated()
+    {
+        return realpath($this->getVendorAutoloadPath()) !== false;
     }
     /**
      * @return boolean
