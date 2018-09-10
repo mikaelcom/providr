@@ -138,7 +138,7 @@ sonata_admin:
 fos_elastica:
     clients:
         default:
-            host: localhost
+            host: '%es_host%'
             port: 9200
             username: 'providr'
             password: '%es_password%'
