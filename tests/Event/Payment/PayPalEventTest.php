@@ -114,4 +114,16 @@ class PayPalEventTest extends AbstractPaymentEventTest
     {
         return new PayPalEvent(json_decode($this->getResourceContent($eventResource), true));
     }
+    /**
+     *
+     */
+    public function testRecurringPaymentDetails()
+    {
+        $event = $this->getEvent('event.recurring_payment.json');
+        $this->assertSame(PayPalEvent::INVOICE_TITLE, $event->getInvoiceTitle());
+        $this->assertSame(500, $event->getAmount());
+        $this->assertSame('2TY4695841017274S', $event->getInvoiceToken());
+        $this->assertSame(UpgradePlan::PLAN_PRIVATE, $event->getPlan());
+        $this->assertSame(PayPalManager::METHOD, $event->getMethod());
+    }
 }
