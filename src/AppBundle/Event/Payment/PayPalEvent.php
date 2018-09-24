@@ -105,7 +105,7 @@ class PayPalEvent extends AbstractPaymentEvent
      */
     public function isPayPalIpnEventForProvidrPayment()
     {
-        return $this->getCustomValue(self::PROVIDR_PAYPAL_IPN_EVENT, false) === true;
+        return $this->getCustomValue(self::PROVIDR_PAYPAL_IPN_EVENT, false) === true || self::PAYPAL_RECURRING_PAYMENT === $this->getType();
     }
     /**
      * @return string
