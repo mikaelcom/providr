@@ -38,10 +38,10 @@ return [
     // and store them locally
     'connections'      => [
         'production' => [
-            'host'      => 'sd-47527.dedibox.fr',
+            'host'      => 'localhost',
             'username'  => 'providr',
-            'password'  => 'pr0v1d3r10',
-            'key'       => '',
+            'password'  => '',
+            'key'       => '~/.ssh/id_rsa',
             'keyphrase' => '',
             'agent'     => '',
             'db_role'   => true,

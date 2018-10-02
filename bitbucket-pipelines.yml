@@ -13,4 +13,4 @@ pipelines:
         deployment: staging
         script:
         - apt-get update -y && apt-get install -y ssh
-        - ssh providr@providr.io "cd ~/deployment && rocketeer deploy --branch=master --stage=develop"
+        - ssh providr@providr.io "cd ~/deployment && rocketeer deploy --branch=develop --stage=develop"
