@@ -28,3 +28,4 @@ web/css
 /web/uploads/*
 !/web/uploads/.htaccess
 code-coverage/
+.idea

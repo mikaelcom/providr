@@ -1,0 +1,16 @@
+image: atlassian/default-image:2
+
+pipelines:
+  branches:
+    master:
+    - step:
+        deployment: production
+        script:
+        - apt-get update -y && apt-get install -y ssh
+        - ssh providr@providr.io "cd ~/deployment && rocketeer deploy --branch=master --stage=production"
+    develop:
+    - step:
+        deployment: staging
+        script:
+        - apt-get update -y && apt-get install -y ssh
+        - ssh providr@providr.io "cd ~/deployment && rocketeer deploy --branch=master --stage=develop"
