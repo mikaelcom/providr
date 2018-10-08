@@ -1,4 +1,4 @@
-FROM php:7.2-apache as php
+FROM php:7.1-apache as php
 
 RUN apt-get update \
     && apt-get upgrade -yq \
@@ -18,19 +18,7 @@ WORKDIR /var/www/html
 ENV COMPOSER_ALLOW_SUPERUSER=1
 ARG APP_ENV=dev
 
-# prevent the reinstallation of vendors at every changes in the source code
-COPY composer.json composer.lock bower.json .bowerrc ./
-RUN composer install --prefer-dist --no-autoloader --no-scripts --no-progress --no-suggest; \
-	composer clear-cache; \
-	bower install --allow-root
-
 COPY . ./
-
-RUN composer dump-autoload --classmap-authoritative; \
-	composer run-script post-install-cmd; \
-	chmod +x bin/console; \
-	bin/console assets: --symlink; \
-    bin/console assetic:dump
 
 RUN a2enmod rewrite \
     && usermod -u 1000 www-data \
