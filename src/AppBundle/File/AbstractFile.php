@@ -31,7 +31,7 @@ abstract class AbstractFile
     public function __construct($webDirectory, $targetDirectory)
     {
         if (empty($this->webDirectory = realpath($webDirectory))) {
-            throw new IOException('Unable to find web directory');
+            throw new IOException(sprintf('Unable to find web directory (%s)', $webDirectory));
         }
         $this->directory = $targetDirectory;
         $this->fs = new Filesystem();

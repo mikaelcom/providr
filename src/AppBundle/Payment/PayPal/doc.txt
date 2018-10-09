@@ -20,7 +20,7 @@ parameters.yml
             # email ID : preview@wsdltophp.com
             username: preview_api1.wsdltophp.com
             password: 1367746089
-            signaure: AFsIl9kIugB84i2pMtMmYsG.7AvnAyk4bwv.rFVhxUA8TQ0XqvsOF5wA
+            signature: AFsIl9kIugB84i2pMtMmYsG.7AvnAyk4bwv.rFVhxUA8TQ0XqvsOF5wA
 
 POST IPN after do reference transaction:
 Array

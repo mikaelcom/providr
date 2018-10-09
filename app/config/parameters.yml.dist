@@ -37,6 +37,7 @@ parameters:
     # ES
     es_enabled:      true
     es_password: 		 null
+    es_host: 		 localhost
 
     # PHP7 bin path
     php_path:        null

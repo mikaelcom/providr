@@ -2,6 +2,7 @@
 
 namespace AppBundle\Event\Payment;
 
+use AppBundle\Entity\UpgradePlan;
 use AppBundle\Payment\PayPal\PayPalManager;
 use PayPal\EnumType\PaymentStatusCodeType;
 
@@ -45,7 +46,7 @@ class PayPalEvent extends AbstractPaymentEvent
      * Recurring payment received
      * @var string
      */
-    const PAYPAL_RECURRING_PAYMENT_RECEIVED = 'recurring_payment';
+    const PAYPAL_RECURRING_PAYMENT = 'recurring_payment';
     /**
      * Recurring payment expired
      * @var string
@@ -80,6 +81,14 @@ class PayPalEvent extends AbstractPaymentEvent
      */
     const PROVIDR_PAYPAL_IPN_EVENT = 'payPalProvidrIpnEvent';
     /**
+     * @var string
+     */
+    const PAYPAL_PAYMENT_CYCLE_MONTHLY = 'Monthly';
+    /**
+     * @var string
+     */
+    const PAYPAL_PAYMENT_CYCLE_YEARLY = 'Yearly';
+    /**
      * @var string[]
      */
     private $event;
@@ -96,7 +105,7 @@ class PayPalEvent extends AbstractPaymentEvent
      */
     public function isPayPalIpnEventForProvidrPayment()
     {
-        return $this->getCustomValue(self::PROVIDR_PAYPAL_IPN_EVENT, false) === true;
+        return $this->getCustomValue(self::PROVIDR_PAYPAL_IPN_EVENT, false) === true || self::PAYPAL_RECURRING_PAYMENT === $this->getType();
     }
     /**
      * @return string
@@ -131,6 +140,14 @@ class PayPalEvent extends AbstractPaymentEvent
             case self::PAYPAL_SUBSCRIPTION_PAYMENT:
             case self::PAYPAL_EXPRESS_CHECKOUT:
                 $plan = $this->getCustomValue(self::PLAN_TOKEN_KEY);
+                break;
+            case self::PAYPAL_RECURRING_PAYMENT:
+                switch ($this->getValue('payment_cycle')) {
+                    case self::PAYPAL_PAYMENT_CYCLE_MONTHLY:
+                    case self::PAYPAL_PAYMENT_CYCLE_YEARLY:
+                        $plan = UpgradePlan::PLAN_PRIVATE;
+                        break;
+                }
                 break;
         }
         return $plan;
@@ -219,6 +236,7 @@ class PayPalEvent extends AbstractPaymentEvent
             case self::PAYPAL_EXPRESS_CHECKOUT:
                 $token = $this->getCustomValue(self::SUBSCRIPTION_TOKEN_KEY);
                 break;
+            case self::PAYPAL_RECURRING_PAYMENT:
             case self::PAYPAL_RECURRING_PAYMENT_PROFILE_CREATED:
                 return $this->getValue('recurring_payment_id');
                 break;

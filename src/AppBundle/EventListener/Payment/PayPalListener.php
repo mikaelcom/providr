@@ -46,6 +46,16 @@ class PayPalListener extends PaymentListener
     }
     /**
      * https://developer.paypal.com/webapps/developer/docs/classic/ipn/integration-guide/IPNandPDTVariables/#ipn-transaction-types
+     * Monthly subscription paid for Website Payments Pro, Reference transactions, or Billing Agreement payments
+     * @param PayPalEvent $event
+     */
+    protected function onPayPalEventRecurringPayment(PayPalEvent $event)
+    {
+        $this->dispatchPlanSubscribed($event);
+        $this->dispatchInvoicePaid($event);
+    }
+    /**
+     * https://developer.paypal.com/webapps/developer/docs/classic/ipn/integration-guide/IPNandPDTVariables/#ipn-transaction-types
      * 	Payment received for a single item; source is Express Checkout
      * @param PayPalEvent $event
      */
