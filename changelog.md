@@ -1,5 +1,12 @@
 # Releases
 
+## 2.0.3 - 2018-10-09
+- Handle PayPal recurring payment event
+- Improve IOException message
+- Add docker settings
+- Use parameter for ES host
+- Define MySQL server version to avoid useless Doctrine query
+
 ## 2.0.2 - 2017-09-17
 - Update dependencies versions such as wsdltophp/packagegenerator to 2.8.5
 
