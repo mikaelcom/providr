@@ -22,7 +22,7 @@ class VersionCreation extends PackageCreation
      */
     public $content;
     /**
-     * @Assert\File(mimeTypes={"application/xml","application/zip"})
+     * @Assert\File(mimeTypes={"application/xml","text/xml","application/zip"})
      *
      * @var string
      */
