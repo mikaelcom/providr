@@ -18,7 +18,6 @@ use App\ClassInspector\Struct;
 use App\ClassInspector\StructArray;
 use App\ClassInspector\StructEnum;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use WsdlToPhp\PackageBase\AbstractSoapClientBase;
 
 /**
  * @Route("/admin/project/{id}/version/{versionId}/package", requirements={"id":"\d+","versionId":"\d+"})
@@ -236,17 +235,13 @@ class AdminProjectPackageController extends AdminController
      */
     public function postExecutionRequestAction(Request $request, $operation)
     {
-        $package = $this->getPackage($request);
-        $this->setWsdl($package->getWsdlVersion()
-            ->getWsdl())
-            ->setWsdlVersion($package->getWsdlVersion())
-            ->setWsdlPackage($package);
-        $classInspector = $this->getPackageInspector($package);
-        $form = $this->createExecutionForm($classInspector, $operation)->getForm();
-        $form->handleRequest($request);
-        /* @var AbstractSoapClientBase $service */
+        $this
+            ->setWsdlPackage($package = $this->getPackage($request))
+            ->setWsdlVersion($version = $package->getWsdlVersion())
+            ->setWsdl($version->getWsdl());
+
         try {
-            $service = $this->gePackageCaller()->callOperation($package, $operation, $form->getData());
+            $service = $this->gePackageCaller()->callOperation($package, $operation, $request->request->all()['form']);
 
             return new JsonResponse([
                 'lastXmlResponse' => trim($service->getLastResponse()),

@@ -1,15 +1,16 @@
 <?php
 
 $finder = PhpCsFixer\Finder::create()
-    ->exclude('vendor')
+    ->exclude('assets')
+    ->exclude('bin')
     ->exclude('node_modules')
+    ->exclude('public')
+    ->exclude('translations')
+    ->exclude('vendor')
     ->exclude('.rocketeer')
     ->exclude('.docker')
-    ->exclude('bin')
-    ->exclude('public')
     ->exclude('var')
-    ->exclude('tests/Gps/*.gpx')
-    ->exclude('tests/Gps/*.kml')
+    ->exclude('tests/resources')
     ->in(__DIR__);
 
 return PhpCsFixer\Config::create()
