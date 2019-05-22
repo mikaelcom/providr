@@ -33,7 +33,6 @@ class PayPalListener extends PaymentListener
 
     /**
      * @param PayPalEvent $event
-     * @return null
      */
     protected function onPayPalEventUnHandledEvent(PayPalEvent $event)
     {

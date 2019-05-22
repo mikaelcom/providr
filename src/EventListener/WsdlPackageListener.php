@@ -2,7 +2,6 @@
 
 namespace App\EventListener;
 
-use App\File\WsdlPackageContainerAwareFile;
 use App\Event\DeletePackageEvent;
 
 class WsdlPackageListener extends AbstractListener

@@ -27,9 +27,11 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
     {
         return $this->wsdlPackageFile
             ->setPackage($package ?? $this->entity)
-            ->setWsdlVersionFile($this->wsdlVersionFile
+            ->setWsdlVersionFile(
+                $this->wsdlVersionFile
                 ->setWsdl(($package ?? $this->entity)->getWsdlVersion())
-                ->setWsdlFile($this->wsdlFile
+                ->setWsdlFile(
+                    $this->wsdlFile
                     ->setWsdl(($package ?? $this->entity)->getWsdlVersion()->getWsdl())
                 )
             );

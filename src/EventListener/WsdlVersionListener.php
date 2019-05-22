@@ -2,7 +2,6 @@
 
 namespace App\EventListener;
 
-use App\File\WsdlVersionContainerAwareFile;
 use App\Event\DeleteVersionEvent;
 
 class WsdlVersionListener extends AbstractListener

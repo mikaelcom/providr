@@ -112,6 +112,7 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
      * @param bool $onlyNames
      *
      * @return Struct[]
+     *
      * @throws \ReflectionException
      */
     final public function getChildrenClasses($onlyNames = false)
@@ -163,6 +164,7 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
 
     /**
      * @return ReflectionClass|null
+     *
      * @throws \ReflectionException
      */
     public function getStructClass()
@@ -188,6 +190,7 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
 
     /**
      * @return ReflectionClass|null
+     *
      * @throws \ReflectionException
      */
     public function getEnumClass()
@@ -214,6 +217,7 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
 
     /**
      * @return ReflectionClass|null
+     *
      * @throws \ReflectionException
      */
     public function getArrayClass()

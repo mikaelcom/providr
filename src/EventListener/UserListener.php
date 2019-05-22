@@ -4,7 +4,6 @@ namespace App\EventListener;
 
 use FOS\UserBundle\Event\GetResponseNullableUserEvent;
 use Symfony\Component\HttpFoundation\Response;
-use Psr\Container\ContainerInterface;
 use Twig\Environment;
 
 class UserListener

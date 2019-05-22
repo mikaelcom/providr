@@ -7,7 +7,6 @@ use Symfony\Component\HttpFoundation\Request;
 use App\Form\Type\VoteFormType;
 use App\Entity\FeatureVote;
 
-
 /**
  * @Route("", name="homepage", methods={"GET"})
  */

@@ -2,15 +2,7 @@
 
 namespace App\Controller\Admin;
 
-use App\File\WsdlContainerAwareFile;
-use App\File\WsdlPackageContainerAwareFile;
-use App\File\WsdlVersionContainerAwareFile;
-use App\Form\DataToStructMapper;
-use App\ServiceType\ServiceCaller;
 use InvalidArgumentException;
-use Knp\Component\Pager\PaginatorInterface;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
-use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -25,7 +17,6 @@ use App\ClassInspector\AbstractGeneratedStruct;
 use App\ClassInspector\Struct;
 use App\ClassInspector\StructArray;
 use App\ClassInspector\StructEnum;
-use App\Form\StructFieldGenerator;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use WsdlToPhp\PackageBase\AbstractSoapClientBase;
 

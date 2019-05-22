@@ -31,8 +31,8 @@ class GenerateSamiCommand extends AbstractCommand
         string $env,
         Service $sami,
         WsdlPackageContainerAwareFile $wsdlPackageContainerAwareFile,
-        $name = null)
-    {
+        $name = null
+    ) {
         parent::__construct($eventDispatcher, $registry, $env, $name);
         $this->sami = $sami;
         $this->wsdlPackageContainerAwareFile = $wsdlPackageContainerAwareFile;

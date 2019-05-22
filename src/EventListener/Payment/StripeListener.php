@@ -31,7 +31,6 @@ class StripeListener extends PaymentListener
 
     /**
      * @param StripeEvent $event
-     * @return null
      */
     protected function onStripeEventUnHandledEvent(StripeEvent $event)
     {

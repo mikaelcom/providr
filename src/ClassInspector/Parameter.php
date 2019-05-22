@@ -67,6 +67,7 @@ class Parameter extends AbstractGeneratedStruct
 
     /**
      * @return string
+     *
      * @throws \App\Exception\UndefinedPropertyException
      */
     protected function getFilePath()

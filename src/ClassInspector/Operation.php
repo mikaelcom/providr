@@ -127,6 +127,7 @@ class Operation extends AbstractInspectorAware
 
     /**
      * @return SoapHeader[]
+     *
      * @throws \ReflectionException
      */
     public function getSoapHeaders()

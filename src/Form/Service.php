@@ -27,8 +27,7 @@ class Service
     public function __construct(
         RequestStack $request,
         FormFactoryInterface $formFactory
-    )
-    {
+    ) {
         $this->request = $request;
         $this->formFactory = $formFactory;
     }

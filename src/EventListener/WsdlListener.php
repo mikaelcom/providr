@@ -2,7 +2,6 @@
 
 namespace App\EventListener;
 
-use App\File\WsdlContainerAwareFile;
 use App\Event\DeleteWsdlEvent;
 use App\Event\UpdateWsdlContentEvent;
 use App\Entity\WsdlVersion;
@@ -23,6 +22,7 @@ class WsdlListener extends AbstractListener
 
     /**
      * @param UpdateWsdlContentEvent $event
+     *
      * @throws \Doctrine\ORM\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
      * @throws \Twig\Error\LoaderError

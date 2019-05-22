@@ -48,6 +48,7 @@ class AdminUserBillingController extends AdminUserController
      * @param Request $request
      *
      * @return RedirectResponse|Response
+     *
      * @throws Exception
      */
     public function updateUserBillingAction(Request $request)

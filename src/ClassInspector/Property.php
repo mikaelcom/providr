@@ -115,6 +115,7 @@ class Property extends AbstractGeneratedStruct
 
     /**
      * @return bool
+     *
      * @throws \ReflectionException
      */
     public function isValueAnEnumerationValue()
@@ -128,6 +129,7 @@ class Property extends AbstractGeneratedStruct
 
     /**
      * @return array
+     *
      * @throws \ReflectionException
      */
     public function getUsedEnumerationValues()
@@ -152,6 +154,7 @@ class Property extends AbstractGeneratedStruct
 
     /**
      * @return string
+     *
      * @throws \App\Exception\UndefinedPropertyException
      */
     protected function getFilePath()

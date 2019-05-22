@@ -108,6 +108,7 @@ class Inspector
      * @param string $operationName
      *
      * @return Operation
+     *
      * @throws \ReflectionException
      */
     public function getServicesOperation($operationName)

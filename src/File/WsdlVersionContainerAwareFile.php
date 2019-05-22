@@ -35,7 +35,8 @@ class WsdlVersionContainerAwareFile extends AbstractContainerAwareFile
     {
         return $this->wsdlVersionFile
             ->setWsdl($version ?? $this->entity)
-            ->setWsdlFile($this->wsdlFile
+            ->setWsdlFile(
+                $this->wsdlFile
                 ->setWsdl(($version ?? $this->entity)->getWsdl())
             );
     }

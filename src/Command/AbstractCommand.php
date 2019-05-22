@@ -34,8 +34,8 @@ abstract class AbstractCommand extends Command
         EventDispatcherInterface $eventDispatcher,
         ManagerRegistry $registry,
         string $env,
-        $name = null)
-    {
+        $name = null
+    ) {
         parent::__construct($name);
         $this->env = $env;
         $this->registry = $registry;

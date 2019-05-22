@@ -28,8 +28,7 @@ class SendEmailsCommand extends AbstractCommand
         string $env,
         Emailer $emailer,
         $name = null
-    )
-    {
+    ) {
         parent::__construct($eventDispatcher, $registry, $env, $name);
         $this->emailer = $emailer;
     }

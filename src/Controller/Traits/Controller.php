@@ -29,7 +29,6 @@ use App\ServiceType\ServiceCaller;
 
 trait Controller
 {
-
     /**
      * @var PaginatorInterface
      */
@@ -91,8 +90,7 @@ trait Controller
         ServiceCaller $serviceCaller,
         EventDispatcherInterface $eventDispatcher,
         StructFieldGenerator $structFieldGenerator
-    )
-    {
+    ) {
         $this->paginator = $paginator;
         $this->stack = $stack;
         $this->wsdlPackageFile = $wsdlPackageFile;
@@ -104,6 +102,7 @@ trait Controller
         $this->eventDispatcher = $eventDispatcher;
         $this->structFieldGenerator = $structFieldGenerator;
     }
+
     /**
      * Used to pass some default parameters.
      *
@@ -294,7 +293,7 @@ trait Controller
 
     /**
      * @param string $name
-     * @param Event $event
+     * @param Event  $event
      *
      * @return
      */

@@ -17,7 +17,6 @@ use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 class DetectWsdlUpdateCommand extends AbstractCommand
 {
-
     protected $wsdlPackageRepository;
     protected $wsdlFile;
     protected $wsdlVersionFile;
@@ -31,13 +30,14 @@ class DetectWsdlUpdateCommand extends AbstractCommand
         WsdlVersionFile $wsdlVersionFile,
         WsdlPackageFile $wsdlPackageFile,
         ContainerInterface $container,
-        string $name = null)
-    {
+        string $name = null
+    ) {
         parent::__construct($eventDispatcher, $registry, $env, $name);
         $this->wsdlFile = $wsdlFile;
         $this->wsdlVersionFile = $wsdlVersionFile;
         $this->wsdlPackageFile = $wsdlPackageFile;
     }
+
     /**
      * {@inheritdoc}
      *

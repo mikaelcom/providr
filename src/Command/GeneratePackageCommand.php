@@ -29,7 +29,6 @@ use WsdlToPhp\PackageGenerator\Generator\Generator;
 
 class GeneratePackageCommand extends AbstractCommand
 {
-
     protected $wsdlPackageRepository;
     protected $wsdlFile;
     protected $wsdlVersionFile;
@@ -42,8 +41,8 @@ class GeneratePackageCommand extends AbstractCommand
         WsdlFile $wsdlFile,
         WsdlVersionFile $wsdlVersionFile,
         WsdlPackageFile $wsdlPackageFile,
-        string $name = null)
-    {
+        string $name = null
+    ) {
         parent::__construct($eventDispatcher, $registry, $env, $name);
         $this->wsdlFile = $wsdlFile;
         $this->wsdlVersionFile = $wsdlVersionFile;

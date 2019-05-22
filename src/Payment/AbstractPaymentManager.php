@@ -4,7 +4,6 @@ namespace App\Payment;
 
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
-use Symfony\Bridge\Twig\TwigEngine;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Routing\Router;
 use Monolog\Logger;
@@ -55,8 +54,7 @@ abstract class AbstractPaymentManager
         RouterInterface $router,
         LoggerInterface $logger,
         EventDispatcherInterface $eventDispatcher
-    )
-    {
+    ) {
         $this->twig = $twig;
         $this->settings = $settings;
         $this->section = $section;

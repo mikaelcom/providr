@@ -48,9 +48,10 @@ class DataToStructMapper
 
     /**
      * @param mixed[] $data
-     * @param string $operationName
+     * @param string  $operationName
      *
      * @return mixed
+     *
      * @throws \ReflectionException
      */
     protected function transformOperationData($data, $operationName)
@@ -59,11 +60,12 @@ class DataToStructMapper
     }
 
     /**
-     * @param mixed[] $data
+     * @param mixed[]                 $data
      * @param AbstractGeneratedStruct $struct
-     * @param bool $populateStructArray
+     * @param bool                    $populateStructArray
      *
      * @return mixed
+     *
      * @throws \ReflectionException
      */
     protected function transformStructData($data, AbstractGeneratedStruct $struct = null, $populateStructArray = false)

@@ -53,8 +53,7 @@ class Emailer
         Environment $twig,
         TranslatorInterface $translator,
         Swift_Mailer $mailer
-    )
-    {
+    ) {
         $this->fromEmail = $fromEmail;
         $this->fromName = $fromName;
         $this->registry = $registry;

@@ -7,7 +7,6 @@ use App\Entity\WsdlPackage;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use WsdlToPhp\PackageBase\AbstractSoapClientBase;
 use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
-use Psr\Container\ContainerInterface;
 use App\Event\SoapBeforeRequestEvent;
 use App\Event\SoapAfterRequestEvent;
 
@@ -25,8 +24,7 @@ class ServiceCaller
     public function __construct(
         DataToStructMapper $mapper,
         EventDispatcherInterface $eventDispatcher
-    )
-    {
+    ) {
         $this->mapper = $mapper;
         $this->eventDispatcher = $eventDispatcher;
     }

@@ -24,7 +24,6 @@ use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 abstract class AbstractListener
 {
-
     /**
      * @var AbstractContainerAwareFile
      */
@@ -74,8 +73,7 @@ abstract class AbstractListener
         Pingomatic $pingomatic,
         LoggerInterface $logger,
         string $env
-    )
-    {
+    ) {
         $this->registry = $registry;
         $this->file = $file;
         $this->eventDispatcher = $eventDispatcher;

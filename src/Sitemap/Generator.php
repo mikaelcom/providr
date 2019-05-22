@@ -35,8 +35,7 @@ class Generator
     public function __construct(
         RouterInterface $router,
         ManagerRegistry $registry
-    )
-    {
+    ) {
         $this->router = $router;
         $this->registry = $registry;
         $this->urlSet = new UrlSet();

@@ -2,7 +2,6 @@
 
 namespace App\Ping;
 
-use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Bridge\Twig\TwigEngine;
 use GuzzleHttp\Psr7\Request as HttpRequest;
@@ -34,8 +33,7 @@ class Pingomatic
         Environment $twig,
         LoggerInterface $logger,
         array $pingServices
-    )
-    {
+    ) {
         $this->twig = $twig;
         $this->log = $logger;
         $this->pingServices = $pingServices;

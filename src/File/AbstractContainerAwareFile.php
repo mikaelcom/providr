@@ -29,8 +29,8 @@ abstract class AbstractContainerAwareFile extends AbstractFile
         $targetDirectory,
         WsdlPackageFile $wsdlPackageFile,
         WsdlVersionFile $wsdlVersionFile,
-        WsdlFile $wsdlFile)
-    {
+        WsdlFile $wsdlFile
+    ) {
         parent::__construct($webDirectory, $targetDirectory);
         $this->wsdlFile = $wsdlFile;
         $this->wsdlVersionFile = $wsdlVersionFile;

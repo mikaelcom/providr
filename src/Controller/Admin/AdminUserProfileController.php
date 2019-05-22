@@ -54,6 +54,7 @@ class AdminUserProfileController extends AdminUserController
      * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|\Symfony\Component\HttpFoundation\Response
+     *
      * @throws \Exception
      */
     public function updateUserProfileAction(Request $request)
@@ -78,6 +79,7 @@ class AdminUserProfileController extends AdminUserController
      * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|\Symfony\Component\HttpFoundation\Response
+     *
      * @throws \Exception
      */
     public function updateUserProfilePasswordAction(Request $request)
@@ -86,7 +88,7 @@ class AdminUserProfileController extends AdminUserController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $user = $form->getData();
-            /**
+            /*
              * Update user.
              */
             $this->userManager->updateUser($user);
@@ -110,6 +112,7 @@ class AdminUserProfileController extends AdminUserController
      * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|\Symfony\Component\HttpFoundation\Response
+     *
      * @throws \Exception
      */
     public function deleteUserProfileAction(Request $request)

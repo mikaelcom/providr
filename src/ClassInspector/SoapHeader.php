@@ -33,10 +33,11 @@ class SoapHeader extends AbstractGeneratedStruct
 
     /**
      * @param Inspector $inspector
-     * @param string $name
-     * @param string $namespace
-     * @param string $classname
-     * @param bool $required
+     * @param string    $name
+     * @param string    $namespace
+     * @param string    $classname
+     * @param bool      $required
+     *
      * @throws \ReflectionException
      */
     public function __construct(Inspector $inspector, $name, $namespace, $classname, $required)

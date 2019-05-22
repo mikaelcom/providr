@@ -8,7 +8,6 @@ use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 use Composer\Package\Archiver\ZipArchiver;
 use App\Sami\ConfigFile;
-use InvalidArgumentException;
 
 class WsdlPackageFile extends AbstractFile
 {
