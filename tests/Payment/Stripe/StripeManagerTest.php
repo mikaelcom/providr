@@ -11,10 +11,12 @@ abstract class StripeManagerTest extends TestCase
     {
         return 'stripe';
     }
+
     /**
-     * @var StripeManager $stripeManager
+     * @var StripeManager
      */
     protected $stripeManager;
+
     public function setUp()
     {
         parent::setUp();

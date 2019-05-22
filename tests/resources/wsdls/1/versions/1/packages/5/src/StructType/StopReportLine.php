@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for StopReportLine StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:StopReportLine
- * @subpackage Structs
+ * - type: tns:StopReportLine.
  */
 class StopReportLine extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class StopReportLine extends AbstractStructBase
      * The Stop
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\GeocodeOutputLocation
      */
     public $Stop;
@@ -25,7 +25,8 @@ class StopReportLine extends AbstractStructBase
      * The LMiles
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $LMiles;
@@ -33,7 +34,8 @@ class StopReportLine extends AbstractStructBase
      * The TMiles
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $TMiles;
@@ -41,7 +43,8 @@ class StopReportLine extends AbstractStructBase
      * The LCostMile
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $LCostMile;
@@ -49,7 +52,8 @@ class StopReportLine extends AbstractStructBase
      * The TCostMile
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $TCostMile;
@@ -57,7 +61,8 @@ class StopReportLine extends AbstractStructBase
      * The LHours
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $LHours;
@@ -65,7 +70,8 @@ class StopReportLine extends AbstractStructBase
      * The THours
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $THours;
@@ -73,7 +79,8 @@ class StopReportLine extends AbstractStructBase
      * The LTolls
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $LTolls;
@@ -81,7 +88,8 @@ class StopReportLine extends AbstractStructBase
      * The TTolls
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $TTolls;
@@ -89,7 +97,8 @@ class StopReportLine extends AbstractStructBase
      * The LEstghg
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $LEstghg;
@@ -97,7 +106,8 @@ class StopReportLine extends AbstractStructBase
      * The TEstghg
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $TEstghg;
@@ -105,12 +115,15 @@ class StopReportLine extends AbstractStructBase
      * The EtaEtd
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $EtaEtd;
+
     /**
-     * Constructor method for StopReportLine
+     * Constructor method for StopReportLine.
+     *
      * @uses StopReportLine::setStop()
      * @uses StopReportLine::setLMiles()
      * @uses StopReportLine::setTMiles()
@@ -123,18 +136,19 @@ class StopReportLine extends AbstractStructBase
      * @uses StopReportLine::setLEstghg()
      * @uses StopReportLine::setTEstghg()
      * @uses StopReportLine::setEtaEtd()
+     *
      * @param \StructType\GeocodeOutputLocation $stop
-     * @param string $lMiles
-     * @param string $tMiles
-     * @param string $lCostMile
-     * @param string $tCostMile
-     * @param string $lHours
-     * @param string $tHours
-     * @param string $lTolls
-     * @param string $tTolls
-     * @param string $lEstghg
-     * @param string $tEstghg
-     * @param string $etaEtd
+     * @param string                            $lMiles
+     * @param string                            $tMiles
+     * @param string                            $lCostMile
+     * @param string                            $tCostMile
+     * @param string                            $lHours
+     * @param string                            $tHours
+     * @param string                            $lTolls
+     * @param string                            $tTolls
+     * @param string                            $lEstghg
+     * @param string                            $tEstghg
+     * @param string                            $etaEtd
      */
     public function __construct(\StructType\GeocodeOutputLocation $stop = null, $lMiles = null, $tMiles = null, $lCostMile = null, $tCostMile = null, $lHours = null, $tHours = null, $lTolls = null, $tTolls = null, $lEstghg = null, $tEstghg = null, $etaEtd = null)
     {
@@ -152,22 +166,27 @@ class StopReportLine extends AbstractStructBase
             ->setTEstghg($tEstghg)
             ->setEtaEtd($etaEtd);
     }
+
     /**
      * Get Stop value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\GeocodeOutputLocation|null
      */
     public function getStop()
     {
         return isset($this->Stop) ? $this->Stop : null;
     }
+
     /**
      * Set Stop value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\GeocodeOutputLocation $stop
+     *
      * @return \StructType\StopReportLine
      */
     public function setStop(\StructType\GeocodeOutputLocation $stop = null)
@@ -177,24 +196,30 @@ class StopReportLine extends AbstractStructBase
         } else {
             $this->Stop = $stop;
         }
+
         return $this;
     }
+
     /**
      * Get LMiles value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLMiles()
     {
         return isset($this->LMiles) ? $this->LMiles : null;
     }
+
     /**
      * Set LMiles value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $lMiles
+     *
      * @return \StructType\StopReportLine
      */
     public function setLMiles($lMiles = null)
@@ -208,24 +233,30 @@ class StopReportLine extends AbstractStructBase
         } else {
             $this->LMiles = $lMiles;
         }
+
         return $this;
     }
+
     /**
      * Get TMiles value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTMiles()
     {
         return isset($this->TMiles) ? $this->TMiles : null;
     }
+
     /**
      * Set TMiles value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tMiles
+     *
      * @return \StructType\StopReportLine
      */
     public function setTMiles($tMiles = null)
@@ -239,24 +270,30 @@ class StopReportLine extends AbstractStructBase
         } else {
             $this->TMiles = $tMiles;
         }
+
         return $this;
     }
+
     /**
      * Get LCostMile value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLCostMile()
     {
         return isset($this->LCostMile) ? $this->LCostMile : null;
     }
+
     /**
      * Set LCostMile value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $lCostMile
+     *
      * @return \StructType\StopReportLine
      */
     public function setLCostMile($lCostMile = null)
@@ -270,24 +307,30 @@ class StopReportLine extends AbstractStructBase
         } else {
             $this->LCostMile = $lCostMile;
         }
+
         return $this;
     }
+
     /**
      * Get TCostMile value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTCostMile()
     {
         return isset($this->TCostMile) ? $this->TCostMile : null;
     }
+
     /**
      * Set TCostMile value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tCostMile
+     *
      * @return \StructType\StopReportLine
      */
     public function setTCostMile($tCostMile = null)
@@ -301,24 +344,30 @@ class StopReportLine extends AbstractStructBase
         } else {
             $this->TCostMile = $tCostMile;
         }
+
         return $this;
     }
+
     /**
      * Get LHours value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLHours()
     {
         return isset($this->LHours) ? $this->LHours : null;
     }
+
     /**
      * Set LHours value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $lHours
+     *
      * @return \StructType\StopReportLine
      */
     public function setLHours($lHours = null)
@@ -332,24 +381,30 @@ class StopReportLine extends AbstractStructBase
         } else {
             $this->LHours = $lHours;
         }
+
         return $this;
     }
+
     /**
      * Get THours value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTHours()
     {
         return isset($this->THours) ? $this->THours : null;
     }
+
     /**
      * Set THours value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tHours
+     *
      * @return \StructType\StopReportLine
      */
     public function setTHours($tHours = null)
@@ -363,24 +418,30 @@ class StopReportLine extends AbstractStructBase
         } else {
             $this->THours = $tHours;
         }
+
         return $this;
     }
+
     /**
      * Get LTolls value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLTolls()
     {
         return isset($this->LTolls) ? $this->LTolls : null;
     }
+
     /**
      * Set LTolls value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $lTolls
+     *
      * @return \StructType\StopReportLine
      */
     public function setLTolls($lTolls = null)
@@ -394,24 +455,30 @@ class StopReportLine extends AbstractStructBase
         } else {
             $this->LTolls = $lTolls;
         }
+
         return $this;
     }
+
     /**
      * Get TTolls value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTTolls()
     {
         return isset($this->TTolls) ? $this->TTolls : null;
     }
+
     /**
      * Set TTolls value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tTolls
+     *
      * @return \StructType\StopReportLine
      */
     public function setTTolls($tTolls = null)
@@ -425,24 +492,30 @@ class StopReportLine extends AbstractStructBase
         } else {
             $this->TTolls = $tTolls;
         }
+
         return $this;
     }
+
     /**
      * Get LEstghg value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLEstghg()
     {
         return isset($this->LEstghg) ? $this->LEstghg : null;
     }
+
     /**
      * Set LEstghg value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $lEstghg
+     *
      * @return \StructType\StopReportLine
      */
     public function setLEstghg($lEstghg = null)
@@ -456,24 +529,30 @@ class StopReportLine extends AbstractStructBase
         } else {
             $this->LEstghg = $lEstghg;
         }
+
         return $this;
     }
+
     /**
      * Get TEstghg value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTEstghg()
     {
         return isset($this->TEstghg) ? $this->TEstghg : null;
     }
+
     /**
      * Set TEstghg value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tEstghg
+     *
      * @return \StructType\StopReportLine
      */
     public function setTEstghg($tEstghg = null)
@@ -487,24 +566,30 @@ class StopReportLine extends AbstractStructBase
         } else {
             $this->TEstghg = $tEstghg;
         }
+
         return $this;
     }
+
     /**
      * Get EtaEtd value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getEtaEtd()
     {
         return isset($this->EtaEtd) ? $this->EtaEtd : null;
     }
+
     /**
      * Set EtaEtd value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $etaEtd
+     *
      * @return \StructType\StopReportLine
      */
     public function setEtaEtd($etaEtd = null)
@@ -518,22 +603,30 @@ class StopReportLine extends AbstractStructBase
         } else {
             $this->EtaEtd = $etaEtd;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\StopReportLine
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

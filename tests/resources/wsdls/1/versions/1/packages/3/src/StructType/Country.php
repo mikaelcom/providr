@@ -2,41 +2,48 @@
 
 namespace Capture\StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
- * This class stands for country StructType
- * @subpackage Structs
+ * This class stands for country StructType.
+ *
  * @author WsdlToPhp <contact@wsdltophp.com>
  */
 class Country extends AbstractStructBase
 {
     /**
-     * The typeLabel
+     * The typeLabel.
+     *
      * @var string
      */
     public $typeLabel;
     /**
-     * The typeDefinition
+     * The typeDefinition.
+     *
      * @var string
      */
     public $typeDefinition;
     /**
-     * The typeLink
+     * The typeLink.
+     *
      * @var string
      */
     public $typeLink;
     /**
-     * The typeLanguage
+     * The typeLanguage.
+     *
      * @var string
      */
     public $typeLanguage;
+
     /**
-     * Constructor method for country
+     * Constructor method for country.
+     *
      * @uses Country::setTypeLabel()
      * @uses Country::setTypeDefinition()
      * @uses Country::setTypeLink()
      * @uses Country::setTypeLanguage()
+     *
      * @param string $typeLabel
      * @param string $typeDefinition
      * @param string $typeLink
@@ -50,17 +57,22 @@ class Country extends AbstractStructBase
             ->setTypeLink($typeLink)
             ->setTypeLanguage($typeLanguage);
     }
+
     /**
-     * Get typeLabel value
+     * Get typeLabel value.
+     *
      * @return string|null
      */
     public function getTypeLabel()
     {
         return $this->typeLabel;
     }
+
     /**
-     * Set typeLabel value
+     * Set typeLabel value.
+     *
      * @param string $typeLabel
+     *
      * @return \Capture\StructType\Country
      */
     public function setTypeLabel($typeLabel = null)
@@ -70,19 +82,25 @@ class Country extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($typeLabel)), __LINE__);
         }
         $this->typeLabel = $typeLabel;
+
         return $this;
     }
+
     /**
-     * Get typeDefinition value
+     * Get typeDefinition value.
+     *
      * @return string|null
      */
     public function getTypeDefinition()
     {
         return $this->typeDefinition;
     }
+
     /**
-     * Set typeDefinition value
+     * Set typeDefinition value.
+     *
      * @param string $typeDefinition
+     *
      * @return \Capture\StructType\Country
      */
     public function setTypeDefinition($typeDefinition = null)
@@ -92,19 +110,25 @@ class Country extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($typeDefinition)), __LINE__);
         }
         $this->typeDefinition = $typeDefinition;
+
         return $this;
     }
+
     /**
-     * Get typeLink value
+     * Get typeLink value.
+     *
      * @return string|null
      */
     public function getTypeLink()
     {
         return $this->typeLink;
     }
+
     /**
-     * Set typeLink value
+     * Set typeLink value.
+     *
      * @param string $typeLink
+     *
      * @return \Capture\StructType\Country
      */
     public function setTypeLink($typeLink = null)
@@ -114,19 +138,25 @@ class Country extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($typeLink)), __LINE__);
         }
         $this->typeLink = $typeLink;
+
         return $this;
     }
+
     /**
-     * Get typeLanguage value
+     * Get typeLanguage value.
+     *
      * @return string|null
      */
     public function getTypeLanguage()
     {
         return $this->typeLanguage;
     }
+
     /**
-     * Set typeLanguage value
+     * Set typeLanguage value.
+     *
      * @param string $typeLanguage
+     *
      * @return \Capture\StructType\Country
      */
     public function setTypeLanguage($typeLanguage = null)
@@ -136,22 +166,30 @@ class Country extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($typeLanguage)), __LINE__);
         }
         $this->typeLanguage = $typeLanguage;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \Capture\StructType\Country
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

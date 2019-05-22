@@ -1,0 +1,10 @@
+sentry:
+    options:
+        curl_method: async
+        release: '%product_version%'
+    dsn: "https://d8abc2b55aa94f77b5520a05b18f6b09:eadb3a2fa15649ae8959bbf9d61f9b9f@sentry.io/200050"
+
+#    skip_capture:  # To skip certain exceptions, specify a list below
+#      - 'Symfony\Component\HttpKernel\Exception\NotFoundHttpException'
+#      - 'Symfony\Component\HttpKernel\Exception\BadRequestHttpException'
+#      - 'Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException'

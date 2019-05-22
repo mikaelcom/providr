@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for WebSiteleriRequest StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:WebSiteleriRequest
- * @subpackage Structs
+ * - type: tns:WebSiteleriRequest.
  */
 class WebSiteleriRequest extends RequestBase
 {
@@ -17,7 +16,8 @@ class WebSiteleriRequest extends RequestBase
      * The KullaniciAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KullaniciAdi;
@@ -25,14 +25,16 @@ class WebSiteleriRequest extends RequestBase
      * The Sifre
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Sifre;
     /**
      * The activePage
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $activePage;
@@ -40,14 +42,16 @@ class WebSiteleriRequest extends RequestBase
      * The fakulteAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $fakulteAdi;
     /**
      * The recordsPerPage
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $recordsPerPage;
@@ -55,7 +59,8 @@ class WebSiteleriRequest extends RequestBase
      * The url
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $url;
@@ -63,12 +68,15 @@ class WebSiteleriRequest extends RequestBase
      * The ustFakulteID
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var int
      */
     public $ustFakulteID;
+
     /**
-     * Constructor method for WebSiteleriRequest
+     * Constructor method for WebSiteleriRequest.
+     *
      * @uses WebSiteleriRequest::setKullaniciAdi()
      * @uses WebSiteleriRequest::setSifre()
      * @uses WebSiteleriRequest::setActivePage()
@@ -76,13 +84,14 @@ class WebSiteleriRequest extends RequestBase
      * @uses WebSiteleriRequest::setRecordsPerPage()
      * @uses WebSiteleriRequest::setUrl()
      * @uses WebSiteleriRequest::setUstFakulteID()
+     *
      * @param string $kullaniciAdi
      * @param string $sifre
-     * @param int $activePage
+     * @param int    $activePage
      * @param string $fakulteAdi
-     * @param int $recordsPerPage
+     * @param int    $recordsPerPage
      * @param string $url
-     * @param int $ustFakulteID
+     * @param int    $ustFakulteID
      */
     public function __construct($kullaniciAdi = null, $sifre = null, $activePage = null, $fakulteAdi = null, $recordsPerPage = null, $url = null, $ustFakulteID = null)
     {
@@ -95,22 +104,27 @@ class WebSiteleriRequest extends RequestBase
             ->setUrl($url)
             ->setUstFakulteID($ustFakulteID);
     }
+
     /**
      * Get KullaniciAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKullaniciAdi()
     {
         return isset($this->KullaniciAdi) ? $this->KullaniciAdi : null;
     }
+
     /**
      * Set KullaniciAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kullaniciAdi
+     *
      * @return \StructType\WebSiteleriRequest
      */
     public function setKullaniciAdi($kullaniciAdi = null)
@@ -124,24 +138,30 @@ class WebSiteleriRequest extends RequestBase
         } else {
             $this->KullaniciAdi = $kullaniciAdi;
         }
+
         return $this;
     }
+
     /**
      * Get Sifre value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSifre()
     {
         return isset($this->Sifre) ? $this->Sifre : null;
     }
+
     /**
      * Set Sifre value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sifre
+     *
      * @return \StructType\WebSiteleriRequest
      */
     public function setSifre($sifre = null)
@@ -155,19 +175,25 @@ class WebSiteleriRequest extends RequestBase
         } else {
             $this->Sifre = $sifre;
         }
+
         return $this;
     }
+
     /**
-     * Get activePage value
+     * Get activePage value.
+     *
      * @return int|null
      */
     public function getActivePage()
     {
         return $this->activePage;
     }
+
     /**
-     * Set activePage value
+     * Set activePage value.
+     *
      * @param int $activePage
+     *
      * @return \StructType\WebSiteleriRequest
      */
     public function setActivePage($activePage = null)
@@ -177,24 +203,30 @@ class WebSiteleriRequest extends RequestBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($activePage)), __LINE__);
         }
         $this->activePage = $activePage;
+
         return $this;
     }
+
     /**
      * Get fakulteAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getFakulteAdi()
     {
         return isset($this->fakulteAdi) ? $this->fakulteAdi : null;
     }
+
     /**
      * Set fakulteAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $fakulteAdi
+     *
      * @return \StructType\WebSiteleriRequest
      */
     public function setFakulteAdi($fakulteAdi = null)
@@ -208,19 +240,25 @@ class WebSiteleriRequest extends RequestBase
         } else {
             $this->fakulteAdi = $fakulteAdi;
         }
+
         return $this;
     }
+
     /**
-     * Get recordsPerPage value
+     * Get recordsPerPage value.
+     *
      * @return int|null
      */
     public function getRecordsPerPage()
     {
         return $this->recordsPerPage;
     }
+
     /**
-     * Set recordsPerPage value
+     * Set recordsPerPage value.
+     *
      * @param int $recordsPerPage
+     *
      * @return \StructType\WebSiteleriRequest
      */
     public function setRecordsPerPage($recordsPerPage = null)
@@ -230,24 +268,30 @@ class WebSiteleriRequest extends RequestBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($recordsPerPage)), __LINE__);
         }
         $this->recordsPerPage = $recordsPerPage;
+
         return $this;
     }
+
     /**
      * Get url value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getUrl()
     {
         return isset($this->url) ? $this->url : null;
     }
+
     /**
      * Set url value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $url
+     *
      * @return \StructType\WebSiteleriRequest
      */
     public function setUrl($url = null)
@@ -261,24 +305,30 @@ class WebSiteleriRequest extends RequestBase
         } else {
             $this->url = $url;
         }
+
         return $this;
     }
+
     /**
      * Get ustFakulteID value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return int|null
      */
     public function getUstFakulteID()
     {
         return isset($this->ustFakulteID) ? $this->ustFakulteID : null;
     }
+
     /**
      * Set ustFakulteID value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param int $ustFakulteID
+     *
      * @return \StructType\WebSiteleriRequest
      */
     public function setUstFakulteID($ustFakulteID = null)
@@ -292,22 +342,30 @@ class WebSiteleriRequest extends RequestBase
         } else {
             $this->ustFakulteID = $ustFakulteID;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\WebSiteleriRequest
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

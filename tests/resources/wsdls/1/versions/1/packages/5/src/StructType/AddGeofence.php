@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for AddGeofence StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:AddGeofence
- * @subpackage Structs
+ * - type: tns:AddGeofence.
  */
 class AddGeofence extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class AddGeofence extends AbstractStructBase
      * The EndTime
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $EndTime;
@@ -25,7 +25,8 @@ class AddGeofence extends AbstractStructBase
      * The Label
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Label;
@@ -33,21 +34,24 @@ class AddGeofence extends AbstractStructBase
      * The Name
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Name;
     /**
      * The Radius
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var float
      */
     public $Radius;
     /**
      * The SetId
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $SetId;
@@ -55,14 +59,16 @@ class AddGeofence extends AbstractStructBase
      * The ShapePoints
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \ArrayType\ArrayOfArrayOfdouble
      */
     public $ShapePoints;
     /**
      * The ShapeType
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $ShapeType;
@@ -70,12 +76,15 @@ class AddGeofence extends AbstractStructBase
      * The StartTime
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $StartTime;
+
     /**
-     * Constructor method for AddGeofence
+     * Constructor method for AddGeofence.
+     *
      * @uses AddGeofence::setEndTime()
      * @uses AddGeofence::setLabel()
      * @uses AddGeofence::setName()
@@ -84,14 +93,15 @@ class AddGeofence extends AbstractStructBase
      * @uses AddGeofence::setShapePoints()
      * @uses AddGeofence::setShapeType()
      * @uses AddGeofence::setStartTime()
-     * @param string $endTime
-     * @param string $label
-     * @param string $name
-     * @param float $radius
-     * @param int $setId
+     *
+     * @param string                          $endTime
+     * @param string                          $label
+     * @param string                          $name
+     * @param float                           $radius
+     * @param int                             $setId
      * @param \ArrayType\ArrayOfArrayOfdouble $shapePoints
-     * @param string $shapeType
-     * @param string $startTime
+     * @param string                          $shapeType
+     * @param string                          $startTime
      */
     public function __construct($endTime = null, $label = null, $name = null, $radius = null, $setId = null, \ArrayType\ArrayOfArrayOfdouble $shapePoints = null, $shapeType = null, $startTime = null)
     {
@@ -105,22 +115,27 @@ class AddGeofence extends AbstractStructBase
             ->setShapeType($shapeType)
             ->setStartTime($startTime);
     }
+
     /**
      * Get EndTime value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getEndTime()
     {
         return isset($this->EndTime) ? $this->EndTime : null;
     }
+
     /**
      * Set EndTime value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $endTime
+     *
      * @return \StructType\AddGeofence
      */
     public function setEndTime($endTime = null)
@@ -134,24 +149,30 @@ class AddGeofence extends AbstractStructBase
         } else {
             $this->EndTime = $endTime;
         }
+
         return $this;
     }
+
     /**
      * Get Label value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLabel()
     {
         return isset($this->Label) ? $this->Label : null;
     }
+
     /**
      * Set Label value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $label
+     *
      * @return \StructType\AddGeofence
      */
     public function setLabel($label = null)
@@ -165,24 +186,30 @@ class AddGeofence extends AbstractStructBase
         } else {
             $this->Label = $label;
         }
+
         return $this;
     }
+
     /**
      * Get Name value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getName()
     {
         return isset($this->Name) ? $this->Name : null;
     }
+
     /**
      * Set Name value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $name
+     *
      * @return \StructType\AddGeofence
      */
     public function setName($name = null)
@@ -196,37 +223,49 @@ class AddGeofence extends AbstractStructBase
         } else {
             $this->Name = $name;
         }
+
         return $this;
     }
+
     /**
-     * Get Radius value
+     * Get Radius value.
+     *
      * @return float|null
      */
     public function getRadius()
     {
         return $this->Radius;
     }
+
     /**
-     * Set Radius value
+     * Set Radius value.
+     *
      * @param float $radius
+     *
      * @return \StructType\AddGeofence
      */
     public function setRadius($radius = null)
     {
         $this->Radius = $radius;
+
         return $this;
     }
+
     /**
-     * Get SetId value
+     * Get SetId value.
+     *
      * @return int|null
      */
     public function getSetId()
     {
         return $this->SetId;
     }
+
     /**
-     * Set SetId value
+     * Set SetId value.
+     *
      * @param int $setId
+     *
      * @return \StructType\AddGeofence
      */
     public function setSetId($setId = null)
@@ -236,24 +275,30 @@ class AddGeofence extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($setId)), __LINE__);
         }
         $this->SetId = $setId;
+
         return $this;
     }
+
     /**
      * Get ShapePoints value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \ArrayType\ArrayOfArrayOfdouble|null
      */
     public function getShapePoints()
     {
         return isset($this->ShapePoints) ? $this->ShapePoints : null;
     }
+
     /**
      * Set ShapePoints value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \ArrayType\ArrayOfArrayOfdouble $shapePoints
+     *
      * @return \StructType\AddGeofence
      */
     public function setShapePoints(\ArrayType\ArrayOfArrayOfdouble $shapePoints = null)
@@ -263,22 +308,30 @@ class AddGeofence extends AbstractStructBase
         } else {
             $this->ShapePoints = $shapePoints;
         }
+
         return $this;
     }
+
     /**
-     * Get ShapeType value
+     * Get ShapeType value.
+     *
      * @return string|null
      */
     public function getShapeType()
     {
         return $this->ShapeType;
     }
+
     /**
-     * Set ShapeType value
+     * Set ShapeType value.
+     *
      * @uses \EnumType\GeofenceShape::valueIsValid()
      * @uses \EnumType\GeofenceShape::getValidValues()
+     *
      * @throws \InvalidArgumentException
+     *
      * @param string $shapeType
+     *
      * @return \StructType\AddGeofence
      */
     public function setShapeType($shapeType = null)
@@ -288,24 +341,30 @@ class AddGeofence extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Value "%s" is invalid, please use one of: %s', $shapeType, implode(', ', \EnumType\GeofenceShape::getValidValues())), __LINE__);
         }
         $this->ShapeType = $shapeType;
+
         return $this;
     }
+
     /**
      * Get StartTime value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getStartTime()
     {
         return isset($this->StartTime) ? $this->StartTime : null;
     }
+
     /**
      * Set StartTime value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $startTime
+     *
      * @return \StructType\AddGeofence
      */
     public function setStartTime($startTime = null)
@@ -319,22 +378,30 @@ class AddGeofence extends AbstractStructBase
         } else {
             $this->StartTime = $startTime;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\AddGeofence
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

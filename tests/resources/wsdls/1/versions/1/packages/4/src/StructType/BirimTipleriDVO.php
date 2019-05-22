@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for BirimTipleriDVO StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:BirimTipleriDVO
- * @subpackage Structs
+ * - type: tns:BirimTipleriDVO.
  */
 class BirimTipleriDVO extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class BirimTipleriDVO extends AbstractStructBase
      * The BirimTipAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $BirimTipAdi;
@@ -25,14 +25,18 @@ class BirimTipleriDVO extends AbstractStructBase
      * The BirimTipId
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $BirimTipId;
+
     /**
-     * Constructor method for BirimTipleriDVO
+     * Constructor method for BirimTipleriDVO.
+     *
      * @uses BirimTipleriDVO::setBirimTipAdi()
      * @uses BirimTipleriDVO::setBirimTipId()
+     *
      * @param string $birimTipAdi
      * @param string $birimTipId
      */
@@ -42,22 +46,27 @@ class BirimTipleriDVO extends AbstractStructBase
             ->setBirimTipAdi($birimTipAdi)
             ->setBirimTipId($birimTipId);
     }
+
     /**
      * Get BirimTipAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBirimTipAdi()
     {
         return isset($this->BirimTipAdi) ? $this->BirimTipAdi : null;
     }
+
     /**
      * Set BirimTipAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $birimTipAdi
+     *
      * @return \StructType\BirimTipleriDVO
      */
     public function setBirimTipAdi($birimTipAdi = null)
@@ -71,24 +80,30 @@ class BirimTipleriDVO extends AbstractStructBase
         } else {
             $this->BirimTipAdi = $birimTipAdi;
         }
+
         return $this;
     }
+
     /**
      * Get BirimTipId value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBirimTipId()
     {
         return isset($this->BirimTipId) ? $this->BirimTipId : null;
     }
+
     /**
      * Set BirimTipId value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $birimTipId
+     *
      * @return \StructType\BirimTipleriDVO
      */
     public function setBirimTipId($birimTipId = null)
@@ -102,22 +117,30 @@ class BirimTipleriDVO extends AbstractStructBase
         } else {
             $this->BirimTipId = $birimTipId;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\BirimTipleriDVO
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

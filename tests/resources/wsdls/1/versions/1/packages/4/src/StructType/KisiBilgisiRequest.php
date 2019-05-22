@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for KisiBilgisiRequest StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:KisiBilgisiRequest
- * @subpackage Structs
+ * - type: tns:KisiBilgisiRequest.
  */
 class KisiBilgisiRequest extends RequestBase
 {
@@ -17,14 +16,16 @@ class KisiBilgisiRequest extends RequestBase
      * The Ad
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Ad;
     /**
      * The BirimId
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $BirimId;
@@ -32,7 +33,8 @@ class KisiBilgisiRequest extends RequestBase
      * The EPosta
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $EPosta;
@@ -40,7 +42,8 @@ class KisiBilgisiRequest extends RequestBase
      * The Kategori
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Kategori;
@@ -48,7 +51,8 @@ class KisiBilgisiRequest extends RequestBase
      * The KimlikNo
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KimlikNo;
@@ -56,7 +60,8 @@ class KisiBilgisiRequest extends RequestBase
      * The KullaniciAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KullaniciAdi;
@@ -64,7 +69,8 @@ class KisiBilgisiRequest extends RequestBase
      * The Sifre
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Sifre;
@@ -72,12 +78,15 @@ class KisiBilgisiRequest extends RequestBase
      * The Soyad
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Soyad;
+
     /**
-     * Constructor method for KisiBilgisiRequest
+     * Constructor method for KisiBilgisiRequest.
+     *
      * @uses KisiBilgisiRequest::setAd()
      * @uses KisiBilgisiRequest::setBirimId()
      * @uses KisiBilgisiRequest::setEPosta()
@@ -86,8 +95,9 @@ class KisiBilgisiRequest extends RequestBase
      * @uses KisiBilgisiRequest::setKullaniciAdi()
      * @uses KisiBilgisiRequest::setSifre()
      * @uses KisiBilgisiRequest::setSoyad()
+     *
      * @param string $ad
-     * @param int $birimId
+     * @param int    $birimId
      * @param string $ePosta
      * @param string $kategori
      * @param string $kimlikNo
@@ -107,22 +117,27 @@ class KisiBilgisiRequest extends RequestBase
             ->setSifre($sifre)
             ->setSoyad($soyad);
     }
+
     /**
      * Get Ad value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getAd()
     {
         return isset($this->Ad) ? $this->Ad : null;
     }
+
     /**
      * Set Ad value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $ad
+     *
      * @return \StructType\KisiBilgisiRequest
      */
     public function setAd($ad = null)
@@ -136,19 +151,25 @@ class KisiBilgisiRequest extends RequestBase
         } else {
             $this->Ad = $ad;
         }
+
         return $this;
     }
+
     /**
-     * Get BirimId value
+     * Get BirimId value.
+     *
      * @return int|null
      */
     public function getBirimId()
     {
         return $this->BirimId;
     }
+
     /**
-     * Set BirimId value
+     * Set BirimId value.
+     *
      * @param int $birimId
+     *
      * @return \StructType\KisiBilgisiRequest
      */
     public function setBirimId($birimId = null)
@@ -158,24 +179,30 @@ class KisiBilgisiRequest extends RequestBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($birimId)), __LINE__);
         }
         $this->BirimId = $birimId;
+
         return $this;
     }
+
     /**
      * Get EPosta value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getEPosta()
     {
         return isset($this->EPosta) ? $this->EPosta : null;
     }
+
     /**
      * Set EPosta value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $ePosta
+     *
      * @return \StructType\KisiBilgisiRequest
      */
     public function setEPosta($ePosta = null)
@@ -189,24 +216,30 @@ class KisiBilgisiRequest extends RequestBase
         } else {
             $this->EPosta = $ePosta;
         }
+
         return $this;
     }
+
     /**
      * Get Kategori value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKategori()
     {
         return isset($this->Kategori) ? $this->Kategori : null;
     }
+
     /**
      * Set Kategori value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kategori
+     *
      * @return \StructType\KisiBilgisiRequest
      */
     public function setKategori($kategori = null)
@@ -220,24 +253,30 @@ class KisiBilgisiRequest extends RequestBase
         } else {
             $this->Kategori = $kategori;
         }
+
         return $this;
     }
+
     /**
      * Get KimlikNo value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKimlikNo()
     {
         return isset($this->KimlikNo) ? $this->KimlikNo : null;
     }
+
     /**
      * Set KimlikNo value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kimlikNo
+     *
      * @return \StructType\KisiBilgisiRequest
      */
     public function setKimlikNo($kimlikNo = null)
@@ -251,24 +290,30 @@ class KisiBilgisiRequest extends RequestBase
         } else {
             $this->KimlikNo = $kimlikNo;
         }
+
         return $this;
     }
+
     /**
      * Get KullaniciAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKullaniciAdi()
     {
         return isset($this->KullaniciAdi) ? $this->KullaniciAdi : null;
     }
+
     /**
      * Set KullaniciAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kullaniciAdi
+     *
      * @return \StructType\KisiBilgisiRequest
      */
     public function setKullaniciAdi($kullaniciAdi = null)
@@ -282,24 +327,30 @@ class KisiBilgisiRequest extends RequestBase
         } else {
             $this->KullaniciAdi = $kullaniciAdi;
         }
+
         return $this;
     }
+
     /**
      * Get Sifre value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSifre()
     {
         return isset($this->Sifre) ? $this->Sifre : null;
     }
+
     /**
      * Set Sifre value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sifre
+     *
      * @return \StructType\KisiBilgisiRequest
      */
     public function setSifre($sifre = null)
@@ -313,24 +364,30 @@ class KisiBilgisiRequest extends RequestBase
         } else {
             $this->Sifre = $sifre;
         }
+
         return $this;
     }
+
     /**
      * Get Soyad value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSoyad()
     {
         return isset($this->Soyad) ? $this->Soyad : null;
     }
+
     /**
      * Set Soyad value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $soyad
+     *
      * @return \StructType\KisiBilgisiRequest
      */
     public function setSoyad($soyad = null)
@@ -344,22 +401,30 @@ class KisiBilgisiRequest extends RequestBase
         } else {
             $this->Soyad = $soyad;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\KisiBilgisiRequest
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

@@ -1,0 +1,84 @@
+{% extends 'Layouts/admin.base.html.twig' %}
+
+{% trans_default_domain 'GeneratorOptions' %}
+
+{% block content %}
+<div class="row border-bottom white-bg dashboard-header">
+    <h2>{{ entity.displayName() }} - Create a new version</h2>
+    <ol class="breadcrumb">
+        <li>
+            <a href="{{ url('admin_projects') }}">Projects</a>
+        </li>
+        <li>
+            <a href="{{ url('admin_view_project', {id:entity.id}) }}">
+                <strong>{{ entity.displayName() }}</strong>
+            </a>
+        </li>
+    </ol>
+</div>
+<div class="wrapper-content">
+    <div class="row">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>Create a new version</h5>
+            </div>
+            <div class="ibox-content">
+                {% include 'Parts/form_errors.html.twig' with {form:form} %}
+                <form method="post" class="form-horizontal wizard steps" action="{{ url('admin_new_project_version', {id:entity.id}) }}" enctype="multipart/form-data">
+                    {{ form_widget(form._token) }}
+                    <h1>General</h1>
+                    <fieldset>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Name</label>
+                            <div class="col-sm-10">
+                                {{ form_widget(form.name, {attr:{class:'form-control',placeholder:'form.name.placeholder',pattern:'^[a-zA-Z0-9_\-]+$',maxlength:100}, id:'name'}) }}
+                                <span class="help-block m-b-none">Give your version a significant name which will help you identify it later easily.</span>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <h1>WSDL</h1>
+                    <fieldset>
+                        <h2>Choose one way among the following solutions</h2>
+                        <div class="col-xs-12">
+                            <div class="form-group">
+                                <label for="uri">URL</label>
+                                {{ form_widget(form.uri, {attr:{class:'form-control url newProject requireFromGroup-1-newProject',placeholder:'form.uri.placeholder'}, id:'uri'}) }}
+                                <span class="help-block m-b-none">Ensure that the URL is reachable from public network. If you don't have a URL, use the content field below.</span>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label for="content">Content</label>
+                                {{ form_widget(form.content, {attr:{class:'form-control editor codemirror newProject requireFromGroup-1-newProject','data-mode':'application/xml'}, id:'content'}) }}
+                                <span class="help-block m-b-none">Use this field if you don't have a URL for your WSDL. Otherwise you can use the following upload field.</span>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label for="file">File</label>
+                                {{ form_widget(form.file, {attr:{class:'form-control newProject requireFromGroup-1-newProject'}, id:'file'}) }}
+                                <span class="help-block m-b-none">Use this field if you want to upload a WSDL or a ZIP archive containing your Web service files.</span>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <h1>Options based on the current project</h1>
+               	    <fieldset>
+                        <h2>Packages configuration&nbsp;-&nbsp;<small class="text-navy">the options can be seen at the generator <a href="https://github.com/WsdlToPhp/PackageGenerator/blob/2.x/README.md#options" target="_blank">readme</a>.</small></h2>
+                        {% for name,config in options %}
+                            {% set fieldName = _ctrl.getOptionField(name) %}
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label" for="options">{{ (name~'.title')|trans }}{{ data.isRequired(name) ? '&nbsp;*' : '' }}</label>
+                                <div class="col-sm-9">
+                                    {{ form_widget(form[fieldName]) }}
+                                    {% if form[fieldName].vars.attr is defined and form[fieldName].vars.attr.help is defined %}
+                                        <span class="help-block m-b-none">{{ form[fieldName].vars.attr.help|trans|raw }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                        {% endfor %}
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

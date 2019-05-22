@@ -1,0 +1,92 @@
+{% extends 'Project/project_content.html.twig' %}
+
+{% block title %}{{ project.displayName() }} ~ {{ parent() }}{% endblock title %}
+
+{% block project_left_content %}
+    {% set fullWidth = true %}
+    <div class="container content">
+        <div class="col-xs-12">
+            <ol class="breadcrumb" itemscope itemtype="http://data-vocabulary.org/Breadcrumb">
+                <li>
+                    <a itemprop="url" href="{{ url('homepage') }}">Home</a>
+                </li>
+                <li>
+                    <a itemprop="url" href="{{ url('explore_homepage') }}">Explore</a>
+                </li>
+                <li>
+                    <a itemprop="url" href="{{ _ctrl.getUrl('view_project', {id:entity.id}) }}">{{ entity.displayName() }}</a>
+                </li>
+                {% if (dirname is not empty or filename is not empty) and entityPackage is not empty and entityPackage.isGenerated() %}
+                    {% set parentDir = entityPackageFile.getParentDir(dirname ? dirname:filename) %}
+                    {% set dirs = (dirname ? dirname:filename)|split('/') %}
+                    {% for index,dir in dirs %}
+                        {% if index==dirs|length-1 and filename is not empty %}
+                            {% set href = _ctrl.getUrl('view_project_package_file', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,fileName:dirs|slice(0,index+1)|join('/')}) %}
+                        {% else %}
+                            {% set href = _ctrl.getUrl('view_project_package_directory', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id,dirName:dirs|slice(0,index+1)|join('/')}) %}
+                        {% endif %}
+                        <li>
+                            <a itemprop="url" href="{{ href }}">{{ dir }}</a>
+                        </li>
+                    {% endfor %}
+                {% endif %}
+            </ol>
+        </div>
+        <div class="col-xs-12">
+            <div class="row">
+                <div class="col-xs-12 col-md-9">
+                    <h1>{{ entity.displayName() }}</h1>
+                </div>
+                <div class="col-xs-12 col-md-3 text-right">
+                    <h4>Created by <a href="{{ _ctrl.getUrl('view_user_profile', {id:entity.user.id}) }}" title="{{ entity.user.displayName() }}">{{ entity.user.displayName() }}</a></h4>
+                </div>
+            </div>
+        </div>
+        {% if isDir %}
+            <div class="col-xs-12 col-md-6">
+                <div class="project-infos">
+                    <div class="ibox">
+                        <h2>Version</h2>
+                        <div class="ibox-title">
+                            <h5>{{ entityVersion ? entityVersion.displayName() : 'No version' }}</h5>
+                            {% if entity.versions.count() > 0 %}
+                                <div class="ibox-tools">
+                                    <select onchange="window.location=this.options[this.selectedIndex].value" id="versions">
+                                        <option disabled="disabled">Select a version</option>
+                                        {% for index,version in entity.versions %}
+                                            <option value="{{ _ctrl.getUrl('view_project_version', {id:entity.id,versionId:version.id}) }}"{{ version.id==entityVersion.id ? ' selected':'' }}>{{ version.displayName() }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-6">
+                <div class="project-infos">
+                    <div class="ibox">
+                        <h2>Package</h2>
+                        <div class="ibox-title">
+                            <h5>{{ entityPackage ? entityPackage.displayName() : 'No package' }}</h5>
+                            {% if entityVersion is defined and entityVersion != null and entityVersion.packages.count() > 0 %}
+                                <div class="ibox-tools">
+                                    <select onchange="window.location=this.options[this.selectedIndex].value" id="packages">
+                                        <option disabled="disabled">Select a package</option>
+                                        {% for index,package in entityVersion.packages %}
+                                            <option value="{{ _ctrl.getUrl('view_project_package', {id:entity.id,versionId:entityVersion.id,packageId:package.id}) }}"{{ package.id==entityPackage.id ? ' selected':'' }}>{{ package.displayName() }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    {% if entityPackage.isGenerated() and _ctrl.isGranted('download') %}
+                                        <a href="{{ _ctrl.getUrl('download_project_package', {id:entity.id,versionId:entityVersion.id,packageId:entityPackage.id}) }}" title="Download package"><i class="fa fa-download"></i></a>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+        <div>{{ parent() }}</div>
+    </div>
+{% endblock project_left_content %}

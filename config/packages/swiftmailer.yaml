@@ -1,0 +1,4 @@
+swiftmailer:
+    url: '%env(MAILER_URL)%'
+    # disable spool as in handling amqp message with idle deamon does not send emails :S
+    #spool: { type: 'memory' }

@@ -1,0 +1,13 @@
+{% extends "bundles/FOSUserBundle/Layouts/base.html.twig" %}
+
+{% trans_default_domain 'FOSUserBundle' %}
+
+{% block title %}{{ 'page.request_new_password_title'|trans }} - {{ parent() }}{% endblock %}
+
+{% block body_class %}{{ 'gray-bg fos-user-form' }}{% endblock body_class %}
+
+{% block upper_class %}{{ 'upper-wrapper' }}{% endblock upper_class %}
+
+{% block content %}
+    {% include "bundles/FOSUserBundle/Resetting/request_content.html.twig" %}
+{% endblock content %}

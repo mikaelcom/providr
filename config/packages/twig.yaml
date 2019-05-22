@@ -1,0 +1,17 @@
+twig:
+    default_path: '%kernel.project_dir%/templates'
+    debug: '%kernel.debug%'
+    strict_variables: '%kernel.debug%'
+    exception_controller:  'App\Controller\ExceptionController'
+    form_themes:
+        # Bootsrap 3 form theme
+        - 'bootstrap_3_layout.html.twig'
+        # Custom fields
+        - 'Form/struct_type_field.html.twig'
+        - 'Form/struct_abstract_type_field.html.twig'
+        - 'Form/form_fields.html.twig'
+        - '@SonataCore/Form/datepicker.html.twig'
+    globals:
+        forms: '@App\Form\Service'
+        ga_tracking: '%ga.id%'
+        product_version: '%product_version%'

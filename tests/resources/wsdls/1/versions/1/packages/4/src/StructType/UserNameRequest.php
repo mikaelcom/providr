@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for UserNameRequest StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:UserNameRequest
- * @subpackage Structs
+ * - type: tns:UserNameRequest.
  */
 class UserNameRequest extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class UserNameRequest extends AbstractStructBase
      * The FamilyName
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $FamilyName;
@@ -25,7 +25,8 @@ class UserNameRequest extends AbstractStructBase
      * The FullName
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $FullName;
@@ -33,15 +34,19 @@ class UserNameRequest extends AbstractStructBase
      * The GivenName
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $GivenName;
+
     /**
-     * Constructor method for UserNameRequest
+     * Constructor method for UserNameRequest.
+     *
      * @uses UserNameRequest::setFamilyName()
      * @uses UserNameRequest::setFullName()
      * @uses UserNameRequest::setGivenName()
+     *
      * @param string $familyName
      * @param string $fullName
      * @param string $givenName
@@ -53,22 +58,27 @@ class UserNameRequest extends AbstractStructBase
             ->setFullName($fullName)
             ->setGivenName($givenName);
     }
+
     /**
      * Get FamilyName value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getFamilyName()
     {
         return isset($this->FamilyName) ? $this->FamilyName : null;
     }
+
     /**
      * Set FamilyName value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $familyName
+     *
      * @return \StructType\UserNameRequest
      */
     public function setFamilyName($familyName = null)
@@ -82,24 +92,30 @@ class UserNameRequest extends AbstractStructBase
         } else {
             $this->FamilyName = $familyName;
         }
+
         return $this;
     }
+
     /**
      * Get FullName value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getFullName()
     {
         return isset($this->FullName) ? $this->FullName : null;
     }
+
     /**
      * Set FullName value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $fullName
+     *
      * @return \StructType\UserNameRequest
      */
     public function setFullName($fullName = null)
@@ -113,24 +129,30 @@ class UserNameRequest extends AbstractStructBase
         } else {
             $this->FullName = $fullName;
         }
+
         return $this;
     }
+
     /**
      * Get GivenName value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getGivenName()
     {
         return isset($this->GivenName) ? $this->GivenName : null;
     }
+
     /**
      * Set GivenName value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $givenName
+     *
      * @return \StructType\UserNameRequest
      */
     public function setGivenName($givenName = null)
@@ -144,22 +166,30 @@ class UserNameRequest extends AbstractStructBase
         } else {
             $this->GivenName = $givenName;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\UserNameRequest
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

@@ -2,35 +2,39 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for KeyValuePairOfstringstring StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:KeyValuePairOfstringstring
- * @subpackage Structs
+ * - type: tns:KeyValuePairOfstringstring.
  */
 class KeyValuePairOfstringstring extends AbstractStructBase
 {
     /**
      * The key
      * Meta informations extracted from the WSDL
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $key;
     /**
      * The value
      * Meta informations extracted from the WSDL
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $value;
+
     /**
-     * Constructor method for KeyValuePairOfstringstring
+     * Constructor method for KeyValuePairOfstringstring.
+     *
      * @uses KeyValuePairOfstringstring::setKey()
      * @uses KeyValuePairOfstringstring::setValue()
+     *
      * @param string $key
      * @param string $value
      */
@@ -40,17 +44,22 @@ class KeyValuePairOfstringstring extends AbstractStructBase
             ->setKey($key)
             ->setValue($value);
     }
+
     /**
-     * Get key value
+     * Get key value.
+     *
      * @return string|null
      */
     public function getKey()
     {
         return $this->key;
     }
+
     /**
-     * Set key value
+     * Set key value.
+     *
      * @param string $key
+     *
      * @return \StructType\KeyValuePairOfstringstring
      */
     public function setKey($key = null)
@@ -60,19 +69,25 @@ class KeyValuePairOfstringstring extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($key)), __LINE__);
         }
         $this->key = $key;
+
         return $this;
     }
+
     /**
-     * Get value value
+     * Get value value.
+     *
      * @return string|null
      */
     public function getValue()
     {
         return $this->value;
     }
+
     /**
-     * Set value value
+     * Set value value.
+     *
      * @param string $value
+     *
      * @return \StructType\KeyValuePairOfstringstring
      */
     public function setValue($value = null)
@@ -82,22 +97,30 @@ class KeyValuePairOfstringstring extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($value)), __LINE__);
         }
         $this->value = $value;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\KeyValuePairOfstringstring
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

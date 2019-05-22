@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for Address StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:Address
- * @subpackage Structs
+ * - type: tns:Address.
  */
 class Address extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class Address extends AbstractStructBase
      * The StreetAddress
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $StreetAddress;
@@ -25,7 +25,8 @@ class Address extends AbstractStructBase
      * The City
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $City;
@@ -33,7 +34,8 @@ class Address extends AbstractStructBase
      * The State
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $State;
@@ -41,7 +43,8 @@ class Address extends AbstractStructBase
      * The Zip
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Zip;
@@ -49,7 +52,8 @@ class Address extends AbstractStructBase
      * The County
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $County;
@@ -57,7 +61,8 @@ class Address extends AbstractStructBase
      * The Country
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Country;
@@ -65,26 +70,31 @@ class Address extends AbstractStructBase
      * The SPLC
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $SPLC;
     /**
      * The CountryPostalFilter
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $CountryPostalFilter;
     /**
      * The AbbreviationFormat
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $AbbreviationFormat;
+
     /**
-     * Constructor method for Address
+     * Constructor method for Address.
+     *
      * @uses Address::setStreetAddress()
      * @uses Address::setCity()
      * @uses Address::setState()
@@ -94,6 +104,7 @@ class Address extends AbstractStructBase
      * @uses Address::setSPLC()
      * @uses Address::setCountryPostalFilter()
      * @uses Address::setAbbreviationFormat()
+     *
      * @param string $streetAddress
      * @param string $city
      * @param string $state
@@ -117,22 +128,27 @@ class Address extends AbstractStructBase
             ->setCountryPostalFilter($countryPostalFilter)
             ->setAbbreviationFormat($abbreviationFormat);
     }
+
     /**
      * Get StreetAddress value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getStreetAddress()
     {
         return isset($this->StreetAddress) ? $this->StreetAddress : null;
     }
+
     /**
      * Set StreetAddress value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $streetAddress
+     *
      * @return \StructType\Address
      */
     public function setStreetAddress($streetAddress = null)
@@ -146,24 +162,30 @@ class Address extends AbstractStructBase
         } else {
             $this->StreetAddress = $streetAddress;
         }
+
         return $this;
     }
+
     /**
      * Get City value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getCity()
     {
         return isset($this->City) ? $this->City : null;
     }
+
     /**
      * Set City value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $city
+     *
      * @return \StructType\Address
      */
     public function setCity($city = null)
@@ -177,24 +199,30 @@ class Address extends AbstractStructBase
         } else {
             $this->City = $city;
         }
+
         return $this;
     }
+
     /**
      * Get State value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getState()
     {
         return isset($this->State) ? $this->State : null;
     }
+
     /**
      * Set State value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $state
+     *
      * @return \StructType\Address
      */
     public function setState($state = null)
@@ -208,24 +236,30 @@ class Address extends AbstractStructBase
         } else {
             $this->State = $state;
         }
+
         return $this;
     }
+
     /**
      * Get Zip value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getZip()
     {
         return isset($this->Zip) ? $this->Zip : null;
     }
+
     /**
      * Set Zip value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $zip
+     *
      * @return \StructType\Address
      */
     public function setZip($zip = null)
@@ -239,24 +273,30 @@ class Address extends AbstractStructBase
         } else {
             $this->Zip = $zip;
         }
+
         return $this;
     }
+
     /**
      * Get County value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getCounty()
     {
         return isset($this->County) ? $this->County : null;
     }
+
     /**
      * Set County value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $county
+     *
      * @return \StructType\Address
      */
     public function setCounty($county = null)
@@ -270,24 +310,30 @@ class Address extends AbstractStructBase
         } else {
             $this->County = $county;
         }
+
         return $this;
     }
+
     /**
      * Get Country value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getCountry()
     {
         return isset($this->Country) ? $this->Country : null;
     }
+
     /**
      * Set Country value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $country
+     *
      * @return \StructType\Address
      */
     public function setCountry($country = null)
@@ -301,24 +347,30 @@ class Address extends AbstractStructBase
         } else {
             $this->Country = $country;
         }
+
         return $this;
     }
+
     /**
      * Get SPLC value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSPLC()
     {
         return isset($this->SPLC) ? $this->SPLC : null;
     }
+
     /**
      * Set SPLC value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sPLC
+     *
      * @return \StructType\Address
      */
     public function setSPLC($sPLC = null)
@@ -332,22 +384,30 @@ class Address extends AbstractStructBase
         } else {
             $this->SPLC = $sPLC;
         }
+
         return $this;
     }
+
     /**
-     * Get CountryPostalFilter value
+     * Get CountryPostalFilter value.
+     *
      * @return string|null
      */
     public function getCountryPostalFilter()
     {
         return $this->CountryPostalFilter;
     }
+
     /**
-     * Set CountryPostalFilter value
+     * Set CountryPostalFilter value.
+     *
      * @uses \EnumType\PostCodeType::valueIsValid()
      * @uses \EnumType\PostCodeType::getValidValues()
+     *
      * @throws \InvalidArgumentException
+     *
      * @param string $countryPostalFilter
+     *
      * @return \StructType\Address
      */
     public function setCountryPostalFilter($countryPostalFilter = null)
@@ -357,22 +417,30 @@ class Address extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Value "%s" is invalid, please use one of: %s', $countryPostalFilter, implode(', ', \EnumType\PostCodeType::getValidValues())), __LINE__);
         }
         $this->CountryPostalFilter = $countryPostalFilter;
+
         return $this;
     }
+
     /**
-     * Get AbbreviationFormat value
+     * Get AbbreviationFormat value.
+     *
      * @return string|null
      */
     public function getAbbreviationFormat()
     {
         return $this->AbbreviationFormat;
     }
+
     /**
-     * Set AbbreviationFormat value
+     * Set AbbreviationFormat value.
+     *
      * @uses \EnumType\CountryAbbreviationType::valueIsValid()
      * @uses \EnumType\CountryAbbreviationType::getValidValues()
+     *
      * @throws \InvalidArgumentException
+     *
      * @param string $abbreviationFormat
+     *
      * @return \StructType\Address
      */
     public function setAbbreviationFormat($abbreviationFormat = null)
@@ -382,22 +450,30 @@ class Address extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Value "%s" is invalid, please use one of: %s', $abbreviationFormat, implode(', ', \EnumType\CountryAbbreviationType::getValidValues())), __LINE__);
         }
         $this->AbbreviationFormat = $abbreviationFormat;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\Address
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

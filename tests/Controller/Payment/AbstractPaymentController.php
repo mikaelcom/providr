@@ -8,6 +8,7 @@ abstract class AbstractPaymentController extends AbstractControllerTest
 {
     /**
      * @param string $name
+     *
      * @return string
      */
     protected function getResourceContent($name, $subFolder = '')

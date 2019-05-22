@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for IAS_PersonelGorevlerDVO StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:IAS_PersonelGorevlerDVO
- * @subpackage Structs
+ * - type: tns:IAS_PersonelGorevlerDVO.
  */
 class IAS_PersonelGorevlerDVO extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
      * The AltBirim
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $AltBirim;
@@ -25,7 +25,8 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
      * The Amir
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Amir;
@@ -33,7 +34,8 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
      * The GorevSuresi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var int
      */
     public $GorevSuresi;
@@ -41,7 +43,8 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
      * The GorevSuresiBirim
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $GorevSuresiBirim;
@@ -49,7 +52,8 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
      * The Gorev_Is
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Gorev_Is;
@@ -57,7 +61,8 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
      * The Tanim
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Tanim;
@@ -65,7 +70,8 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
      * The YerineBakacakPersonel
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $YerineBakacakPersonel;
@@ -73,7 +79,8 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
      * The adSoyad
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $adSoyad;
@@ -81,7 +88,8 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
      * The birimAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $birimAdi;
@@ -89,7 +97,8 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
      * The dahiliTelefon
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $dahiliTelefon;
@@ -97,7 +106,8 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
      * The ePosta
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ePosta;
@@ -105,7 +115,8 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
      * The resimUrl
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $resimUrl;
@@ -113,12 +124,15 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
      * The unvan
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $unvan;
+
     /**
-     * Constructor method for IAS_PersonelGorevlerDVO
+     * Constructor method for IAS_PersonelGorevlerDVO.
+     *
      * @uses IAS_PersonelGorevlerDVO::setAltBirim()
      * @uses IAS_PersonelGorevlerDVO::setAmir()
      * @uses IAS_PersonelGorevlerDVO::setGorevSuresi()
@@ -132,9 +146,10 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
      * @uses IAS_PersonelGorevlerDVO::setEPosta()
      * @uses IAS_PersonelGorevlerDVO::setResimUrl()
      * @uses IAS_PersonelGorevlerDVO::setUnvan()
+     *
      * @param string $altBirim
      * @param string $amir
-     * @param int $gorevSuresi
+     * @param int    $gorevSuresi
      * @param string $gorevSuresiBirim
      * @param string $gorev_Is
      * @param string $tanim
@@ -163,22 +178,27 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
             ->setResimUrl($resimUrl)
             ->setUnvan($unvan);
     }
+
     /**
      * Get AltBirim value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getAltBirim()
     {
         return isset($this->AltBirim) ? $this->AltBirim : null;
     }
+
     /**
      * Set AltBirim value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $altBirim
+     *
      * @return \StructType\IAS_PersonelGorevlerDVO
      */
     public function setAltBirim($altBirim = null)
@@ -192,24 +212,30 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
         } else {
             $this->AltBirim = $altBirim;
         }
+
         return $this;
     }
+
     /**
      * Get Amir value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getAmir()
     {
         return isset($this->Amir) ? $this->Amir : null;
     }
+
     /**
      * Set Amir value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $amir
+     *
      * @return \StructType\IAS_PersonelGorevlerDVO
      */
     public function setAmir($amir = null)
@@ -223,24 +249,30 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
         } else {
             $this->Amir = $amir;
         }
+
         return $this;
     }
+
     /**
      * Get GorevSuresi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return int|null
      */
     public function getGorevSuresi()
     {
         return isset($this->GorevSuresi) ? $this->GorevSuresi : null;
     }
+
     /**
      * Set GorevSuresi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param int $gorevSuresi
+     *
      * @return \StructType\IAS_PersonelGorevlerDVO
      */
     public function setGorevSuresi($gorevSuresi = null)
@@ -254,24 +286,30 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
         } else {
             $this->GorevSuresi = $gorevSuresi;
         }
+
         return $this;
     }
+
     /**
      * Get GorevSuresiBirim value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getGorevSuresiBirim()
     {
         return isset($this->GorevSuresiBirim) ? $this->GorevSuresiBirim : null;
     }
+
     /**
      * Set GorevSuresiBirim value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $gorevSuresiBirim
+     *
      * @return \StructType\IAS_PersonelGorevlerDVO
      */
     public function setGorevSuresiBirim($gorevSuresiBirim = null)
@@ -285,24 +323,30 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
         } else {
             $this->GorevSuresiBirim = $gorevSuresiBirim;
         }
+
         return $this;
     }
+
     /**
      * Get Gorev_Is value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getGorev_Is()
     {
         return isset($this->Gorev_Is) ? $this->Gorev_Is : null;
     }
+
     /**
      * Set Gorev_Is value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $gorev_Is
+     *
      * @return \StructType\IAS_PersonelGorevlerDVO
      */
     public function setGorev_Is($gorev_Is = null)
@@ -316,24 +360,30 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
         } else {
             $this->Gorev_Is = $gorev_Is;
         }
+
         return $this;
     }
+
     /**
      * Get Tanim value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTanim()
     {
         return isset($this->Tanim) ? $this->Tanim : null;
     }
+
     /**
      * Set Tanim value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tanim
+     *
      * @return \StructType\IAS_PersonelGorevlerDVO
      */
     public function setTanim($tanim = null)
@@ -347,24 +397,30 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
         } else {
             $this->Tanim = $tanim;
         }
+
         return $this;
     }
+
     /**
      * Get YerineBakacakPersonel value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getYerineBakacakPersonel()
     {
         return isset($this->YerineBakacakPersonel) ? $this->YerineBakacakPersonel : null;
     }
+
     /**
      * Set YerineBakacakPersonel value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $yerineBakacakPersonel
+     *
      * @return \StructType\IAS_PersonelGorevlerDVO
      */
     public function setYerineBakacakPersonel($yerineBakacakPersonel = null)
@@ -378,24 +434,30 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
         } else {
             $this->YerineBakacakPersonel = $yerineBakacakPersonel;
         }
+
         return $this;
     }
+
     /**
      * Get adSoyad value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getAdSoyad()
     {
         return isset($this->adSoyad) ? $this->adSoyad : null;
     }
+
     /**
      * Set adSoyad value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $adSoyad
+     *
      * @return \StructType\IAS_PersonelGorevlerDVO
      */
     public function setAdSoyad($adSoyad = null)
@@ -409,24 +471,30 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
         } else {
             $this->adSoyad = $adSoyad;
         }
+
         return $this;
     }
+
     /**
      * Get birimAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBirimAdi()
     {
         return isset($this->birimAdi) ? $this->birimAdi : null;
     }
+
     /**
      * Set birimAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $birimAdi
+     *
      * @return \StructType\IAS_PersonelGorevlerDVO
      */
     public function setBirimAdi($birimAdi = null)
@@ -440,24 +508,30 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
         } else {
             $this->birimAdi = $birimAdi;
         }
+
         return $this;
     }
+
     /**
      * Get dahiliTelefon value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getDahiliTelefon()
     {
         return isset($this->dahiliTelefon) ? $this->dahiliTelefon : null;
     }
+
     /**
      * Set dahiliTelefon value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $dahiliTelefon
+     *
      * @return \StructType\IAS_PersonelGorevlerDVO
      */
     public function setDahiliTelefon($dahiliTelefon = null)
@@ -471,24 +545,30 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
         } else {
             $this->dahiliTelefon = $dahiliTelefon;
         }
+
         return $this;
     }
+
     /**
      * Get ePosta value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getEPosta()
     {
         return isset($this->ePosta) ? $this->ePosta : null;
     }
+
     /**
      * Set ePosta value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $ePosta
+     *
      * @return \StructType\IAS_PersonelGorevlerDVO
      */
     public function setEPosta($ePosta = null)
@@ -502,24 +582,30 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
         } else {
             $this->ePosta = $ePosta;
         }
+
         return $this;
     }
+
     /**
      * Get resimUrl value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getResimUrl()
     {
         return isset($this->resimUrl) ? $this->resimUrl : null;
     }
+
     /**
      * Set resimUrl value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $resimUrl
+     *
      * @return \StructType\IAS_PersonelGorevlerDVO
      */
     public function setResimUrl($resimUrl = null)
@@ -533,24 +619,30 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
         } else {
             $this->resimUrl = $resimUrl;
         }
+
         return $this;
     }
+
     /**
      * Get unvan value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getUnvan()
     {
         return isset($this->unvan) ? $this->unvan : null;
     }
+
     /**
      * Set unvan value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $unvan
+     *
      * @return \StructType\IAS_PersonelGorevlerDVO
      */
     public function setUnvan($unvan = null)
@@ -564,22 +656,30 @@ class IAS_PersonelGorevlerDVO extends AbstractStructBase
         } else {
             $this->unvan = $unvan;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\IAS_PersonelGorevlerDVO
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

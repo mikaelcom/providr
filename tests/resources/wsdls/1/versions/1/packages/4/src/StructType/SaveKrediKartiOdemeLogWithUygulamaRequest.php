@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for SaveKrediKartiOdemeLogWithUygulamaRequest StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:SaveKrediKartiOdemeLogWithUygulamaRequest
- * @subpackage Structs
+ * - type: tns:SaveKrediKartiOdemeLogWithUygulamaRequest.
  */
 class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
 {
@@ -17,7 +16,8 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
      * The IP
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $IP;
@@ -25,7 +25,8 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
      * The KullaniciAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KullaniciAdi;
@@ -33,7 +34,8 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
      * The Sifre
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Sifre;
@@ -41,7 +43,8 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
      * The baslangicTarihi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $baslangicTarihi;
@@ -49,21 +52,24 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
      * The bitisTarihi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $bitisTarihi;
     /**
      * The rezervasyonAktiviteID
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $rezervasyonAktiviteID;
     /**
      * The rezervasyonUygulamaID
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $rezervasyonUygulamaID;
@@ -71,7 +77,8 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
      * The tcKimlikNo
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $tcKimlikNo;
@@ -79,7 +86,8 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
      * The transactionID
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $transactionID;
@@ -87,12 +95,15 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
      * The tutar
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $tutar;
+
     /**
-     * Constructor method for SaveKrediKartiOdemeLogWithUygulamaRequest
+     * Constructor method for SaveKrediKartiOdemeLogWithUygulamaRequest.
+     *
      * @uses SaveKrediKartiOdemeLogWithUygulamaRequest::setIP()
      * @uses SaveKrediKartiOdemeLogWithUygulamaRequest::setKullaniciAdi()
      * @uses SaveKrediKartiOdemeLogWithUygulamaRequest::setSifre()
@@ -103,13 +114,14 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
      * @uses SaveKrediKartiOdemeLogWithUygulamaRequest::setTcKimlikNo()
      * @uses SaveKrediKartiOdemeLogWithUygulamaRequest::setTransactionID()
      * @uses SaveKrediKartiOdemeLogWithUygulamaRequest::setTutar()
+     *
      * @param string $iP
      * @param string $kullaniciAdi
      * @param string $sifre
      * @param string $baslangicTarihi
      * @param string $bitisTarihi
-     * @param int $rezervasyonAktiviteID
-     * @param int $rezervasyonUygulamaID
+     * @param int    $rezervasyonAktiviteID
+     * @param int    $rezervasyonUygulamaID
      * @param string $tcKimlikNo
      * @param string $transactionID
      * @param string $tutar
@@ -128,22 +140,27 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
             ->setTransactionID($transactionID)
             ->setTutar($tutar);
     }
+
     /**
      * Get IP value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getIP()
     {
         return isset($this->IP) ? $this->IP : null;
     }
+
     /**
      * Set IP value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $iP
+     *
      * @return \StructType\SaveKrediKartiOdemeLogWithUygulamaRequest
      */
     public function setIP($iP = null)
@@ -157,24 +174,30 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
         } else {
             $this->IP = $iP;
         }
+
         return $this;
     }
+
     /**
      * Get KullaniciAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKullaniciAdi()
     {
         return isset($this->KullaniciAdi) ? $this->KullaniciAdi : null;
     }
+
     /**
      * Set KullaniciAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kullaniciAdi
+     *
      * @return \StructType\SaveKrediKartiOdemeLogWithUygulamaRequest
      */
     public function setKullaniciAdi($kullaniciAdi = null)
@@ -188,24 +211,30 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
         } else {
             $this->KullaniciAdi = $kullaniciAdi;
         }
+
         return $this;
     }
+
     /**
      * Get Sifre value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSifre()
     {
         return isset($this->Sifre) ? $this->Sifre : null;
     }
+
     /**
      * Set Sifre value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sifre
+     *
      * @return \StructType\SaveKrediKartiOdemeLogWithUygulamaRequest
      */
     public function setSifre($sifre = null)
@@ -219,24 +248,30 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
         } else {
             $this->Sifre = $sifre;
         }
+
         return $this;
     }
+
     /**
      * Get baslangicTarihi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBaslangicTarihi()
     {
         return isset($this->baslangicTarihi) ? $this->baslangicTarihi : null;
     }
+
     /**
      * Set baslangicTarihi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $baslangicTarihi
+     *
      * @return \StructType\SaveKrediKartiOdemeLogWithUygulamaRequest
      */
     public function setBaslangicTarihi($baslangicTarihi = null)
@@ -250,24 +285,30 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
         } else {
             $this->baslangicTarihi = $baslangicTarihi;
         }
+
         return $this;
     }
+
     /**
      * Get bitisTarihi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBitisTarihi()
     {
         return isset($this->bitisTarihi) ? $this->bitisTarihi : null;
     }
+
     /**
      * Set bitisTarihi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $bitisTarihi
+     *
      * @return \StructType\SaveKrediKartiOdemeLogWithUygulamaRequest
      */
     public function setBitisTarihi($bitisTarihi = null)
@@ -281,19 +322,25 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
         } else {
             $this->bitisTarihi = $bitisTarihi;
         }
+
         return $this;
     }
+
     /**
-     * Get rezervasyonAktiviteID value
+     * Get rezervasyonAktiviteID value.
+     *
      * @return int|null
      */
     public function getRezervasyonAktiviteID()
     {
         return $this->rezervasyonAktiviteID;
     }
+
     /**
-     * Set rezervasyonAktiviteID value
+     * Set rezervasyonAktiviteID value.
+     *
      * @param int $rezervasyonAktiviteID
+     *
      * @return \StructType\SaveKrediKartiOdemeLogWithUygulamaRequest
      */
     public function setRezervasyonAktiviteID($rezervasyonAktiviteID = null)
@@ -303,19 +350,25 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($rezervasyonAktiviteID)), __LINE__);
         }
         $this->rezervasyonAktiviteID = $rezervasyonAktiviteID;
+
         return $this;
     }
+
     /**
-     * Get rezervasyonUygulamaID value
+     * Get rezervasyonUygulamaID value.
+     *
      * @return int|null
      */
     public function getRezervasyonUygulamaID()
     {
         return $this->rezervasyonUygulamaID;
     }
+
     /**
-     * Set rezervasyonUygulamaID value
+     * Set rezervasyonUygulamaID value.
+     *
      * @param int $rezervasyonUygulamaID
+     *
      * @return \StructType\SaveKrediKartiOdemeLogWithUygulamaRequest
      */
     public function setRezervasyonUygulamaID($rezervasyonUygulamaID = null)
@@ -325,24 +378,30 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($rezervasyonUygulamaID)), __LINE__);
         }
         $this->rezervasyonUygulamaID = $rezervasyonUygulamaID;
+
         return $this;
     }
+
     /**
      * Get tcKimlikNo value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTcKimlikNo()
     {
         return isset($this->tcKimlikNo) ? $this->tcKimlikNo : null;
     }
+
     /**
      * Set tcKimlikNo value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tcKimlikNo
+     *
      * @return \StructType\SaveKrediKartiOdemeLogWithUygulamaRequest
      */
     public function setTcKimlikNo($tcKimlikNo = null)
@@ -356,24 +415,30 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
         } else {
             $this->tcKimlikNo = $tcKimlikNo;
         }
+
         return $this;
     }
+
     /**
      * Get transactionID value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTransactionID()
     {
         return isset($this->transactionID) ? $this->transactionID : null;
     }
+
     /**
      * Set transactionID value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $transactionID
+     *
      * @return \StructType\SaveKrediKartiOdemeLogWithUygulamaRequest
      */
     public function setTransactionID($transactionID = null)
@@ -387,24 +452,30 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
         } else {
             $this->transactionID = $transactionID;
         }
+
         return $this;
     }
+
     /**
      * Get tutar value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTutar()
     {
         return isset($this->tutar) ? $this->tutar : null;
     }
+
     /**
      * Set tutar value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tutar
+     *
      * @return \StructType\SaveKrediKartiOdemeLogWithUygulamaRequest
      */
     public function setTutar($tutar = null)
@@ -418,22 +489,30 @@ class SaveKrediKartiOdemeLogWithUygulamaRequest extends RequestBase
         } else {
             $this->tutar = $tutar;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\SaveKrediKartiOdemeLogWithUygulamaRequest
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

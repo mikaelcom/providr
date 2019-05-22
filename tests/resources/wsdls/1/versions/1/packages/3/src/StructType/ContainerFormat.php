@@ -2,44 +2,51 @@
 
 namespace Capture\StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for containerFormat StructType
  * Meta informations extracted from the WSDL
  * - documentation: Defines the file format for the data. See 'fileFormat' in EBU Tech 3293 for more information. | Required | Whether on request, it must be present, may be interpreted or is not applicable. | Optional | Optional
- * - type: bms:ContainerFormatType
- * @subpackage Structs
+ * - type: bms:ContainerFormatType.
+ *
  * @author WsdlToPhp <contact@wsdltophp.com>
  */
 class ContainerFormat extends AbstractStructBase
 {
     /**
-     * The _
+     * The _.
+     *
      * @var string
      */
     public $_;
     /**
-     * The formatLabel
+     * The formatLabel.
+     *
      * @var string
      */
     public $formatLabel;
     /**
-     * The formatDefinition
+     * The formatDefinition.
+     *
      * @var string
      */
     public $formatDefinition;
     /**
-     * The formatLink
+     * The formatLink.
+     *
      * @var string
      */
     public $formatLink;
+
     /**
-     * Constructor method for containerFormat
+     * Constructor method for containerFormat.
+     *
      * @uses ContainerFormat::set_()
      * @uses ContainerFormat::setFormatLabel()
      * @uses ContainerFormat::setFormatDefinition()
      * @uses ContainerFormat::setFormatLink()
+     *
      * @param string $_
      * @param string $formatLabel
      * @param string $formatDefinition
@@ -53,17 +60,22 @@ class ContainerFormat extends AbstractStructBase
             ->setFormatDefinition($formatDefinition)
             ->setFormatLink($formatLink);
     }
+
     /**
-     * Get _ value
+     * Get _ value.
+     *
      * @return string|null
      */
     public function get_()
     {
         return $this->_;
     }
+
     /**
-     * Set _ value
+     * Set _ value.
+     *
      * @param string $_
+     *
      * @return \Capture\StructType\ContainerFormat
      */
     public function set_($_ = null)
@@ -73,19 +85,25 @@ class ContainerFormat extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($_)), __LINE__);
         }
         $this->_ = $_;
+
         return $this;
     }
+
     /**
-     * Get formatLabel value
+     * Get formatLabel value.
+     *
      * @return string|null
      */
     public function getFormatLabel()
     {
         return $this->formatLabel;
     }
+
     /**
-     * Set formatLabel value
+     * Set formatLabel value.
+     *
      * @param string $formatLabel
+     *
      * @return \Capture\StructType\ContainerFormat
      */
     public function setFormatLabel($formatLabel = null)
@@ -95,19 +113,25 @@ class ContainerFormat extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($formatLabel)), __LINE__);
         }
         $this->formatLabel = $formatLabel;
+
         return $this;
     }
+
     /**
-     * Get formatDefinition value
+     * Get formatDefinition value.
+     *
      * @return string|null
      */
     public function getFormatDefinition()
     {
         return $this->formatDefinition;
     }
+
     /**
-     * Set formatDefinition value
+     * Set formatDefinition value.
+     *
      * @param string $formatDefinition
+     *
      * @return \Capture\StructType\ContainerFormat
      */
     public function setFormatDefinition($formatDefinition = null)
@@ -117,19 +141,25 @@ class ContainerFormat extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($formatDefinition)), __LINE__);
         }
         $this->formatDefinition = $formatDefinition;
+
         return $this;
     }
+
     /**
-     * Get formatLink value
+     * Get formatLink value.
+     *
      * @return string|null
      */
     public function getFormatLink()
     {
         return $this->formatLink;
     }
+
     /**
-     * Set formatLink value
+     * Set formatLink value.
+     *
      * @param string $formatLink
+     *
      * @return \Capture\StructType\ContainerFormat
      */
     public function setFormatLink($formatLink = null)
@@ -139,22 +169,30 @@ class ContainerFormat extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($formatLink)), __LINE__);
         }
         $this->formatLink = $formatLink;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \Capture\StructType\ContainerFormat
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

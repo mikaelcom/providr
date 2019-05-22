@@ -2,52 +2,61 @@
 
 namespace Capture\StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
- * This class stands for issued StructType
- * @subpackage Structs
+ * This class stands for issued StructType.
+ *
  * @author WsdlToPhp <contact@wsdltophp.com>
  */
 class Issued extends AbstractStructBase
 {
     /**
-     * The startYear
+     * The startYear.
+     *
      * @var string
      */
     public $startYear;
     /**
-     * The startDate
+     * The startDate.
+     *
      * @var string
      */
     public $startDate;
     /**
-     * The startTime
+     * The startTime.
+     *
      * @var string
      */
     public $startTime;
     /**
-     * The endYear
+     * The endYear.
+     *
      * @var string
      */
     public $endYear;
     /**
-     * The endDate
+     * The endDate.
+     *
      * @var string
      */
     public $endDate;
     /**
-     * The endTime
+     * The endTime.
+     *
      * @var string
      */
     public $endTime;
     /**
-     * The period
+     * The period.
+     *
      * @var string
      */
     public $period;
+
     /**
-     * Constructor method for issued
+     * Constructor method for issued.
+     *
      * @uses Issued::setStartYear()
      * @uses Issued::setStartDate()
      * @uses Issued::setStartTime()
@@ -55,6 +64,7 @@ class Issued extends AbstractStructBase
      * @uses Issued::setEndDate()
      * @uses Issued::setEndTime()
      * @uses Issued::setPeriod()
+     *
      * @param string $startYear
      * @param string $startDate
      * @param string $startTime
@@ -74,17 +84,22 @@ class Issued extends AbstractStructBase
             ->setEndTime($endTime)
             ->setPeriod($period);
     }
+
     /**
-     * Get startYear value
+     * Get startYear value.
+     *
      * @return string|null
      */
     public function getStartYear()
     {
         return $this->startYear;
     }
+
     /**
-     * Set startYear value
+     * Set startYear value.
+     *
      * @param string $startYear
+     *
      * @return \Capture\StructType\Issued
      */
     public function setStartYear($startYear = null)
@@ -94,19 +109,25 @@ class Issued extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($startYear)), __LINE__);
         }
         $this->startYear = $startYear;
+
         return $this;
     }
+
     /**
-     * Get startDate value
+     * Get startDate value.
+     *
      * @return string|null
      */
     public function getStartDate()
     {
         return $this->startDate;
     }
+
     /**
-     * Set startDate value
+     * Set startDate value.
+     *
      * @param string $startDate
+     *
      * @return \Capture\StructType\Issued
      */
     public function setStartDate($startDate = null)
@@ -116,19 +137,25 @@ class Issued extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($startDate)), __LINE__);
         }
         $this->startDate = $startDate;
+
         return $this;
     }
+
     /**
-     * Get startTime value
+     * Get startTime value.
+     *
      * @return string|null
      */
     public function getStartTime()
     {
         return $this->startTime;
     }
+
     /**
-     * Set startTime value
+     * Set startTime value.
+     *
      * @param string $startTime
+     *
      * @return \Capture\StructType\Issued
      */
     public function setStartTime($startTime = null)
@@ -138,19 +165,25 @@ class Issued extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($startTime)), __LINE__);
         }
         $this->startTime = $startTime;
+
         return $this;
     }
+
     /**
-     * Get endYear value
+     * Get endYear value.
+     *
      * @return string|null
      */
     public function getEndYear()
     {
         return $this->endYear;
     }
+
     /**
-     * Set endYear value
+     * Set endYear value.
+     *
      * @param string $endYear
+     *
      * @return \Capture\StructType\Issued
      */
     public function setEndYear($endYear = null)
@@ -160,19 +193,25 @@ class Issued extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($endYear)), __LINE__);
         }
         $this->endYear = $endYear;
+
         return $this;
     }
+
     /**
-     * Get endDate value
+     * Get endDate value.
+     *
      * @return string|null
      */
     public function getEndDate()
     {
         return $this->endDate;
     }
+
     /**
-     * Set endDate value
+     * Set endDate value.
+     *
      * @param string $endDate
+     *
      * @return \Capture\StructType\Issued
      */
     public function setEndDate($endDate = null)
@@ -182,19 +221,25 @@ class Issued extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($endDate)), __LINE__);
         }
         $this->endDate = $endDate;
+
         return $this;
     }
+
     /**
-     * Get endTime value
+     * Get endTime value.
+     *
      * @return string|null
      */
     public function getEndTime()
     {
         return $this->endTime;
     }
+
     /**
-     * Set endTime value
+     * Set endTime value.
+     *
      * @param string $endTime
+     *
      * @return \Capture\StructType\Issued
      */
     public function setEndTime($endTime = null)
@@ -204,19 +249,25 @@ class Issued extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($endTime)), __LINE__);
         }
         $this->endTime = $endTime;
+
         return $this;
     }
+
     /**
-     * Get period value
+     * Get period value.
+     *
      * @return string|null
      */
     public function getPeriod()
     {
         return $this->period;
     }
+
     /**
-     * Set period value
+     * Set period value.
+     *
      * @param string $period
+     *
      * @return \Capture\StructType\Issued
      */
     public function setPeriod($period = null)
@@ -226,22 +277,30 @@ class Issued extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($period)), __LINE__);
         }
         $this->period = $period;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \Capture\StructType\Issued
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

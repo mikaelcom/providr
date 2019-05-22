@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for GorevlendirmelerDetayDVO StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:GorevlendirmelerDetayDVO
- * @subpackage Structs
+ * - type: tns:GorevlendirmelerDetayDVO.
  */
 class GorevlendirmelerDetayDVO extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
      * The AdSoyad
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $AdSoyad;
@@ -25,7 +25,8 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
      * The GorevlendirildigiBirimId
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $GorevlendirildigiBirimId;
@@ -33,7 +34,8 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
      * The GorevlendirildigiBirimValue
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $GorevlendirildigiBirimValue;
@@ -41,7 +43,8 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
      * The GorevlendirmeMaddesiKod
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $GorevlendirmeMaddesiKod;
@@ -49,7 +52,8 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
      * The GorevlendirmeMaddesiValue
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $GorevlendirmeMaddesiValue;
@@ -57,7 +61,8 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
      * The IdariGorevId
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $IdariGorevId;
@@ -65,7 +70,8 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
      * The IdariGoreviValue
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $IdariGoreviValue;
@@ -73,7 +79,8 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
      * The KisaUnvanAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KisaUnvanAdi;
@@ -81,7 +88,8 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
      * The KurulIdariGorevText
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KurulIdariGorevText;
@@ -89,7 +97,8 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
      * The Mail
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Mail;
@@ -97,7 +106,8 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
      * The ResimUrl
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ResimUrl;
@@ -105,7 +115,8 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
      * The Unvan
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Unvan;
@@ -113,12 +124,15 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
      * The gorevOrder
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var int
      */
     public $gorevOrder;
+
     /**
-     * Constructor method for GorevlendirmelerDetayDVO
+     * Constructor method for GorevlendirmelerDetayDVO.
+     *
      * @uses GorevlendirmelerDetayDVO::setAdSoyad()
      * @uses GorevlendirmelerDetayDVO::setGorevlendirildigiBirimId()
      * @uses GorevlendirmelerDetayDVO::setGorevlendirildigiBirimValue()
@@ -132,6 +146,7 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
      * @uses GorevlendirmelerDetayDVO::setResimUrl()
      * @uses GorevlendirmelerDetayDVO::setUnvan()
      * @uses GorevlendirmelerDetayDVO::setGorevOrder()
+     *
      * @param string $adSoyad
      * @param string $gorevlendirildigiBirimId
      * @param string $gorevlendirildigiBirimValue
@@ -144,7 +159,7 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
      * @param string $mail
      * @param string $resimUrl
      * @param string $unvan
-     * @param int $gorevOrder
+     * @param int    $gorevOrder
      */
     public function __construct($adSoyad = null, $gorevlendirildigiBirimId = null, $gorevlendirildigiBirimValue = null, $gorevlendirmeMaddesiKod = null, $gorevlendirmeMaddesiValue = null, $idariGorevId = null, $idariGoreviValue = null, $kisaUnvanAdi = null, $kurulIdariGorevText = null, $mail = null, $resimUrl = null, $unvan = null, $gorevOrder = null)
     {
@@ -163,22 +178,27 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
             ->setUnvan($unvan)
             ->setGorevOrder($gorevOrder);
     }
+
     /**
      * Get AdSoyad value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getAdSoyad()
     {
         return isset($this->AdSoyad) ? $this->AdSoyad : null;
     }
+
     /**
      * Set AdSoyad value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $adSoyad
+     *
      * @return \StructType\GorevlendirmelerDetayDVO
      */
     public function setAdSoyad($adSoyad = null)
@@ -192,24 +212,30 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
         } else {
             $this->AdSoyad = $adSoyad;
         }
+
         return $this;
     }
+
     /**
      * Get GorevlendirildigiBirimId value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getGorevlendirildigiBirimId()
     {
         return isset($this->GorevlendirildigiBirimId) ? $this->GorevlendirildigiBirimId : null;
     }
+
     /**
      * Set GorevlendirildigiBirimId value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $gorevlendirildigiBirimId
+     *
      * @return \StructType\GorevlendirmelerDetayDVO
      */
     public function setGorevlendirildigiBirimId($gorevlendirildigiBirimId = null)
@@ -223,24 +249,30 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
         } else {
             $this->GorevlendirildigiBirimId = $gorevlendirildigiBirimId;
         }
+
         return $this;
     }
+
     /**
      * Get GorevlendirildigiBirimValue value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getGorevlendirildigiBirimValue()
     {
         return isset($this->GorevlendirildigiBirimValue) ? $this->GorevlendirildigiBirimValue : null;
     }
+
     /**
      * Set GorevlendirildigiBirimValue value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $gorevlendirildigiBirimValue
+     *
      * @return \StructType\GorevlendirmelerDetayDVO
      */
     public function setGorevlendirildigiBirimValue($gorevlendirildigiBirimValue = null)
@@ -254,24 +286,30 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
         } else {
             $this->GorevlendirildigiBirimValue = $gorevlendirildigiBirimValue;
         }
+
         return $this;
     }
+
     /**
      * Get GorevlendirmeMaddesiKod value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getGorevlendirmeMaddesiKod()
     {
         return isset($this->GorevlendirmeMaddesiKod) ? $this->GorevlendirmeMaddesiKod : null;
     }
+
     /**
      * Set GorevlendirmeMaddesiKod value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $gorevlendirmeMaddesiKod
+     *
      * @return \StructType\GorevlendirmelerDetayDVO
      */
     public function setGorevlendirmeMaddesiKod($gorevlendirmeMaddesiKod = null)
@@ -285,24 +323,30 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
         } else {
             $this->GorevlendirmeMaddesiKod = $gorevlendirmeMaddesiKod;
         }
+
         return $this;
     }
+
     /**
      * Get GorevlendirmeMaddesiValue value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getGorevlendirmeMaddesiValue()
     {
         return isset($this->GorevlendirmeMaddesiValue) ? $this->GorevlendirmeMaddesiValue : null;
     }
+
     /**
      * Set GorevlendirmeMaddesiValue value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $gorevlendirmeMaddesiValue
+     *
      * @return \StructType\GorevlendirmelerDetayDVO
      */
     public function setGorevlendirmeMaddesiValue($gorevlendirmeMaddesiValue = null)
@@ -316,24 +360,30 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
         } else {
             $this->GorevlendirmeMaddesiValue = $gorevlendirmeMaddesiValue;
         }
+
         return $this;
     }
+
     /**
      * Get IdariGorevId value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getIdariGorevId()
     {
         return isset($this->IdariGorevId) ? $this->IdariGorevId : null;
     }
+
     /**
      * Set IdariGorevId value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $idariGorevId
+     *
      * @return \StructType\GorevlendirmelerDetayDVO
      */
     public function setIdariGorevId($idariGorevId = null)
@@ -347,24 +397,30 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
         } else {
             $this->IdariGorevId = $idariGorevId;
         }
+
         return $this;
     }
+
     /**
      * Get IdariGoreviValue value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getIdariGoreviValue()
     {
         return isset($this->IdariGoreviValue) ? $this->IdariGoreviValue : null;
     }
+
     /**
      * Set IdariGoreviValue value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $idariGoreviValue
+     *
      * @return \StructType\GorevlendirmelerDetayDVO
      */
     public function setIdariGoreviValue($idariGoreviValue = null)
@@ -378,24 +434,30 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
         } else {
             $this->IdariGoreviValue = $idariGoreviValue;
         }
+
         return $this;
     }
+
     /**
      * Get KisaUnvanAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKisaUnvanAdi()
     {
         return isset($this->KisaUnvanAdi) ? $this->KisaUnvanAdi : null;
     }
+
     /**
      * Set KisaUnvanAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kisaUnvanAdi
+     *
      * @return \StructType\GorevlendirmelerDetayDVO
      */
     public function setKisaUnvanAdi($kisaUnvanAdi = null)
@@ -409,24 +471,30 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
         } else {
             $this->KisaUnvanAdi = $kisaUnvanAdi;
         }
+
         return $this;
     }
+
     /**
      * Get KurulIdariGorevText value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKurulIdariGorevText()
     {
         return isset($this->KurulIdariGorevText) ? $this->KurulIdariGorevText : null;
     }
+
     /**
      * Set KurulIdariGorevText value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kurulIdariGorevText
+     *
      * @return \StructType\GorevlendirmelerDetayDVO
      */
     public function setKurulIdariGorevText($kurulIdariGorevText = null)
@@ -440,24 +508,30 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
         } else {
             $this->KurulIdariGorevText = $kurulIdariGorevText;
         }
+
         return $this;
     }
+
     /**
      * Get Mail value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getMail()
     {
         return isset($this->Mail) ? $this->Mail : null;
     }
+
     /**
      * Set Mail value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $mail
+     *
      * @return \StructType\GorevlendirmelerDetayDVO
      */
     public function setMail($mail = null)
@@ -471,24 +545,30 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
         } else {
             $this->Mail = $mail;
         }
+
         return $this;
     }
+
     /**
      * Get ResimUrl value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getResimUrl()
     {
         return isset($this->ResimUrl) ? $this->ResimUrl : null;
     }
+
     /**
      * Set ResimUrl value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $resimUrl
+     *
      * @return \StructType\GorevlendirmelerDetayDVO
      */
     public function setResimUrl($resimUrl = null)
@@ -502,24 +582,30 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
         } else {
             $this->ResimUrl = $resimUrl;
         }
+
         return $this;
     }
+
     /**
      * Get Unvan value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getUnvan()
     {
         return isset($this->Unvan) ? $this->Unvan : null;
     }
+
     /**
      * Set Unvan value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $unvan
+     *
      * @return \StructType\GorevlendirmelerDetayDVO
      */
     public function setUnvan($unvan = null)
@@ -533,24 +619,30 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
         } else {
             $this->Unvan = $unvan;
         }
+
         return $this;
     }
+
     /**
      * Get gorevOrder value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return int|null
      */
     public function getGorevOrder()
     {
         return isset($this->gorevOrder) ? $this->gorevOrder : null;
     }
+
     /**
      * Set gorevOrder value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param int $gorevOrder
+     *
      * @return \StructType\GorevlendirmelerDetayDVO
      */
     public function setGorevOrder($gorevOrder = null)
@@ -564,22 +656,30 @@ class GorevlendirmelerDetayDVO extends AbstractStructBase
         } else {
             $this->gorevOrder = $gorevOrder;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\GorevlendirmelerDetayDVO
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

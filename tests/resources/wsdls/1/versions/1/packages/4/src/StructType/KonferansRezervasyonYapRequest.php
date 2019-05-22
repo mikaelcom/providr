@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for KonferansRezervasyonYapRequest StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:KonferansRezervasyonYapRequest
- * @subpackage Structs
+ * - type: tns:KonferansRezervasyonYapRequest.
  */
 class KonferansRezervasyonYapRequest extends RequestBase
 {
@@ -17,7 +16,8 @@ class KonferansRezervasyonYapRequest extends RequestBase
      * The KullaniciAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KullaniciAdi;
@@ -25,7 +25,8 @@ class KonferansRezervasyonYapRequest extends RequestBase
      * The Sifre
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Sifre;
@@ -33,7 +34,8 @@ class KonferansRezervasyonYapRequest extends RequestBase
      * The konferansID
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $konferansID;
@@ -41,16 +43,20 @@ class KonferansRezervasyonYapRequest extends RequestBase
      * The tcKimlik
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $tcKimlik;
+
     /**
-     * Constructor method for KonferansRezervasyonYapRequest
+     * Constructor method for KonferansRezervasyonYapRequest.
+     *
      * @uses KonferansRezervasyonYapRequest::setKullaniciAdi()
      * @uses KonferansRezervasyonYapRequest::setSifre()
      * @uses KonferansRezervasyonYapRequest::setKonferansID()
      * @uses KonferansRezervasyonYapRequest::setTcKimlik()
+     *
      * @param string $kullaniciAdi
      * @param string $sifre
      * @param string $konferansID
@@ -64,22 +70,27 @@ class KonferansRezervasyonYapRequest extends RequestBase
             ->setKonferansID($konferansID)
             ->setTcKimlik($tcKimlik);
     }
+
     /**
      * Get KullaniciAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKullaniciAdi()
     {
         return isset($this->KullaniciAdi) ? $this->KullaniciAdi : null;
     }
+
     /**
      * Set KullaniciAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kullaniciAdi
+     *
      * @return \StructType\KonferansRezervasyonYapRequest
      */
     public function setKullaniciAdi($kullaniciAdi = null)
@@ -93,24 +104,30 @@ class KonferansRezervasyonYapRequest extends RequestBase
         } else {
             $this->KullaniciAdi = $kullaniciAdi;
         }
+
         return $this;
     }
+
     /**
      * Get Sifre value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSifre()
     {
         return isset($this->Sifre) ? $this->Sifre : null;
     }
+
     /**
      * Set Sifre value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sifre
+     *
      * @return \StructType\KonferansRezervasyonYapRequest
      */
     public function setSifre($sifre = null)
@@ -124,24 +141,30 @@ class KonferansRezervasyonYapRequest extends RequestBase
         } else {
             $this->Sifre = $sifre;
         }
+
         return $this;
     }
+
     /**
      * Get konferansID value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKonferansID()
     {
         return isset($this->konferansID) ? $this->konferansID : null;
     }
+
     /**
      * Set konferansID value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $konferansID
+     *
      * @return \StructType\KonferansRezervasyonYapRequest
      */
     public function setKonferansID($konferansID = null)
@@ -155,24 +178,30 @@ class KonferansRezervasyonYapRequest extends RequestBase
         } else {
             $this->konferansID = $konferansID;
         }
+
         return $this;
     }
+
     /**
      * Get tcKimlik value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTcKimlik()
     {
         return isset($this->tcKimlik) ? $this->tcKimlik : null;
     }
+
     /**
      * Set tcKimlik value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tcKimlik
+     *
      * @return \StructType\KonferansRezervasyonYapRequest
      */
     public function setTcKimlik($tcKimlik = null)
@@ -186,22 +215,30 @@ class KonferansRezervasyonYapRequest extends RequestBase
         } else {
             $this->tcKimlik = $tcKimlik;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\KonferansRezervasyonYapRequest
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

@@ -1,0 +1,32 @@
+{
+  "entrypoints": {
+    "front_javascripts": {
+      "js": [
+        "/build/runtime.js",
+        "/build/front_javascripts.js"
+      ]
+    },
+    "admin_javascripts": {
+      "js": [
+        "/build/runtime.js",
+        "/build/admin_javascripts.js"
+      ]
+    },
+    "front_stylesheets": {
+      "js": [
+        "/build/runtime.js"
+      ],
+      "css": [
+        "/build/front_stylesheets.css"
+      ]
+    },
+    "admin_stylesheets": {
+      "js": [
+        "/build/runtime.js"
+      ],
+      "css": [
+        "/build/admin_stylesheets.css"
+      ]
+    }
+  }
+}

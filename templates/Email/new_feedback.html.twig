@@ -1,0 +1,10 @@
+{% extends 'Email/base.html.twig' %}
+
+{% block content %}
+    <p>Subject: {{ feedback.subject }}</p>
+    <p>Comment: {{ feedback.comment|nl2br }}</p>
+    <p>Referer: {{ feedback.referer }}</p>
+    {% if feedback.user %}
+        <p>User: {{ feedback.user.displayName() }}</p>
+    {% endif %}
+{% endblock content %}

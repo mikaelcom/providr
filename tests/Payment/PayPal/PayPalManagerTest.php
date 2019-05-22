@@ -16,50 +16,42 @@ class PayPalManagerTest extends TestCase
     {
         return 'paypal';
     }
+
     /**
-     * @var PayPalManager $paypalManager
+     * @var PayPalManager
      */
     protected $paypalManager;
+
     public function setUp()
     {
         parent::setUp();
         $this->paypalManager = $this->container->get('providr.paypal_manager');
     }
-    /**
-     *
-     */
+
     public function testGetSetCaller()
     {
         $caller = $this->paypalManager->getSetCaller();
         $this->assertInstanceOf(Set::class, $caller);
     }
-    /**
-     *
-     */
+
     public function testGetDoCaller()
     {
         $caller = $this->paypalManager->getDoCaller();
         $this->assertInstanceOf(_Do::class, $caller);
     }
-    /**
-     *
-     */
+
     public function testGetCreateCaller()
     {
         $caller = $this->paypalManager->getCreateCaller();
         $this->assertInstanceOf(Create::class, $caller);
     }
-    /**
-     *
-     */
+
     public function testGetCaller()
     {
         $caller = $this->paypalManager->getGetCaller();
         $this->assertInstanceOf(Get::class, $caller);
     }
-    /**
-     *
-     */
+
     public function testManageCaller()
     {
         $caller = $this->paypalManager->getManageCaller();

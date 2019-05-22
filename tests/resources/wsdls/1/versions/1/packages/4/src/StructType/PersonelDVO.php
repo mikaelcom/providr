@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for PersonelDVO StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:PersonelDVO
- * @subpackage Structs
+ * - type: tns:PersonelDVO.
  */
 class PersonelDVO extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class PersonelDVO extends AbstractStructBase
      * The Ad
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Ad;
@@ -25,7 +25,8 @@ class PersonelDVO extends AbstractStructBase
      * The AdSoyad
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $AdSoyad;
@@ -33,7 +34,8 @@ class PersonelDVO extends AbstractStructBase
      * The AnaBilimDaliAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $AnaBilimDaliAdi;
@@ -41,7 +43,8 @@ class PersonelDVO extends AbstractStructBase
      * The AnabilimId
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $AnabilimId;
@@ -49,7 +52,8 @@ class PersonelDVO extends AbstractStructBase
      * The BirimAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $BirimAdi;
@@ -57,7 +61,8 @@ class PersonelDVO extends AbstractStructBase
      * The BirimId
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $BirimId;
@@ -65,7 +70,8 @@ class PersonelDVO extends AbstractStructBase
      * The BolumId
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $BolumId;
@@ -73,7 +79,8 @@ class PersonelDVO extends AbstractStructBase
      * The BölümAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $BölümAdi;
@@ -81,7 +88,8 @@ class PersonelDVO extends AbstractStructBase
      * The Cinsiyet
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Cinsiyet;
@@ -89,7 +97,8 @@ class PersonelDVO extends AbstractStructBase
      * The Dahili
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Dahili;
@@ -97,7 +106,8 @@ class PersonelDVO extends AbstractStructBase
      * The DogumYili
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $DogumYili;
@@ -105,14 +115,16 @@ class PersonelDVO extends AbstractStructBase
      * The Foto
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Foto;
     /**
      * The Gorevlendirme
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var bool
      */
     public $Gorevlendirme;
@@ -120,7 +132,8 @@ class PersonelDVO extends AbstractStructBase
      * The Mail
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Mail;
@@ -128,7 +141,8 @@ class PersonelDVO extends AbstractStructBase
      * The OgrenciNumarasi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $OgrenciNumarasi;
@@ -136,7 +150,8 @@ class PersonelDVO extends AbstractStructBase
      * The SicilNo
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $SicilNo;
@@ -144,7 +159,8 @@ class PersonelDVO extends AbstractStructBase
      * The Soyad
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Soyad;
@@ -152,7 +168,8 @@ class PersonelDVO extends AbstractStructBase
      * The TcKimlikNo
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $TcKimlikNo;
@@ -160,7 +177,8 @@ class PersonelDVO extends AbstractStructBase
      * The Unvan
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Unvan;
@@ -168,19 +186,23 @@ class PersonelDVO extends AbstractStructBase
      * The personelGuid
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $personelGuid;
     /**
      * The personelID
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $personelID;
+
     /**
-     * Constructor method for PersonelDVO
+     * Constructor method for PersonelDVO.
+     *
      * @uses PersonelDVO::setAd()
      * @uses PersonelDVO::setAdSoyad()
      * @uses PersonelDVO::setAnaBilimDaliAdi()
@@ -202,6 +224,7 @@ class PersonelDVO extends AbstractStructBase
      * @uses PersonelDVO::setUnvan()
      * @uses PersonelDVO::setPersonelGuid()
      * @uses PersonelDVO::setPersonelID()
+     *
      * @param string $ad
      * @param string $adSoyad
      * @param string $anaBilimDaliAdi
@@ -214,7 +237,7 @@ class PersonelDVO extends AbstractStructBase
      * @param string $dahili
      * @param string $dogumYili
      * @param string $foto
-     * @param bool $gorevlendirme
+     * @param bool   $gorevlendirme
      * @param string $mail
      * @param string $ogrenciNumarasi
      * @param string $sicilNo
@@ -222,7 +245,7 @@ class PersonelDVO extends AbstractStructBase
      * @param string $tcKimlikNo
      * @param string $unvan
      * @param string $personelGuid
-     * @param int $personelID
+     * @param int    $personelID
      */
     public function __construct($ad = null, $adSoyad = null, $anaBilimDaliAdi = null, $anabilimId = null, $birimAdi = null, $birimId = null, $bolumId = null, $bölümAdi = null, $cinsiyet = null, $dahili = null, $dogumYili = null, $foto = null, $gorevlendirme = null, $mail = null, $ogrenciNumarasi = null, $sicilNo = null, $soyad = null, $tcKimlikNo = null, $unvan = null, $personelGuid = null, $personelID = null)
     {
@@ -249,22 +272,27 @@ class PersonelDVO extends AbstractStructBase
             ->setPersonelGuid($personelGuid)
             ->setPersonelID($personelID);
     }
+
     /**
      * Get Ad value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getAd()
     {
         return isset($this->Ad) ? $this->Ad : null;
     }
+
     /**
      * Set Ad value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $ad
+     *
      * @return \StructType\PersonelDVO
      */
     public function setAd($ad = null)
@@ -278,24 +306,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->Ad = $ad;
         }
+
         return $this;
     }
+
     /**
      * Get AdSoyad value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getAdSoyad()
     {
         return isset($this->AdSoyad) ? $this->AdSoyad : null;
     }
+
     /**
      * Set AdSoyad value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $adSoyad
+     *
      * @return \StructType\PersonelDVO
      */
     public function setAdSoyad($adSoyad = null)
@@ -309,24 +343,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->AdSoyad = $adSoyad;
         }
+
         return $this;
     }
+
     /**
      * Get AnaBilimDaliAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getAnaBilimDaliAdi()
     {
         return isset($this->AnaBilimDaliAdi) ? $this->AnaBilimDaliAdi : null;
     }
+
     /**
      * Set AnaBilimDaliAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $anaBilimDaliAdi
+     *
      * @return \StructType\PersonelDVO
      */
     public function setAnaBilimDaliAdi($anaBilimDaliAdi = null)
@@ -340,24 +380,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->AnaBilimDaliAdi = $anaBilimDaliAdi;
         }
+
         return $this;
     }
+
     /**
      * Get AnabilimId value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getAnabilimId()
     {
         return isset($this->AnabilimId) ? $this->AnabilimId : null;
     }
+
     /**
      * Set AnabilimId value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $anabilimId
+     *
      * @return \StructType\PersonelDVO
      */
     public function setAnabilimId($anabilimId = null)
@@ -371,24 +417,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->AnabilimId = $anabilimId;
         }
+
         return $this;
     }
+
     /**
      * Get BirimAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBirimAdi()
     {
         return isset($this->BirimAdi) ? $this->BirimAdi : null;
     }
+
     /**
      * Set BirimAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $birimAdi
+     *
      * @return \StructType\PersonelDVO
      */
     public function setBirimAdi($birimAdi = null)
@@ -402,24 +454,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->BirimAdi = $birimAdi;
         }
+
         return $this;
     }
+
     /**
      * Get BirimId value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBirimId()
     {
         return isset($this->BirimId) ? $this->BirimId : null;
     }
+
     /**
      * Set BirimId value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $birimId
+     *
      * @return \StructType\PersonelDVO
      */
     public function setBirimId($birimId = null)
@@ -433,24 +491,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->BirimId = $birimId;
         }
+
         return $this;
     }
+
     /**
      * Get BolumId value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBolumId()
     {
         return isset($this->BolumId) ? $this->BolumId : null;
     }
+
     /**
      * Set BolumId value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $bolumId
+     *
      * @return \StructType\PersonelDVO
      */
     public function setBolumId($bolumId = null)
@@ -464,24 +528,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->BolumId = $bolumId;
         }
+
         return $this;
     }
+
     /**
      * Get BölümAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBölümAdi()
     {
         return isset($this->BölümAdi) ? $this->BölümAdi : null;
     }
+
     /**
      * Set BölümAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $bölümAdi
+     *
      * @return \StructType\PersonelDVO
      */
     public function setBölümAdi($bölümAdi = null)
@@ -495,24 +565,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->BölümAdi = $bölümAdi;
         }
+
         return $this;
     }
+
     /**
      * Get Cinsiyet value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getCinsiyet()
     {
         return isset($this->Cinsiyet) ? $this->Cinsiyet : null;
     }
+
     /**
      * Set Cinsiyet value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $cinsiyet
+     *
      * @return \StructType\PersonelDVO
      */
     public function setCinsiyet($cinsiyet = null)
@@ -526,24 +602,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->Cinsiyet = $cinsiyet;
         }
+
         return $this;
     }
+
     /**
      * Get Dahili value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getDahili()
     {
         return isset($this->Dahili) ? $this->Dahili : null;
     }
+
     /**
      * Set Dahili value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $dahili
+     *
      * @return \StructType\PersonelDVO
      */
     public function setDahili($dahili = null)
@@ -557,24 +639,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->Dahili = $dahili;
         }
+
         return $this;
     }
+
     /**
      * Get DogumYili value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getDogumYili()
     {
         return isset($this->DogumYili) ? $this->DogumYili : null;
     }
+
     /**
      * Set DogumYili value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $dogumYili
+     *
      * @return \StructType\PersonelDVO
      */
     public function setDogumYili($dogumYili = null)
@@ -588,24 +676,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->DogumYili = $dogumYili;
         }
+
         return $this;
     }
+
     /**
      * Get Foto value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getFoto()
     {
         return isset($this->Foto) ? $this->Foto : null;
     }
+
     /**
      * Set Foto value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $foto
+     *
      * @return \StructType\PersonelDVO
      */
     public function setFoto($foto = null)
@@ -619,42 +713,54 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->Foto = $foto;
         }
+
         return $this;
     }
+
     /**
-     * Get Gorevlendirme value
+     * Get Gorevlendirme value.
+     *
      * @return bool|null
      */
     public function getGorevlendirme()
     {
         return $this->Gorevlendirme;
     }
+
     /**
-     * Set Gorevlendirme value
+     * Set Gorevlendirme value.
+     *
      * @param bool $gorevlendirme
+     *
      * @return \StructType\PersonelDVO
      */
     public function setGorevlendirme($gorevlendirme = null)
     {
         $this->Gorevlendirme = $gorevlendirme;
+
         return $this;
     }
+
     /**
      * Get Mail value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getMail()
     {
         return isset($this->Mail) ? $this->Mail : null;
     }
+
     /**
      * Set Mail value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $mail
+     *
      * @return \StructType\PersonelDVO
      */
     public function setMail($mail = null)
@@ -668,24 +774,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->Mail = $mail;
         }
+
         return $this;
     }
+
     /**
      * Get OgrenciNumarasi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getOgrenciNumarasi()
     {
         return isset($this->OgrenciNumarasi) ? $this->OgrenciNumarasi : null;
     }
+
     /**
      * Set OgrenciNumarasi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $ogrenciNumarasi
+     *
      * @return \StructType\PersonelDVO
      */
     public function setOgrenciNumarasi($ogrenciNumarasi = null)
@@ -699,24 +811,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->OgrenciNumarasi = $ogrenciNumarasi;
         }
+
         return $this;
     }
+
     /**
      * Get SicilNo value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSicilNo()
     {
         return isset($this->SicilNo) ? $this->SicilNo : null;
     }
+
     /**
      * Set SicilNo value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sicilNo
+     *
      * @return \StructType\PersonelDVO
      */
     public function setSicilNo($sicilNo = null)
@@ -730,24 +848,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->SicilNo = $sicilNo;
         }
+
         return $this;
     }
+
     /**
      * Get Soyad value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSoyad()
     {
         return isset($this->Soyad) ? $this->Soyad : null;
     }
+
     /**
      * Set Soyad value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $soyad
+     *
      * @return \StructType\PersonelDVO
      */
     public function setSoyad($soyad = null)
@@ -761,24 +885,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->Soyad = $soyad;
         }
+
         return $this;
     }
+
     /**
      * Get TcKimlikNo value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTcKimlikNo()
     {
         return isset($this->TcKimlikNo) ? $this->TcKimlikNo : null;
     }
+
     /**
      * Set TcKimlikNo value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tcKimlikNo
+     *
      * @return \StructType\PersonelDVO
      */
     public function setTcKimlikNo($tcKimlikNo = null)
@@ -792,24 +922,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->TcKimlikNo = $tcKimlikNo;
         }
+
         return $this;
     }
+
     /**
      * Get Unvan value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getUnvan()
     {
         return isset($this->Unvan) ? $this->Unvan : null;
     }
+
     /**
      * Set Unvan value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $unvan
+     *
      * @return \StructType\PersonelDVO
      */
     public function setUnvan($unvan = null)
@@ -823,24 +959,30 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->Unvan = $unvan;
         }
+
         return $this;
     }
+
     /**
      * Get personelGuid value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getPersonelGuid()
     {
         return isset($this->personelGuid) ? $this->personelGuid : null;
     }
+
     /**
      * Set personelGuid value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $personelGuid
+     *
      * @return \StructType\PersonelDVO
      */
     public function setPersonelGuid($personelGuid = null)
@@ -854,19 +996,25 @@ class PersonelDVO extends AbstractStructBase
         } else {
             $this->personelGuid = $personelGuid;
         }
+
         return $this;
     }
+
     /**
-     * Get personelID value
+     * Get personelID value.
+     *
      * @return int|null
      */
     public function getPersonelID()
     {
         return $this->personelID;
     }
+
     /**
-     * Set personelID value
+     * Set personelID value.
+     *
      * @param int $personelID
+     *
      * @return \StructType\PersonelDVO
      */
     public function setPersonelID($personelID = null)
@@ -876,22 +1024,30 @@ class PersonelDVO extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($personelID)), __LINE__);
         }
         $this->personelID = $personelID;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\PersonelDVO
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

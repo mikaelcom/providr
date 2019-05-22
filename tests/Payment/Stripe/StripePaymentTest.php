@@ -14,25 +14,23 @@ class StripePaymentTest extends TestCase
     {
         return 'stripe';
     }
+
     /**
-     * @var StripePayment $stripePayment
+     * @var StripePayment
      */
     protected $stripePayment;
+
     public function setUp()
     {
         parent::setUp();
         $this->stripePayment = $this->container->get('providr.stripe_payment');
     }
-    /**
-     *
-     */
+
     public function testGetManager()
     {
         $this->assertInstanceOf(StripeManager::class, $this->stripePayment->getManager());
     }
-    /**
-     *
-     */
+
     public function testGetStripePlan()
     {
         $plan = new UpgradePlan();

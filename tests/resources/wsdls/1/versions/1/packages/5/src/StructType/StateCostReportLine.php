@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for StateCostReportLine StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:StateCostReportLine
- * @subpackage Structs
+ * - type: tns:StateCostReportLine.
  */
 class StateCostReportLine extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class StateCostReportLine extends AbstractStructBase
      * The StCntry
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $StCntry;
@@ -25,7 +25,8 @@ class StateCostReportLine extends AbstractStructBase
      * The Total
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Total;
@@ -33,7 +34,8 @@ class StateCostReportLine extends AbstractStructBase
      * The Toll
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Toll;
@@ -41,7 +43,8 @@ class StateCostReportLine extends AbstractStructBase
      * The Free
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Free;
@@ -49,7 +52,8 @@ class StateCostReportLine extends AbstractStructBase
      * The Ferry
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Ferry;
@@ -57,7 +61,8 @@ class StateCostReportLine extends AbstractStructBase
      * The Loaded
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Loaded;
@@ -65,7 +70,8 @@ class StateCostReportLine extends AbstractStructBase
      * The Empty
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Empty;
@@ -73,7 +79,8 @@ class StateCostReportLine extends AbstractStructBase
      * The Tolls
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Tolls;
@@ -81,12 +88,15 @@ class StateCostReportLine extends AbstractStructBase
      * The Energy
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Energy;
+
     /**
-     * Constructor method for StateCostReportLine
+     * Constructor method for StateCostReportLine.
+     *
      * @uses StateCostReportLine::setStCntry()
      * @uses StateCostReportLine::setTotal()
      * @uses StateCostReportLine::setToll()
@@ -96,6 +106,7 @@ class StateCostReportLine extends AbstractStructBase
      * @uses StateCostReportLine::setEmpty()
      * @uses StateCostReportLine::setTolls()
      * @uses StateCostReportLine::setEnergy()
+     *
      * @param string $stCntry
      * @param string $total
      * @param string $toll
@@ -119,22 +130,27 @@ class StateCostReportLine extends AbstractStructBase
             ->setTolls($tolls)
             ->setEnergy($energy);
     }
+
     /**
      * Get StCntry value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getStCntry()
     {
         return isset($this->StCntry) ? $this->StCntry : null;
     }
+
     /**
      * Set StCntry value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $stCntry
+     *
      * @return \StructType\StateCostReportLine
      */
     public function setStCntry($stCntry = null)
@@ -148,24 +164,30 @@ class StateCostReportLine extends AbstractStructBase
         } else {
             $this->StCntry = $stCntry;
         }
+
         return $this;
     }
+
     /**
      * Get Total value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTotal()
     {
         return isset($this->Total) ? $this->Total : null;
     }
+
     /**
      * Set Total value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $total
+     *
      * @return \StructType\StateCostReportLine
      */
     public function setTotal($total = null)
@@ -179,24 +201,30 @@ class StateCostReportLine extends AbstractStructBase
         } else {
             $this->Total = $total;
         }
+
         return $this;
     }
+
     /**
      * Get Toll value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getToll()
     {
         return isset($this->Toll) ? $this->Toll : null;
     }
+
     /**
      * Set Toll value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $toll
+     *
      * @return \StructType\StateCostReportLine
      */
     public function setToll($toll = null)
@@ -210,24 +238,30 @@ class StateCostReportLine extends AbstractStructBase
         } else {
             $this->Toll = $toll;
         }
+
         return $this;
     }
+
     /**
      * Get Free value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getFree()
     {
         return isset($this->Free) ? $this->Free : null;
     }
+
     /**
      * Set Free value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $free
+     *
      * @return \StructType\StateCostReportLine
      */
     public function setFree($free = null)
@@ -241,24 +275,30 @@ class StateCostReportLine extends AbstractStructBase
         } else {
             $this->Free = $free;
         }
+
         return $this;
     }
+
     /**
      * Get Ferry value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getFerry()
     {
         return isset($this->Ferry) ? $this->Ferry : null;
     }
+
     /**
      * Set Ferry value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $ferry
+     *
      * @return \StructType\StateCostReportLine
      */
     public function setFerry($ferry = null)
@@ -272,24 +312,30 @@ class StateCostReportLine extends AbstractStructBase
         } else {
             $this->Ferry = $ferry;
         }
+
         return $this;
     }
+
     /**
      * Get Loaded value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLoaded()
     {
         return isset($this->Loaded) ? $this->Loaded : null;
     }
+
     /**
      * Set Loaded value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $loaded
+     *
      * @return \StructType\StateCostReportLine
      */
     public function setLoaded($loaded = null)
@@ -303,24 +349,30 @@ class StateCostReportLine extends AbstractStructBase
         } else {
             $this->Loaded = $loaded;
         }
+
         return $this;
     }
+
     /**
      * Get Empty value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getEmpty()
     {
         return isset($this->Empty) ? $this->Empty : null;
     }
+
     /**
      * Set Empty value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $empty
+     *
      * @return \StructType\StateCostReportLine
      */
     public function setEmpty($empty = null)
@@ -334,24 +386,30 @@ class StateCostReportLine extends AbstractStructBase
         } else {
             $this->Empty = $empty;
         }
+
         return $this;
     }
+
     /**
      * Get Tolls value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTolls()
     {
         return isset($this->Tolls) ? $this->Tolls : null;
     }
+
     /**
      * Set Tolls value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tolls
+     *
      * @return \StructType\StateCostReportLine
      */
     public function setTolls($tolls = null)
@@ -365,24 +423,30 @@ class StateCostReportLine extends AbstractStructBase
         } else {
             $this->Tolls = $tolls;
         }
+
         return $this;
     }
+
     /**
      * Get Energy value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getEnergy()
     {
         return isset($this->Energy) ? $this->Energy : null;
     }
+
     /**
      * Set Energy value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $energy
+     *
      * @return \StructType\StateCostReportLine
      */
     public function setEnergy($energy = null)
@@ -396,22 +460,30 @@ class StateCostReportLine extends AbstractStructBase
         } else {
             $this->Energy = $energy;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\StateCostReportLine
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

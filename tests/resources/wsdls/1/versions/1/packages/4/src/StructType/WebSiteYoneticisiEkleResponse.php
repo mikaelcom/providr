@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for WebSiteYoneticisiEkleResponse StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:WebSiteYoneticisiEkleResponse
- * @subpackage Structs
+ * - type: tns:WebSiteYoneticisiEkleResponse.
  */
 class WebSiteYoneticisiEkleResponse extends AbstractStructBase
 {
@@ -17,14 +16,16 @@ class WebSiteYoneticisiEkleResponse extends AbstractStructBase
      * The exMessage
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $exMessage;
     /**
      * The isSuccess
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var bool
      */
     public $isSuccess;
@@ -32,17 +33,21 @@ class WebSiteYoneticisiEkleResponse extends AbstractStructBase
      * The WebSiteYoneticisiEkleResult
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\WebSiteYoneticisiEkleResponse
      */
     public $WebSiteYoneticisiEkleResult;
+
     /**
-     * Constructor method for WebSiteYoneticisiEkleResponse
+     * Constructor method for WebSiteYoneticisiEkleResponse.
+     *
      * @uses WebSiteYoneticisiEkleResponse::setExMessage()
      * @uses WebSiteYoneticisiEkleResponse::setIsSuccess()
      * @uses WebSiteYoneticisiEkleResponse::setWebSiteYoneticisiEkleResult()
-     * @param string $exMessage
-     * @param bool $isSuccess
+     *
+     * @param string                                    $exMessage
+     * @param bool                                      $isSuccess
      * @param \StructType\WebSiteYoneticisiEkleResponse $webSiteYoneticisiEkleResult
      */
     public function __construct($exMessage = null, $isSuccess = null, \StructType\WebSiteYoneticisiEkleResponse $webSiteYoneticisiEkleResult = null)
@@ -52,22 +57,27 @@ class WebSiteYoneticisiEkleResponse extends AbstractStructBase
             ->setIsSuccess($isSuccess)
             ->setWebSiteYoneticisiEkleResult($webSiteYoneticisiEkleResult);
     }
+
     /**
      * Get exMessage value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getExMessage()
     {
         return isset($this->exMessage) ? $this->exMessage : null;
     }
+
     /**
      * Set exMessage value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $exMessage
+     *
      * @return \StructType\WebSiteYoneticisiEkleResponse
      */
     public function setExMessage($exMessage = null)
@@ -81,42 +91,54 @@ class WebSiteYoneticisiEkleResponse extends AbstractStructBase
         } else {
             $this->exMessage = $exMessage;
         }
+
         return $this;
     }
+
     /**
-     * Get isSuccess value
+     * Get isSuccess value.
+     *
      * @return bool|null
      */
     public function getIsSuccess()
     {
         return $this->isSuccess;
     }
+
     /**
-     * Set isSuccess value
+     * Set isSuccess value.
+     *
      * @param bool $isSuccess
+     *
      * @return \StructType\WebSiteYoneticisiEkleResponse
      */
     public function setIsSuccess($isSuccess = null)
     {
         $this->isSuccess = $isSuccess;
+
         return $this;
     }
+
     /**
      * Get WebSiteYoneticisiEkleResult value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\WebSiteYoneticisiEkleResponse|null
      */
     public function getWebSiteYoneticisiEkleResult()
     {
         return isset($this->WebSiteYoneticisiEkleResult) ? $this->WebSiteYoneticisiEkleResult : null;
     }
+
     /**
      * Set WebSiteYoneticisiEkleResult value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\WebSiteYoneticisiEkleResponse $webSiteYoneticisiEkleResult
+     *
      * @return \StructType\WebSiteYoneticisiEkleResponse
      */
     public function setWebSiteYoneticisiEkleResult(\StructType\WebSiteYoneticisiEkleResponse $webSiteYoneticisiEkleResult = null)
@@ -126,22 +148,30 @@ class WebSiteYoneticisiEkleResponse extends AbstractStructBase
         } else {
             $this->WebSiteYoneticisiEkleResult = $webSiteYoneticisiEkleResult;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\WebSiteYoneticisiEkleResponse
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

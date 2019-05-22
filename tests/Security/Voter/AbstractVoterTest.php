@@ -15,8 +15,10 @@ abstract class AbstractVoterTest extends TestCase
      * @var Client
      */
     protected $client;
+
     /**
-     * {@inheritDoc}
+     * {@inheritdoc}
+     *
      * @see \Tests\TestCase::setUp()
      */
     public function setUp()
@@ -24,27 +26,32 @@ abstract class AbstractVoterTest extends TestCase
         parent::setUp();
         $this->client = self::createClient();
     }
+
     /**
-     * {@inheritDoc}
+     * {@inheritdoc}
+     *
      * @see \Tests\TestCase::getSection()
      */
     protected function getSection()
     {
         return 'security';
     }
+
     /**
      * @param string $attribute
-     * @param mixed $subject
+     * @param mixed  $subject
      */
     protected function isGranted($attribute, $subject)
     {
         return $this->container->get('security.authorization_checker')->isGranted($attribute, $subject);
     }
+
     /**
      * @param string $plan
-     * @param bool $planPaid
-     * @param bool $planActive
-     * @param bool $anonymous
+     * @param bool   $planPaid
+     * @param bool   $planActive
+     * @param bool   $anonymous
+     *
      * @return User
      */
     private function logInWith($plan = User::PLAN_PUBLIC, $planPaid = false, $planActive = false, $anonymous = false)
@@ -64,8 +71,10 @@ abstract class AbstractVoterTest extends TestCase
         // $session->save();
         $cookie = new Cookie($session->getName(), $session->getId());
         $this->client->getCookieJar()->set($cookie);
+
         return $user;
     }
+
     /**
      * @return User
      */
@@ -73,6 +82,7 @@ abstract class AbstractVoterTest extends TestCase
     {
         return $this->logInWith(User::PLAN_PRIVATE, true, true);
     }
+
     /**
      * @return User
      */
@@ -80,6 +90,7 @@ abstract class AbstractVoterTest extends TestCase
     {
         return $this->logInWith();
     }
+
     /**
      * @return User
      */

@@ -2,13 +2,13 @@
 
 namespace Capture\StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for StartProcessByNoWaitType StructType
  * Meta informations extracted from the WSDL
  * - documentation: Start a real-time process with no initial wait. | The process shall start without waiting for a specific time or event.
- * @subpackage Structs
+ *
  * @author WsdlToPhp <contact@wsdltophp.com>
  */
 class StartProcessByNoWaitType extends StartProcessType
@@ -18,7 +18,8 @@ class StartProcessByNoWaitType extends StartProcessType
      * Meta informations extracted from the WSDL
      * - documentation: Actual time that the process started. | If supported, the value shall be provided on completion of the process. | Required | Support or not. | Not applicable | Optional
      * - maxOccurs: 1
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $actualStartTime;
@@ -27,15 +28,19 @@ class StartProcessByNoWaitType extends StartProcessType
      * Meta informations extracted from the WSDL
      * - documentation: Time mark indicating the time that the process started as a value measured along the associated audio and/or video stream. | Required | Support or not. | Not applicable | Optional
      * - maxOccurs: 1
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\TimeType
      */
     public $actualStartMark;
+
     /**
-     * Constructor method for StartProcessByNoWaitType
+     * Constructor method for StartProcessByNoWaitType.
+     *
      * @uses StartProcessByNoWaitType::setActualStartTime()
      * @uses StartProcessByNoWaitType::setActualStartMark()
-     * @param string $actualStartTime
+     *
+     * @param string                       $actualStartTime
      * @param \Capture\StructType\TimeType $actualStartMark
      */
     public function __construct($actualStartTime = null, \Capture\StructType\TimeType $actualStartMark = null)
@@ -44,17 +49,22 @@ class StartProcessByNoWaitType extends StartProcessType
             ->setActualStartTime($actualStartTime)
             ->setActualStartMark($actualStartMark);
     }
+
     /**
-     * Get actualStartTime value
+     * Get actualStartTime value.
+     *
      * @return string|null
      */
     public function getActualStartTime()
     {
         return $this->actualStartTime;
     }
+
     /**
-     * Set actualStartTime value
+     * Set actualStartTime value.
+     *
      * @param string $actualStartTime
+     *
      * @return \Capture\StructType\StartProcessByNoWaitType
      */
     public function setActualStartTime($actualStartTime = null)
@@ -64,40 +74,54 @@ class StartProcessByNoWaitType extends StartProcessType
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($actualStartTime)), __LINE__);
         }
         $this->actualStartTime = $actualStartTime;
+
         return $this;
     }
+
     /**
-     * Get actualStartMark value
+     * Get actualStartMark value.
+     *
      * @return \Capture\StructType\TimeType|null
      */
     public function getActualStartMark()
     {
         return $this->actualStartMark;
     }
+
     /**
-     * Set actualStartMark value
+     * Set actualStartMark value.
+     *
      * @param \Capture\StructType\TimeType $actualStartMark
+     *
      * @return \Capture\StructType\StartProcessByNoWaitType
      */
     public function setActualStartMark(\Capture\StructType\TimeType $actualStartMark = null)
     {
         $this->actualStartMark = $actualStartMark;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \Capture\StructType\StartProcessByNoWaitType
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

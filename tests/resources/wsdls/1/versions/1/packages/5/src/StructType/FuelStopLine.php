@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for FuelStopLine StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:FuelStopLine
- * @subpackage Structs
+ * - type: tns:FuelStopLine.
  */
 class FuelStopLine extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class FuelStopLine extends AbstractStructBase
      * The FuelLocation
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\GeocodeOutputLocation
      */
     public $FuelLocation;
@@ -25,7 +25,8 @@ class FuelStopLine extends AbstractStructBase
      * The FuelPur
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $FuelPur;
@@ -33,7 +34,8 @@ class FuelStopLine extends AbstractStructBase
      * The FuelCost
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $FuelCost;
@@ -41,20 +43,24 @@ class FuelStopLine extends AbstractStructBase
      * The FuelFill
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $FuelFill;
+
     /**
-     * Constructor method for FuelStopLine
+     * Constructor method for FuelStopLine.
+     *
      * @uses FuelStopLine::setFuelLocation()
      * @uses FuelStopLine::setFuelPur()
      * @uses FuelStopLine::setFuelCost()
      * @uses FuelStopLine::setFuelFill()
+     *
      * @param \StructType\GeocodeOutputLocation $fuelLocation
-     * @param string $fuelPur
-     * @param string $fuelCost
-     * @param string $fuelFill
+     * @param string                            $fuelPur
+     * @param string                            $fuelCost
+     * @param string                            $fuelFill
      */
     public function __construct(\StructType\GeocodeOutputLocation $fuelLocation = null, $fuelPur = null, $fuelCost = null, $fuelFill = null)
     {
@@ -64,22 +70,27 @@ class FuelStopLine extends AbstractStructBase
             ->setFuelCost($fuelCost)
             ->setFuelFill($fuelFill);
     }
+
     /**
      * Get FuelLocation value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\GeocodeOutputLocation|null
      */
     public function getFuelLocation()
     {
         return isset($this->FuelLocation) ? $this->FuelLocation : null;
     }
+
     /**
      * Set FuelLocation value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\GeocodeOutputLocation $fuelLocation
+     *
      * @return \StructType\FuelStopLine
      */
     public function setFuelLocation(\StructType\GeocodeOutputLocation $fuelLocation = null)
@@ -89,24 +100,30 @@ class FuelStopLine extends AbstractStructBase
         } else {
             $this->FuelLocation = $fuelLocation;
         }
+
         return $this;
     }
+
     /**
      * Get FuelPur value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getFuelPur()
     {
         return isset($this->FuelPur) ? $this->FuelPur : null;
     }
+
     /**
      * Set FuelPur value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $fuelPur
+     *
      * @return \StructType\FuelStopLine
      */
     public function setFuelPur($fuelPur = null)
@@ -120,24 +137,30 @@ class FuelStopLine extends AbstractStructBase
         } else {
             $this->FuelPur = $fuelPur;
         }
+
         return $this;
     }
+
     /**
      * Get FuelCost value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getFuelCost()
     {
         return isset($this->FuelCost) ? $this->FuelCost : null;
     }
+
     /**
      * Set FuelCost value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $fuelCost
+     *
      * @return \StructType\FuelStopLine
      */
     public function setFuelCost($fuelCost = null)
@@ -151,24 +174,30 @@ class FuelStopLine extends AbstractStructBase
         } else {
             $this->FuelCost = $fuelCost;
         }
+
         return $this;
     }
+
     /**
      * Get FuelFill value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getFuelFill()
     {
         return isset($this->FuelFill) ? $this->FuelFill : null;
     }
+
     /**
      * Set FuelFill value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $fuelFill
+     *
      * @return \StructType\FuelStopLine
      */
     public function setFuelFill($fuelFill = null)
@@ -182,22 +211,30 @@ class FuelStopLine extends AbstractStructBase
         } else {
             $this->FuelFill = $fuelFill;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\FuelStopLine
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

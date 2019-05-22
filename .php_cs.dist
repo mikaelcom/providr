@@ -1,0 +1,28 @@
+<?php
+
+$finder = PhpCsFixer\Finder::create()
+    ->exclude('vendor')
+    ->exclude('node_modules')
+    ->exclude('.rocketeer')
+    ->exclude('.docker')
+    ->exclude('bin')
+    ->exclude('public')
+    ->exclude('var')
+    ->exclude('tests/Gps/*.gpx')
+    ->exclude('tests/Gps/*.kml')
+    ->in(__DIR__);
+
+return PhpCsFixer\Config::create()
+    ->setRules([
+        '@Symfony' => true,
+        'array_syntax' => ['syntax' => 'short'],
+        'binary_operator_spaces' => true,
+        'no_whitespace_in_blank_line' => true,
+        'ternary_operator_spaces' => true,
+        'cast_spaces' => true,
+        'trailing_comma_in_multiline_array' => true,
+        '@PSR2' => true,
+    ])
+    ->setUsingCache(false)
+    ->setFinder($finder)
+;

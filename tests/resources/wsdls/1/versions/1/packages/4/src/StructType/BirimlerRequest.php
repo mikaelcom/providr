@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for BirimlerRequest StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:BirimlerRequest
- * @subpackage Structs
+ * - type: tns:BirimlerRequest.
  */
 class BirimlerRequest extends RequestBase
 {
@@ -17,7 +16,8 @@ class BirimlerRequest extends RequestBase
      * The BirimTipID
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $BirimTipID;
@@ -25,7 +25,8 @@ class BirimlerRequest extends RequestBase
      * The KullaniciAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KullaniciAdi;
@@ -33,7 +34,8 @@ class BirimlerRequest extends RequestBase
      * The Sifre
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Sifre;
@@ -41,20 +43,24 @@ class BirimlerRequest extends RequestBase
      * The UstBirim
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var int
      */
     public $UstBirim;
+
     /**
-     * Constructor method for BirimlerRequest
+     * Constructor method for BirimlerRequest.
+     *
      * @uses BirimlerRequest::setBirimTipID()
      * @uses BirimlerRequest::setKullaniciAdi()
      * @uses BirimlerRequest::setSifre()
      * @uses BirimlerRequest::setUstBirim()
+     *
      * @param string $birimTipID
      * @param string $kullaniciAdi
      * @param string $sifre
-     * @param int $ustBirim
+     * @param int    $ustBirim
      */
     public function __construct($birimTipID = null, $kullaniciAdi = null, $sifre = null, $ustBirim = null)
     {
@@ -64,22 +70,27 @@ class BirimlerRequest extends RequestBase
             ->setSifre($sifre)
             ->setUstBirim($ustBirim);
     }
+
     /**
      * Get BirimTipID value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBirimTipID()
     {
         return isset($this->BirimTipID) ? $this->BirimTipID : null;
     }
+
     /**
      * Set BirimTipID value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $birimTipID
+     *
      * @return \StructType\BirimlerRequest
      */
     public function setBirimTipID($birimTipID = null)
@@ -93,24 +104,30 @@ class BirimlerRequest extends RequestBase
         } else {
             $this->BirimTipID = $birimTipID;
         }
+
         return $this;
     }
+
     /**
      * Get KullaniciAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKullaniciAdi()
     {
         return isset($this->KullaniciAdi) ? $this->KullaniciAdi : null;
     }
+
     /**
      * Set KullaniciAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kullaniciAdi
+     *
      * @return \StructType\BirimlerRequest
      */
     public function setKullaniciAdi($kullaniciAdi = null)
@@ -124,24 +141,30 @@ class BirimlerRequest extends RequestBase
         } else {
             $this->KullaniciAdi = $kullaniciAdi;
         }
+
         return $this;
     }
+
     /**
      * Get Sifre value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSifre()
     {
         return isset($this->Sifre) ? $this->Sifre : null;
     }
+
     /**
      * Set Sifre value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sifre
+     *
      * @return \StructType\BirimlerRequest
      */
     public function setSifre($sifre = null)
@@ -155,24 +178,30 @@ class BirimlerRequest extends RequestBase
         } else {
             $this->Sifre = $sifre;
         }
+
         return $this;
     }
+
     /**
      * Get UstBirim value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return int|null
      */
     public function getUstBirim()
     {
         return isset($this->UstBirim) ? $this->UstBirim : null;
     }
+
     /**
      * Set UstBirim value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param int $ustBirim
+     *
      * @return \StructType\BirimlerRequest
      */
     public function setUstBirim($ustBirim = null)
@@ -186,22 +215,30 @@ class BirimlerRequest extends RequestBase
         } else {
             $this->UstBirim = $ustBirim;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\BirimlerRequest
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

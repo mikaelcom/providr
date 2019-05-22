@@ -1,9 +1,0 @@
-{% extends 'AppBundle:Email:base.html.twig' %}
-
-{% block content %}
-    <p>Hi {{ user.displayName() }},</p>
-    <p>An update has been detected on the WSDL for the project named <strong>{{ wsdl.displayName() }}</strong> with the URL {{ wsdl.uri }}.</p>
-    <p>A new version has been created and so its associated package has been created.</p>
-    <p>You should then receive an email anytime soon about the generation of this new new package.</p>
-    <p>Feel free to <a href="mailto:support@providr.io">contact us</a> if you need any help using the generated package.</p>
-{% endblock content %}

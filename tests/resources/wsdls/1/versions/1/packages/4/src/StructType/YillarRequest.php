@@ -2,21 +2,21 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for YillarRequest StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:YillarRequest
- * @subpackage Structs
+ * - type: tns:YillarRequest.
  */
 class YillarRequest extends AbstractStructBase
 {
     /**
      * The ID
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $ID;
@@ -24,7 +24,8 @@ class YillarRequest extends AbstractStructBase
      * The KullaniciAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KullaniciAdi;
@@ -32,7 +33,8 @@ class YillarRequest extends AbstractStructBase
      * The Sifre
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Sifre;
@@ -42,38 +44,44 @@ class YillarRequest extends AbstractStructBase
      * - minOccurs: 0
      * - nillable: true
      * - pattern: [\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}
-     * - type: tns:guid
+     * - type: tns:guid.
+     *
      * @var string
      */
     public $guid;
     /**
      * The yil1
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $yil1;
     /**
      * The yil2
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $yil2;
+
     /**
-     * Constructor method for YillarRequest
+     * Constructor method for YillarRequest.
+     *
      * @uses YillarRequest::setID()
      * @uses YillarRequest::setKullaniciAdi()
      * @uses YillarRequest::setSifre()
      * @uses YillarRequest::setGuid()
      * @uses YillarRequest::setYil1()
      * @uses YillarRequest::setYil2()
-     * @param int $iD
+     *
+     * @param int    $iD
      * @param string $kullaniciAdi
      * @param string $sifre
      * @param string $guid
-     * @param int $yil1
-     * @param int $yil2
+     * @param int    $yil1
+     * @param int    $yil2
      */
     public function __construct($iD = null, $kullaniciAdi = null, $sifre = null, $guid = null, $yil1 = null, $yil2 = null)
     {
@@ -85,17 +93,22 @@ class YillarRequest extends AbstractStructBase
             ->setYil1($yil1)
             ->setYil2($yil2);
     }
+
     /**
-     * Get ID value
+     * Get ID value.
+     *
      * @return int|null
      */
     public function getID()
     {
         return $this->ID;
     }
+
     /**
-     * Set ID value
+     * Set ID value.
+     *
      * @param int $iD
+     *
      * @return \StructType\YillarRequest
      */
     public function setID($iD = null)
@@ -105,24 +118,30 @@ class YillarRequest extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($iD)), __LINE__);
         }
         $this->ID = $iD;
+
         return $this;
     }
+
     /**
      * Get KullaniciAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKullaniciAdi()
     {
         return isset($this->KullaniciAdi) ? $this->KullaniciAdi : null;
     }
+
     /**
      * Set KullaniciAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kullaniciAdi
+     *
      * @return \StructType\YillarRequest
      */
     public function setKullaniciAdi($kullaniciAdi = null)
@@ -136,24 +155,30 @@ class YillarRequest extends AbstractStructBase
         } else {
             $this->KullaniciAdi = $kullaniciAdi;
         }
+
         return $this;
     }
+
     /**
      * Get Sifre value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSifre()
     {
         return isset($this->Sifre) ? $this->Sifre : null;
     }
+
     /**
      * Set Sifre value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sifre
+     *
      * @return \StructType\YillarRequest
      */
     public function setSifre($sifre = null)
@@ -167,19 +192,25 @@ class YillarRequest extends AbstractStructBase
         } else {
             $this->Sifre = $sifre;
         }
+
         return $this;
     }
+
     /**
-     * Get guid value
+     * Get guid value.
+     *
      * @return string|null
      */
     public function getGuid()
     {
         return $this->guid;
     }
+
     /**
-     * Set guid value
+     * Set guid value.
+     *
      * @param string $guid
+     *
      * @return \StructType\YillarRequest
      */
     public function setGuid($guid = null)
@@ -193,19 +224,25 @@ class YillarRequest extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($guid)), __LINE__);
         }
         $this->guid = $guid;
+
         return $this;
     }
+
     /**
-     * Get yil1 value
+     * Get yil1 value.
+     *
      * @return int|null
      */
     public function getYil1()
     {
         return $this->yil1;
     }
+
     /**
-     * Set yil1 value
+     * Set yil1 value.
+     *
      * @param int $yil1
+     *
      * @return \StructType\YillarRequest
      */
     public function setYil1($yil1 = null)
@@ -215,19 +252,25 @@ class YillarRequest extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($yil1)), __LINE__);
         }
         $this->yil1 = $yil1;
+
         return $this;
     }
+
     /**
-     * Get yil2 value
+     * Get yil2 value.
+     *
      * @return int|null
      */
     public function getYil2()
     {
         return $this->yil2;
     }
+
     /**
-     * Set yil2 value
+     * Set yil2 value.
+     *
      * @param int $yil2
+     *
      * @return \StructType\YillarRequest
      */
     public function setYil2($yil2 = null)
@@ -237,22 +280,30 @@ class YillarRequest extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($yil2)), __LINE__);
         }
         $this->yil2 = $yil2;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\YillarRequest
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

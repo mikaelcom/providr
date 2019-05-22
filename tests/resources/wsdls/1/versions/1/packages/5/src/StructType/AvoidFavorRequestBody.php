@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for AvoidFavorRequestBody StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:AvoidFavorRequestBody
- * @subpackage Structs
+ * - type: tns:AvoidFavorRequestBody.
  */
 class AvoidFavorRequestBody extends AbstractStructBase
 {
@@ -17,21 +16,26 @@ class AvoidFavorRequestBody extends AbstractStructBase
      * The Label
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Label;
     /**
      * The Type
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $Type;
+
     /**
-     * Constructor method for AvoidFavorRequestBody
+     * Constructor method for AvoidFavorRequestBody.
+     *
      * @uses AvoidFavorRequestBody::setLabel()
      * @uses AvoidFavorRequestBody::setType()
+     *
      * @param string $label
      * @param string $type
      */
@@ -41,22 +45,27 @@ class AvoidFavorRequestBody extends AbstractStructBase
             ->setLabel($label)
             ->setType($type);
     }
+
     /**
      * Get Label value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLabel()
     {
         return isset($this->Label) ? $this->Label : null;
     }
+
     /**
      * Set Label value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $label
+     *
      * @return \StructType\AvoidFavorRequestBody
      */
     public function setLabel($label = null)
@@ -70,22 +79,30 @@ class AvoidFavorRequestBody extends AbstractStructBase
         } else {
             $this->Label = $label;
         }
+
         return $this;
     }
+
     /**
-     * Get Type value
+     * Get Type value.
+     *
      * @return string|null
      */
     public function getType()
     {
         return $this->Type;
     }
+
     /**
-     * Set Type value
+     * Set Type value.
+     *
      * @uses \EnumType\AFType::valueIsValid()
      * @uses \EnumType\AFType::getValidValues()
+     *
      * @throws \InvalidArgumentException
+     *
      * @param string $type
+     *
      * @return \StructType\AvoidFavorRequestBody
      */
     public function setType($type = null)
@@ -95,22 +112,30 @@ class AvoidFavorRequestBody extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Value "%s" is invalid, please use one of: %s', $type, implode(', ', \EnumType\AFType::getValidValues())), __LINE__);
         }
         $this->Type = $type;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\AvoidFavorRequestBody
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

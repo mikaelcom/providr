@@ -6,58 +6,70 @@ namespace EnumType;
  * This class stands for HazMatType EnumType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:HazMatType
- * @subpackage Enumerations
+ * - type: tns:HazMatType.
  */
 class HazMatType
 {
     /**
-     * Constant for value 'None'
+     * Constant for value 'None'.
+     *
      * @return string 'None'
      */
     const VALUE_NONE = 'None';
     /**
-     * Constant for value 'General'
+     * Constant for value 'General'.
+     *
      * @return string 'General'
      */
     const VALUE_GENERAL = 'General';
     /**
-     * Constant for value 'Caustic'
+     * Constant for value 'Caustic'.
+     *
      * @return string 'Caustic'
      */
     const VALUE_CAUSTIC = 'Caustic';
     /**
-     * Constant for value 'Explosives'
+     * Constant for value 'Explosives'.
+     *
      * @return string 'Explosives'
      */
     const VALUE_EXPLOSIVES = 'Explosives';
     /**
-     * Constant for value 'Flammable'
+     * Constant for value 'Flammable'.
+     *
      * @return string 'Flammable'
      */
     const VALUE_FLAMMABLE = 'Flammable';
     /**
-     * Constant for value 'Inhalants'
+     * Constant for value 'Inhalants'.
+     *
      * @return string 'Inhalants'
      */
     const VALUE_INHALANTS = 'Inhalants';
     /**
-     * Constant for value 'Radioactive'
+     * Constant for value 'Radioactive'.
+     *
      * @return string 'Radioactive'
      */
     const VALUE_RADIOACTIVE = 'Radioactive';
+
     /**
-     * Return true if value is allowed
+     * Return true if value is allowed.
+     *
      * @uses self::getValidValues()
+     *
      * @param mixed $value value
+     *
      * @return bool true|false
      */
     public static function valueIsValid($value)
     {
-        return ($value === null) || in_array($value, self::getValidValues(), true);
+        return (null === $value) || in_array($value, self::getValidValues(), true);
     }
+
     /**
-     * Return allowed values
+     * Return allowed values.
+     *
      * @uses self::VALUE_NONE
      * @uses self::VALUE_GENERAL
      * @uses self::VALUE_CAUSTIC
@@ -65,6 +77,7 @@ class HazMatType
      * @uses self::VALUE_FLAMMABLE
      * @uses self::VALUE_INHALANTS
      * @uses self::VALUE_RADIOACTIVE
+     *
      * @return string[]
      */
     public static function getValidValues()
@@ -79,8 +92,10 @@ class HazMatType
             self::VALUE_RADIOACTIVE,
         ];
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

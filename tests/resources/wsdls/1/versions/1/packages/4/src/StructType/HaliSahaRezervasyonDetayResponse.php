@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for HaliSahaRezervasyonDetayResponse StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:HaliSahaRezervasyonDetayResponse
- * @subpackage Structs
+ * - type: tns:HaliSahaRezervasyonDetayResponse.
  */
 class HaliSahaRezervasyonDetayResponse extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class HaliSahaRezervasyonDetayResponse extends AbstractStructBase
      * The baslangicSaati
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $baslangicSaati;
@@ -25,7 +25,8 @@ class HaliSahaRezervasyonDetayResponse extends AbstractStructBase
      * The bitisSaati
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $bitisSaati;
@@ -33,14 +34,16 @@ class HaliSahaRezervasyonDetayResponse extends AbstractStructBase
      * The haliSahaBaslik
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $haliSahaBaslik;
     /**
      * The kayitBulundu
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var bool
      */
     public $kayitBulundu;
@@ -48,7 +51,8 @@ class HaliSahaRezervasyonDetayResponse extends AbstractStructBase
      * The kiralayanAdSoyad
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $kiralayanAdSoyad;
@@ -56,22 +60,26 @@ class HaliSahaRezervasyonDetayResponse extends AbstractStructBase
      * The tutar
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $tutar;
+
     /**
-     * Constructor method for HaliSahaRezervasyonDetayResponse
+     * Constructor method for HaliSahaRezervasyonDetayResponse.
+     *
      * @uses HaliSahaRezervasyonDetayResponse::setBaslangicSaati()
      * @uses HaliSahaRezervasyonDetayResponse::setBitisSaati()
      * @uses HaliSahaRezervasyonDetayResponse::setHaliSahaBaslik()
      * @uses HaliSahaRezervasyonDetayResponse::setKayitBulundu()
      * @uses HaliSahaRezervasyonDetayResponse::setKiralayanAdSoyad()
      * @uses HaliSahaRezervasyonDetayResponse::setTutar()
+     *
      * @param string $baslangicSaati
      * @param string $bitisSaati
      * @param string $haliSahaBaslik
-     * @param bool $kayitBulundu
+     * @param bool   $kayitBulundu
      * @param string $kiralayanAdSoyad
      * @param string $tutar
      */
@@ -85,22 +93,27 @@ class HaliSahaRezervasyonDetayResponse extends AbstractStructBase
             ->setKiralayanAdSoyad($kiralayanAdSoyad)
             ->setTutar($tutar);
     }
+
     /**
      * Get baslangicSaati value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBaslangicSaati()
     {
         return isset($this->baslangicSaati) ? $this->baslangicSaati : null;
     }
+
     /**
      * Set baslangicSaati value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $baslangicSaati
+     *
      * @return \StructType\HaliSahaRezervasyonDetayResponse
      */
     public function setBaslangicSaati($baslangicSaati = null)
@@ -114,24 +127,30 @@ class HaliSahaRezervasyonDetayResponse extends AbstractStructBase
         } else {
             $this->baslangicSaati = $baslangicSaati;
         }
+
         return $this;
     }
+
     /**
      * Get bitisSaati value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBitisSaati()
     {
         return isset($this->bitisSaati) ? $this->bitisSaati : null;
     }
+
     /**
      * Set bitisSaati value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $bitisSaati
+     *
      * @return \StructType\HaliSahaRezervasyonDetayResponse
      */
     public function setBitisSaati($bitisSaati = null)
@@ -145,24 +164,30 @@ class HaliSahaRezervasyonDetayResponse extends AbstractStructBase
         } else {
             $this->bitisSaati = $bitisSaati;
         }
+
         return $this;
     }
+
     /**
      * Get haliSahaBaslik value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getHaliSahaBaslik()
     {
         return isset($this->haliSahaBaslik) ? $this->haliSahaBaslik : null;
     }
+
     /**
      * Set haliSahaBaslik value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $haliSahaBaslik
+     *
      * @return \StructType\HaliSahaRezervasyonDetayResponse
      */
     public function setHaliSahaBaslik($haliSahaBaslik = null)
@@ -176,42 +201,54 @@ class HaliSahaRezervasyonDetayResponse extends AbstractStructBase
         } else {
             $this->haliSahaBaslik = $haliSahaBaslik;
         }
+
         return $this;
     }
+
     /**
-     * Get kayitBulundu value
+     * Get kayitBulundu value.
+     *
      * @return bool|null
      */
     public function getKayitBulundu()
     {
         return $this->kayitBulundu;
     }
+
     /**
-     * Set kayitBulundu value
+     * Set kayitBulundu value.
+     *
      * @param bool $kayitBulundu
+     *
      * @return \StructType\HaliSahaRezervasyonDetayResponse
      */
     public function setKayitBulundu($kayitBulundu = null)
     {
         $this->kayitBulundu = $kayitBulundu;
+
         return $this;
     }
+
     /**
      * Get kiralayanAdSoyad value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKiralayanAdSoyad()
     {
         return isset($this->kiralayanAdSoyad) ? $this->kiralayanAdSoyad : null;
     }
+
     /**
      * Set kiralayanAdSoyad value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kiralayanAdSoyad
+     *
      * @return \StructType\HaliSahaRezervasyonDetayResponse
      */
     public function setKiralayanAdSoyad($kiralayanAdSoyad = null)
@@ -225,24 +262,30 @@ class HaliSahaRezervasyonDetayResponse extends AbstractStructBase
         } else {
             $this->kiralayanAdSoyad = $kiralayanAdSoyad;
         }
+
         return $this;
     }
+
     /**
      * Get tutar value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTutar()
     {
         return isset($this->tutar) ? $this->tutar : null;
     }
+
     /**
      * Set tutar value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tutar
+     *
      * @return \StructType\HaliSahaRezervasyonDetayResponse
      */
     public function setTutar($tutar = null)
@@ -256,22 +299,30 @@ class HaliSahaRezervasyonDetayResponse extends AbstractStructBase
         } else {
             $this->tutar = $tutar;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\HaliSahaRezervasyonDetayResponse
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

@@ -2,11 +2,11 @@
 
 namespace Capture\StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
- * This class stands for bmContentDescriptionType StructType
- * @subpackage Structs
+ * This class stands for bmContentDescriptionType StructType.
+ *
  * @author WsdlToPhp <contact@wsdltophp.com>
  */
 class BmContentDescriptionType extends AbstractStructBase
@@ -15,7 +15,8 @@ class BmContentDescriptionType extends AbstractStructBase
      * The title
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\TextElementType[]
      */
     public $title;
@@ -23,7 +24,8 @@ class BmContentDescriptionType extends AbstractStructBase
      * The alternativeTitle
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\TitleType[]
      */
     public $alternativeTitle;
@@ -31,7 +33,8 @@ class BmContentDescriptionType extends AbstractStructBase
      * The creator
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\EntityType[]
      */
     public $creator;
@@ -39,7 +42,8 @@ class BmContentDescriptionType extends AbstractStructBase
      * The subject
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\SubjectType[]
      */
     public $subject;
@@ -47,7 +51,8 @@ class BmContentDescriptionType extends AbstractStructBase
      * The description
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\DescriptionType[]
      */
     public $description;
@@ -55,7 +60,8 @@ class BmContentDescriptionType extends AbstractStructBase
      * The publisher
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\EntityType[]
      */
     public $publisher;
@@ -63,7 +69,8 @@ class BmContentDescriptionType extends AbstractStructBase
      * The contributor
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\EntityType[]
      */
     public $contributor;
@@ -71,7 +78,8 @@ class BmContentDescriptionType extends AbstractStructBase
      * The date
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\DateType[]
      */
     public $date;
@@ -79,7 +87,8 @@ class BmContentDescriptionType extends AbstractStructBase
      * The type
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\TypeType[]
      */
     public $type;
@@ -87,7 +96,8 @@ class BmContentDescriptionType extends AbstractStructBase
      * The identifier
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\IdentifierType[]
      */
     public $identifier;
@@ -95,7 +105,8 @@ class BmContentDescriptionType extends AbstractStructBase
      * The language
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\LanguageType[]
      */
     public $language;
@@ -103,7 +114,8 @@ class BmContentDescriptionType extends AbstractStructBase
      * The coverage
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\CoverageType[]
      */
     public $coverage;
@@ -111,26 +123,31 @@ class BmContentDescriptionType extends AbstractStructBase
      * The rights
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\RightsType[]
      */
     public $rights;
     /**
      * The version
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $version;
     /**
      * The lang
      * Meta informations extracted from the WSDL
-     * - ref: xml:lang
+     * - ref: xml:lang.
+     *
      * @var string
      */
     public $lang;
+
     /**
-     * Constructor method for bmContentDescriptionType
+     * Constructor method for bmContentDescriptionType.
+     *
      * @uses BmContentDescriptionType::setTitle()
      * @uses BmContentDescriptionType::setAlternativeTitle()
      * @uses BmContentDescriptionType::setCreator()
@@ -146,21 +163,22 @@ class BmContentDescriptionType extends AbstractStructBase
      * @uses BmContentDescriptionType::setRights()
      * @uses BmContentDescriptionType::setVersion()
      * @uses BmContentDescriptionType::setLang()
+     *
      * @param \Capture\StructType\TextElementType[] $title
-     * @param \Capture\StructType\TitleType[] $alternativeTitle
-     * @param \Capture\StructType\EntityType[] $creator
-     * @param \Capture\StructType\SubjectType[] $subject
+     * @param \Capture\StructType\TitleType[]       $alternativeTitle
+     * @param \Capture\StructType\EntityType[]      $creator
+     * @param \Capture\StructType\SubjectType[]     $subject
      * @param \Capture\StructType\DescriptionType[] $description
-     * @param \Capture\StructType\EntityType[] $publisher
-     * @param \Capture\StructType\EntityType[] $contributor
-     * @param \Capture\StructType\DateType[] $date
-     * @param \Capture\StructType\TypeType[] $type
-     * @param \Capture\StructType\IdentifierType[] $identifier
-     * @param \Capture\StructType\LanguageType[] $language
-     * @param \Capture\StructType\CoverageType[] $coverage
-     * @param \Capture\StructType\RightsType[] $rights
-     * @param string $version
-     * @param string $lang
+     * @param \Capture\StructType\EntityType[]      $publisher
+     * @param \Capture\StructType\EntityType[]      $contributor
+     * @param \Capture\StructType\DateType[]        $date
+     * @param \Capture\StructType\TypeType[]        $type
+     * @param \Capture\StructType\IdentifierType[]  $identifier
+     * @param \Capture\StructType\LanguageType[]    $language
+     * @param \Capture\StructType\CoverageType[]    $coverage
+     * @param \Capture\StructType\RightsType[]      $rights
+     * @param string                                $version
+     * @param string                                $lang
      */
     public function __construct(array $title = [], array $alternativeTitle = [], array $creator = [], array $subject = [], array $description = [], array $publisher = [], array $contributor = [], array $date = [], array $type = [], array $identifier = [], array $language = [], array $coverage = [], array $rights = [], $version = null, $lang = null)
     {
@@ -181,18 +199,24 @@ class BmContentDescriptionType extends AbstractStructBase
             ->setVersion($version)
             ->setLang($lang);
     }
+
     /**
-     * Get title value
+     * Get title value.
+     *
      * @return \Capture\StructType\TextElementType[]|null
      */
     public function getTitle()
     {
         return $this->title;
     }
+
     /**
-     * Set title value
+     * Set title value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\TextElementType[] $title
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function setTitle(array $title = [])
@@ -204,12 +228,17 @@ class BmContentDescriptionType extends AbstractStructBase
             }
         }
         $this->title = $title;
+
         return $this;
     }
+
     /**
-     * Add item to title value
+     * Add item to title value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\TextElementType $item
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function addToTitle(\Capture\StructType\TextElementType $item)
@@ -219,20 +248,27 @@ class BmContentDescriptionType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The title property can only contain items of \Capture\StructType\TextElementType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->title[] = $item;
+
         return $this;
     }
+
     /**
-     * Get alternativeTitle value
+     * Get alternativeTitle value.
+     *
      * @return \Capture\StructType\TitleType[]|null
      */
     public function getAlternativeTitle()
     {
         return $this->alternativeTitle;
     }
+
     /**
-     * Set alternativeTitle value
+     * Set alternativeTitle value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\TitleType[] $alternativeTitle
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function setAlternativeTitle(array $alternativeTitle = [])
@@ -244,12 +280,17 @@ class BmContentDescriptionType extends AbstractStructBase
             }
         }
         $this->alternativeTitle = $alternativeTitle;
+
         return $this;
     }
+
     /**
-     * Add item to alternativeTitle value
+     * Add item to alternativeTitle value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\TitleType $item
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function addToAlternativeTitle(\Capture\StructType\TitleType $item)
@@ -259,20 +300,27 @@ class BmContentDescriptionType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The alternativeTitle property can only contain items of \Capture\StructType\TitleType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->alternativeTitle[] = $item;
+
         return $this;
     }
+
     /**
-     * Get creator value
+     * Get creator value.
+     *
      * @return \Capture\StructType\EntityType[]|null
      */
     public function getCreator()
     {
         return $this->creator;
     }
+
     /**
-     * Set creator value
+     * Set creator value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\EntityType[] $creator
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function setCreator(array $creator = [])
@@ -284,12 +332,17 @@ class BmContentDescriptionType extends AbstractStructBase
             }
         }
         $this->creator = $creator;
+
         return $this;
     }
+
     /**
-     * Add item to creator value
+     * Add item to creator value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\EntityType $item
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function addToCreator(\Capture\StructType\EntityType $item)
@@ -299,20 +352,27 @@ class BmContentDescriptionType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The creator property can only contain items of \Capture\StructType\EntityType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->creator[] = $item;
+
         return $this;
     }
+
     /**
-     * Get subject value
+     * Get subject value.
+     *
      * @return \Capture\StructType\SubjectType[]|null
      */
     public function getSubject()
     {
         return $this->subject;
     }
+
     /**
-     * Set subject value
+     * Set subject value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\SubjectType[] $subject
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function setSubject(array $subject = [])
@@ -324,12 +384,17 @@ class BmContentDescriptionType extends AbstractStructBase
             }
         }
         $this->subject = $subject;
+
         return $this;
     }
+
     /**
-     * Add item to subject value
+     * Add item to subject value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\SubjectType $item
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function addToSubject(\Capture\StructType\SubjectType $item)
@@ -339,20 +404,27 @@ class BmContentDescriptionType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The subject property can only contain items of \Capture\StructType\SubjectType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->subject[] = $item;
+
         return $this;
     }
+
     /**
-     * Get description value
+     * Get description value.
+     *
      * @return \Capture\StructType\DescriptionType[]|null
      */
     public function getDescription()
     {
         return $this->description;
     }
+
     /**
-     * Set description value
+     * Set description value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\DescriptionType[] $description
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function setDescription(array $description = [])
@@ -364,12 +436,17 @@ class BmContentDescriptionType extends AbstractStructBase
             }
         }
         $this->description = $description;
+
         return $this;
     }
+
     /**
-     * Add item to description value
+     * Add item to description value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\DescriptionType $item
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function addToDescription(\Capture\StructType\DescriptionType $item)
@@ -379,20 +456,27 @@ class BmContentDescriptionType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The description property can only contain items of \Capture\StructType\DescriptionType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->description[] = $item;
+
         return $this;
     }
+
     /**
-     * Get publisher value
+     * Get publisher value.
+     *
      * @return \Capture\StructType\EntityType[]|null
      */
     public function getPublisher()
     {
         return $this->publisher;
     }
+
     /**
-     * Set publisher value
+     * Set publisher value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\EntityType[] $publisher
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function setPublisher(array $publisher = [])
@@ -404,12 +488,17 @@ class BmContentDescriptionType extends AbstractStructBase
             }
         }
         $this->publisher = $publisher;
+
         return $this;
     }
+
     /**
-     * Add item to publisher value
+     * Add item to publisher value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\EntityType $item
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function addToPublisher(\Capture\StructType\EntityType $item)
@@ -419,20 +508,27 @@ class BmContentDescriptionType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The publisher property can only contain items of \Capture\StructType\EntityType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->publisher[] = $item;
+
         return $this;
     }
+
     /**
-     * Get contributor value
+     * Get contributor value.
+     *
      * @return \Capture\StructType\EntityType[]|null
      */
     public function getContributor()
     {
         return $this->contributor;
     }
+
     /**
-     * Set contributor value
+     * Set contributor value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\EntityType[] $contributor
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function setContributor(array $contributor = [])
@@ -444,12 +540,17 @@ class BmContentDescriptionType extends AbstractStructBase
             }
         }
         $this->contributor = $contributor;
+
         return $this;
     }
+
     /**
-     * Add item to contributor value
+     * Add item to contributor value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\EntityType $item
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function addToContributor(\Capture\StructType\EntityType $item)
@@ -459,20 +560,27 @@ class BmContentDescriptionType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The contributor property can only contain items of \Capture\StructType\EntityType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->contributor[] = $item;
+
         return $this;
     }
+
     /**
-     * Get date value
+     * Get date value.
+     *
      * @return \Capture\StructType\DateType[]|null
      */
     public function getDate()
     {
         return $this->date;
     }
+
     /**
-     * Set date value
+     * Set date value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\DateType[] $date
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function setDate(array $date = [])
@@ -484,12 +592,17 @@ class BmContentDescriptionType extends AbstractStructBase
             }
         }
         $this->date = $date;
+
         return $this;
     }
+
     /**
-     * Add item to date value
+     * Add item to date value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\DateType $item
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function addToDate(\Capture\StructType\DateType $item)
@@ -499,20 +612,27 @@ class BmContentDescriptionType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The date property can only contain items of \Capture\StructType\DateType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->date[] = $item;
+
         return $this;
     }
+
     /**
-     * Get type value
+     * Get type value.
+     *
      * @return \Capture\StructType\TypeType[]|null
      */
     public function getType()
     {
         return $this->type;
     }
+
     /**
-     * Set type value
+     * Set type value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\TypeType[] $type
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function setType(array $type = [])
@@ -524,12 +644,17 @@ class BmContentDescriptionType extends AbstractStructBase
             }
         }
         $this->type = $type;
+
         return $this;
     }
+
     /**
-     * Add item to type value
+     * Add item to type value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\TypeType $item
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function addToType(\Capture\StructType\TypeType $item)
@@ -539,20 +664,27 @@ class BmContentDescriptionType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The type property can only contain items of \Capture\StructType\TypeType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->type[] = $item;
+
         return $this;
     }
+
     /**
-     * Get identifier value
+     * Get identifier value.
+     *
      * @return \Capture\StructType\IdentifierType[]|null
      */
     public function getIdentifier()
     {
         return $this->identifier;
     }
+
     /**
-     * Set identifier value
+     * Set identifier value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\IdentifierType[] $identifier
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function setIdentifier(array $identifier = [])
@@ -564,12 +696,17 @@ class BmContentDescriptionType extends AbstractStructBase
             }
         }
         $this->identifier = $identifier;
+
         return $this;
     }
+
     /**
-     * Add item to identifier value
+     * Add item to identifier value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\IdentifierType $item
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function addToIdentifier(\Capture\StructType\IdentifierType $item)
@@ -579,20 +716,27 @@ class BmContentDescriptionType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The identifier property can only contain items of \Capture\StructType\IdentifierType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->identifier[] = $item;
+
         return $this;
     }
+
     /**
-     * Get language value
+     * Get language value.
+     *
      * @return \Capture\StructType\LanguageType[]|null
      */
     public function getLanguage()
     {
         return $this->language;
     }
+
     /**
-     * Set language value
+     * Set language value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\LanguageType[] $language
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function setLanguage(array $language = [])
@@ -604,12 +748,17 @@ class BmContentDescriptionType extends AbstractStructBase
             }
         }
         $this->language = $language;
+
         return $this;
     }
+
     /**
-     * Add item to language value
+     * Add item to language value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\LanguageType $item
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function addToLanguage(\Capture\StructType\LanguageType $item)
@@ -619,20 +768,27 @@ class BmContentDescriptionType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The language property can only contain items of \Capture\StructType\LanguageType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->language[] = $item;
+
         return $this;
     }
+
     /**
-     * Get coverage value
+     * Get coverage value.
+     *
      * @return \Capture\StructType\CoverageType[]|null
      */
     public function getCoverage()
     {
         return $this->coverage;
     }
+
     /**
-     * Set coverage value
+     * Set coverage value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\CoverageType[] $coverage
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function setCoverage(array $coverage = [])
@@ -644,12 +800,17 @@ class BmContentDescriptionType extends AbstractStructBase
             }
         }
         $this->coverage = $coverage;
+
         return $this;
     }
+
     /**
-     * Add item to coverage value
+     * Add item to coverage value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\CoverageType $item
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function addToCoverage(\Capture\StructType\CoverageType $item)
@@ -659,20 +820,27 @@ class BmContentDescriptionType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The coverage property can only contain items of \Capture\StructType\CoverageType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->coverage[] = $item;
+
         return $this;
     }
+
     /**
-     * Get rights value
+     * Get rights value.
+     *
      * @return \Capture\StructType\RightsType[]|null
      */
     public function getRights()
     {
         return $this->rights;
     }
+
     /**
-     * Set rights value
+     * Set rights value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\RightsType[] $rights
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function setRights(array $rights = [])
@@ -684,12 +852,17 @@ class BmContentDescriptionType extends AbstractStructBase
             }
         }
         $this->rights = $rights;
+
         return $this;
     }
+
     /**
-     * Add item to rights value
+     * Add item to rights value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\RightsType $item
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function addToRights(\Capture\StructType\RightsType $item)
@@ -699,19 +872,25 @@ class BmContentDescriptionType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The rights property can only contain items of \Capture\StructType\RightsType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->rights[] = $item;
+
         return $this;
     }
+
     /**
-     * Get version value
+     * Get version value.
+     *
      * @return string|null
      */
     public function getVersion()
     {
         return $this->version;
     }
+
     /**
-     * Set version value
+     * Set version value.
+     *
      * @param string $version
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function setVersion($version = null)
@@ -721,19 +900,25 @@ class BmContentDescriptionType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($version)), __LINE__);
         }
         $this->version = $version;
+
         return $this;
     }
+
     /**
-     * Get lang value
+     * Get lang value.
+     *
      * @return string|null
      */
     public function getLang()
     {
         return $this->lang;
     }
+
     /**
-     * Set lang value
+     * Set lang value.
+     *
      * @param string $lang
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public function setLang($lang = null)
@@ -743,22 +928,30 @@ class BmContentDescriptionType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($lang)), __LINE__);
         }
         $this->lang = $lang;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \Capture\StructType\BmContentDescriptionType
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

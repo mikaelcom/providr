@@ -2,35 +2,37 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for TenisKortuRezervasyonListesiResponse StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:TenisKortuRezervasyonListesiResponse
- * @subpackage Structs
+ * - type: tns:TenisKortuRezervasyonListesiResponse.
  */
 class TenisKortuRezervasyonListesiResponse extends AbstractStructBase
 {
     /**
      * The baslangicTarihi
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $baslangicTarihi;
     /**
      * The bitisTarihi
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $bitisTarihi;
     /**
      * The kapaliMi
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var bool
      */
     public $kapaliMi;
@@ -38,21 +40,24 @@ class TenisKortuRezervasyonListesiResponse extends AbstractStructBase
      * The mekanBaslik
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $mekanBaslik;
     /**
      * The mekanID
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $mekanID;
     /**
      * The rezervasyonMu
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var bool
      */
     public $rezervasyonMu;
@@ -60,19 +65,23 @@ class TenisKortuRezervasyonListesiResponse extends AbstractStructBase
      * The tenisKortuBaslik
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $tenisKortuBaslik;
     /**
      * The tenisKortuID
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $tenisKortuID;
+
     /**
-     * Constructor method for TenisKortuRezervasyonListesiResponse
+     * Constructor method for TenisKortuRezervasyonListesiResponse.
+     *
      * @uses TenisKortuRezervasyonListesiResponse::setBaslangicTarihi()
      * @uses TenisKortuRezervasyonListesiResponse::setBitisTarihi()
      * @uses TenisKortuRezervasyonListesiResponse::setKapaliMi()
@@ -81,14 +90,15 @@ class TenisKortuRezervasyonListesiResponse extends AbstractStructBase
      * @uses TenisKortuRezervasyonListesiResponse::setRezervasyonMu()
      * @uses TenisKortuRezervasyonListesiResponse::setTenisKortuBaslik()
      * @uses TenisKortuRezervasyonListesiResponse::setTenisKortuID()
+     *
      * @param string $baslangicTarihi
      * @param string $bitisTarihi
-     * @param bool $kapaliMi
+     * @param bool   $kapaliMi
      * @param string $mekanBaslik
-     * @param int $mekanID
-     * @param bool $rezervasyonMu
+     * @param int    $mekanID
+     * @param bool   $rezervasyonMu
      * @param string $tenisKortuBaslik
-     * @param int $tenisKortuID
+     * @param int    $tenisKortuID
      */
     public function __construct($baslangicTarihi = null, $bitisTarihi = null, $kapaliMi = null, $mekanBaslik = null, $mekanID = null, $rezervasyonMu = null, $tenisKortuBaslik = null, $tenisKortuID = null)
     {
@@ -102,17 +112,22 @@ class TenisKortuRezervasyonListesiResponse extends AbstractStructBase
             ->setTenisKortuBaslik($tenisKortuBaslik)
             ->setTenisKortuID($tenisKortuID);
     }
+
     /**
-     * Get baslangicTarihi value
+     * Get baslangicTarihi value.
+     *
      * @return string|null
      */
     public function getBaslangicTarihi()
     {
         return $this->baslangicTarihi;
     }
+
     /**
-     * Set baslangicTarihi value
+     * Set baslangicTarihi value.
+     *
      * @param string $baslangicTarihi
+     *
      * @return \StructType\TenisKortuRezervasyonListesiResponse
      */
     public function setBaslangicTarihi($baslangicTarihi = null)
@@ -122,19 +137,25 @@ class TenisKortuRezervasyonListesiResponse extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($baslangicTarihi)), __LINE__);
         }
         $this->baslangicTarihi = $baslangicTarihi;
+
         return $this;
     }
+
     /**
-     * Get bitisTarihi value
+     * Get bitisTarihi value.
+     *
      * @return string|null
      */
     public function getBitisTarihi()
     {
         return $this->bitisTarihi;
     }
+
     /**
-     * Set bitisTarihi value
+     * Set bitisTarihi value.
+     *
      * @param string $bitisTarihi
+     *
      * @return \StructType\TenisKortuRezervasyonListesiResponse
      */
     public function setBitisTarihi($bitisTarihi = null)
@@ -144,42 +165,54 @@ class TenisKortuRezervasyonListesiResponse extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($bitisTarihi)), __LINE__);
         }
         $this->bitisTarihi = $bitisTarihi;
+
         return $this;
     }
+
     /**
-     * Get kapaliMi value
+     * Get kapaliMi value.
+     *
      * @return bool|null
      */
     public function getKapaliMi()
     {
         return $this->kapaliMi;
     }
+
     /**
-     * Set kapaliMi value
+     * Set kapaliMi value.
+     *
      * @param bool $kapaliMi
+     *
      * @return \StructType\TenisKortuRezervasyonListesiResponse
      */
     public function setKapaliMi($kapaliMi = null)
     {
         $this->kapaliMi = $kapaliMi;
+
         return $this;
     }
+
     /**
      * Get mekanBaslik value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getMekanBaslik()
     {
         return isset($this->mekanBaslik) ? $this->mekanBaslik : null;
     }
+
     /**
      * Set mekanBaslik value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $mekanBaslik
+     *
      * @return \StructType\TenisKortuRezervasyonListesiResponse
      */
     public function setMekanBaslik($mekanBaslik = null)
@@ -193,19 +226,25 @@ class TenisKortuRezervasyonListesiResponse extends AbstractStructBase
         } else {
             $this->mekanBaslik = $mekanBaslik;
         }
+
         return $this;
     }
+
     /**
-     * Get mekanID value
+     * Get mekanID value.
+     *
      * @return int|null
      */
     public function getMekanID()
     {
         return $this->mekanID;
     }
+
     /**
-     * Set mekanID value
+     * Set mekanID value.
+     *
      * @param int $mekanID
+     *
      * @return \StructType\TenisKortuRezervasyonListesiResponse
      */
     public function setMekanID($mekanID = null)
@@ -215,42 +254,54 @@ class TenisKortuRezervasyonListesiResponse extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($mekanID)), __LINE__);
         }
         $this->mekanID = $mekanID;
+
         return $this;
     }
+
     /**
-     * Get rezervasyonMu value
+     * Get rezervasyonMu value.
+     *
      * @return bool|null
      */
     public function getRezervasyonMu()
     {
         return $this->rezervasyonMu;
     }
+
     /**
-     * Set rezervasyonMu value
+     * Set rezervasyonMu value.
+     *
      * @param bool $rezervasyonMu
+     *
      * @return \StructType\TenisKortuRezervasyonListesiResponse
      */
     public function setRezervasyonMu($rezervasyonMu = null)
     {
         $this->rezervasyonMu = $rezervasyonMu;
+
         return $this;
     }
+
     /**
      * Get tenisKortuBaslik value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTenisKortuBaslik()
     {
         return isset($this->tenisKortuBaslik) ? $this->tenisKortuBaslik : null;
     }
+
     /**
      * Set tenisKortuBaslik value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tenisKortuBaslik
+     *
      * @return \StructType\TenisKortuRezervasyonListesiResponse
      */
     public function setTenisKortuBaslik($tenisKortuBaslik = null)
@@ -264,19 +315,25 @@ class TenisKortuRezervasyonListesiResponse extends AbstractStructBase
         } else {
             $this->tenisKortuBaslik = $tenisKortuBaslik;
         }
+
         return $this;
     }
+
     /**
-     * Get tenisKortuID value
+     * Get tenisKortuID value.
+     *
      * @return int|null
      */
     public function getTenisKortuID()
     {
         return $this->tenisKortuID;
     }
+
     /**
-     * Set tenisKortuID value
+     * Set tenisKortuID value.
+     *
      * @param int $tenisKortuID
+     *
      * @return \StructType\TenisKortuRezervasyonListesiResponse
      */
     public function setTenisKortuID($tenisKortuID = null)
@@ -286,22 +343,30 @@ class TenisKortuRezervasyonListesiResponse extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($tenisKortuID)), __LINE__);
         }
         $this->tenisKortuID = $tenisKortuID;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\TenisKortuRezervasyonListesiResponse
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

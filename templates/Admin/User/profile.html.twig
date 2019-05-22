@@ -1,0 +1,132 @@
+{% extends 'Layouts/admin.base.html.twig' %}
+
+{% trans_default_domain 'User' %}
+
+{% block content %}
+    <div class="row  border-bottom white-bg dashboard-header">
+        <div class="col-xs-12">
+            <h2>{{ _ctrl.getUserFullName() }}</h2>
+        </div>
+    </div>
+    <div class="wrapper-content">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h3>{{ 'profile.edit.title'|trans }}</h3>
+                    </div>
+                    <div class="ibox-content">
+                        {% include 'Parts/form_errors.html.twig' with {form:profile_form} %}
+                        <form method="post" class="form-horizontal" action="{{ url('admin_user_profile_update') }}">
+                            {{ form_widget(profile_form._token) }}
+                            <div class="form-group">
+                                {{ form_label(profile_form.username) }}
+                                <div class="col-sm-10">
+                                    {{ form_widget(profile_form.username) }}
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                {{ form_label(profile_form.email) }}
+                                <div class="col-sm-10">
+                                    {{ form_widget(profile_form.email) }}
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                {{ form_label(profile_form.name) }}
+                                <div class="col-sm-10">
+                                    {{ form_widget(profile_form.name) }}
+                                    <small class="text-navy help-block m-b-none">{{ 'profile.name.note'|trans }}</small>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <div class="col-sm-2 text-right">
+                                    {{ form_label(profile_form.optin) }}<br />
+                                </div>
+                                <div class="col-sm-10">
+                                    {{ form_widget(profile_form.optin) }} {{ 'profile.optin.sublabel'|trans }}<br />
+                                    <small class="text-navy">{{ 'profile.optin.note'|trans }}</small>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-white" type="reset">{{ 'cancel'|trans }}</button>
+                                    <button class="btn btn-primary" type="submit">{{ 'save'|trans }}</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h3>{{ 'password.edit.title'|trans }}</h3>
+                    </div>
+                    <div class="ibox-content">
+                        {% include 'Parts/form_errors.html.twig' with {form:password_form} %}
+                        <form method="post" class="form-horizontal" action="{{ url('admin_user_profile_update_password') }}">
+                            {{ form_widget(password_form._token) }}
+                            <div class="form-group">
+                                {{ form_label(password_form.currentPassword) }}
+                                <div class="col-sm-10">
+                                    {{ form_widget(password_form.currentPassword) }}
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                {{ form_label(password_form.plainPassword.first) }}
+                                <div class="col-sm-10">
+                                    {{ form_widget(password_form.plainPassword.first) }}
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                {{ form_label(password_form.plainPassword.second) }}
+                                <div class="col-sm-10">
+                                    {{ form_widget(password_form.plainPassword.second) }}
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-white" type="reset">{{ 'cancel'|trans }}</button>
+                                    <button class="btn btn-primary" type="submit">{{ 'save'|trans }}</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h3>{{ 'delete.edit.title'|trans }}</h3>
+                    </div>
+                    <div class="ibox-content">
+                        {% include 'Parts/form_errors.html.twig' with {form:delete_form} %}
+                        <form method="post" class="form-horizontal" action="{{ url('admin_user_profile_delete') }}">
+                            {{ form_widget(delete_form._token) }}
+                            <div class="form-group">
+                                {{ form_label(delete_form.currentPassword) }}
+                                <div class="col-sm-10">
+                                    {{ form_widget(delete_form.currentPassword) }}
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-white" type="reset">{{ 'cancel'|trans }}</button>
+                                    <button class="btn btn-danger" type="submit">{{ 'delete'|trans }}</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

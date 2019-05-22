@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for FuelReportSummary StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:FuelReportSummary
- * @subpackage Structs
+ * - type: tns:FuelReportSummary.
  */
 class FuelReportSummary extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class FuelReportSummary extends AbstractStructBase
      * The OptFuel
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $OptFuel;
@@ -25,7 +25,8 @@ class FuelReportSummary extends AbstractStructBase
      * The TCost
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $TCost;
@@ -33,7 +34,8 @@ class FuelReportSummary extends AbstractStructBase
      * The ACostG
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ACostG;
@@ -41,7 +43,8 @@ class FuelReportSummary extends AbstractStructBase
      * The ACostM
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ACostM;
@@ -49,7 +52,8 @@ class FuelReportSummary extends AbstractStructBase
      * The ECost
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ECost;
@@ -57,7 +61,8 @@ class FuelReportSummary extends AbstractStructBase
      * The ECostG
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ECostG;
@@ -65,7 +70,8 @@ class FuelReportSummary extends AbstractStructBase
      * The ECostM
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ECostM;
@@ -73,7 +79,8 @@ class FuelReportSummary extends AbstractStructBase
      * The TSave
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $TSave;
@@ -81,7 +88,8 @@ class FuelReportSummary extends AbstractStructBase
      * The SaveG
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $SaveG;
@@ -89,7 +97,8 @@ class FuelReportSummary extends AbstractStructBase
      * The SaveM
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $SaveM;
@@ -97,7 +106,8 @@ class FuelReportSummary extends AbstractStructBase
      * The RtAvg
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $RtAvg;
@@ -105,7 +115,8 @@ class FuelReportSummary extends AbstractStructBase
      * The RtMax
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $RtMax;
@@ -113,7 +124,8 @@ class FuelReportSummary extends AbstractStructBase
      * The RtMin
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $RtMin;
@@ -121,7 +133,8 @@ class FuelReportSummary extends AbstractStructBase
      * The ReAvg
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ReAvg;
@@ -129,7 +142,8 @@ class FuelReportSummary extends AbstractStructBase
      * The ReMax
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ReMax;
@@ -137,12 +151,15 @@ class FuelReportSummary extends AbstractStructBase
      * The ReMin
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ReMin;
+
     /**
-     * Constructor method for FuelReportSummary
+     * Constructor method for FuelReportSummary.
+     *
      * @uses FuelReportSummary::setOptFuel()
      * @uses FuelReportSummary::setTCost()
      * @uses FuelReportSummary::setACostG()
@@ -159,6 +176,7 @@ class FuelReportSummary extends AbstractStructBase
      * @uses FuelReportSummary::setReAvg()
      * @uses FuelReportSummary::setReMax()
      * @uses FuelReportSummary::setReMin()
+     *
      * @param string $optFuel
      * @param string $tCost
      * @param string $aCostG
@@ -196,22 +214,27 @@ class FuelReportSummary extends AbstractStructBase
             ->setReMax($reMax)
             ->setReMin($reMin);
     }
+
     /**
      * Get OptFuel value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getOptFuel()
     {
         return isset($this->OptFuel) ? $this->OptFuel : null;
     }
+
     /**
      * Set OptFuel value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $optFuel
+     *
      * @return \StructType\FuelReportSummary
      */
     public function setOptFuel($optFuel = null)
@@ -225,24 +248,30 @@ class FuelReportSummary extends AbstractStructBase
         } else {
             $this->OptFuel = $optFuel;
         }
+
         return $this;
     }
+
     /**
      * Get TCost value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTCost()
     {
         return isset($this->TCost) ? $this->TCost : null;
     }
+
     /**
      * Set TCost value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tCost
+     *
      * @return \StructType\FuelReportSummary
      */
     public function setTCost($tCost = null)
@@ -256,24 +285,30 @@ class FuelReportSummary extends AbstractStructBase
         } else {
             $this->TCost = $tCost;
         }
+
         return $this;
     }
+
     /**
      * Get ACostG value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getACostG()
     {
         return isset($this->ACostG) ? $this->ACostG : null;
     }
+
     /**
      * Set ACostG value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $aCostG
+     *
      * @return \StructType\FuelReportSummary
      */
     public function setACostG($aCostG = null)
@@ -287,24 +322,30 @@ class FuelReportSummary extends AbstractStructBase
         } else {
             $this->ACostG = $aCostG;
         }
+
         return $this;
     }
+
     /**
      * Get ACostM value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getACostM()
     {
         return isset($this->ACostM) ? $this->ACostM : null;
     }
+
     /**
      * Set ACostM value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $aCostM
+     *
      * @return \StructType\FuelReportSummary
      */
     public function setACostM($aCostM = null)
@@ -318,24 +359,30 @@ class FuelReportSummary extends AbstractStructBase
         } else {
             $this->ACostM = $aCostM;
         }
+
         return $this;
     }
+
     /**
      * Get ECost value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getECost()
     {
         return isset($this->ECost) ? $this->ECost : null;
     }
+
     /**
      * Set ECost value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $eCost
+     *
      * @return \StructType\FuelReportSummary
      */
     public function setECost($eCost = null)
@@ -349,24 +396,30 @@ class FuelReportSummary extends AbstractStructBase
         } else {
             $this->ECost = $eCost;
         }
+
         return $this;
     }
+
     /**
      * Get ECostG value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getECostG()
     {
         return isset($this->ECostG) ? $this->ECostG : null;
     }
+
     /**
      * Set ECostG value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $eCostG
+     *
      * @return \StructType\FuelReportSummary
      */
     public function setECostG($eCostG = null)
@@ -380,24 +433,30 @@ class FuelReportSummary extends AbstractStructBase
         } else {
             $this->ECostG = $eCostG;
         }
+
         return $this;
     }
+
     /**
      * Get ECostM value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getECostM()
     {
         return isset($this->ECostM) ? $this->ECostM : null;
     }
+
     /**
      * Set ECostM value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $eCostM
+     *
      * @return \StructType\FuelReportSummary
      */
     public function setECostM($eCostM = null)
@@ -411,24 +470,30 @@ class FuelReportSummary extends AbstractStructBase
         } else {
             $this->ECostM = $eCostM;
         }
+
         return $this;
     }
+
     /**
      * Get TSave value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTSave()
     {
         return isset($this->TSave) ? $this->TSave : null;
     }
+
     /**
      * Set TSave value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tSave
+     *
      * @return \StructType\FuelReportSummary
      */
     public function setTSave($tSave = null)
@@ -442,24 +507,30 @@ class FuelReportSummary extends AbstractStructBase
         } else {
             $this->TSave = $tSave;
         }
+
         return $this;
     }
+
     /**
      * Get SaveG value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSaveG()
     {
         return isset($this->SaveG) ? $this->SaveG : null;
     }
+
     /**
      * Set SaveG value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $saveG
+     *
      * @return \StructType\FuelReportSummary
      */
     public function setSaveG($saveG = null)
@@ -473,24 +544,30 @@ class FuelReportSummary extends AbstractStructBase
         } else {
             $this->SaveG = $saveG;
         }
+
         return $this;
     }
+
     /**
      * Get SaveM value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSaveM()
     {
         return isset($this->SaveM) ? $this->SaveM : null;
     }
+
     /**
      * Set SaveM value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $saveM
+     *
      * @return \StructType\FuelReportSummary
      */
     public function setSaveM($saveM = null)
@@ -504,24 +581,30 @@ class FuelReportSummary extends AbstractStructBase
         } else {
             $this->SaveM = $saveM;
         }
+
         return $this;
     }
+
     /**
      * Get RtAvg value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getRtAvg()
     {
         return isset($this->RtAvg) ? $this->RtAvg : null;
     }
+
     /**
      * Set RtAvg value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $rtAvg
+     *
      * @return \StructType\FuelReportSummary
      */
     public function setRtAvg($rtAvg = null)
@@ -535,24 +618,30 @@ class FuelReportSummary extends AbstractStructBase
         } else {
             $this->RtAvg = $rtAvg;
         }
+
         return $this;
     }
+
     /**
      * Get RtMax value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getRtMax()
     {
         return isset($this->RtMax) ? $this->RtMax : null;
     }
+
     /**
      * Set RtMax value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $rtMax
+     *
      * @return \StructType\FuelReportSummary
      */
     public function setRtMax($rtMax = null)
@@ -566,24 +655,30 @@ class FuelReportSummary extends AbstractStructBase
         } else {
             $this->RtMax = $rtMax;
         }
+
         return $this;
     }
+
     /**
      * Get RtMin value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getRtMin()
     {
         return isset($this->RtMin) ? $this->RtMin : null;
     }
+
     /**
      * Set RtMin value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $rtMin
+     *
      * @return \StructType\FuelReportSummary
      */
     public function setRtMin($rtMin = null)
@@ -597,24 +692,30 @@ class FuelReportSummary extends AbstractStructBase
         } else {
             $this->RtMin = $rtMin;
         }
+
         return $this;
     }
+
     /**
      * Get ReAvg value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getReAvg()
     {
         return isset($this->ReAvg) ? $this->ReAvg : null;
     }
+
     /**
      * Set ReAvg value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $reAvg
+     *
      * @return \StructType\FuelReportSummary
      */
     public function setReAvg($reAvg = null)
@@ -628,24 +729,30 @@ class FuelReportSummary extends AbstractStructBase
         } else {
             $this->ReAvg = $reAvg;
         }
+
         return $this;
     }
+
     /**
      * Get ReMax value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getReMax()
     {
         return isset($this->ReMax) ? $this->ReMax : null;
     }
+
     /**
      * Set ReMax value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $reMax
+     *
      * @return \StructType\FuelReportSummary
      */
     public function setReMax($reMax = null)
@@ -659,24 +766,30 @@ class FuelReportSummary extends AbstractStructBase
         } else {
             $this->ReMax = $reMax;
         }
+
         return $this;
     }
+
     /**
      * Get ReMin value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getReMin()
     {
         return isset($this->ReMin) ? $this->ReMin : null;
     }
+
     /**
      * Set ReMin value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $reMin
+     *
      * @return \StructType\FuelReportSummary
      */
     public function setReMin($reMin = null)
@@ -690,22 +803,30 @@ class FuelReportSummary extends AbstractStructBase
         } else {
             $this->ReMin = $reMin;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\FuelReportSummary
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for GoogleUserDelAddRequest StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:GoogleUserDelAddRequest
- * @subpackage Structs
+ * - type: tns:GoogleUserDelAddRequest.
  */
 class GoogleUserDelAddRequest extends RequestBase
 {
@@ -17,14 +16,16 @@ class GoogleUserDelAddRequest extends RequestBase
      * The Ad
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Ad;
     /**
      * The BirimId
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $BirimId;
@@ -32,7 +33,8 @@ class GoogleUserDelAddRequest extends RequestBase
      * The Eposta
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Eposta;
@@ -40,7 +42,8 @@ class GoogleUserDelAddRequest extends RequestBase
      * The KullaniciAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KullaniciAdi;
@@ -48,7 +51,8 @@ class GoogleUserDelAddRequest extends RequestBase
      * The Ou
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Ou;
@@ -56,7 +60,8 @@ class GoogleUserDelAddRequest extends RequestBase
      * The Sifre
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Sifre;
@@ -64,7 +69,8 @@ class GoogleUserDelAddRequest extends RequestBase
      * The Soyad
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Soyad;
@@ -72,7 +78,8 @@ class GoogleUserDelAddRequest extends RequestBase
      * The TcKimlikNo
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $TcKimlikNo;
@@ -80,7 +87,8 @@ class GoogleUserDelAddRequest extends RequestBase
      * The YeniEposta
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $YeniEposta;
@@ -88,12 +96,15 @@ class GoogleUserDelAddRequest extends RequestBase
      * The YeniSifre
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $YeniSifre;
+
     /**
-     * Constructor method for GoogleUserDelAddRequest
+     * Constructor method for GoogleUserDelAddRequest.
+     *
      * @uses GoogleUserDelAddRequest::setAd()
      * @uses GoogleUserDelAddRequest::setBirimId()
      * @uses GoogleUserDelAddRequest::setEposta()
@@ -104,8 +115,9 @@ class GoogleUserDelAddRequest extends RequestBase
      * @uses GoogleUserDelAddRequest::setTcKimlikNo()
      * @uses GoogleUserDelAddRequest::setYeniEposta()
      * @uses GoogleUserDelAddRequest::setYeniSifre()
+     *
      * @param string $ad
-     * @param int $birimId
+     * @param int    $birimId
      * @param string $eposta
      * @param string $kullaniciAdi
      * @param string $ou
@@ -129,22 +141,27 @@ class GoogleUserDelAddRequest extends RequestBase
             ->setYeniEposta($yeniEposta)
             ->setYeniSifre($yeniSifre);
     }
+
     /**
      * Get Ad value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getAd()
     {
         return isset($this->Ad) ? $this->Ad : null;
     }
+
     /**
      * Set Ad value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $ad
+     *
      * @return \StructType\GoogleUserDelAddRequest
      */
     public function setAd($ad = null)
@@ -158,19 +175,25 @@ class GoogleUserDelAddRequest extends RequestBase
         } else {
             $this->Ad = $ad;
         }
+
         return $this;
     }
+
     /**
-     * Get BirimId value
+     * Get BirimId value.
+     *
      * @return int|null
      */
     public function getBirimId()
     {
         return $this->BirimId;
     }
+
     /**
-     * Set BirimId value
+     * Set BirimId value.
+     *
      * @param int $birimId
+     *
      * @return \StructType\GoogleUserDelAddRequest
      */
     public function setBirimId($birimId = null)
@@ -180,24 +203,30 @@ class GoogleUserDelAddRequest extends RequestBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($birimId)), __LINE__);
         }
         $this->BirimId = $birimId;
+
         return $this;
     }
+
     /**
      * Get Eposta value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getEposta()
     {
         return isset($this->Eposta) ? $this->Eposta : null;
     }
+
     /**
      * Set Eposta value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $eposta
+     *
      * @return \StructType\GoogleUserDelAddRequest
      */
     public function setEposta($eposta = null)
@@ -211,24 +240,30 @@ class GoogleUserDelAddRequest extends RequestBase
         } else {
             $this->Eposta = $eposta;
         }
+
         return $this;
     }
+
     /**
      * Get KullaniciAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKullaniciAdi()
     {
         return isset($this->KullaniciAdi) ? $this->KullaniciAdi : null;
     }
+
     /**
      * Set KullaniciAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kullaniciAdi
+     *
      * @return \StructType\GoogleUserDelAddRequest
      */
     public function setKullaniciAdi($kullaniciAdi = null)
@@ -242,24 +277,30 @@ class GoogleUserDelAddRequest extends RequestBase
         } else {
             $this->KullaniciAdi = $kullaniciAdi;
         }
+
         return $this;
     }
+
     /**
      * Get Ou value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getOu()
     {
         return isset($this->Ou) ? $this->Ou : null;
     }
+
     /**
      * Set Ou value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $ou
+     *
      * @return \StructType\GoogleUserDelAddRequest
      */
     public function setOu($ou = null)
@@ -273,24 +314,30 @@ class GoogleUserDelAddRequest extends RequestBase
         } else {
             $this->Ou = $ou;
         }
+
         return $this;
     }
+
     /**
      * Get Sifre value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSifre()
     {
         return isset($this->Sifre) ? $this->Sifre : null;
     }
+
     /**
      * Set Sifre value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sifre
+     *
      * @return \StructType\GoogleUserDelAddRequest
      */
     public function setSifre($sifre = null)
@@ -304,24 +351,30 @@ class GoogleUserDelAddRequest extends RequestBase
         } else {
             $this->Sifre = $sifre;
         }
+
         return $this;
     }
+
     /**
      * Get Soyad value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSoyad()
     {
         return isset($this->Soyad) ? $this->Soyad : null;
     }
+
     /**
      * Set Soyad value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $soyad
+     *
      * @return \StructType\GoogleUserDelAddRequest
      */
     public function setSoyad($soyad = null)
@@ -335,24 +388,30 @@ class GoogleUserDelAddRequest extends RequestBase
         } else {
             $this->Soyad = $soyad;
         }
+
         return $this;
     }
+
     /**
      * Get TcKimlikNo value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTcKimlikNo()
     {
         return isset($this->TcKimlikNo) ? $this->TcKimlikNo : null;
     }
+
     /**
      * Set TcKimlikNo value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tcKimlikNo
+     *
      * @return \StructType\GoogleUserDelAddRequest
      */
     public function setTcKimlikNo($tcKimlikNo = null)
@@ -366,24 +425,30 @@ class GoogleUserDelAddRequest extends RequestBase
         } else {
             $this->TcKimlikNo = $tcKimlikNo;
         }
+
         return $this;
     }
+
     /**
      * Get YeniEposta value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getYeniEposta()
     {
         return isset($this->YeniEposta) ? $this->YeniEposta : null;
     }
+
     /**
      * Set YeniEposta value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $yeniEposta
+     *
      * @return \StructType\GoogleUserDelAddRequest
      */
     public function setYeniEposta($yeniEposta = null)
@@ -397,24 +462,30 @@ class GoogleUserDelAddRequest extends RequestBase
         } else {
             $this->YeniEposta = $yeniEposta;
         }
+
         return $this;
     }
+
     /**
      * Get YeniSifre value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getYeniSifre()
     {
         return isset($this->YeniSifre) ? $this->YeniSifre : null;
     }
+
     /**
      * Set YeniSifre value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $yeniSifre
+     *
      * @return \StructType\GoogleUserDelAddRequest
      */
     public function setYeniSifre($yeniSifre = null)
@@ -428,22 +499,30 @@ class GoogleUserDelAddRequest extends RequestBase
         } else {
             $this->YeniSifre = $yeniSifre;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\GoogleUserDelAddRequest
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

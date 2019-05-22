@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for FuelOptions StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:FuelOptions
- * @subpackage Structs
+ * - type: tns:FuelOptions.
  */
 class FuelOptions extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class FuelOptions extends AbstractStructBase
      * The UserID
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $UserID;
@@ -25,7 +25,8 @@ class FuelOptions extends AbstractStructBase
      * The Password
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Password;
@@ -33,45 +34,52 @@ class FuelOptions extends AbstractStructBase
      * The Account
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Account;
     /**
      * The FuelCap
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var float
      */
     public $FuelCap;
     /**
      * The Level
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var float
      */
     public $Level;
     /**
      * The MPG
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var float
      */
     public $MPG;
+
     /**
-     * Constructor method for FuelOptions
+     * Constructor method for FuelOptions.
+     *
      * @uses FuelOptions::setUserID()
      * @uses FuelOptions::setPassword()
      * @uses FuelOptions::setAccount()
      * @uses FuelOptions::setFuelCap()
      * @uses FuelOptions::setLevel()
      * @uses FuelOptions::setMPG()
+     *
      * @param string $userID
      * @param string $password
      * @param string $account
-     * @param float $fuelCap
-     * @param float $level
-     * @param float $mPG
+     * @param float  $fuelCap
+     * @param float  $level
+     * @param float  $mPG
      */
     public function __construct($userID = null, $password = null, $account = null, $fuelCap = null, $level = null, $mPG = null)
     {
@@ -83,22 +91,27 @@ class FuelOptions extends AbstractStructBase
             ->setLevel($level)
             ->setMPG($mPG);
     }
+
     /**
      * Get UserID value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getUserID()
     {
         return isset($this->UserID) ? $this->UserID : null;
     }
+
     /**
      * Set UserID value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $userID
+     *
      * @return \StructType\FuelOptions
      */
     public function setUserID($userID = null)
@@ -112,24 +125,30 @@ class FuelOptions extends AbstractStructBase
         } else {
             $this->UserID = $userID;
         }
+
         return $this;
     }
+
     /**
      * Get Password value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getPassword()
     {
         return isset($this->Password) ? $this->Password : null;
     }
+
     /**
      * Set Password value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $password
+     *
      * @return \StructType\FuelOptions
      */
     public function setPassword($password = null)
@@ -143,24 +162,30 @@ class FuelOptions extends AbstractStructBase
         } else {
             $this->Password = $password;
         }
+
         return $this;
     }
+
     /**
      * Get Account value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getAccount()
     {
         return isset($this->Account) ? $this->Account : null;
     }
+
     /**
      * Set Account value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $account
+     *
      * @return \StructType\FuelOptions
      */
     public function setAccount($account = null)
@@ -174,76 +199,102 @@ class FuelOptions extends AbstractStructBase
         } else {
             $this->Account = $account;
         }
+
         return $this;
     }
+
     /**
-     * Get FuelCap value
+     * Get FuelCap value.
+     *
      * @return float|null
      */
     public function getFuelCap()
     {
         return $this->FuelCap;
     }
+
     /**
-     * Set FuelCap value
+     * Set FuelCap value.
+     *
      * @param float $fuelCap
+     *
      * @return \StructType\FuelOptions
      */
     public function setFuelCap($fuelCap = null)
     {
         $this->FuelCap = $fuelCap;
+
         return $this;
     }
+
     /**
-     * Get Level value
+     * Get Level value.
+     *
      * @return float|null
      */
     public function getLevel()
     {
         return $this->Level;
     }
+
     /**
-     * Set Level value
+     * Set Level value.
+     *
      * @param float $level
+     *
      * @return \StructType\FuelOptions
      */
     public function setLevel($level = null)
     {
         $this->Level = $level;
+
         return $this;
     }
+
     /**
-     * Get MPG value
+     * Get MPG value.
+     *
      * @return float|null
      */
     public function getMPG()
     {
         return $this->MPG;
     }
+
     /**
-     * Set MPG value
+     * Set MPG value.
+     *
      * @param float $mPG
+     *
      * @return \StructType\FuelOptions
      */
     public function setMPG($mPG = null)
     {
         $this->MPG = $mPG;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\FuelOptions
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

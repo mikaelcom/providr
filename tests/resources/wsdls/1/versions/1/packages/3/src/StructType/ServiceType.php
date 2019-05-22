@@ -2,13 +2,13 @@
 
 namespace Capture\StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for ServiceType StructType
  * Meta informations extracted from the WSDL
  * - documentation: Describes the location endpoint, provider and Service Description of the service.
- * @subpackage Structs
+ *
  * @author WsdlToPhp <contact@wsdltophp.com>
  */
 class ServiceType extends ResourceType
@@ -18,7 +18,8 @@ class ServiceType extends ResourceType
      * Meta informations extracted from the WSDL
      * - documentation: Name for the provider of a service. | Required | Support or not | Optional | Optional
      * - maxOccurs: 1
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $providerName;
@@ -27,7 +28,8 @@ class ServiceType extends ResourceType
      * Meta informations extracted from the WSDL
      * - documentation: Provider endpoint that uniquely locates the provider servicing the job request. | Optional | Mandatory
      * - maxOccurs: 1
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $providerEndPoint;
@@ -35,17 +37,21 @@ class ServiceType extends ResourceType
      * The serviceDescription
      * Meta informations extracted from the WSDL
      * - maxOccurs: 1
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\ServiceDescription
      */
     public $serviceDescription;
+
     /**
-     * Constructor method for ServiceType
+     * Constructor method for ServiceType.
+     *
      * @uses ServiceType::setProviderName()
      * @uses ServiceType::setProviderEndPoint()
      * @uses ServiceType::setServiceDescription()
-     * @param string $providerName
-     * @param string $providerEndPoint
+     *
+     * @param string                                 $providerName
+     * @param string                                 $providerEndPoint
      * @param \Capture\StructType\ServiceDescription $serviceDescription
      */
     public function __construct($providerName = null, $providerEndPoint = null, \Capture\StructType\ServiceDescription $serviceDescription = null)
@@ -55,17 +61,22 @@ class ServiceType extends ResourceType
             ->setProviderEndPoint($providerEndPoint)
             ->setServiceDescription($serviceDescription);
     }
+
     /**
-     * Get providerName value
+     * Get providerName value.
+     *
      * @return string|null
      */
     public function getProviderName()
     {
         return $this->providerName;
     }
+
     /**
-     * Set providerName value
+     * Set providerName value.
+     *
      * @param string $providerName
+     *
      * @return \Capture\StructType\ServiceType
      */
     public function setProviderName($providerName = null)
@@ -75,19 +86,25 @@ class ServiceType extends ResourceType
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($providerName)), __LINE__);
         }
         $this->providerName = $providerName;
+
         return $this;
     }
+
     /**
-     * Get providerEndPoint value
+     * Get providerEndPoint value.
+     *
      * @return string|null
      */
     public function getProviderEndPoint()
     {
         return $this->providerEndPoint;
     }
+
     /**
-     * Set providerEndPoint value
+     * Set providerEndPoint value.
+     *
      * @param string $providerEndPoint
+     *
      * @return \Capture\StructType\ServiceType
      */
     public function setProviderEndPoint($providerEndPoint = null)
@@ -97,40 +114,54 @@ class ServiceType extends ResourceType
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($providerEndPoint)), __LINE__);
         }
         $this->providerEndPoint = $providerEndPoint;
+
         return $this;
     }
+
     /**
-     * Get serviceDescription value
+     * Get serviceDescription value.
+     *
      * @return \Capture\StructType\ServiceDescription|null
      */
     public function getServiceDescription()
     {
         return $this->serviceDescription;
     }
+
     /**
-     * Set serviceDescription value
+     * Set serviceDescription value.
+     *
      * @param \Capture\StructType\ServiceDescription $serviceDescription
+     *
      * @return \Capture\StructType\ServiceType
      */
     public function setServiceDescription(\Capture\StructType\ServiceDescription $serviceDescription = null)
     {
         $this->serviceDescription = $serviceDescription;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \Capture\StructType\ServiceType
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

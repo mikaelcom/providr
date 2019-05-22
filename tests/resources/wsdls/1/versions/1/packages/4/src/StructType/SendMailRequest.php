@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for SendMailRequest StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:SendMailRequest
- * @subpackage Structs
+ * - type: tns:SendMailRequest.
  */
 class SendMailRequest extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class SendMailRequest extends AbstractStructBase
      * The Bcc
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Bcc;
@@ -25,7 +25,8 @@ class SendMailRequest extends AbstractStructBase
      * The Cc
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Cc;
@@ -33,7 +34,8 @@ class SendMailRequest extends AbstractStructBase
      * The From
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $From;
@@ -41,7 +43,8 @@ class SendMailRequest extends AbstractStructBase
      * The FromFullName
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $FromFullName;
@@ -49,7 +52,8 @@ class SendMailRequest extends AbstractStructBase
      * The KullaniciAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KullaniciAdi;
@@ -57,7 +61,8 @@ class SendMailRequest extends AbstractStructBase
      * The Message
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Message;
@@ -65,7 +70,8 @@ class SendMailRequest extends AbstractStructBase
      * The Notification
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\NotificationResponse
      */
     public $Notification;
@@ -73,7 +79,8 @@ class SendMailRequest extends AbstractStructBase
      * The SendMailWhichAccount
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $SendMailWhichAccount;
@@ -81,7 +88,8 @@ class SendMailRequest extends AbstractStructBase
      * The Sifre
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Sifre;
@@ -89,7 +97,8 @@ class SendMailRequest extends AbstractStructBase
      * The Subject
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Subject;
@@ -97,12 +106,15 @@ class SendMailRequest extends AbstractStructBase
      * The To
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $To;
+
     /**
-     * Constructor method for SendMailRequest
+     * Constructor method for SendMailRequest.
+     *
      * @uses SendMailRequest::setBcc()
      * @uses SendMailRequest::setCc()
      * @uses SendMailRequest::setFrom()
@@ -114,17 +126,18 @@ class SendMailRequest extends AbstractStructBase
      * @uses SendMailRequest::setSifre()
      * @uses SendMailRequest::setSubject()
      * @uses SendMailRequest::setTo()
-     * @param string $bcc
-     * @param string $cc
-     * @param string $from
-     * @param string $fromFullName
-     * @param string $kullaniciAdi
-     * @param string $message
+     *
+     * @param string                           $bcc
+     * @param string                           $cc
+     * @param string                           $from
+     * @param string                           $fromFullName
+     * @param string                           $kullaniciAdi
+     * @param string                           $message
      * @param \StructType\NotificationResponse $notification
-     * @param string $sendMailWhichAccount
-     * @param string $sifre
-     * @param string $subject
-     * @param string $to
+     * @param string                           $sendMailWhichAccount
+     * @param string                           $sifre
+     * @param string                           $subject
+     * @param string                           $to
      */
     public function __construct($bcc = null, $cc = null, $from = null, $fromFullName = null, $kullaniciAdi = null, $message = null, \StructType\NotificationResponse $notification = null, $sendMailWhichAccount = null, $sifre = null, $subject = null, $to = null)
     {
@@ -141,22 +154,27 @@ class SendMailRequest extends AbstractStructBase
             ->setSubject($subject)
             ->setTo($to);
     }
+
     /**
      * Get Bcc value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBcc()
     {
         return isset($this->Bcc) ? $this->Bcc : null;
     }
+
     /**
      * Set Bcc value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $bcc
+     *
      * @return \StructType\SendMailRequest
      */
     public function setBcc($bcc = null)
@@ -170,24 +188,30 @@ class SendMailRequest extends AbstractStructBase
         } else {
             $this->Bcc = $bcc;
         }
+
         return $this;
     }
+
     /**
      * Get Cc value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getCc()
     {
         return isset($this->Cc) ? $this->Cc : null;
     }
+
     /**
      * Set Cc value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $cc
+     *
      * @return \StructType\SendMailRequest
      */
     public function setCc($cc = null)
@@ -201,24 +225,30 @@ class SendMailRequest extends AbstractStructBase
         } else {
             $this->Cc = $cc;
         }
+
         return $this;
     }
+
     /**
      * Get From value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getFrom()
     {
         return isset($this->From) ? $this->From : null;
     }
+
     /**
      * Set From value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $from
+     *
      * @return \StructType\SendMailRequest
      */
     public function setFrom($from = null)
@@ -232,24 +262,30 @@ class SendMailRequest extends AbstractStructBase
         } else {
             $this->From = $from;
         }
+
         return $this;
     }
+
     /**
      * Get FromFullName value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getFromFullName()
     {
         return isset($this->FromFullName) ? $this->FromFullName : null;
     }
+
     /**
      * Set FromFullName value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $fromFullName
+     *
      * @return \StructType\SendMailRequest
      */
     public function setFromFullName($fromFullName = null)
@@ -263,24 +299,30 @@ class SendMailRequest extends AbstractStructBase
         } else {
             $this->FromFullName = $fromFullName;
         }
+
         return $this;
     }
+
     /**
      * Get KullaniciAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKullaniciAdi()
     {
         return isset($this->KullaniciAdi) ? $this->KullaniciAdi : null;
     }
+
     /**
      * Set KullaniciAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kullaniciAdi
+     *
      * @return \StructType\SendMailRequest
      */
     public function setKullaniciAdi($kullaniciAdi = null)
@@ -294,24 +336,30 @@ class SendMailRequest extends AbstractStructBase
         } else {
             $this->KullaniciAdi = $kullaniciAdi;
         }
+
         return $this;
     }
+
     /**
      * Get Message value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getMessage()
     {
         return isset($this->Message) ? $this->Message : null;
     }
+
     /**
      * Set Message value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $message
+     *
      * @return \StructType\SendMailRequest
      */
     public function setMessage($message = null)
@@ -325,24 +373,30 @@ class SendMailRequest extends AbstractStructBase
         } else {
             $this->Message = $message;
         }
+
         return $this;
     }
+
     /**
      * Get Notification value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\NotificationResponse|null
      */
     public function getNotification()
     {
         return isset($this->Notification) ? $this->Notification : null;
     }
+
     /**
      * Set Notification value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\NotificationResponse $notification
+     *
      * @return \StructType\SendMailRequest
      */
     public function setNotification(\StructType\NotificationResponse $notification = null)
@@ -352,24 +406,30 @@ class SendMailRequest extends AbstractStructBase
         } else {
             $this->Notification = $notification;
         }
+
         return $this;
     }
+
     /**
      * Get SendMailWhichAccount value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSendMailWhichAccount()
     {
         return isset($this->SendMailWhichAccount) ? $this->SendMailWhichAccount : null;
     }
+
     /**
      * Set SendMailWhichAccount value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sendMailWhichAccount
+     *
      * @return \StructType\SendMailRequest
      */
     public function setSendMailWhichAccount($sendMailWhichAccount = null)
@@ -383,24 +443,30 @@ class SendMailRequest extends AbstractStructBase
         } else {
             $this->SendMailWhichAccount = $sendMailWhichAccount;
         }
+
         return $this;
     }
+
     /**
      * Get Sifre value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSifre()
     {
         return isset($this->Sifre) ? $this->Sifre : null;
     }
+
     /**
      * Set Sifre value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sifre
+     *
      * @return \StructType\SendMailRequest
      */
     public function setSifre($sifre = null)
@@ -414,24 +480,30 @@ class SendMailRequest extends AbstractStructBase
         } else {
             $this->Sifre = $sifre;
         }
+
         return $this;
     }
+
     /**
      * Get Subject value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSubject()
     {
         return isset($this->Subject) ? $this->Subject : null;
     }
+
     /**
      * Set Subject value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $subject
+     *
      * @return \StructType\SendMailRequest
      */
     public function setSubject($subject = null)
@@ -445,24 +517,30 @@ class SendMailRequest extends AbstractStructBase
         } else {
             $this->Subject = $subject;
         }
+
         return $this;
     }
+
     /**
      * Get To value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTo()
     {
         return isset($this->To) ? $this->To : null;
     }
+
     /**
      * Set To value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $to
+     *
      * @return \StructType\SendMailRequest
      */
     public function setTo($to = null)
@@ -476,22 +554,30 @@ class SendMailRequest extends AbstractStructBase
         } else {
             $this->To = $to;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\SendMailRequest
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

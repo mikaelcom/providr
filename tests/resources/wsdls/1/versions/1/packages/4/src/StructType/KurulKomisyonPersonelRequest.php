@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for KurulKomisyonPersonelRequest StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:KurulKomisyonPersonelRequest
- * @subpackage Structs
+ * - type: tns:KurulKomisyonPersonelRequest.
  */
 class KurulKomisyonPersonelRequest extends RequestBase
 {
@@ -17,7 +16,8 @@ class KurulKomisyonPersonelRequest extends RequestBase
      * The KullaniciAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KullaniciAdi;
@@ -25,7 +25,8 @@ class KurulKomisyonPersonelRequest extends RequestBase
      * The KurulKomisyonGorevKod
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KurulKomisyonGorevKod;
@@ -33,7 +34,8 @@ class KurulKomisyonPersonelRequest extends RequestBase
      * The KurulKomisyonTanimKod
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KurulKomisyonTanimKod;
@@ -41,7 +43,8 @@ class KurulKomisyonPersonelRequest extends RequestBase
      * The KurulKomisyonTipKod
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KurulKomisyonTipKod;
@@ -49,7 +52,8 @@ class KurulKomisyonPersonelRequest extends RequestBase
      * The PersonelId
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $PersonelId;
@@ -57,18 +61,22 @@ class KurulKomisyonPersonelRequest extends RequestBase
      * The Sifre
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Sifre;
+
     /**
-     * Constructor method for KurulKomisyonPersonelRequest
+     * Constructor method for KurulKomisyonPersonelRequest.
+     *
      * @uses KurulKomisyonPersonelRequest::setKullaniciAdi()
      * @uses KurulKomisyonPersonelRequest::setKurulKomisyonGorevKod()
      * @uses KurulKomisyonPersonelRequest::setKurulKomisyonTanimKod()
      * @uses KurulKomisyonPersonelRequest::setKurulKomisyonTipKod()
      * @uses KurulKomisyonPersonelRequest::setPersonelId()
      * @uses KurulKomisyonPersonelRequest::setSifre()
+     *
      * @param string $kullaniciAdi
      * @param string $kurulKomisyonGorevKod
      * @param string $kurulKomisyonTanimKod
@@ -86,22 +94,27 @@ class KurulKomisyonPersonelRequest extends RequestBase
             ->setPersonelId($personelId)
             ->setSifre($sifre);
     }
+
     /**
      * Get KullaniciAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKullaniciAdi()
     {
         return isset($this->KullaniciAdi) ? $this->KullaniciAdi : null;
     }
+
     /**
      * Set KullaniciAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kullaniciAdi
+     *
      * @return \StructType\KurulKomisyonPersonelRequest
      */
     public function setKullaniciAdi($kullaniciAdi = null)
@@ -115,24 +128,30 @@ class KurulKomisyonPersonelRequest extends RequestBase
         } else {
             $this->KullaniciAdi = $kullaniciAdi;
         }
+
         return $this;
     }
+
     /**
      * Get KurulKomisyonGorevKod value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKurulKomisyonGorevKod()
     {
         return isset($this->KurulKomisyonGorevKod) ? $this->KurulKomisyonGorevKod : null;
     }
+
     /**
      * Set KurulKomisyonGorevKod value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kurulKomisyonGorevKod
+     *
      * @return \StructType\KurulKomisyonPersonelRequest
      */
     public function setKurulKomisyonGorevKod($kurulKomisyonGorevKod = null)
@@ -146,24 +165,30 @@ class KurulKomisyonPersonelRequest extends RequestBase
         } else {
             $this->KurulKomisyonGorevKod = $kurulKomisyonGorevKod;
         }
+
         return $this;
     }
+
     /**
      * Get KurulKomisyonTanimKod value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKurulKomisyonTanimKod()
     {
         return isset($this->KurulKomisyonTanimKod) ? $this->KurulKomisyonTanimKod : null;
     }
+
     /**
      * Set KurulKomisyonTanimKod value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kurulKomisyonTanimKod
+     *
      * @return \StructType\KurulKomisyonPersonelRequest
      */
     public function setKurulKomisyonTanimKod($kurulKomisyonTanimKod = null)
@@ -177,24 +202,30 @@ class KurulKomisyonPersonelRequest extends RequestBase
         } else {
             $this->KurulKomisyonTanimKod = $kurulKomisyonTanimKod;
         }
+
         return $this;
     }
+
     /**
      * Get KurulKomisyonTipKod value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKurulKomisyonTipKod()
     {
         return isset($this->KurulKomisyonTipKod) ? $this->KurulKomisyonTipKod : null;
     }
+
     /**
      * Set KurulKomisyonTipKod value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kurulKomisyonTipKod
+     *
      * @return \StructType\KurulKomisyonPersonelRequest
      */
     public function setKurulKomisyonTipKod($kurulKomisyonTipKod = null)
@@ -208,24 +239,30 @@ class KurulKomisyonPersonelRequest extends RequestBase
         } else {
             $this->KurulKomisyonTipKod = $kurulKomisyonTipKod;
         }
+
         return $this;
     }
+
     /**
      * Get PersonelId value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getPersonelId()
     {
         return isset($this->PersonelId) ? $this->PersonelId : null;
     }
+
     /**
      * Set PersonelId value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $personelId
+     *
      * @return \StructType\KurulKomisyonPersonelRequest
      */
     public function setPersonelId($personelId = null)
@@ -239,24 +276,30 @@ class KurulKomisyonPersonelRequest extends RequestBase
         } else {
             $this->PersonelId = $personelId;
         }
+
         return $this;
     }
+
     /**
      * Get Sifre value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSifre()
     {
         return isset($this->Sifre) ? $this->Sifre : null;
     }
+
     /**
      * Set Sifre value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sifre
+     *
      * @return \StructType\KurulKomisyonPersonelRequest
      */
     public function setSifre($sifre = null)
@@ -270,22 +313,30 @@ class KurulKomisyonPersonelRequest extends RequestBase
         } else {
             $this->Sifre = $sifre;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\KurulKomisyonPersonelRequest
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

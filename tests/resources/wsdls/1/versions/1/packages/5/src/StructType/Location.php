@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for Location StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:Location
- * @subpackage Structs
+ * - type: tns:Location.
  */
 class Location extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class Location extends AbstractStructBase
      * The Address
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\Address
      */
     public $Address;
@@ -25,14 +25,16 @@ class Location extends AbstractStructBase
      * The Coords
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\Coordinates
      */
     public $Coords;
     /**
      * The Region
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $Region;
@@ -40,7 +42,8 @@ class Location extends AbstractStructBase
      * The Label
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Label;
@@ -48,22 +51,26 @@ class Location extends AbstractStructBase
      * The PlaceName
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $PlaceName;
+
     /**
-     * Constructor method for Location
+     * Constructor method for Location.
+     *
      * @uses Location::setAddress()
      * @uses Location::setCoords()
      * @uses Location::setRegion()
      * @uses Location::setLabel()
      * @uses Location::setPlaceName()
-     * @param \StructType\Address $address
+     *
+     * @param \StructType\Address     $address
      * @param \StructType\Coordinates $coords
-     * @param string $region
-     * @param string $label
-     * @param string $placeName
+     * @param string                  $region
+     * @param string                  $label
+     * @param string                  $placeName
      */
     public function __construct(\StructType\Address $address = null, \StructType\Coordinates $coords = null, $region = null, $label = null, $placeName = null)
     {
@@ -74,22 +81,27 @@ class Location extends AbstractStructBase
             ->setLabel($label)
             ->setPlaceName($placeName);
     }
+
     /**
      * Get Address value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\Address|null
      */
     public function getAddress()
     {
         return isset($this->Address) ? $this->Address : null;
     }
+
     /**
      * Set Address value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\Address $address
+     *
      * @return \StructType\Location
      */
     public function setAddress(\StructType\Address $address = null)
@@ -99,24 +111,30 @@ class Location extends AbstractStructBase
         } else {
             $this->Address = $address;
         }
+
         return $this;
     }
+
     /**
      * Get Coords value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\Coordinates|null
      */
     public function getCoords()
     {
         return isset($this->Coords) ? $this->Coords : null;
     }
+
     /**
      * Set Coords value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\Coordinates $coords
+     *
      * @return \StructType\Location
      */
     public function setCoords(\StructType\Coordinates $coords = null)
@@ -126,22 +144,30 @@ class Location extends AbstractStructBase
         } else {
             $this->Coords = $coords;
         }
+
         return $this;
     }
+
     /**
-     * Get Region value
+     * Get Region value.
+     *
      * @return string|null
      */
     public function getRegion()
     {
         return $this->Region;
     }
+
     /**
-     * Set Region value
+     * Set Region value.
+     *
      * @uses \EnumType\DataRegion::valueIsValid()
      * @uses \EnumType\DataRegion::getValidValues()
+     *
      * @throws \InvalidArgumentException
+     *
      * @param string $region
+     *
      * @return \StructType\Location
      */
     public function setRegion($region = null)
@@ -151,24 +177,30 @@ class Location extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Value "%s" is invalid, please use one of: %s', $region, implode(', ', \EnumType\DataRegion::getValidValues())), __LINE__);
         }
         $this->Region = $region;
+
         return $this;
     }
+
     /**
      * Get Label value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLabel()
     {
         return isset($this->Label) ? $this->Label : null;
     }
+
     /**
      * Set Label value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $label
+     *
      * @return \StructType\Location
      */
     public function setLabel($label = null)
@@ -182,24 +214,30 @@ class Location extends AbstractStructBase
         } else {
             $this->Label = $label;
         }
+
         return $this;
     }
+
     /**
      * Get PlaceName value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getPlaceName()
     {
         return isset($this->PlaceName) ? $this->PlaceName : null;
     }
+
     /**
      * Set PlaceName value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $placeName
+     *
      * @return \StructType\Location
      */
     public function setPlaceName($placeName = null)
@@ -213,22 +251,30 @@ class Location extends AbstractStructBase
         } else {
             $this->PlaceName = $placeName;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\Location
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

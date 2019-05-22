@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for WeatherAlertEvent StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:WeatherAlertEvent
- * @subpackage Structs
+ * - type: tns:WeatherAlertEvent.
  */
 class WeatherAlertEvent extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class WeatherAlertEvent extends AbstractStructBase
      * The AlertEvent
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $AlertEvent;
@@ -25,7 +25,8 @@ class WeatherAlertEvent extends AbstractStructBase
      * The AreaDesc
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $AreaDesc;
@@ -33,7 +34,8 @@ class WeatherAlertEvent extends AbstractStructBase
      * The Certainty
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Certainty;
@@ -41,7 +43,8 @@ class WeatherAlertEvent extends AbstractStructBase
      * The CountryCode
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $CountryCode;
@@ -49,7 +52,8 @@ class WeatherAlertEvent extends AbstractStructBase
      * The DispEffective
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $DispEffective;
@@ -57,7 +61,8 @@ class WeatherAlertEvent extends AbstractStructBase
      * The DispExpires
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $DispExpires;
@@ -65,7 +70,8 @@ class WeatherAlertEvent extends AbstractStructBase
      * The DispPublished
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $DispPublished;
@@ -73,21 +79,24 @@ class WeatherAlertEvent extends AbstractStructBase
      * The DispUpdated
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $DispUpdated;
     /**
      * The Effective
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $Effective;
     /**
      * The Expires
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $Expires;
@@ -95,7 +104,8 @@ class WeatherAlertEvent extends AbstractStructBase
      * The FipsCodes
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $FipsCodes;
@@ -103,7 +113,8 @@ class WeatherAlertEvent extends AbstractStructBase
      * The LanguageCode
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $LanguageCode;
@@ -111,14 +122,16 @@ class WeatherAlertEvent extends AbstractStructBase
      * The Polygon
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Polygon;
     /**
      * The Published
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $Published;
@@ -126,7 +139,8 @@ class WeatherAlertEvent extends AbstractStructBase
      * The Severity
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Severity;
@@ -134,7 +148,8 @@ class WeatherAlertEvent extends AbstractStructBase
      * The Summary
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Summary;
@@ -142,14 +157,16 @@ class WeatherAlertEvent extends AbstractStructBase
      * The Title
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Title;
     /**
      * The Updated
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $Updated;
@@ -157,7 +174,8 @@ class WeatherAlertEvent extends AbstractStructBase
      * The Urgency
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Urgency;
@@ -165,12 +183,15 @@ class WeatherAlertEvent extends AbstractStructBase
      * The ID
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ID;
+
     /**
-     * Constructor method for WeatherAlertEvent
+     * Constructor method for WeatherAlertEvent.
+     *
      * @uses WeatherAlertEvent::setAlertEvent()
      * @uses WeatherAlertEvent::setAreaDesc()
      * @uses WeatherAlertEvent::setCertainty()
@@ -191,6 +212,7 @@ class WeatherAlertEvent extends AbstractStructBase
      * @uses WeatherAlertEvent::setUpdated()
      * @uses WeatherAlertEvent::setUrgency()
      * @uses WeatherAlertEvent::setID()
+     *
      * @param string $alertEvent
      * @param string $areaDesc
      * @param string $certainty
@@ -236,22 +258,27 @@ class WeatherAlertEvent extends AbstractStructBase
             ->setUrgency($urgency)
             ->setID($iD);
     }
+
     /**
      * Get AlertEvent value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getAlertEvent()
     {
         return isset($this->AlertEvent) ? $this->AlertEvent : null;
     }
+
     /**
      * Set AlertEvent value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $alertEvent
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setAlertEvent($alertEvent = null)
@@ -265,24 +292,30 @@ class WeatherAlertEvent extends AbstractStructBase
         } else {
             $this->AlertEvent = $alertEvent;
         }
+
         return $this;
     }
+
     /**
      * Get AreaDesc value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getAreaDesc()
     {
         return isset($this->AreaDesc) ? $this->AreaDesc : null;
     }
+
     /**
      * Set AreaDesc value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $areaDesc
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setAreaDesc($areaDesc = null)
@@ -296,24 +329,30 @@ class WeatherAlertEvent extends AbstractStructBase
         } else {
             $this->AreaDesc = $areaDesc;
         }
+
         return $this;
     }
+
     /**
      * Get Certainty value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getCertainty()
     {
         return isset($this->Certainty) ? $this->Certainty : null;
     }
+
     /**
      * Set Certainty value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $certainty
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setCertainty($certainty = null)
@@ -327,24 +366,30 @@ class WeatherAlertEvent extends AbstractStructBase
         } else {
             $this->Certainty = $certainty;
         }
+
         return $this;
     }
+
     /**
      * Get CountryCode value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getCountryCode()
     {
         return isset($this->CountryCode) ? $this->CountryCode : null;
     }
+
     /**
      * Set CountryCode value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $countryCode
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setCountryCode($countryCode = null)
@@ -358,24 +403,30 @@ class WeatherAlertEvent extends AbstractStructBase
         } else {
             $this->CountryCode = $countryCode;
         }
+
         return $this;
     }
+
     /**
      * Get DispEffective value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getDispEffective()
     {
         return isset($this->DispEffective) ? $this->DispEffective : null;
     }
+
     /**
      * Set DispEffective value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $dispEffective
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setDispEffective($dispEffective = null)
@@ -389,24 +440,30 @@ class WeatherAlertEvent extends AbstractStructBase
         } else {
             $this->DispEffective = $dispEffective;
         }
+
         return $this;
     }
+
     /**
      * Get DispExpires value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getDispExpires()
     {
         return isset($this->DispExpires) ? $this->DispExpires : null;
     }
+
     /**
      * Set DispExpires value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $dispExpires
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setDispExpires($dispExpires = null)
@@ -420,24 +477,30 @@ class WeatherAlertEvent extends AbstractStructBase
         } else {
             $this->DispExpires = $dispExpires;
         }
+
         return $this;
     }
+
     /**
      * Get DispPublished value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getDispPublished()
     {
         return isset($this->DispPublished) ? $this->DispPublished : null;
     }
+
     /**
      * Set DispPublished value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $dispPublished
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setDispPublished($dispPublished = null)
@@ -451,24 +514,30 @@ class WeatherAlertEvent extends AbstractStructBase
         } else {
             $this->DispPublished = $dispPublished;
         }
+
         return $this;
     }
+
     /**
      * Get DispUpdated value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getDispUpdated()
     {
         return isset($this->DispUpdated) ? $this->DispUpdated : null;
     }
+
     /**
      * Set DispUpdated value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $dispUpdated
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setDispUpdated($dispUpdated = null)
@@ -482,19 +551,25 @@ class WeatherAlertEvent extends AbstractStructBase
         } else {
             $this->DispUpdated = $dispUpdated;
         }
+
         return $this;
     }
+
     /**
-     * Get Effective value
+     * Get Effective value.
+     *
      * @return string|null
      */
     public function getEffective()
     {
         return $this->Effective;
     }
+
     /**
-     * Set Effective value
+     * Set Effective value.
+     *
      * @param string $effective
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setEffective($effective = null)
@@ -504,19 +579,25 @@ class WeatherAlertEvent extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($effective)), __LINE__);
         }
         $this->Effective = $effective;
+
         return $this;
     }
+
     /**
-     * Get Expires value
+     * Get Expires value.
+     *
      * @return string|null
      */
     public function getExpires()
     {
         return $this->Expires;
     }
+
     /**
-     * Set Expires value
+     * Set Expires value.
+     *
      * @param string $expires
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setExpires($expires = null)
@@ -526,24 +607,30 @@ class WeatherAlertEvent extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($expires)), __LINE__);
         }
         $this->Expires = $expires;
+
         return $this;
     }
+
     /**
      * Get FipsCodes value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getFipsCodes()
     {
         return isset($this->FipsCodes) ? $this->FipsCodes : null;
     }
+
     /**
      * Set FipsCodes value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $fipsCodes
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setFipsCodes($fipsCodes = null)
@@ -557,24 +644,30 @@ class WeatherAlertEvent extends AbstractStructBase
         } else {
             $this->FipsCodes = $fipsCodes;
         }
+
         return $this;
     }
+
     /**
      * Get LanguageCode value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLanguageCode()
     {
         return isset($this->LanguageCode) ? $this->LanguageCode : null;
     }
+
     /**
      * Set LanguageCode value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $languageCode
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setLanguageCode($languageCode = null)
@@ -588,24 +681,30 @@ class WeatherAlertEvent extends AbstractStructBase
         } else {
             $this->LanguageCode = $languageCode;
         }
+
         return $this;
     }
+
     /**
      * Get Polygon value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getPolygon()
     {
         return isset($this->Polygon) ? $this->Polygon : null;
     }
+
     /**
      * Set Polygon value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $polygon
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setPolygon($polygon = null)
@@ -619,19 +718,25 @@ class WeatherAlertEvent extends AbstractStructBase
         } else {
             $this->Polygon = $polygon;
         }
+
         return $this;
     }
+
     /**
-     * Get Published value
+     * Get Published value.
+     *
      * @return string|null
      */
     public function getPublished()
     {
         return $this->Published;
     }
+
     /**
-     * Set Published value
+     * Set Published value.
+     *
      * @param string $published
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setPublished($published = null)
@@ -641,24 +746,30 @@ class WeatherAlertEvent extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($published)), __LINE__);
         }
         $this->Published = $published;
+
         return $this;
     }
+
     /**
      * Get Severity value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSeverity()
     {
         return isset($this->Severity) ? $this->Severity : null;
     }
+
     /**
      * Set Severity value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $severity
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setSeverity($severity = null)
@@ -672,24 +783,30 @@ class WeatherAlertEvent extends AbstractStructBase
         } else {
             $this->Severity = $severity;
         }
+
         return $this;
     }
+
     /**
      * Get Summary value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSummary()
     {
         return isset($this->Summary) ? $this->Summary : null;
     }
+
     /**
      * Set Summary value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $summary
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setSummary($summary = null)
@@ -703,24 +820,30 @@ class WeatherAlertEvent extends AbstractStructBase
         } else {
             $this->Summary = $summary;
         }
+
         return $this;
     }
+
     /**
      * Get Title value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTitle()
     {
         return isset($this->Title) ? $this->Title : null;
     }
+
     /**
      * Set Title value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $title
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setTitle($title = null)
@@ -734,19 +857,25 @@ class WeatherAlertEvent extends AbstractStructBase
         } else {
             $this->Title = $title;
         }
+
         return $this;
     }
+
     /**
-     * Get Updated value
+     * Get Updated value.
+     *
      * @return string|null
      */
     public function getUpdated()
     {
         return $this->Updated;
     }
+
     /**
-     * Set Updated value
+     * Set Updated value.
+     *
      * @param string $updated
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setUpdated($updated = null)
@@ -756,24 +885,30 @@ class WeatherAlertEvent extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($updated)), __LINE__);
         }
         $this->Updated = $updated;
+
         return $this;
     }
+
     /**
      * Get Urgency value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getUrgency()
     {
         return isset($this->Urgency) ? $this->Urgency : null;
     }
+
     /**
      * Set Urgency value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $urgency
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setUrgency($urgency = null)
@@ -787,24 +922,30 @@ class WeatherAlertEvent extends AbstractStructBase
         } else {
             $this->Urgency = $urgency;
         }
+
         return $this;
     }
+
     /**
      * Get ID value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getID()
     {
         return isset($this->ID) ? $this->ID : null;
     }
+
     /**
      * Set ID value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $iD
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public function setID($iD = null)
@@ -818,22 +959,30 @@ class WeatherAlertEvent extends AbstractStructBase
         } else {
             $this->ID = $iD;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\WeatherAlertEvent
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

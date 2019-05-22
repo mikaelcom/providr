@@ -2,11 +2,10 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
- * This class stands for GetWeatherAlerts StructType
- * @subpackage Structs
+ * This class stands for GetWeatherAlerts StructType.
  */
 class GetWeatherAlerts extends AbstractStructBase
 {
@@ -14,13 +13,17 @@ class GetWeatherAlerts extends AbstractStructBase
      * The Request
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\WeatherAlertsPointsRequest
      */
     public $Request;
+
     /**
-     * Constructor method for GetWeatherAlerts
+     * Constructor method for GetWeatherAlerts.
+     *
      * @uses GetWeatherAlerts::setRequest()
+     *
      * @param \StructType\WeatherAlertsPointsRequest $request
      */
     public function __construct(\StructType\WeatherAlertsPointsRequest $request = null)
@@ -28,22 +31,27 @@ class GetWeatherAlerts extends AbstractStructBase
         $this
             ->setRequest($request);
     }
+
     /**
      * Get Request value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\WeatherAlertsPointsRequest|null
      */
     public function getRequest()
     {
         return isset($this->Request) ? $this->Request : null;
     }
+
     /**
      * Set Request value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\WeatherAlertsPointsRequest $request
+     *
      * @return \StructType\GetWeatherAlerts
      */
     public function setRequest(\StructType\WeatherAlertsPointsRequest $request = null)
@@ -53,22 +61,30 @@ class GetWeatherAlerts extends AbstractStructBase
         } else {
             $this->Request = $request;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\GetWeatherAlerts
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

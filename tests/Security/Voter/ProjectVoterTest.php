@@ -2,16 +2,12 @@
 
 namespace Tests\Security\Voter;
 
-use Tests\Security\Voter\AbstractVoterTest;
 use AppBundle\Security\Voter\ProjectVoter;
 use AppBundle\Entity\Wsdl;
 use AppBundle\Entity\User;
 
 class ProjectVoterTest extends AbstractVoterTest
 {
-    /**
-     *
-     */
     public function testAccessPrivateProjectForAnonymousUserIsDenied()
     {
         $this->logInWithAnonymous();
@@ -22,9 +18,7 @@ class ProjectVoterTest extends AbstractVoterTest
         $wsdl->setUser($user);
         $this->assertFalse($this->isGranted(ProjectVoter::ACCESS_PRIVATE_PROJECT, $wsdl));
     }
-    /**
-     *
-     */
+
     public function testAccessPrivateProjectForLoggedInUserUsingPublicPanIsDenied()
     {
         $this->logInWithPublicPlan();
@@ -35,9 +29,7 @@ class ProjectVoterTest extends AbstractVoterTest
         $wsdl->setUser($user);
         $this->assertFalse($this->isGranted(ProjectVoter::ACCESS_PRIVATE_PROJECT, $wsdl));
     }
-    /**
-     *
-     */
+
     public function testAccessPrivateProjectForLoggedInUserUsingPrivatePlanOwningProjectIsDenied()
     {
         $user = $this->logInWithPrivatePlan();
@@ -47,9 +39,7 @@ class ProjectVoterTest extends AbstractVoterTest
         $wsdl->setUser($user);
         $this->assertFalse($this->isGranted(ProjectVoter::ACCESS_PRIVATE_PROJECT, $wsdl));
     }
-    /**
-     *
-     */
+
     public function testAccessPrivateProjectForLoggedInUserUsingPrivatePlanOwningProjectIsGranted()
     {
         $user = $this->logInWithPrivatePlan();

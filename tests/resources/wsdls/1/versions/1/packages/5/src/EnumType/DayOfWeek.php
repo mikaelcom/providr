@@ -6,58 +6,70 @@ namespace EnumType;
  * This class stands for DayOfWeek EnumType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:DayOfWeek
- * @subpackage Enumerations
+ * - type: tns:DayOfWeek.
  */
 class DayOfWeek
 {
     /**
-     * Constant for value 'Sunday'
+     * Constant for value 'Sunday'.
+     *
      * @return string 'Sunday'
      */
     const VALUE_SUNDAY = 'Sunday';
     /**
-     * Constant for value 'Monday'
+     * Constant for value 'Monday'.
+     *
      * @return string 'Monday'
      */
     const VALUE_MONDAY = 'Monday';
     /**
-     * Constant for value 'Tuesday'
+     * Constant for value 'Tuesday'.
+     *
      * @return string 'Tuesday'
      */
     const VALUE_TUESDAY = 'Tuesday';
     /**
-     * Constant for value 'Wednesday'
+     * Constant for value 'Wednesday'.
+     *
      * @return string 'Wednesday'
      */
     const VALUE_WEDNESDAY = 'Wednesday';
     /**
-     * Constant for value 'Thursday'
+     * Constant for value 'Thursday'.
+     *
      * @return string 'Thursday'
      */
     const VALUE_THURSDAY = 'Thursday';
     /**
-     * Constant for value 'Friday'
+     * Constant for value 'Friday'.
+     *
      * @return string 'Friday'
      */
     const VALUE_FRIDAY = 'Friday';
     /**
-     * Constant for value 'Saturday'
+     * Constant for value 'Saturday'.
+     *
      * @return string 'Saturday'
      */
     const VALUE_SATURDAY = 'Saturday';
+
     /**
-     * Return true if value is allowed
+     * Return true if value is allowed.
+     *
      * @uses self::getValidValues()
+     *
      * @param mixed $value value
+     *
      * @return bool true|false
      */
     public static function valueIsValid($value)
     {
-        return ($value === null) || in_array($value, self::getValidValues(), true);
+        return (null === $value) || in_array($value, self::getValidValues(), true);
     }
+
     /**
-     * Return allowed values
+     * Return allowed values.
+     *
      * @uses self::VALUE_SUNDAY
      * @uses self::VALUE_MONDAY
      * @uses self::VALUE_TUESDAY
@@ -65,6 +77,7 @@ class DayOfWeek
      * @uses self::VALUE_THURSDAY
      * @uses self::VALUE_FRIDAY
      * @uses self::VALUE_SATURDAY
+     *
      * @return string[]
      */
     public static function getValidValues()
@@ -79,8 +92,10 @@ class DayOfWeek
             self::VALUE_SATURDAY,
         ];
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

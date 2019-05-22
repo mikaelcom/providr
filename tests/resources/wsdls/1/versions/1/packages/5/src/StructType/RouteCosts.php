@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for RouteCosts StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:RouteCosts
- * @subpackage Structs
+ * - type: tns:RouteCosts.
  */
 class RouteCosts extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class RouteCosts extends AbstractStructBase
      * The CostTimeEmpty
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var float
      */
     public $CostTimeEmpty;
@@ -25,7 +25,8 @@ class RouteCosts extends AbstractStructBase
      * The CostTimeLoaded
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var float
      */
     public $CostTimeLoaded;
@@ -33,7 +34,8 @@ class RouteCosts extends AbstractStructBase
      * The FuelEconomyEmpty
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var float
      */
     public $FuelEconomyEmpty;
@@ -41,7 +43,8 @@ class RouteCosts extends AbstractStructBase
      * The FuelEconomyLoaded
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var float
      */
     public $FuelEconomyLoaded;
@@ -49,7 +52,8 @@ class RouteCosts extends AbstractStructBase
      * The GreenHouseGas
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var float
      */
     public $GreenHouseGas;
@@ -57,7 +61,8 @@ class RouteCosts extends AbstractStructBase
      * The OtherCostPerDistUnitLoaded
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var float
      */
     public $OtherCostPerDistUnitLoaded;
@@ -65,7 +70,8 @@ class RouteCosts extends AbstractStructBase
      * The OtherCostPerDistanceUnitEmpty
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var float
      */
     public $OtherCostPerDistanceUnitEmpty;
@@ -73,19 +79,23 @@ class RouteCosts extends AbstractStructBase
      * The PricePerFuelUnit
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var float
      */
     public $PricePerFuelUnit;
     /**
      * The TruckStyle
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $TruckStyle;
+
     /**
-     * Constructor method for RouteCosts
+     * Constructor method for RouteCosts.
+     *
      * @uses RouteCosts::setCostTimeEmpty()
      * @uses RouteCosts::setCostTimeLoaded()
      * @uses RouteCosts::setFuelEconomyEmpty()
@@ -95,14 +105,15 @@ class RouteCosts extends AbstractStructBase
      * @uses RouteCosts::setOtherCostPerDistanceUnitEmpty()
      * @uses RouteCosts::setPricePerFuelUnit()
      * @uses RouteCosts::setTruckStyle()
-     * @param float $costTimeEmpty
-     * @param float $costTimeLoaded
-     * @param float $fuelEconomyEmpty
-     * @param float $fuelEconomyLoaded
-     * @param float $greenHouseGas
-     * @param float $otherCostPerDistUnitLoaded
-     * @param float $otherCostPerDistanceUnitEmpty
-     * @param float $pricePerFuelUnit
+     *
+     * @param float  $costTimeEmpty
+     * @param float  $costTimeLoaded
+     * @param float  $fuelEconomyEmpty
+     * @param float  $fuelEconomyLoaded
+     * @param float  $greenHouseGas
+     * @param float  $otherCostPerDistUnitLoaded
+     * @param float  $otherCostPerDistanceUnitEmpty
+     * @param float  $pricePerFuelUnit
      * @param string $truckStyle
      */
     public function __construct($costTimeEmpty = null, $costTimeLoaded = null, $fuelEconomyEmpty = null, $fuelEconomyLoaded = null, $greenHouseGas = null, $otherCostPerDistUnitLoaded = null, $otherCostPerDistanceUnitEmpty = null, $pricePerFuelUnit = null, $truckStyle = null)
@@ -118,22 +129,27 @@ class RouteCosts extends AbstractStructBase
             ->setPricePerFuelUnit($pricePerFuelUnit)
             ->setTruckStyle($truckStyle);
     }
+
     /**
      * Get CostTimeEmpty value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return float|null
      */
     public function getCostTimeEmpty()
     {
         return isset($this->CostTimeEmpty) ? $this->CostTimeEmpty : null;
     }
+
     /**
      * Set CostTimeEmpty value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param float $costTimeEmpty
+     *
      * @return \StructType\RouteCosts
      */
     public function setCostTimeEmpty($costTimeEmpty = null)
@@ -143,24 +159,30 @@ class RouteCosts extends AbstractStructBase
         } else {
             $this->CostTimeEmpty = $costTimeEmpty;
         }
+
         return $this;
     }
+
     /**
      * Get CostTimeLoaded value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return float|null
      */
     public function getCostTimeLoaded()
     {
         return isset($this->CostTimeLoaded) ? $this->CostTimeLoaded : null;
     }
+
     /**
      * Set CostTimeLoaded value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param float $costTimeLoaded
+     *
      * @return \StructType\RouteCosts
      */
     public function setCostTimeLoaded($costTimeLoaded = null)
@@ -170,24 +192,30 @@ class RouteCosts extends AbstractStructBase
         } else {
             $this->CostTimeLoaded = $costTimeLoaded;
         }
+
         return $this;
     }
+
     /**
      * Get FuelEconomyEmpty value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return float|null
      */
     public function getFuelEconomyEmpty()
     {
         return isset($this->FuelEconomyEmpty) ? $this->FuelEconomyEmpty : null;
     }
+
     /**
      * Set FuelEconomyEmpty value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param float $fuelEconomyEmpty
+     *
      * @return \StructType\RouteCosts
      */
     public function setFuelEconomyEmpty($fuelEconomyEmpty = null)
@@ -197,24 +225,30 @@ class RouteCosts extends AbstractStructBase
         } else {
             $this->FuelEconomyEmpty = $fuelEconomyEmpty;
         }
+
         return $this;
     }
+
     /**
      * Get FuelEconomyLoaded value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return float|null
      */
     public function getFuelEconomyLoaded()
     {
         return isset($this->FuelEconomyLoaded) ? $this->FuelEconomyLoaded : null;
     }
+
     /**
      * Set FuelEconomyLoaded value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param float $fuelEconomyLoaded
+     *
      * @return \StructType\RouteCosts
      */
     public function setFuelEconomyLoaded($fuelEconomyLoaded = null)
@@ -224,24 +258,30 @@ class RouteCosts extends AbstractStructBase
         } else {
             $this->FuelEconomyLoaded = $fuelEconomyLoaded;
         }
+
         return $this;
     }
+
     /**
      * Get GreenHouseGas value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return float|null
      */
     public function getGreenHouseGas()
     {
         return isset($this->GreenHouseGas) ? $this->GreenHouseGas : null;
     }
+
     /**
      * Set GreenHouseGas value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param float $greenHouseGas
+     *
      * @return \StructType\RouteCosts
      */
     public function setGreenHouseGas($greenHouseGas = null)
@@ -251,24 +291,30 @@ class RouteCosts extends AbstractStructBase
         } else {
             $this->GreenHouseGas = $greenHouseGas;
         }
+
         return $this;
     }
+
     /**
      * Get OtherCostPerDistUnitLoaded value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return float|null
      */
     public function getOtherCostPerDistUnitLoaded()
     {
         return isset($this->OtherCostPerDistUnitLoaded) ? $this->OtherCostPerDistUnitLoaded : null;
     }
+
     /**
      * Set OtherCostPerDistUnitLoaded value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param float $otherCostPerDistUnitLoaded
+     *
      * @return \StructType\RouteCosts
      */
     public function setOtherCostPerDistUnitLoaded($otherCostPerDistUnitLoaded = null)
@@ -278,24 +324,30 @@ class RouteCosts extends AbstractStructBase
         } else {
             $this->OtherCostPerDistUnitLoaded = $otherCostPerDistUnitLoaded;
         }
+
         return $this;
     }
+
     /**
      * Get OtherCostPerDistanceUnitEmpty value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return float|null
      */
     public function getOtherCostPerDistanceUnitEmpty()
     {
         return isset($this->OtherCostPerDistanceUnitEmpty) ? $this->OtherCostPerDistanceUnitEmpty : null;
     }
+
     /**
      * Set OtherCostPerDistanceUnitEmpty value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param float $otherCostPerDistanceUnitEmpty
+     *
      * @return \StructType\RouteCosts
      */
     public function setOtherCostPerDistanceUnitEmpty($otherCostPerDistanceUnitEmpty = null)
@@ -305,24 +357,30 @@ class RouteCosts extends AbstractStructBase
         } else {
             $this->OtherCostPerDistanceUnitEmpty = $otherCostPerDistanceUnitEmpty;
         }
+
         return $this;
     }
+
     /**
      * Get PricePerFuelUnit value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return float|null
      */
     public function getPricePerFuelUnit()
     {
         return isset($this->PricePerFuelUnit) ? $this->PricePerFuelUnit : null;
     }
+
     /**
      * Set PricePerFuelUnit value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param float $pricePerFuelUnit
+     *
      * @return \StructType\RouteCosts
      */
     public function setPricePerFuelUnit($pricePerFuelUnit = null)
@@ -332,22 +390,30 @@ class RouteCosts extends AbstractStructBase
         } else {
             $this->PricePerFuelUnit = $pricePerFuelUnit;
         }
+
         return $this;
     }
+
     /**
-     * Get TruckStyle value
+     * Get TruckStyle value.
+     *
      * @return string|null
      */
     public function getTruckStyle()
     {
         return $this->TruckStyle;
     }
+
     /**
-     * Set TruckStyle value
+     * Set TruckStyle value.
+     *
      * @uses \EnumType\TruckStyle::valueIsValid()
      * @uses \EnumType\TruckStyle::getValidValues()
+     *
      * @throws \InvalidArgumentException
+     *
      * @param string $truckStyle
+     *
      * @return \StructType\RouteCosts
      */
     public function setTruckStyle($truckStyle = null)
@@ -357,22 +423,30 @@ class RouteCosts extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Value "%s" is invalid, please use one of: %s', $truckStyle, implode(', ', \EnumType\TruckStyle::getValidValues())), __LINE__);
         }
         $this->TruckStyle = $truckStyle;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\RouteCosts
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

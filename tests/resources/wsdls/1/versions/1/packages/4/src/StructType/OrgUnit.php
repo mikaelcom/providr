@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for OrgUnit StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:OrgUnit
- * @subpackage Structs
+ * - type: tns:OrgUnit.
  */
 class OrgUnit extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class OrgUnit extends AbstractStructBase
      * The BlockInheritance
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var bool
      */
     public $BlockInheritance;
@@ -25,7 +25,8 @@ class OrgUnit extends AbstractStructBase
      * The Description
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Description;
@@ -33,7 +34,8 @@ class OrgUnit extends AbstractStructBase
      * The ETag
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ETag;
@@ -41,7 +43,8 @@ class OrgUnit extends AbstractStructBase
      * The Kind
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Kind;
@@ -49,7 +52,8 @@ class OrgUnit extends AbstractStructBase
      * The Name
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Name;
@@ -57,7 +61,8 @@ class OrgUnit extends AbstractStructBase
      * The OrgUnitId
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $OrgUnitId;
@@ -65,7 +70,8 @@ class OrgUnit extends AbstractStructBase
      * The OrgUnitPath
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $OrgUnitPath;
@@ -73,7 +79,8 @@ class OrgUnit extends AbstractStructBase
      * The ParentOrgUnitId
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ParentOrgUnitId;
@@ -81,12 +88,15 @@ class OrgUnit extends AbstractStructBase
      * The ParentOrgUnitPath
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ParentOrgUnitPath;
+
     /**
-     * Constructor method for OrgUnit
+     * Constructor method for OrgUnit.
+     *
      * @uses OrgUnit::setBlockInheritance()
      * @uses OrgUnit::setDescription()
      * @uses OrgUnit::setETag()
@@ -96,7 +106,8 @@ class OrgUnit extends AbstractStructBase
      * @uses OrgUnit::setOrgUnitPath()
      * @uses OrgUnit::setParentOrgUnitId()
      * @uses OrgUnit::setParentOrgUnitPath()
-     * @param bool $blockInheritance
+     *
+     * @param bool   $blockInheritance
      * @param string $description
      * @param string $eTag
      * @param string $kind
@@ -119,22 +130,27 @@ class OrgUnit extends AbstractStructBase
             ->setParentOrgUnitId($parentOrgUnitId)
             ->setParentOrgUnitPath($parentOrgUnitPath);
     }
+
     /**
      * Get BlockInheritance value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return bool|null
      */
     public function getBlockInheritance()
     {
         return isset($this->BlockInheritance) ? $this->BlockInheritance : null;
     }
+
     /**
      * Set BlockInheritance value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param bool $blockInheritance
+     *
      * @return \StructType\OrgUnit
      */
     public function setBlockInheritance($blockInheritance = null)
@@ -144,24 +160,30 @@ class OrgUnit extends AbstractStructBase
         } else {
             $this->BlockInheritance = $blockInheritance;
         }
+
         return $this;
     }
+
     /**
      * Get Description value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getDescription()
     {
         return isset($this->Description) ? $this->Description : null;
     }
+
     /**
      * Set Description value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $description
+     *
      * @return \StructType\OrgUnit
      */
     public function setDescription($description = null)
@@ -175,24 +197,30 @@ class OrgUnit extends AbstractStructBase
         } else {
             $this->Description = $description;
         }
+
         return $this;
     }
+
     /**
      * Get ETag value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getETag()
     {
         return isset($this->ETag) ? $this->ETag : null;
     }
+
     /**
      * Set ETag value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $eTag
+     *
      * @return \StructType\OrgUnit
      */
     public function setETag($eTag = null)
@@ -206,24 +234,30 @@ class OrgUnit extends AbstractStructBase
         } else {
             $this->ETag = $eTag;
         }
+
         return $this;
     }
+
     /**
      * Get Kind value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKind()
     {
         return isset($this->Kind) ? $this->Kind : null;
     }
+
     /**
      * Set Kind value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kind
+     *
      * @return \StructType\OrgUnit
      */
     public function setKind($kind = null)
@@ -237,24 +271,30 @@ class OrgUnit extends AbstractStructBase
         } else {
             $this->Kind = $kind;
         }
+
         return $this;
     }
+
     /**
      * Get Name value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getName()
     {
         return isset($this->Name) ? $this->Name : null;
     }
+
     /**
      * Set Name value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $name
+     *
      * @return \StructType\OrgUnit
      */
     public function setName($name = null)
@@ -268,24 +308,30 @@ class OrgUnit extends AbstractStructBase
         } else {
             $this->Name = $name;
         }
+
         return $this;
     }
+
     /**
      * Get OrgUnitId value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getOrgUnitId()
     {
         return isset($this->OrgUnitId) ? $this->OrgUnitId : null;
     }
+
     /**
      * Set OrgUnitId value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $orgUnitId
+     *
      * @return \StructType\OrgUnit
      */
     public function setOrgUnitId($orgUnitId = null)
@@ -299,24 +345,30 @@ class OrgUnit extends AbstractStructBase
         } else {
             $this->OrgUnitId = $orgUnitId;
         }
+
         return $this;
     }
+
     /**
      * Get OrgUnitPath value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getOrgUnitPath()
     {
         return isset($this->OrgUnitPath) ? $this->OrgUnitPath : null;
     }
+
     /**
      * Set OrgUnitPath value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $orgUnitPath
+     *
      * @return \StructType\OrgUnit
      */
     public function setOrgUnitPath($orgUnitPath = null)
@@ -330,24 +382,30 @@ class OrgUnit extends AbstractStructBase
         } else {
             $this->OrgUnitPath = $orgUnitPath;
         }
+
         return $this;
     }
+
     /**
      * Get ParentOrgUnitId value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getParentOrgUnitId()
     {
         return isset($this->ParentOrgUnitId) ? $this->ParentOrgUnitId : null;
     }
+
     /**
      * Set ParentOrgUnitId value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $parentOrgUnitId
+     *
      * @return \StructType\OrgUnit
      */
     public function setParentOrgUnitId($parentOrgUnitId = null)
@@ -361,24 +419,30 @@ class OrgUnit extends AbstractStructBase
         } else {
             $this->ParentOrgUnitId = $parentOrgUnitId;
         }
+
         return $this;
     }
+
     /**
      * Get ParentOrgUnitPath value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getParentOrgUnitPath()
     {
         return isset($this->ParentOrgUnitPath) ? $this->ParentOrgUnitPath : null;
     }
+
     /**
      * Set ParentOrgUnitPath value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $parentOrgUnitPath
+     *
      * @return \StructType\OrgUnit
      */
     public function setParentOrgUnitPath($parentOrgUnitPath = null)
@@ -392,22 +456,30 @@ class OrgUnit extends AbstractStructBase
         } else {
             $this->ParentOrgUnitPath = $parentOrgUnitPath;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\OrgUnit
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

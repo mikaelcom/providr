@@ -2,21 +2,21 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for GetBirimSearchResponse StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:GetBirimSearchResponse
- * @subpackage Structs
+ * - type: tns:GetBirimSearchResponse.
  */
 class GetBirimSearchResponse extends ResponseBase
 {
     /**
      * The ID
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $ID;
@@ -24,14 +24,16 @@ class GetBirimSearchResponse extends ResponseBase
      * The birimAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $birimAdi;
     /**
      * The birimTipID
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $birimTipID;
@@ -39,7 +41,8 @@ class GetBirimSearchResponse extends ResponseBase
      * The ustBirimID
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var int
      */
     public $ustBirimID;
@@ -47,21 +50,25 @@ class GetBirimSearchResponse extends ResponseBase
      * The GetBirimSearchResult
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \ArrayType\ArrayOfGetBirimSearchResponse
      */
     public $GetBirimSearchResult;
+
     /**
-     * Constructor method for GetBirimSearchResponse
+     * Constructor method for GetBirimSearchResponse.
+     *
      * @uses GetBirimSearchResponse::setID()
      * @uses GetBirimSearchResponse::setBirimAdi()
      * @uses GetBirimSearchResponse::setBirimTipID()
      * @uses GetBirimSearchResponse::setUstBirimID()
      * @uses GetBirimSearchResponse::setGetBirimSearchResult()
-     * @param int $iD
-     * @param string $birimAdi
-     * @param int $birimTipID
-     * @param int $ustBirimID
+     *
+     * @param int                                      $iD
+     * @param string                                   $birimAdi
+     * @param int                                      $birimTipID
+     * @param int                                      $ustBirimID
      * @param \ArrayType\ArrayOfGetBirimSearchResponse $getBirimSearchResult
      */
     public function __construct($iD = null, $birimAdi = null, $birimTipID = null, $ustBirimID = null, \ArrayType\ArrayOfGetBirimSearchResponse $getBirimSearchResult = null)
@@ -73,17 +80,22 @@ class GetBirimSearchResponse extends ResponseBase
             ->setUstBirimID($ustBirimID)
             ->setGetBirimSearchResult($getBirimSearchResult);
     }
+
     /**
-     * Get ID value
+     * Get ID value.
+     *
      * @return int|null
      */
     public function getID()
     {
         return $this->ID;
     }
+
     /**
-     * Set ID value
+     * Set ID value.
+     *
      * @param int $iD
+     *
      * @return \StructType\GetBirimSearchResponse
      */
     public function setID($iD = null)
@@ -93,24 +105,30 @@ class GetBirimSearchResponse extends ResponseBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($iD)), __LINE__);
         }
         $this->ID = $iD;
+
         return $this;
     }
+
     /**
      * Get birimAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBirimAdi()
     {
         return isset($this->birimAdi) ? $this->birimAdi : null;
     }
+
     /**
      * Set birimAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $birimAdi
+     *
      * @return \StructType\GetBirimSearchResponse
      */
     public function setBirimAdi($birimAdi = null)
@@ -124,19 +142,25 @@ class GetBirimSearchResponse extends ResponseBase
         } else {
             $this->birimAdi = $birimAdi;
         }
+
         return $this;
     }
+
     /**
-     * Get birimTipID value
+     * Get birimTipID value.
+     *
      * @return int|null
      */
     public function getBirimTipID()
     {
         return $this->birimTipID;
     }
+
     /**
-     * Set birimTipID value
+     * Set birimTipID value.
+     *
      * @param int $birimTipID
+     *
      * @return \StructType\GetBirimSearchResponse
      */
     public function setBirimTipID($birimTipID = null)
@@ -146,24 +170,30 @@ class GetBirimSearchResponse extends ResponseBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($birimTipID)), __LINE__);
         }
         $this->birimTipID = $birimTipID;
+
         return $this;
     }
+
     /**
      * Get ustBirimID value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return int|null
      */
     public function getUstBirimID()
     {
         return isset($this->ustBirimID) ? $this->ustBirimID : null;
     }
+
     /**
      * Set ustBirimID value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param int $ustBirimID
+     *
      * @return \StructType\GetBirimSearchResponse
      */
     public function setUstBirimID($ustBirimID = null)
@@ -177,24 +207,30 @@ class GetBirimSearchResponse extends ResponseBase
         } else {
             $this->ustBirimID = $ustBirimID;
         }
+
         return $this;
     }
+
     /**
      * Get GetBirimSearchResult value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \ArrayType\ArrayOfGetBirimSearchResponse|null
      */
     public function getGetBirimSearchResult()
     {
         return isset($this->GetBirimSearchResult) ? $this->GetBirimSearchResult : null;
     }
+
     /**
      * Set GetBirimSearchResult value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \ArrayType\ArrayOfGetBirimSearchResponse $getBirimSearchResult
+     *
      * @return \StructType\GetBirimSearchResponse
      */
     public function setGetBirimSearchResult(\ArrayType\ArrayOfGetBirimSearchResponse $getBirimSearchResult = null)
@@ -204,22 +240,30 @@ class GetBirimSearchResponse extends ResponseBase
         } else {
             $this->GetBirimSearchResult = $getBirimSearchResult;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\GetBirimSearchResponse
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

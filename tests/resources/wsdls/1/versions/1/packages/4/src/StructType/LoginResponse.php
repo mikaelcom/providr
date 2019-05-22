@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for LoginResponse StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:LoginResponse
- * @subpackage Structs
+ * - type: tns:LoginResponse.
  */
 class LoginResponse extends ResponseBase
 {
@@ -17,7 +16,8 @@ class LoginResponse extends ResponseBase
      * The Name
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Name;
@@ -25,7 +25,8 @@ class LoginResponse extends ResponseBase
      * The Request
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\LoginRequest
      */
     public $Request;
@@ -35,7 +36,8 @@ class LoginResponse extends ResponseBase
      * - minOccurs: 0
      * - nillable: true
      * - pattern: [\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}
-     * - type: tns:guid
+     * - type: tns:guid.
+     *
      * @var string
      */
     public $UserGuid;
@@ -43,19 +45,23 @@ class LoginResponse extends ResponseBase
      * The LoginResult
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\LoginResponse
      */
     public $LoginResult;
+
     /**
-     * Constructor method for LoginResponse
+     * Constructor method for LoginResponse.
+     *
      * @uses LoginResponse::setName()
      * @uses LoginResponse::setRequest()
      * @uses LoginResponse::setUserGuid()
      * @uses LoginResponse::setLoginResult()
-     * @param string $name
-     * @param \StructType\LoginRequest $request
-     * @param string $userGuid
+     *
+     * @param string                    $name
+     * @param \StructType\LoginRequest  $request
+     * @param string                    $userGuid
      * @param \StructType\LoginResponse $loginResult
      */
     public function __construct($name = null, \StructType\LoginRequest $request = null, $userGuid = null, \StructType\LoginResponse $loginResult = null)
@@ -66,22 +72,27 @@ class LoginResponse extends ResponseBase
             ->setUserGuid($userGuid)
             ->setLoginResult($loginResult);
     }
+
     /**
      * Get Name value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getName()
     {
         return isset($this->Name) ? $this->Name : null;
     }
+
     /**
      * Set Name value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $name
+     *
      * @return \StructType\LoginResponse
      */
     public function setName($name = null)
@@ -95,24 +106,30 @@ class LoginResponse extends ResponseBase
         } else {
             $this->Name = $name;
         }
+
         return $this;
     }
+
     /**
      * Get Request value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\LoginRequest|null
      */
     public function getRequest()
     {
         return isset($this->Request) ? $this->Request : null;
     }
+
     /**
      * Set Request value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\LoginRequest $request
+     *
      * @return \StructType\LoginResponse
      */
     public function setRequest(\StructType\LoginRequest $request = null)
@@ -122,19 +139,25 @@ class LoginResponse extends ResponseBase
         } else {
             $this->Request = $request;
         }
+
         return $this;
     }
+
     /**
-     * Get UserGuid value
+     * Get UserGuid value.
+     *
      * @return string|null
      */
     public function getUserGuid()
     {
         return $this->UserGuid;
     }
+
     /**
-     * Set UserGuid value
+     * Set UserGuid value.
+     *
      * @param string $userGuid
+     *
      * @return \StructType\LoginResponse
      */
     public function setUserGuid($userGuid = null)
@@ -148,24 +171,30 @@ class LoginResponse extends ResponseBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($userGuid)), __LINE__);
         }
         $this->UserGuid = $userGuid;
+
         return $this;
     }
+
     /**
      * Get LoginResult value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\LoginResponse|null
      */
     public function getLoginResult()
     {
         return isset($this->LoginResult) ? $this->LoginResult : null;
     }
+
     /**
      * Set LoginResult value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\LoginResponse $loginResult
+     *
      * @return \StructType\LoginResponse
      */
     public function setLoginResult(\StructType\LoginResponse $loginResult = null)
@@ -175,22 +204,30 @@ class LoginResponse extends ResponseBase
         } else {
             $this->LoginResult = $loginResult;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\LoginResponse
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

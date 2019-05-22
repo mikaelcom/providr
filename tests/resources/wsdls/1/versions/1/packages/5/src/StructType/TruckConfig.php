@@ -2,21 +2,21 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for TruckConfig StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:TruckConfig
- * @subpackage Structs
+ * - type: tns:TruckConfig.
  */
 class TruckConfig extends AbstractStructBase
 {
     /**
      * The Axles
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $Axles;
@@ -24,14 +24,16 @@ class TruckConfig extends AbstractStructBase
      * The Height
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Height;
     /**
      * The LCV
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var bool
      */
     public $LCV;
@@ -39,14 +41,16 @@ class TruckConfig extends AbstractStructBase
      * The Length
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Length;
     /**
      * The Units
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $Units;
@@ -54,7 +58,8 @@ class TruckConfig extends AbstractStructBase
      * The Weight
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Weight;
@@ -62,12 +67,15 @@ class TruckConfig extends AbstractStructBase
      * The Width
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Width;
+
     /**
-     * Constructor method for TruckConfig
+     * Constructor method for TruckConfig.
+     *
      * @uses TruckConfig::setAxles()
      * @uses TruckConfig::setHeight()
      * @uses TruckConfig::setLCV()
@@ -75,9 +83,10 @@ class TruckConfig extends AbstractStructBase
      * @uses TruckConfig::setUnits()
      * @uses TruckConfig::setWeight()
      * @uses TruckConfig::setWidth()
-     * @param int $axles
+     *
+     * @param int    $axles
      * @param string $height
-     * @param bool $lCV
+     * @param bool   $lCV
      * @param string $length
      * @param string $units
      * @param string $weight
@@ -94,17 +103,22 @@ class TruckConfig extends AbstractStructBase
             ->setWeight($weight)
             ->setWidth($width);
     }
+
     /**
-     * Get Axles value
+     * Get Axles value.
+     *
      * @return int|null
      */
     public function getAxles()
     {
         return $this->Axles;
     }
+
     /**
-     * Set Axles value
+     * Set Axles value.
+     *
      * @param int $axles
+     *
      * @return \StructType\TruckConfig
      */
     public function setAxles($axles = null)
@@ -114,24 +128,30 @@ class TruckConfig extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($axles)), __LINE__);
         }
         $this->Axles = $axles;
+
         return $this;
     }
+
     /**
      * Get Height value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getHeight()
     {
         return isset($this->Height) ? $this->Height : null;
     }
+
     /**
      * Set Height value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $height
+     *
      * @return \StructType\TruckConfig
      */
     public function setHeight($height = null)
@@ -145,42 +165,54 @@ class TruckConfig extends AbstractStructBase
         } else {
             $this->Height = $height;
         }
+
         return $this;
     }
+
     /**
-     * Get LCV value
+     * Get LCV value.
+     *
      * @return bool|null
      */
     public function getLCV()
     {
         return $this->LCV;
     }
+
     /**
-     * Set LCV value
+     * Set LCV value.
+     *
      * @param bool $lCV
+     *
      * @return \StructType\TruckConfig
      */
     public function setLCV($lCV = null)
     {
         $this->LCV = $lCV;
+
         return $this;
     }
+
     /**
      * Get Length value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLength()
     {
         return isset($this->Length) ? $this->Length : null;
     }
+
     /**
      * Set Length value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $length
+     *
      * @return \StructType\TruckConfig
      */
     public function setLength($length = null)
@@ -194,22 +226,30 @@ class TruckConfig extends AbstractStructBase
         } else {
             $this->Length = $length;
         }
+
         return $this;
     }
+
     /**
-     * Get Units value
+     * Get Units value.
+     *
      * @return string|null
      */
     public function getUnits()
     {
         return $this->Units;
     }
+
     /**
-     * Set Units value
+     * Set Units value.
+     *
      * @uses \EnumType\VehicleDimUnits::valueIsValid()
      * @uses \EnumType\VehicleDimUnits::getValidValues()
+     *
      * @throws \InvalidArgumentException
+     *
      * @param string $units
+     *
      * @return \StructType\TruckConfig
      */
     public function setUnits($units = null)
@@ -219,24 +259,30 @@ class TruckConfig extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Value "%s" is invalid, please use one of: %s', $units, implode(', ', \EnumType\VehicleDimUnits::getValidValues())), __LINE__);
         }
         $this->Units = $units;
+
         return $this;
     }
+
     /**
      * Get Weight value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getWeight()
     {
         return isset($this->Weight) ? $this->Weight : null;
     }
+
     /**
      * Set Weight value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $weight
+     *
      * @return \StructType\TruckConfig
      */
     public function setWeight($weight = null)
@@ -250,24 +296,30 @@ class TruckConfig extends AbstractStructBase
         } else {
             $this->Weight = $weight;
         }
+
         return $this;
     }
+
     /**
      * Get Width value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getWidth()
     {
         return isset($this->Width) ? $this->Width : null;
     }
+
     /**
      * Set Width value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $width
+     *
      * @return \StructType\TruckConfig
      */
     public function setWidth($width = null)
@@ -281,22 +333,30 @@ class TruckConfig extends AbstractStructBase
         } else {
             $this->Width = $width;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\TruckConfig
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()
