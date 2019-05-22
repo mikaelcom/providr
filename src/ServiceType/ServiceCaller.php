@@ -71,7 +71,7 @@ class ServiceCaller
 
         // options
         $options = [
-            AbstractSoapClientBase::WSDL_URL => $this->mapper->getInspector()->getWsdlPackageFile()->getWsdlVersionFile()->getWsdlPath(),
+            AbstractSoapClientBase::WSDL_URL => $this->mapper->getInspector()->getWsdlPackageFile()->getPackageFile()->getWsdlVersionFile()->getWsdlPath(),
             AbstractSoapClientBase::WSDL_TRACE => true,
             AbstractSoapClientBase::WSDL_LOGIN => $wsdlPackage->getOptionValue(GeneratorOptions::BASIC_LOGIN),
             AbstractSoapClientBase::WSDL_PASSWORD => $wsdlPackage->getOptionValue(GeneratorOptions::BASIC_PASSWORD),

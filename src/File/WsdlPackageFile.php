@@ -435,4 +435,9 @@ class WsdlPackageFile extends AbstractFile
 
         return $this;
     }
+
+    public function getWsdlVersionFile(): ?WsdlVersionFile
+    {
+        return $this->wsdlVersionFile;
+    }
 }

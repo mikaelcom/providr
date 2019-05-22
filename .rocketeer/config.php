@@ -46,6 +46,15 @@ return [
             'agent'     => '',
             'db_role'   => true,
         ],
+        'develop' => [
+            'host'      => 'localhost',
+            'username'  => 'providr',
+            'password'  => '',
+            'key'       => '~/.ssh/id_rsa',
+            'keyphrase' => '',
+            'agent'     => '',
+            'db_role'   => true,
+        ],
     ],
 
     /*
