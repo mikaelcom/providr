@@ -3,8 +3,10 @@
 namespace App\DependencyInjection\Compiler;
 
 use App\Elastic\Client;
+use App\Form\ResolvedFormTypeFactory;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
+use Symfony\Component\DependencyInjection\Reference;
 
 class AppCompilerPass implements CompilerPassInterface
 {
@@ -12,5 +14,7 @@ class AppCompilerPass implements CompilerPassInterface
     {
         $definition = $container->getDefinition('fos_elastica.client.default');
         $definition->setClass(Client::class);
+
+        $container->findDefinition('form.resolved_type_factory')->replaceArgument(0, new Reference(ResolvedFormTypeFactory::class));
     }
 }
