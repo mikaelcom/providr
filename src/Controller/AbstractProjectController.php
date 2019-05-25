@@ -37,9 +37,9 @@ abstract class AbstractProjectController extends AbstractController
     /**
      * @var array
      */
-    private static $domains = [
-        'admin',
-        'public',
+    private const DOMAINS = [
+        self::DOMAIN_ADMIN,
+        self::DOMAIN_PUBLIC,
     ];
 
     /**
@@ -50,7 +50,7 @@ abstract class AbstractProjectController extends AbstractController
     final public function domain()
     {
         $domain = $this->getDomain();
-        if (!in_array($domain, self::$domains, true)) {
+        if (!in_array($domain, self::DOMAINS, true)) {
             throw new InvalidArgumentException(sprintf('domain %s is invalid', $domain));
         }
 

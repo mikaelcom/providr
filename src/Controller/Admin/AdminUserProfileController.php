@@ -44,7 +44,7 @@ class AdminUserProfileController extends AdminUserController
         return $this->render('Admin/User/profile.html.twig', [
             'profile_form' => $profileForm ? $profileForm->createView() : $this->getUpdateProfileForm()->createView(),
             'password_form' => $passwordForm ? $passwordForm->createView() : $this->getUpdatePasswordForm()->createView(),
-            'delete_form' => $deleteForm ? $deleteForm->createView() : $this->getDeleteForm($request, 'delete_user')->createView(),
+            'delete_form' => $deleteForm ? $deleteForm->createView() : $this->getDeleteForm($request)->createView(),
         ]);
     }
 
@@ -217,6 +217,7 @@ class AdminUserProfileController extends AdminUserController
             ],
             'attr' => [
                 'class' => 'form-control',
+                'autocomplete' => 'off',
             ],
         ])->add('plainPassword', RepeatedType::class, [
             'type' => PasswordType::class,
@@ -229,6 +230,7 @@ class AdminUserProfileController extends AdminUserController
                 ],
                 'attr' => [
                     'class' => 'form-control',
+                    'autocomplete' => 'off',
                 ],
             ],
             'second_options' => [
@@ -238,6 +240,7 @@ class AdminUserProfileController extends AdminUserController
                 ],
                 'attr' => [
                     'class' => 'form-control',
+                    'autocomplete' => 'off',
                 ],
             ],
         ]);
@@ -245,14 +248,7 @@ class AdminUserProfileController extends AdminUserController
         return $form->getForm();
     }
 
-    /**
-     * @param Request $request
-     * @param $id
-     * @param string $action
-     *
-     * @return FormInterface
-     */
-    protected function getDeleteForm(Request $request, $id, $action = '')
+    protected function getDeleteForm(Request $request, $id = '', $action = '')
     {
         $user = $this->getUser();
         $form = $this->createFormBuilder($user, [
@@ -268,6 +264,7 @@ class AdminUserProfileController extends AdminUserController
             ],
             'attr' => [
                 'class' => 'form-control',
+                'autocomplete' => 'off',
             ],
         ]);
 

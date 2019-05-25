@@ -55,7 +55,7 @@ parameters:
             version: '204.0'
             username: '%env(PAYPAL_USERNAME)%'
             password: '%env(PAYPAL_PASSWORD)%'
-            signature: '%env(PAYPAL_PASSWORD)%'
+            signature: '%env(PAYPAL_SIGNATURE)%'
             environment: '%env(PAYPAL_ENV)%'
             endpoint: '%env(PAYPAL_ENDPOINT)%'
             checkoutUrl: '%env(PAYPAL_CHECKOUT_URL)%'

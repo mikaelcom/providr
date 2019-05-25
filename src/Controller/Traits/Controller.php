@@ -7,6 +7,7 @@ use App\Entity\Wsdl;
 use App\Entity\WsdlVersion;
 use App\Form\StructFieldGenerator;
 use DateTime;
+use Doctrine\Common\Persistence\ManagerRegistry;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\EventDispatcher\Event;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -79,6 +80,11 @@ trait Controller
      */
     protected $structFieldGenerator;
 
+    /**
+     * @var ManagerRegistry
+     */
+    protected $registry;
+
     public function __construct(
         PaginatorInterface $paginator,
         RequestStack $stack,
@@ -89,7 +95,8 @@ trait Controller
         DataToStructMapper $dataToStructMapper,
         ServiceCaller $serviceCaller,
         EventDispatcherInterface $eventDispatcher,
-        StructFieldGenerator $structFieldGenerator
+        StructFieldGenerator $structFieldGenerator,
+        ManagerRegistry $registry
     ) {
         $this->paginator = $paginator;
         $this->stack = $stack;
@@ -101,6 +108,7 @@ trait Controller
         $this->serviceCaller = $serviceCaller;
         $this->eventDispatcher = $eventDispatcher;
         $this->structFieldGenerator = $structFieldGenerator;
+        $this->registry = $registry;
     }
 
     /**
@@ -185,7 +193,7 @@ trait Controller
      */
     public function getWsdlRepository()
     {
-        return $this->getDoctrine()->getRepository(Wsdl::class);
+        return $this->registry->getRepository(Wsdl::class);
     }
 
     /**
@@ -193,7 +201,7 @@ trait Controller
      */
     public function getWsdlVersionRepository()
     {
-        return $this->getDoctrine()->getRepository(WsdlVersion::class);
+        return $this->registry->getRepository(WsdlVersion::class);
     }
 
     /**
@@ -201,7 +209,7 @@ trait Controller
      */
     public function getWsdlPackageRepository()
     {
-        return $this->getDoctrine()->getRepository(WsdlPackage::class);
+        return $this->registry->getRepository(WsdlPackage::class);
     }
 
     /**
@@ -209,7 +217,7 @@ trait Controller
      */
     public function getVoteRepository()
     {
-        return $this->getDoctrine()->getRepository(Vote::class);
+        return $this->registry->getRepository(Vote::class);
     }
 
     /**
@@ -281,13 +289,15 @@ trait Controller
      */
     protected function persistAndFlush($entity)
     {
-        $em = $this->getDoctrine()->getManager();
+        $em = $this->registry->getManager();
         if (is_array($entity)) {
             $entities = $entity;
         } else {
             $entities = [$entity];
         }
-        $em->persist(...$entities);
+        foreach ($entities as $entity) {
+            $em->persist($entity);
+        }
         $em->flush();
     }
 
