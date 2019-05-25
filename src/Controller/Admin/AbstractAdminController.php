@@ -11,8 +11,17 @@ use App\Payment\AbstractPayment;
 use App\Entity\WsdlVersion;
 use App\Entity\Wsdl;
 
-class AbstractAdminController extends AbstractProjectController
+abstract class AbstractAdminController extends AbstractProjectController
 {
+    protected $paymentMethods = [];
+
+    public function setPaymentMethods(array $paymentMethods): AbstractAdminController
+    {
+        $this->paymentMethods = $paymentMethods;
+
+        return $this;
+    }
+
     protected function getDomain()
     {
         return self::DOMAIN_ADMIN;
@@ -45,7 +54,7 @@ class AbstractAdminController extends AbstractProjectController
      */
     protected function getPaymentServiceForMethod($method)
     {
-        return $this->get(sprintf('providr.%s_payment', $method));
+        return $this->paymentMethods[$method];
     }
 
     /**

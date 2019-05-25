@@ -52,16 +52,12 @@ Encore
         './node_modules/metismenu/dist/metisMenu.min.css',
         './node_modules/font-awesome/css/font-awesome.min.css',
         './node_modules/codemirror/lib/codemirror.css',
-        /*'./node_modules/sweetalert/dist/sweetalert.css',*/
-        /*'./node_modules/jquery-steps/demo/css/jquery.steps.css',*/
         './assets/css/animate.css',
         './assets/css/admin_theme.css',
         './assets/css/plugins/jquery.steps.css',
         './assets/css/admin.css',
     ])
     .addEntry('admin_javascripts', './assets/js/admin/admin_javascripts.js')
-    //.addEntry('page1', './assets/js/page1.js')
-    //.addEntry('page2', './assets/js/page2.js')
 
     // When enabled, Webpack "splits" your files into smaller pieces for greater optimization.
     //.splitEntryChunks()

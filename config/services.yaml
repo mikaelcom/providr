@@ -97,6 +97,14 @@ services:
         resource: '../src/Controller'
         tags: ['controller.service_arguments']
 
+    App\Controller\Admin\AdminUserBillingController:
+        calls:
+            - [setPaymentMethods, {'$paymentMethods': {'paypal': '@providr.paypal_payment', 'stripe': '@providr.stripe_payment'}}]
+
+    App\Controller\Payment\PaymentController:
+        calls:
+            - [setPaymentMethods, {'$paymentMethods': {'paypal': '@providr.paypal_payment', 'stripe': '@providr.stripe_payment'}}]
+
     # security voters
     providr.admin_voter:
         class: App\Security\Voter\AdminVoter

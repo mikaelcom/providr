@@ -14,6 +14,15 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class PaymentController extends AbstractController
 {
+    protected $paymentMethods = [];
+
+    public function setPaymentMethods(array $paymentMethods): PaymentController
+    {
+        $this->paymentMethods = $paymentMethods;
+
+        return $this;
+    }
+
     /**
      * @param $type
      *
@@ -21,7 +30,7 @@ class PaymentController extends AbstractController
      */
     protected function getPaymentService($type)
     {
-        return $this->container->get(sprintf('providr.%s_payment', $type));
+        return $this->paymentMethods[$type];
     }
 
     /**
