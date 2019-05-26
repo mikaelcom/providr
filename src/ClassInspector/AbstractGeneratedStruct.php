@@ -410,6 +410,16 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
     }
 
     /**
+     * @return string
+     *
+     * @throws \ReflectionException
+     */
+    public function getDocumentation()
+    {
+        return (string) $this->getDocCommentValue('documentation', '');
+    }
+
+    /**
      * @param string $name
      * @param string $fallback
      *

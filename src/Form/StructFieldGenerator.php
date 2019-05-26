@@ -97,6 +97,7 @@ class StructFieldGenerator
             'required' => $struct->isRequired(),
             'error_bubbling' => true,
             'data' => $struct->getDefaultValue($useBasicType),
+            'help' => $struct->getDocumentation(),
         ];
         $pattern = $struct->getPattern();
         if (!empty($pattern)) {

@@ -5,7 +5,7 @@ twig:
     exception_controller:  'App\Controller\ExceptionController'
     form_themes:
         # Bootsrap 3 form theme
-        - 'bootstrap_3_layout.html.twig'
+        - 'bootstrap_4_layout.html.twig'
         # Custom fields
         - 'Form/struct_type_field.html.twig'
         - 'Form/struct_abstract_type_field.html.twig'

@@ -68,7 +68,7 @@ abstract class AbstractAdminController extends AbstractProjectController
             'id' => $this->getWsdl()->getId(),
             'versionId' => $this->getWsdlVersion()->getId(),
             'packageId' => $this->getWsdlPackage()->getId(),
-            'fileName' => $fileName,
+            'fileName' => ltrim($fileName, '/'),
         ]);
     }
 

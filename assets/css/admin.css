@@ -109,6 +109,10 @@ body.admin_user_billing_upgrade .method-form ul {
     white-space: nowrap;
 }
 
+.tab-execution .top-level > #form_parameters fieldset.form-group {
+    margin-bottom: 0;
+}
+
 .tab-execution .top-level > #form_parameters:first-of-type > .form-group:first-of-type > label.hidden {
     display: block!important;
 }
