@@ -54,7 +54,7 @@ class EntityRepository extends ORMEntityRepository
     {
         return $this->createQueryBuilder('e')
             ->where(sprintf('e.%s = :delete', $deleteFieldName ?? Entity::$deleteFieldName))
-            ->setParameter('delete', empty($deleteFieldValue) ? Entity::$toBeDeleted : $deleteFieldValue)
+            ->setParameter('delete', is_null($deleteFieldValue) ? Entity::$toBeDeleted : $deleteFieldValue)
             ->getQuery()
             ->getResult();
     }
