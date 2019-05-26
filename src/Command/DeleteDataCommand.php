@@ -2,6 +2,8 @@
 
 namespace App\Command;
 
+use App\Entity\User;
+use App\Event\DeleteUserEvent;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Command\Command;
@@ -38,7 +40,8 @@ class DeleteDataCommand extends AbstractCommand
         $this
             ->deleteWsdls()
             ->deleteVersions()
-            ->deletePackages();
+            ->deletePackages()
+            ->deleteUsers();
     }
 
     /**
@@ -112,6 +115,31 @@ class DeleteDataCommand extends AbstractCommand
     {
         $this->writeln(sprintf("\tDeleting wsdl #%d named %s", $wsdl->getId(), $wsdl->getName()));
         $this->dispatchEvent(DeleteWsdlEvent::NAME, new DeleteWsdlEvent($wsdl));
+
+        return $this;
+    }
+
+    /**
+     * @return DeleteDataCommand
+     */
+    protected function deleteUsers()
+    {
+        foreach ($this->getUserRepository()->findUsersToDelete() as $user) {
+            $this->deleteUser($user);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $user
+     *
+     * @return DeleteDataCommand
+     */
+    protected function deleteUser(User $user)
+    {
+        $this->writeln(sprintf("\tDeleting User #%d named %s", $user->getId(), $user->getFullName()));
+        $this->dispatchEvent(DeleteUserEvent::NAME, new DeleteUserEvent($user));
 
         return $this;
     }

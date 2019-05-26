@@ -2,17 +2,28 @@
 
 namespace App\EventListener;
 
+use App\Event\DeleteUserEvent;
+use Doctrine\Common\Persistence\ManagerRegistry;
+use FOS\UserBundle\Event\FormEvent;
 use FOS\UserBundle\Event\GetResponseNullableUserEvent;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\RouterInterface;
 use Twig\Environment;
 
-class UserListener
+class UserListener extends AbstractListener
 {
     protected $twig;
+    protected $routing;
 
-    public function __construct(Environment $twig)
-    {
+    public function __construct(
+        Environment $twig,
+        RouterInterface $routing,
+        ManagerRegistry $registry
+    ) {
+        parent::__construct($registry);
         $this->twig = $twig;
+        $this->routing = $routing;
     }
 
     /**
@@ -33,5 +44,20 @@ class UserListener
                 '_ctrl' => null,
             ])));
         }
+    }
+
+    public function onRegistrationSuccess(FormEvent $event)
+    {
+        $event->setResponse(new RedirectResponse($this->routing->generate('admin_dashboard')));
+    }
+
+    public function onResetSuccess(FormEvent $event)
+    {
+        $event->setResponse(new RedirectResponse($this->routing->generate('admin_dashboard')));
+    }
+
+    public function onDeleteUser(DeleteUserEvent $event)
+    {
+        $this->getUserRepository()->deleteById($event->getUser()->getId());
     }
 }

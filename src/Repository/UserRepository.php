@@ -13,4 +13,12 @@ class UserRepository extends EntityRepository
     {
         return $this->findByEnabled(true);
     }
+
+    /**
+     * @return User[]
+     */
+    public function findUsersToDelete()
+    {
+        return $this->findEntitiesToDelete('enabled', 0);
+    }
 }

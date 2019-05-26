@@ -17,7 +17,7 @@ class DeletePackageEvent extends AbstractDeleteEntityEvent
     }
 
     /**
-     * @return return
+     * @return WsdlPackage
      */
     public function getPackage()
     {

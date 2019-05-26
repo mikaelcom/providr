@@ -17,7 +17,7 @@ class DeleteWsdlEvent extends AbstractDeleteEntityEvent
     }
 
     /**
-     * @return return
+     * @return Wsdl
      */
     public function getWsdl()
     {

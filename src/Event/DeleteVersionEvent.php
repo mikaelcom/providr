@@ -17,7 +17,7 @@ class DeleteVersionEvent extends AbstractDeleteEntityEvent
     }
 
     /**
-     * @return return
+     * @return WsdlVersion
      */
     public function getVersion()
     {

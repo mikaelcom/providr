@@ -166,14 +166,20 @@ services:
             - { name: "kernel.event_listener", event: "console.terminate", method: "onConsoleTerminate" }
     # delete package listener
     App\EventListener\WsdlPackageListener:
+        calls:
+            - ['setFile', ['@App\File\WsdlPackageContainerAwareFile']]
         tags:
             - { name: "kernel.event_listener", event: "delete.package", method: "onDeletePackage" }
     # delete version listener
     App\EventListener\WsdlVersionListener:
+        calls:
+            - ['setFile', ['@App\File\WsdlVersionContainerAwareFile']]
         tags:
             - { name: "kernel.event_listener", event: "delete.version", method: "onDeleteVersion" }
     # delete wsdl listener
     App\EventListener\WsdlListener:
+        calls:
+            - ['setFile', ['@App\File\WsdlContainerAwareFile']]
         tags:
             - { name: "kernel.event_listener", event: "delete.wsdl", method: "onDeleteWsdl" }
             - { name: "kernel.event_listener", event: "update.wsdl.content", method: "onUpdateWsdl" }
@@ -206,3 +212,6 @@ services:
     App\EventListener\UserListener:
         tags:
             - { name: "kernel.event_listener", event: "fos_user.resetting.send_email.initialize", method: "onResettingSendEmailInitialize" }
+            - { name: "kernel.event_listener", event: "fos_user.registration.success", method: "onRegistrationSuccess" }
+            - { name: "kernel.event_listener", event: "fos_user.resetting.reset.success", method: "onResetSuccess" }
+            - { name: "kernel.event_listener", event: "delete.user", method: "onDeleteUser" }

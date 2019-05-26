@@ -4,7 +4,6 @@ namespace App\Sitemap;
 
 use DateTime;
 use Doctrine\Common\Persistence\ManagerRegistry;
-use Psr\Container\ContainerInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use App\Entity\Wsdl;
 use App\Entity\WsdlVersion;
@@ -29,9 +28,6 @@ class Generator
      */
     protected $urlSet;
 
-    /**
-     * @param ContainerInterface $container
-     */
     public function __construct(
         RouterInterface $router,
         ManagerRegistry $registry

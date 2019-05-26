@@ -86,17 +86,17 @@ trait Controller
     protected $registry;
 
     public function __construct(
-        PaginatorInterface $paginator,
-        RequestStack $stack,
-        WsdlPackageContainerAwareFile $wsdlPackageFile,
-        WsdlVersionContainerAwareFile $wsdlVersionFile,
-        WsdlContainerAwareFile $wsdlFile,
-        Inspector $inspector,
-        DataToStructMapper $dataToStructMapper,
-        ServiceCaller $serviceCaller,
-        EventDispatcherInterface $eventDispatcher,
-        StructFieldGenerator $structFieldGenerator,
-        ManagerRegistry $registry
+        ?PaginatorInterface $paginator,
+        ?RequestStack $stack,
+        ?WsdlPackageContainerAwareFile $wsdlPackageFile,
+        ?WsdlVersionContainerAwareFile $wsdlVersionFile,
+        ?WsdlContainerAwareFile $wsdlFile,
+        ?Inspector $inspector,
+        ?DataToStructMapper $dataToStructMapper,
+        ?ServiceCaller $serviceCaller,
+        ?EventDispatcherInterface $eventDispatcher,
+        ?StructFieldGenerator $structFieldGenerator,
+        ?ManagerRegistry $registry
     ) {
         $this->paginator = $paginator;
         $this->stack = $stack;

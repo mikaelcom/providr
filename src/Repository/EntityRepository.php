@@ -50,14 +50,11 @@ class EntityRepository extends ORMEntityRepository
             ->execute();
     }
 
-    /**
-     * @return array
-     */
-    protected function findEntitiesToDelete()
+    protected function findEntitiesToDelete(string $deleteFieldName = null, string $deleteFieldValue = null)
     {
         return $this->createQueryBuilder('e')
-            ->where(sprintf('e.%s = :delete', Entity::$deleteFieldName))
-            ->setParameter('delete', Entity::$toBeDeleted)
+            ->where(sprintf('e.%s = :delete', $deleteFieldName ?? Entity::$deleteFieldName))
+            ->setParameter('delete', empty($deleteFieldValue) ? Entity::$toBeDeleted : $deleteFieldValue)
             ->getQuery()
             ->getResult();
     }

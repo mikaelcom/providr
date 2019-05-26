@@ -65,17 +65,15 @@ abstract class AbstractListener
     private $env;
 
     public function __construct(
-        AbstractContainerAwareFile $file = null,
-        ManagerRegistry $registry,
-        EventDispatcherInterface $eventDispatcher,
-        Emailer $emailer,
-        UserEmailer $userEmailer,
-        Pingomatic $pingomatic,
-        LoggerInterface $logger,
-        string $env
+        ?ManagerRegistry $registry = null,
+        ?EventDispatcherInterface $eventDispatcher = null,
+        ?Emailer $emailer = null,
+        ?UserEmailer $userEmailer = null,
+        ?Pingomatic $pingomatic = null,
+        ?LoggerInterface $logger = null,
+        ?string $env = null
     ) {
         $this->registry = $registry;
-        $this->file = $file;
         $this->eventDispatcher = $eventDispatcher;
         $this->emailer = $emailer;
         $this->userEmailer = $userEmailer;
@@ -196,5 +194,12 @@ abstract class AbstractListener
     protected function dispatchEvent($name, $event)
     {
         return $this->eventDispatcher->dispatch($name, $event);
+    }
+
+    public function setFile(AbstractContainerAwareFile $file)
+    {
+        $this->file = $file;
+
+        return $this;
     }
 }

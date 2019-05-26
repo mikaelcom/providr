@@ -3,6 +3,8 @@
 namespace App\Command;
 
 use App\Entity\Email;
+use App\Entity\User;
+use App\Repository\UserRepository;
 use Doctrine\Common\Persistence\ManagerRegistry;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -104,6 +106,14 @@ abstract class AbstractCommand extends Command
     protected function getEmailRepository()
     {
         return $this->getRepository(Email::class);
+    }
+
+    /**
+     * @return UserRepository
+     */
+    protected function getUserRepository()
+    {
+        return $this->getRepository(User::class);
     }
 
     protected function writeln()

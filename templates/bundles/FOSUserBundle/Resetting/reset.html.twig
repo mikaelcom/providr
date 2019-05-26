@@ -2,6 +2,10 @@
 
 {% trans_default_domain 'FOSUserBundle' %}
 
+{% block body_class %}{{ 'gray-bg' }}{% endblock body_class %}
+
+{% block upper_class %}{{ 'upper' }}{% endblock upper_class %}
+
 {% block title %}{{ 'page.reset_password_title'|trans }} - {{ parent() }}{% endblock %}
 
 {% block content %}

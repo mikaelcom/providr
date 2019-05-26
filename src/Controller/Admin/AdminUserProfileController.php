@@ -2,6 +2,7 @@
 
 namespace App\Controller\Admin;
 
+use Doctrine\Common\Persistence\ManagerRegistry;
 use FOS\UserBundle\Doctrine\UserManager;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Annotation\Route;
@@ -21,8 +22,12 @@ class AdminUserProfileController extends AdminUserController
 {
     protected $userManager;
 
-    public function __construct(UserManager $userManager, RequestStack $stack)
-    {
+    public function __construct(
+        UserManager $userManager,
+        RequestStack $stack,
+        ManagerRegistry $registry
+    ) {
+        parent::__construct(null, null, null, null, null, null, null, null, null, null, $registry);
         $this->userManager = $userManager;
         $this->stack = $stack;
     }

@@ -2,13 +2,13 @@
 
 {% block content %}
     <div class="text-center">
-        <h2 class="logo-name">
+        <h1 class="logo-name">
             <a href="{{ url('homepage') }}" class="color-ihnerit">Providr.IO</a>
-        </h2>
+        </h1>
     </div>
     <div class="middle-box text-center loginscreen animated fadeInDown">
         <div>
-            <h1>{{ 'form.reset_password_title'|trans }}</h1>
+            <h3>{{ 'form.reset_password_title'|trans }}</h3>
             {% if form.vars.errors.count > 0 %}
                 <div class="errors alert alert-danger">
                     {{ form_errors(form) }}
