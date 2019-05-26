@@ -208,6 +208,13 @@ body.admin_user_billing_upgrade .method-form ul {
     display: inline-block;
 }
 
+.tab-documentation #left-column .file-manager .folder-list li[data-name*="class:"] a {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+}
+
 .tab-documentation #left-column .file-manager .folder-list li.not-matching {
     display: none;
 }

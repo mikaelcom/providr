@@ -24,8 +24,16 @@
         activate();
         function activate() {
             angular.element('#left-column .file-manager .folder-list li .fa.fa-play,#left-column .file-manager .folder-list li a[href="#"]', $element).click(toggleChildren);
-            angular.element('#left-column .file-manager .folder-list li[data-name="' + nameSpaceName + '"]', $element).find('.fa.fa-play').first().click();
-            //angular.element('#left-column .file-manager .folder-list li[data-name="' + nameSpaceName + '"]', $element).closest('li[data-name*="namespace"]').addClass('opened').find('.bd').toggle();
+            let selected = angular.element('#left-column .file-manager .folder-list li[data-name="' + nameSpaceName + '"]', $element);
+            if (selected) {
+                let dataName = selected.data('name');
+                if (dataName && dataName.match(/class:/)) {
+                    selected = selected.parents('[data-name*="namespace:"]').first();
+                }
+                if (selected) {
+                    selected.find('.fa.fa-play').first().trigger('click');
+                }
+            }
             angular.element('#left-column .file-manager .folder-list li a[href*="' + $location.absUrl().match(/\/documentation\/(.*.html)/)[1] + '"]', $element).addClass('selected');
             initSearch();
         }
@@ -47,7 +55,7 @@
             if (li.hasClass('opened')) {
                 while (li.parent().closest('li').length === 1) {
                     if (!li.parent().closest('li').hasClass('opened')) {
-                        li.parent().closest('li').find('.fa.fa-play').first().click();
+                        li.parent().closest('li').find('.fa.fa-play').first().trigger('click');
                     }
                     li = li.parent();
                 }
