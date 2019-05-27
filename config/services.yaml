@@ -11,6 +11,9 @@ parameters:
     router.request_context.base_url: ''
     asset.request_context.base_path: '%router.request_context.base_url%'
 
+    # Product
+    product_version: '3.0.3'
+
     #wsdls
     web_directory: '%kernel.project_dir%/public'
     upload_directory: '%kernel.project_dir%/public/uploads'
@@ -40,9 +43,6 @@ parameters:
     payment.methods: ['stripe','paypal']
     payment.periodicities: ['monthly','yearly']
     payment.periodicities_factor: [1,12]
-
-    # Product
-    product_version: '3.0.2'
 
     # GA
     ga.id: '%env(GA_ID)%'
@@ -148,6 +148,9 @@ services:
         arguments: ["%fos_user.model.user.class%"]
         tags:
             - { name: form.type, alias: app_user_registration }
+
+    App\Form\ResolvedFormTypeFactory:
+        decorates: 'form.resolved_type_factory'
 
     # LISTENERS
     App\EventListener\ResponseListener:
