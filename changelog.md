@@ -1,5 +1,8 @@
 # Releases
 
+## 3.0.1 - 2019-05-27
+- Fix AppCompilerpass
+
 ## 3.0.0 - 2019-05-27
 - Migration to SF 4
 - Minor improvements in JS
