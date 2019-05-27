@@ -15,6 +15,8 @@ class AppCompilerPass implements CompilerPassInterface
         $definition = $container->getDefinition('fos_elastica.client.default');
         $definition->setClass(Client::class);
 
-        $container->findDefinition('form.resolved_type_factory')->replaceArgument(0, new Reference(ResolvedFormTypeFactory::class));
+        if ($container->findDefinition('form.resolved_type_factory')->getArgument(0)) {
+            $container->findDefinition('form.resolved_type_factory')->replaceArgument(0, new Reference(ResolvedFormTypeFactory::class));
+        }
     }
 }
