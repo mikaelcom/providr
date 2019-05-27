@@ -1,5 +1,9 @@
 # Releases
 
+## 3.0.0 - 2019-05-27
+- Migration to SF 4
+- Minor improvements in JS
+
 ## 2.0.3 - 2018-10-09
 - Handle PayPal recurring payment event
 - Improve IOException message
