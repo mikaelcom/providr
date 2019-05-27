@@ -1,5 +1,8 @@
 # Releases
 
+## 3.0.3 - 2019-05-27
+- Finalize/Validate decoration of form.resolved_type_factory service
+
 ## 3.0.2 - 2019-05-27
 - Disable form.resolved_type_factory argument replacement for now
 
