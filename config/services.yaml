@@ -6,6 +6,10 @@
 parameters:
     locale: 'en'
     timezone: 'Europe/Paris'
+    router.request_context.host: '%env(REQUEST_CONTEXT_HOST)%'
+    router.request_context.scheme: '%env(REQUEST_CONTEXT_SCHEME)%'
+    router.request_context.base_url: ''
+    asset.request_context.base_path: '%router.request_context.base_url%'
 
     #wsdls
     web_directory: '%kernel.project_dir%/public'
