@@ -149,6 +149,9 @@ services:
         tags:
             - { name: form.type, alias: app_user_registration }
 
+    App\Form\ResolvedFormTypeFactory:
+        decorates: 'form.resolved_type_factory'
+
     # LISTENERS
     App\EventListener\ResponseListener:
         tags:
