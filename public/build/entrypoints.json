@@ -1,0 +1,32 @@
+{
+  "entrypoints": {
+    "front_javascripts": {
+      "js": [
+        "/build/runtime.747e415b.js",
+        "/build/front_javascripts.a81e37a1.js"
+      ]
+    },
+    "admin_javascripts": {
+      "js": [
+        "/build/runtime.747e415b.js",
+        "/build/admin_javascripts.b62e88ba.js"
+      ]
+    },
+    "front_stylesheets": {
+      "js": [
+        "/build/runtime.747e415b.js"
+      ],
+      "css": [
+        "/build/front_stylesheets.0fdcd570.css"
+      ]
+    },
+    "admin_stylesheets": {
+      "js": [
+        "/build/runtime.747e415b.js"
+      ],
+      "css": [
+        "/build/admin_stylesheets.f3409a96.css"
+      ]
+    }
+  }
+}

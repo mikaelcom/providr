@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for OutOfRouteReportLine StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:OutOfRouteReportLine
- * @subpackage Structs
+ * - type: tns:OutOfRouteReportLine.
  */
 class OutOfRouteReportLine extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class OutOfRouteReportLine extends AbstractStructBase
      * The CurrentLocation
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\GeocodeOutputLocation
      */
     public $CurrentLocation;
@@ -25,7 +25,8 @@ class OutOfRouteReportLine extends AbstractStructBase
      * The LMiles
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $LMiles;
@@ -33,7 +34,8 @@ class OutOfRouteReportLine extends AbstractStructBase
      * The TMiles
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $TMiles;
@@ -41,7 +43,8 @@ class OutOfRouteReportLine extends AbstractStructBase
      * The LCostMile
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $LCostMile;
@@ -49,7 +52,8 @@ class OutOfRouteReportLine extends AbstractStructBase
      * The TCostMile
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $TCostMile;
@@ -57,7 +61,8 @@ class OutOfRouteReportLine extends AbstractStructBase
      * The LHours
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $LHours;
@@ -65,7 +70,8 @@ class OutOfRouteReportLine extends AbstractStructBase
      * The THours
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $THours;
@@ -73,7 +79,8 @@ class OutOfRouteReportLine extends AbstractStructBase
      * The LTolls
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $LTolls;
@@ -81,7 +88,8 @@ class OutOfRouteReportLine extends AbstractStructBase
      * The TTolls
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $TTolls;
@@ -89,12 +97,15 @@ class OutOfRouteReportLine extends AbstractStructBase
      * The OORMILE
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $OORMILE;
+
     /**
-     * Constructor method for OutOfRouteReportLine
+     * Constructor method for OutOfRouteReportLine.
+     *
      * @uses OutOfRouteReportLine::setCurrentLocation()
      * @uses OutOfRouteReportLine::setLMiles()
      * @uses OutOfRouteReportLine::setTMiles()
@@ -105,16 +116,17 @@ class OutOfRouteReportLine extends AbstractStructBase
      * @uses OutOfRouteReportLine::setLTolls()
      * @uses OutOfRouteReportLine::setTTolls()
      * @uses OutOfRouteReportLine::setOORMILE()
+     *
      * @param \StructType\GeocodeOutputLocation $currentLocation
-     * @param string $lMiles
-     * @param string $tMiles
-     * @param string $lCostMile
-     * @param string $tCostMile
-     * @param string $lHours
-     * @param string $tHours
-     * @param string $lTolls
-     * @param string $tTolls
-     * @param string $oORMILE
+     * @param string                            $lMiles
+     * @param string                            $tMiles
+     * @param string                            $lCostMile
+     * @param string                            $tCostMile
+     * @param string                            $lHours
+     * @param string                            $tHours
+     * @param string                            $lTolls
+     * @param string                            $tTolls
+     * @param string                            $oORMILE
      */
     public function __construct(\StructType\GeocodeOutputLocation $currentLocation = null, $lMiles = null, $tMiles = null, $lCostMile = null, $tCostMile = null, $lHours = null, $tHours = null, $lTolls = null, $tTolls = null, $oORMILE = null)
     {
@@ -130,22 +142,27 @@ class OutOfRouteReportLine extends AbstractStructBase
             ->setTTolls($tTolls)
             ->setOORMILE($oORMILE);
     }
+
     /**
      * Get CurrentLocation value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\GeocodeOutputLocation|null
      */
     public function getCurrentLocation()
     {
         return isset($this->CurrentLocation) ? $this->CurrentLocation : null;
     }
+
     /**
      * Set CurrentLocation value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\GeocodeOutputLocation $currentLocation
+     *
      * @return \StructType\OutOfRouteReportLine
      */
     public function setCurrentLocation(\StructType\GeocodeOutputLocation $currentLocation = null)
@@ -155,24 +172,30 @@ class OutOfRouteReportLine extends AbstractStructBase
         } else {
             $this->CurrentLocation = $currentLocation;
         }
+
         return $this;
     }
+
     /**
      * Get LMiles value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLMiles()
     {
         return isset($this->LMiles) ? $this->LMiles : null;
     }
+
     /**
      * Set LMiles value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $lMiles
+     *
      * @return \StructType\OutOfRouteReportLine
      */
     public function setLMiles($lMiles = null)
@@ -186,24 +209,30 @@ class OutOfRouteReportLine extends AbstractStructBase
         } else {
             $this->LMiles = $lMiles;
         }
+
         return $this;
     }
+
     /**
      * Get TMiles value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTMiles()
     {
         return isset($this->TMiles) ? $this->TMiles : null;
     }
+
     /**
      * Set TMiles value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tMiles
+     *
      * @return \StructType\OutOfRouteReportLine
      */
     public function setTMiles($tMiles = null)
@@ -217,24 +246,30 @@ class OutOfRouteReportLine extends AbstractStructBase
         } else {
             $this->TMiles = $tMiles;
         }
+
         return $this;
     }
+
     /**
      * Get LCostMile value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLCostMile()
     {
         return isset($this->LCostMile) ? $this->LCostMile : null;
     }
+
     /**
      * Set LCostMile value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $lCostMile
+     *
      * @return \StructType\OutOfRouteReportLine
      */
     public function setLCostMile($lCostMile = null)
@@ -248,24 +283,30 @@ class OutOfRouteReportLine extends AbstractStructBase
         } else {
             $this->LCostMile = $lCostMile;
         }
+
         return $this;
     }
+
     /**
      * Get TCostMile value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTCostMile()
     {
         return isset($this->TCostMile) ? $this->TCostMile : null;
     }
+
     /**
      * Set TCostMile value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tCostMile
+     *
      * @return \StructType\OutOfRouteReportLine
      */
     public function setTCostMile($tCostMile = null)
@@ -279,24 +320,30 @@ class OutOfRouteReportLine extends AbstractStructBase
         } else {
             $this->TCostMile = $tCostMile;
         }
+
         return $this;
     }
+
     /**
      * Get LHours value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLHours()
     {
         return isset($this->LHours) ? $this->LHours : null;
     }
+
     /**
      * Set LHours value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $lHours
+     *
      * @return \StructType\OutOfRouteReportLine
      */
     public function setLHours($lHours = null)
@@ -310,24 +357,30 @@ class OutOfRouteReportLine extends AbstractStructBase
         } else {
             $this->LHours = $lHours;
         }
+
         return $this;
     }
+
     /**
      * Get THours value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTHours()
     {
         return isset($this->THours) ? $this->THours : null;
     }
+
     /**
      * Set THours value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tHours
+     *
      * @return \StructType\OutOfRouteReportLine
      */
     public function setTHours($tHours = null)
@@ -341,24 +394,30 @@ class OutOfRouteReportLine extends AbstractStructBase
         } else {
             $this->THours = $tHours;
         }
+
         return $this;
     }
+
     /**
      * Get LTolls value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLTolls()
     {
         return isset($this->LTolls) ? $this->LTolls : null;
     }
+
     /**
      * Set LTolls value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $lTolls
+     *
      * @return \StructType\OutOfRouteReportLine
      */
     public function setLTolls($lTolls = null)
@@ -372,24 +431,30 @@ class OutOfRouteReportLine extends AbstractStructBase
         } else {
             $this->LTolls = $lTolls;
         }
+
         return $this;
     }
+
     /**
      * Get TTolls value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTTolls()
     {
         return isset($this->TTolls) ? $this->TTolls : null;
     }
+
     /**
      * Set TTolls value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tTolls
+     *
      * @return \StructType\OutOfRouteReportLine
      */
     public function setTTolls($tTolls = null)
@@ -403,24 +468,30 @@ class OutOfRouteReportLine extends AbstractStructBase
         } else {
             $this->TTolls = $tTolls;
         }
+
         return $this;
     }
+
     /**
      * Get OORMILE value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getOORMILE()
     {
         return isset($this->OORMILE) ? $this->OORMILE : null;
     }
+
     /**
      * Set OORMILE value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $oORMILE
+     *
      * @return \StructType\OutOfRouteReportLine
      */
     public function setOORMILE($oORMILE = null)
@@ -434,22 +505,30 @@ class OutOfRouteReportLine extends AbstractStructBase
         } else {
             $this->OORMILE = $oORMILE;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\OutOfRouteReportLine
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

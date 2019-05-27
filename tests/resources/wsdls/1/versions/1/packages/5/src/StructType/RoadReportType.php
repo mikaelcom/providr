@@ -2,37 +2,43 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for RoadReportType StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:RoadReportType
- * @subpackage Structs
+ * - type: tns:RoadReportType.
  */
 class RoadReportType extends ReportType
 {
     /**
-     * Constructor method for RoadReportType
+     * Constructor method for RoadReportType.
      */
     public function __construct()
     {
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\RoadReportType
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

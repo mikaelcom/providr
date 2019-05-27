@@ -2,11 +2,10 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
- * This class stands for GoogleLdapAddUserResponse StructType
- * @subpackage Structs
+ * This class stands for GoogleLdapAddUserResponse StructType.
  */
 class GoogleLdapAddUserResponse extends AbstractStructBase
 {
@@ -14,13 +13,17 @@ class GoogleLdapAddUserResponse extends AbstractStructBase
      * The GoogleLdapAddUserResult
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\NotificationResponse
      */
     public $GoogleLdapAddUserResult;
+
     /**
-     * Constructor method for GoogleLdapAddUserResponse
+     * Constructor method for GoogleLdapAddUserResponse.
+     *
      * @uses GoogleLdapAddUserResponse::setGoogleLdapAddUserResult()
+     *
      * @param \StructType\NotificationResponse $googleLdapAddUserResult
      */
     public function __construct(\StructType\NotificationResponse $googleLdapAddUserResult = null)
@@ -28,22 +31,27 @@ class GoogleLdapAddUserResponse extends AbstractStructBase
         $this
             ->setGoogleLdapAddUserResult($googleLdapAddUserResult);
     }
+
     /**
      * Get GoogleLdapAddUserResult value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\NotificationResponse|null
      */
     public function getGoogleLdapAddUserResult()
     {
         return isset($this->GoogleLdapAddUserResult) ? $this->GoogleLdapAddUserResult : null;
     }
+
     /**
      * Set GoogleLdapAddUserResult value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\NotificationResponse $googleLdapAddUserResult
+     *
      * @return \StructType\GoogleLdapAddUserResponse
      */
     public function setGoogleLdapAddUserResult(\StructType\NotificationResponse $googleLdapAddUserResult = null)
@@ -53,22 +61,30 @@ class GoogleLdapAddUserResponse extends AbstractStructBase
         } else {
             $this->GoogleLdapAddUserResult = $googleLdapAddUserResult;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\GoogleLdapAddUserResponse
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

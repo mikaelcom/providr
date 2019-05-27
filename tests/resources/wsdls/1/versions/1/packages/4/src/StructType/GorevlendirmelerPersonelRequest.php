@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for GorevlendirmelerPersonelRequest StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:GorevlendirmelerPersonelRequest
- * @subpackage Structs
+ * - type: tns:GorevlendirmelerPersonelRequest.
  */
 class GorevlendirmelerPersonelRequest extends RequestBase
 {
@@ -17,7 +16,8 @@ class GorevlendirmelerPersonelRequest extends RequestBase
      * The EPosta
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $EPosta;
@@ -25,7 +25,8 @@ class GorevlendirmelerPersonelRequest extends RequestBase
      * The GorevlendirildigiBirimId
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $GorevlendirildigiBirimId;
@@ -33,7 +34,8 @@ class GorevlendirmelerPersonelRequest extends RequestBase
      * The GorevlendirmeMaddesiId
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $GorevlendirmeMaddesiId;
@@ -41,7 +43,8 @@ class GorevlendirmelerPersonelRequest extends RequestBase
      * The IdariGorevId
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $IdariGorevId;
@@ -49,7 +52,8 @@ class GorevlendirmelerPersonelRequest extends RequestBase
      * The KullaniciAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KullaniciAdi;
@@ -57,7 +61,8 @@ class GorevlendirmelerPersonelRequest extends RequestBase
      * The PersonelId
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $PersonelId;
@@ -65,12 +70,15 @@ class GorevlendirmelerPersonelRequest extends RequestBase
      * The Sifre
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Sifre;
+
     /**
-     * Constructor method for GorevlendirmelerPersonelRequest
+     * Constructor method for GorevlendirmelerPersonelRequest.
+     *
      * @uses GorevlendirmelerPersonelRequest::setEPosta()
      * @uses GorevlendirmelerPersonelRequest::setGorevlendirildigiBirimId()
      * @uses GorevlendirmelerPersonelRequest::setGorevlendirmeMaddesiId()
@@ -78,6 +86,7 @@ class GorevlendirmelerPersonelRequest extends RequestBase
      * @uses GorevlendirmelerPersonelRequest::setKullaniciAdi()
      * @uses GorevlendirmelerPersonelRequest::setPersonelId()
      * @uses GorevlendirmelerPersonelRequest::setSifre()
+     *
      * @param string $ePosta
      * @param string $gorevlendirildigiBirimId
      * @param string $gorevlendirmeMaddesiId
@@ -97,22 +106,27 @@ class GorevlendirmelerPersonelRequest extends RequestBase
             ->setPersonelId($personelId)
             ->setSifre($sifre);
     }
+
     /**
      * Get EPosta value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getEPosta()
     {
         return isset($this->EPosta) ? $this->EPosta : null;
     }
+
     /**
      * Set EPosta value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $ePosta
+     *
      * @return \StructType\GorevlendirmelerPersonelRequest
      */
     public function setEPosta($ePosta = null)
@@ -126,24 +140,30 @@ class GorevlendirmelerPersonelRequest extends RequestBase
         } else {
             $this->EPosta = $ePosta;
         }
+
         return $this;
     }
+
     /**
      * Get GorevlendirildigiBirimId value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getGorevlendirildigiBirimId()
     {
         return isset($this->GorevlendirildigiBirimId) ? $this->GorevlendirildigiBirimId : null;
     }
+
     /**
      * Set GorevlendirildigiBirimId value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $gorevlendirildigiBirimId
+     *
      * @return \StructType\GorevlendirmelerPersonelRequest
      */
     public function setGorevlendirildigiBirimId($gorevlendirildigiBirimId = null)
@@ -157,24 +177,30 @@ class GorevlendirmelerPersonelRequest extends RequestBase
         } else {
             $this->GorevlendirildigiBirimId = $gorevlendirildigiBirimId;
         }
+
         return $this;
     }
+
     /**
      * Get GorevlendirmeMaddesiId value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getGorevlendirmeMaddesiId()
     {
         return isset($this->GorevlendirmeMaddesiId) ? $this->GorevlendirmeMaddesiId : null;
     }
+
     /**
      * Set GorevlendirmeMaddesiId value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $gorevlendirmeMaddesiId
+     *
      * @return \StructType\GorevlendirmelerPersonelRequest
      */
     public function setGorevlendirmeMaddesiId($gorevlendirmeMaddesiId = null)
@@ -188,24 +214,30 @@ class GorevlendirmelerPersonelRequest extends RequestBase
         } else {
             $this->GorevlendirmeMaddesiId = $gorevlendirmeMaddesiId;
         }
+
         return $this;
     }
+
     /**
      * Get IdariGorevId value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getIdariGorevId()
     {
         return isset($this->IdariGorevId) ? $this->IdariGorevId : null;
     }
+
     /**
      * Set IdariGorevId value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $idariGorevId
+     *
      * @return \StructType\GorevlendirmelerPersonelRequest
      */
     public function setIdariGorevId($idariGorevId = null)
@@ -219,24 +251,30 @@ class GorevlendirmelerPersonelRequest extends RequestBase
         } else {
             $this->IdariGorevId = $idariGorevId;
         }
+
         return $this;
     }
+
     /**
      * Get KullaniciAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKullaniciAdi()
     {
         return isset($this->KullaniciAdi) ? $this->KullaniciAdi : null;
     }
+
     /**
      * Set KullaniciAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kullaniciAdi
+     *
      * @return \StructType\GorevlendirmelerPersonelRequest
      */
     public function setKullaniciAdi($kullaniciAdi = null)
@@ -250,24 +288,30 @@ class GorevlendirmelerPersonelRequest extends RequestBase
         } else {
             $this->KullaniciAdi = $kullaniciAdi;
         }
+
         return $this;
     }
+
     /**
      * Get PersonelId value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getPersonelId()
     {
         return isset($this->PersonelId) ? $this->PersonelId : null;
     }
+
     /**
      * Set PersonelId value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $personelId
+     *
      * @return \StructType\GorevlendirmelerPersonelRequest
      */
     public function setPersonelId($personelId = null)
@@ -281,24 +325,30 @@ class GorevlendirmelerPersonelRequest extends RequestBase
         } else {
             $this->PersonelId = $personelId;
         }
+
         return $this;
     }
+
     /**
      * Get Sifre value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSifre()
     {
         return isset($this->Sifre) ? $this->Sifre : null;
     }
+
     /**
      * Set Sifre value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sifre
+     *
      * @return \StructType\GorevlendirmelerPersonelRequest
      */
     public function setSifre($sifre = null)
@@ -312,22 +362,30 @@ class GorevlendirmelerPersonelRequest extends RequestBase
         } else {
             $this->Sifre = $sifre;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\GorevlendirmelerPersonelRequest
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

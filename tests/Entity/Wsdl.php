@@ -9,6 +9,7 @@ class Wsdl extends WsdlEntity
     public function setId($id)
     {
         $this->id = $id;
+
         return $this;
     }
 }

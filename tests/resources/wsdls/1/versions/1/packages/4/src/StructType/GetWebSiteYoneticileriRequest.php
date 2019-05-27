@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for GetWebSiteYoneticileriRequest StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:GetWebSiteYoneticileriRequest
- * @subpackage Structs
+ * - type: tns:GetWebSiteYoneticileriRequest.
  */
 class GetWebSiteYoneticileriRequest extends RequestBase
 {
@@ -17,7 +16,8 @@ class GetWebSiteYoneticileriRequest extends RequestBase
      * The KullaniciAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KullaniciAdi;
@@ -25,34 +25,40 @@ class GetWebSiteYoneticileriRequest extends RequestBase
      * The Sifre
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Sifre;
     /**
      * The fakulteID
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $fakulteID;
     /**
      * The personelID
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $personelID;
+
     /**
-     * Constructor method for GetWebSiteYoneticileriRequest
+     * Constructor method for GetWebSiteYoneticileriRequest.
+     *
      * @uses GetWebSiteYoneticileriRequest::setKullaniciAdi()
      * @uses GetWebSiteYoneticileriRequest::setSifre()
      * @uses GetWebSiteYoneticileriRequest::setFakulteID()
      * @uses GetWebSiteYoneticileriRequest::setPersonelID()
+     *
      * @param string $kullaniciAdi
      * @param string $sifre
-     * @param int $fakulteID
-     * @param int $personelID
+     * @param int    $fakulteID
+     * @param int    $personelID
      */
     public function __construct($kullaniciAdi = null, $sifre = null, $fakulteID = null, $personelID = null)
     {
@@ -62,22 +68,27 @@ class GetWebSiteYoneticileriRequest extends RequestBase
             ->setFakulteID($fakulteID)
             ->setPersonelID($personelID);
     }
+
     /**
      * Get KullaniciAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKullaniciAdi()
     {
         return isset($this->KullaniciAdi) ? $this->KullaniciAdi : null;
     }
+
     /**
      * Set KullaniciAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kullaniciAdi
+     *
      * @return \StructType\GetWebSiteYoneticileriRequest
      */
     public function setKullaniciAdi($kullaniciAdi = null)
@@ -91,24 +102,30 @@ class GetWebSiteYoneticileriRequest extends RequestBase
         } else {
             $this->KullaniciAdi = $kullaniciAdi;
         }
+
         return $this;
     }
+
     /**
      * Get Sifre value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSifre()
     {
         return isset($this->Sifre) ? $this->Sifre : null;
     }
+
     /**
      * Set Sifre value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sifre
+     *
      * @return \StructType\GetWebSiteYoneticileriRequest
      */
     public function setSifre($sifre = null)
@@ -122,19 +139,25 @@ class GetWebSiteYoneticileriRequest extends RequestBase
         } else {
             $this->Sifre = $sifre;
         }
+
         return $this;
     }
+
     /**
-     * Get fakulteID value
+     * Get fakulteID value.
+     *
      * @return int|null
      */
     public function getFakulteID()
     {
         return $this->fakulteID;
     }
+
     /**
-     * Set fakulteID value
+     * Set fakulteID value.
+     *
      * @param int $fakulteID
+     *
      * @return \StructType\GetWebSiteYoneticileriRequest
      */
     public function setFakulteID($fakulteID = null)
@@ -144,19 +167,25 @@ class GetWebSiteYoneticileriRequest extends RequestBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($fakulteID)), __LINE__);
         }
         $this->fakulteID = $fakulteID;
+
         return $this;
     }
+
     /**
-     * Get personelID value
+     * Get personelID value.
+     *
      * @return int|null
      */
     public function getPersonelID()
     {
         return $this->personelID;
     }
+
     /**
-     * Set personelID value
+     * Set personelID value.
+     *
      * @param int $personelID
+     *
      * @return \StructType\GetWebSiteYoneticileriRequest
      */
     public function setPersonelID($personelID = null)
@@ -166,22 +195,30 @@ class GetWebSiteYoneticileriRequest extends RequestBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($personelID)), __LINE__);
         }
         $this->personelID = $personelID;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\GetWebSiteYoneticileriRequest
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

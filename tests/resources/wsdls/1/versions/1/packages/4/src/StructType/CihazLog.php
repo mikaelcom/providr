@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for CihazLog StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:CihazLog
- * @subpackage Structs
+ * - type: tns:CihazLog.
  */
 class CihazLog extends AbstractStructBase
 {
@@ -17,14 +16,16 @@ class CihazLog extends AbstractStructBase
      * The CevapKod
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $CevapKod;
     /**
      * The EnrollNumber
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $EnrollNumber;
@@ -32,7 +33,8 @@ class CihazLog extends AbstractStructBase
      * The HataMesaji
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $HataMesaji;
@@ -40,7 +42,8 @@ class CihazLog extends AbstractStructBase
      * The InOutMode
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var int
      */
     public $InOutMode;
@@ -48,7 +51,8 @@ class CihazLog extends AbstractStructBase
      * The KartNo
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KartNo;
@@ -56,7 +60,8 @@ class CihazLog extends AbstractStructBase
      * The KayitTarihi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KayitTarihi;
@@ -64,12 +69,15 @@ class CihazLog extends AbstractStructBase
      * The VerifyMode
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var int
      */
     public $VerifyMode;
+
     /**
-     * Constructor method for CihazLog
+     * Constructor method for CihazLog.
+     *
      * @uses CihazLog::setCevapKod()
      * @uses CihazLog::setEnrollNumber()
      * @uses CihazLog::setHataMesaji()
@@ -77,13 +85,14 @@ class CihazLog extends AbstractStructBase
      * @uses CihazLog::setKartNo()
      * @uses CihazLog::setKayitTarihi()
      * @uses CihazLog::setVerifyMode()
+     *
      * @param string $cevapKod
-     * @param int $enrollNumber
+     * @param int    $enrollNumber
      * @param string $hataMesaji
-     * @param int $inOutMode
+     * @param int    $inOutMode
      * @param string $kartNo
      * @param string $kayitTarihi
-     * @param int $verifyMode
+     * @param int    $verifyMode
      */
     public function __construct($cevapKod = null, $enrollNumber = null, $hataMesaji = null, $inOutMode = null, $kartNo = null, $kayitTarihi = null, $verifyMode = null)
     {
@@ -96,22 +105,27 @@ class CihazLog extends AbstractStructBase
             ->setKayitTarihi($kayitTarihi)
             ->setVerifyMode($verifyMode);
     }
+
     /**
      * Get CevapKod value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getCevapKod()
     {
         return isset($this->CevapKod) ? $this->CevapKod : null;
     }
+
     /**
      * Set CevapKod value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $cevapKod
+     *
      * @return \StructType\CihazLog
      */
     public function setCevapKod($cevapKod = null)
@@ -125,19 +139,25 @@ class CihazLog extends AbstractStructBase
         } else {
             $this->CevapKod = $cevapKod;
         }
+
         return $this;
     }
+
     /**
-     * Get EnrollNumber value
+     * Get EnrollNumber value.
+     *
      * @return int|null
      */
     public function getEnrollNumber()
     {
         return $this->EnrollNumber;
     }
+
     /**
-     * Set EnrollNumber value
+     * Set EnrollNumber value.
+     *
      * @param int $enrollNumber
+     *
      * @return \StructType\CihazLog
      */
     public function setEnrollNumber($enrollNumber = null)
@@ -147,24 +167,30 @@ class CihazLog extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($enrollNumber)), __LINE__);
         }
         $this->EnrollNumber = $enrollNumber;
+
         return $this;
     }
+
     /**
      * Get HataMesaji value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getHataMesaji()
     {
         return isset($this->HataMesaji) ? $this->HataMesaji : null;
     }
+
     /**
      * Set HataMesaji value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $hataMesaji
+     *
      * @return \StructType\CihazLog
      */
     public function setHataMesaji($hataMesaji = null)
@@ -178,24 +204,30 @@ class CihazLog extends AbstractStructBase
         } else {
             $this->HataMesaji = $hataMesaji;
         }
+
         return $this;
     }
+
     /**
      * Get InOutMode value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return int|null
      */
     public function getInOutMode()
     {
         return isset($this->InOutMode) ? $this->InOutMode : null;
     }
+
     /**
      * Set InOutMode value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param int $inOutMode
+     *
      * @return \StructType\CihazLog
      */
     public function setInOutMode($inOutMode = null)
@@ -209,24 +241,30 @@ class CihazLog extends AbstractStructBase
         } else {
             $this->InOutMode = $inOutMode;
         }
+
         return $this;
     }
+
     /**
      * Get KartNo value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKartNo()
     {
         return isset($this->KartNo) ? $this->KartNo : null;
     }
+
     /**
      * Set KartNo value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kartNo
+     *
      * @return \StructType\CihazLog
      */
     public function setKartNo($kartNo = null)
@@ -240,24 +278,30 @@ class CihazLog extends AbstractStructBase
         } else {
             $this->KartNo = $kartNo;
         }
+
         return $this;
     }
+
     /**
      * Get KayitTarihi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKayitTarihi()
     {
         return isset($this->KayitTarihi) ? $this->KayitTarihi : null;
     }
+
     /**
      * Set KayitTarihi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kayitTarihi
+     *
      * @return \StructType\CihazLog
      */
     public function setKayitTarihi($kayitTarihi = null)
@@ -271,24 +315,30 @@ class CihazLog extends AbstractStructBase
         } else {
             $this->KayitTarihi = $kayitTarihi;
         }
+
         return $this;
     }
+
     /**
      * Get VerifyMode value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return int|null
      */
     public function getVerifyMode()
     {
         return isset($this->VerifyMode) ? $this->VerifyMode : null;
     }
+
     /**
      * Set VerifyMode value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param int $verifyMode
+     *
      * @return \StructType\CihazLog
      */
     public function setVerifyMode($verifyMode = null)
@@ -302,22 +352,30 @@ class CihazLog extends AbstractStructBase
         } else {
             $this->VerifyMode = $verifyMode;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\CihazLog
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

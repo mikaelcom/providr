@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for DirectionsReport StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:DirectionsReport
- * @subpackage Structs
+ * - type: tns:DirectionsReport.
  */
 class DirectionsReport extends Report
 {
@@ -17,7 +16,8 @@ class DirectionsReport extends Report
      * The Origin
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\GeocodeOutputLocation
      */
     public $Origin;
@@ -25,7 +25,8 @@ class DirectionsReport extends Report
      * The Destination
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\GeocodeOutputLocation
      */
     public $Destination;
@@ -33,17 +34,21 @@ class DirectionsReport extends Report
      * The ReportLegs
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \ArrayType\ArrayOfDirectionsReportLeg
      */
     public $ReportLegs;
+
     /**
-     * Constructor method for DirectionsReport
+     * Constructor method for DirectionsReport.
+     *
      * @uses DirectionsReport::setOrigin()
      * @uses DirectionsReport::setDestination()
      * @uses DirectionsReport::setReportLegs()
-     * @param \StructType\GeocodeOutputLocation $origin
-     * @param \StructType\GeocodeOutputLocation $destination
+     *
+     * @param \StructType\GeocodeOutputLocation     $origin
+     * @param \StructType\GeocodeOutputLocation     $destination
      * @param \ArrayType\ArrayOfDirectionsReportLeg $reportLegs
      */
     public function __construct(\StructType\GeocodeOutputLocation $origin = null, \StructType\GeocodeOutputLocation $destination = null, \ArrayType\ArrayOfDirectionsReportLeg $reportLegs = null)
@@ -53,22 +58,27 @@ class DirectionsReport extends Report
             ->setDestination($destination)
             ->setReportLegs($reportLegs);
     }
+
     /**
      * Get Origin value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\GeocodeOutputLocation|null
      */
     public function getOrigin()
     {
         return isset($this->Origin) ? $this->Origin : null;
     }
+
     /**
      * Set Origin value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\GeocodeOutputLocation $origin
+     *
      * @return \StructType\DirectionsReport
      */
     public function setOrigin(\StructType\GeocodeOutputLocation $origin = null)
@@ -78,24 +88,30 @@ class DirectionsReport extends Report
         } else {
             $this->Origin = $origin;
         }
+
         return $this;
     }
+
     /**
      * Get Destination value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\GeocodeOutputLocation|null
      */
     public function getDestination()
     {
         return isset($this->Destination) ? $this->Destination : null;
     }
+
     /**
      * Set Destination value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\GeocodeOutputLocation $destination
+     *
      * @return \StructType\DirectionsReport
      */
     public function setDestination(\StructType\GeocodeOutputLocation $destination = null)
@@ -105,24 +121,30 @@ class DirectionsReport extends Report
         } else {
             $this->Destination = $destination;
         }
+
         return $this;
     }
+
     /**
      * Get ReportLegs value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \ArrayType\ArrayOfDirectionsReportLeg|null
      */
     public function getReportLegs()
     {
         return isset($this->ReportLegs) ? $this->ReportLegs : null;
     }
+
     /**
      * Set ReportLegs value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \ArrayType\ArrayOfDirectionsReportLeg $reportLegs
+     *
      * @return \StructType\DirectionsReport
      */
     public function setReportLegs(\ArrayType\ArrayOfDirectionsReportLeg $reportLegs = null)
@@ -132,22 +154,30 @@ class DirectionsReport extends Report
         } else {
             $this->ReportLegs = $reportLegs;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\DirectionsReport
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

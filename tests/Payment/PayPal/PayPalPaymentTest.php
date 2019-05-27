@@ -12,18 +12,18 @@ class PayPalPaymentTest extends TestCase
     {
         return 'paypal';
     }
+
     /**
-     * @var PayPalPayment $paypalPayment
+     * @var PayPalPayment
      */
     protected $paypalPayment;
+
     public function setUp()
     {
         parent::setUp();
         $this->paypalPayment = $this->container->get('providr.paypal_payment');
     }
-    /**
-     *
-     */
+
     public function testGetManager()
     {
         $this->assertInstanceOf(PayPalManager::class, $this->paypalPayment->getManager());

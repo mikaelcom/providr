@@ -9,25 +9,18 @@ use AppBundle\Entity\UpgradePlan;
 
 class UserTest extends TestCase
 {
-    /**
-     *
-     */
     public function testGetFreePlanFee()
     {
         $user = new User();
         $this->assertSame(User::PLAN_PUBLIC_FEE, $user->getPlanFee(User::PLAN_PUBLIC));
     }
-    /**
-     *
-     */
+
     public function testGetPrivatePlanFee()
     {
         $user = new User();
         $this->assertSame(User::PLAN_PRIVATE_FEE, $user->getPlanFee(User::PLAN_PRIVATE));
     }
-    /**
-     *
-     */
+
     public function testCanCreatePrivateProject()
     {
         $user = new User();
@@ -40,9 +33,7 @@ class UserTest extends TestCase
         $user->setBillingPlan(User::PLAN_PUBLIC);
         $this->assertFalse($user->canHavePrivateProject());
     }
-    /**
-     *
-     */
+
     public function testCanCreatePrivateProjectInMode()
     {
         $user = new User();
@@ -55,9 +46,7 @@ class UserTest extends TestCase
         $user->setBillingPlan(User::PLAN_PUBLIC);
         $this->assertFalse($user->canCreateProjectInMode(Wsdl::MODE_PRIVATE));
     }
-    /**
-     *
-     */
+
     public function testCanCreatePublicProjectInMode()
     {
         $user = new User();
@@ -68,18 +57,14 @@ class UserTest extends TestCase
         $user->setBillingPlan(User::PLAN_PUBLIC);
         $this->assertTrue($user->canCreateProjectInMode(Wsdl::MODE_PUBLIC));
     }
-    /**
-     *
-     */
+
     public function testGetPlanFee()
     {
         $user = new User();
         $this->assertSame(User::PLAN_PRIVATE_FEE, $user->getPlanFee(User::PLAN_PRIVATE, UpgradePlan::PERIODICITY_MONTHLY));
         $this->assertSame(User::PLAN_PRIVATE_FEE * User::PLAN_PRIVATE_YEARLY_FACTOR, $user->getPlanFee(User::PLAN_PRIVATE, UpgradePlan::PERIODICITY_YEARLY));
     }
-    /**
-     *
-     */
+
     public function testRenewPlanForPeriodicity()
     {
         $user = new User();
@@ -103,8 +88,10 @@ class UserTest extends TestCase
         $yearExpecting = new \DateTime('2017-10-01 00:00:00');
         $this->assertSame($yearExpecting->format(\DateTime::ISO8601), $user->renewPlanEndAt(UpgradePlan::PERIODICITY_YEARLY, clone $yearExpecting->sub(new \DateInterval('P1Y')))->getBillingPlanEndAt()->format(\DateTime::ISO8601));
     }
+
     /**
-     * {@inheritDoc}
+     * {@inheritdoc}
+     *
      * @see \Tests\TestCase::getSection()
      */
     protected function getSection()

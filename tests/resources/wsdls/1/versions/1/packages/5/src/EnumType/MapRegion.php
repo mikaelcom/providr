@@ -6,83 +6,100 @@ namespace EnumType;
  * This class stands for MapRegion EnumType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:MapRegion
- * @subpackage Enumerations
+ * - type: tns:MapRegion.
  */
 class MapRegion
 {
     /**
-     * Constant for value 'NA'
+     * Constant for value 'NA'.
+     *
      * @return string 'NA'
      */
     const VALUE_NA = 'NA';
     /**
-     * Constant for value 'Bermuda'
+     * Constant for value 'Bermuda'.
+     *
      * @return string 'Bermuda'
      */
     const VALUE_BERMUDA = 'Bermuda';
     /**
-     * Constant for value 'Canada'
+     * Constant for value 'Canada'.
+     *
      * @return string 'Canada'
      */
     const VALUE_CANADA = 'Canada';
     /**
-     * Constant for value 'Mexico'
+     * Constant for value 'Mexico'.
+     *
      * @return string 'Mexico'
      */
     const VALUE_MEXICO = 'Mexico';
     /**
-     * Constant for value 'PuertoRico'
+     * Constant for value 'PuertoRico'.
+     *
      * @return string 'PuertoRico'
      */
     const VALUE_PUERTO_RICO = 'PuertoRico';
     /**
-     * Constant for value 'US'
+     * Constant for value 'US'.
+     *
      * @return string 'US'
      */
     const VALUE_US = 'US';
     /**
-     * Constant for value 'EU'
+     * Constant for value 'EU'.
+     *
      * @return string 'EU'
      */
     const VALUE_EU = 'EU';
     /**
-     * Constant for value 'OC'
+     * Constant for value 'OC'.
+     *
      * @return string 'OC'
      */
     const VALUE_OC = 'OC';
     /**
-     * Constant for value 'ME'
+     * Constant for value 'ME'.
+     *
      * @return string 'ME'
      */
     const VALUE_ME = 'ME';
     /**
-     * Constant for value 'AF'
+     * Constant for value 'AF'.
+     *
      * @return string 'AF'
      */
     const VALUE_AF = 'AF';
     /**
-     * Constant for value 'SA'
+     * Constant for value 'SA'.
+     *
      * @return string 'SA'
      */
     const VALUE_SA = 'SA';
     /**
-     * Constant for value 'AS'
+     * Constant for value 'AS'.
+     *
      * @return string 'AS'
      */
     const VALUE_AS = 'AS';
+
     /**
-     * Return true if value is allowed
+     * Return true if value is allowed.
+     *
      * @uses self::getValidValues()
+     *
      * @param mixed $value value
+     *
      * @return bool true|false
      */
     public static function valueIsValid($value)
     {
-        return ($value === null) || in_array($value, self::getValidValues(), true);
+        return (null === $value) || in_array($value, self::getValidValues(), true);
     }
+
     /**
-     * Return allowed values
+     * Return allowed values.
+     *
      * @uses self::VALUE_NA
      * @uses self::VALUE_BERMUDA
      * @uses self::VALUE_CANADA
@@ -95,6 +112,7 @@ class MapRegion
      * @uses self::VALUE_AF
      * @uses self::VALUE_SA
      * @uses self::VALUE_AS
+     *
      * @return string[]
      */
     public static function getValidValues()
@@ -114,8 +132,10 @@ class MapRegion
             self::VALUE_AS,
         ];
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

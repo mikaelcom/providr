@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for KurulKomisyonDetayDVO StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:KurulKomisyonDetayDVO
- * @subpackage Structs
+ * - type: tns:KurulKomisyonDetayDVO.
  */
 class KurulKomisyonDetayDVO extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
      * The AdSoyad
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $AdSoyad;
@@ -25,7 +25,8 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
      * The Birim
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Birim;
@@ -33,7 +34,8 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
      * The KurulKomisyonGorevKod
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KurulKomisyonGorevKod;
@@ -41,7 +43,8 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
      * The KurulKomisyonGorevValue
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KurulKomisyonGorevValue;
@@ -49,7 +52,8 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
      * The KurulKomisyonTanimKod
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KurulKomisyonTanimKod;
@@ -57,7 +61,8 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
      * The KurulKomisyonTanimValue
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KurulKomisyonTanimValue;
@@ -65,7 +70,8 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
      * The KurulKomisyonTipKod
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KurulKomisyonTipKod;
@@ -73,7 +79,8 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
      * The KurulKomisyonTipValue
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KurulKomisyonTipValue;
@@ -81,12 +88,15 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
      * The Unvan
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Unvan;
+
     /**
-     * Constructor method for KurulKomisyonDetayDVO
+     * Constructor method for KurulKomisyonDetayDVO.
+     *
      * @uses KurulKomisyonDetayDVO::setAdSoyad()
      * @uses KurulKomisyonDetayDVO::setBirim()
      * @uses KurulKomisyonDetayDVO::setKurulKomisyonGorevKod()
@@ -96,6 +106,7 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
      * @uses KurulKomisyonDetayDVO::setKurulKomisyonTipKod()
      * @uses KurulKomisyonDetayDVO::setKurulKomisyonTipValue()
      * @uses KurulKomisyonDetayDVO::setUnvan()
+     *
      * @param string $adSoyad
      * @param string $birim
      * @param string $kurulKomisyonGorevKod
@@ -119,22 +130,27 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
             ->setKurulKomisyonTipValue($kurulKomisyonTipValue)
             ->setUnvan($unvan);
     }
+
     /**
      * Get AdSoyad value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getAdSoyad()
     {
         return isset($this->AdSoyad) ? $this->AdSoyad : null;
     }
+
     /**
      * Set AdSoyad value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $adSoyad
+     *
      * @return \StructType\KurulKomisyonDetayDVO
      */
     public function setAdSoyad($adSoyad = null)
@@ -148,24 +164,30 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
         } else {
             $this->AdSoyad = $adSoyad;
         }
+
         return $this;
     }
+
     /**
      * Get Birim value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBirim()
     {
         return isset($this->Birim) ? $this->Birim : null;
     }
+
     /**
      * Set Birim value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $birim
+     *
      * @return \StructType\KurulKomisyonDetayDVO
      */
     public function setBirim($birim = null)
@@ -179,24 +201,30 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
         } else {
             $this->Birim = $birim;
         }
+
         return $this;
     }
+
     /**
      * Get KurulKomisyonGorevKod value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKurulKomisyonGorevKod()
     {
         return isset($this->KurulKomisyonGorevKod) ? $this->KurulKomisyonGorevKod : null;
     }
+
     /**
      * Set KurulKomisyonGorevKod value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kurulKomisyonGorevKod
+     *
      * @return \StructType\KurulKomisyonDetayDVO
      */
     public function setKurulKomisyonGorevKod($kurulKomisyonGorevKod = null)
@@ -210,24 +238,30 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
         } else {
             $this->KurulKomisyonGorevKod = $kurulKomisyonGorevKod;
         }
+
         return $this;
     }
+
     /**
      * Get KurulKomisyonGorevValue value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKurulKomisyonGorevValue()
     {
         return isset($this->KurulKomisyonGorevValue) ? $this->KurulKomisyonGorevValue : null;
     }
+
     /**
      * Set KurulKomisyonGorevValue value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kurulKomisyonGorevValue
+     *
      * @return \StructType\KurulKomisyonDetayDVO
      */
     public function setKurulKomisyonGorevValue($kurulKomisyonGorevValue = null)
@@ -241,24 +275,30 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
         } else {
             $this->KurulKomisyonGorevValue = $kurulKomisyonGorevValue;
         }
+
         return $this;
     }
+
     /**
      * Get KurulKomisyonTanimKod value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKurulKomisyonTanimKod()
     {
         return isset($this->KurulKomisyonTanimKod) ? $this->KurulKomisyonTanimKod : null;
     }
+
     /**
      * Set KurulKomisyonTanimKod value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kurulKomisyonTanimKod
+     *
      * @return \StructType\KurulKomisyonDetayDVO
      */
     public function setKurulKomisyonTanimKod($kurulKomisyonTanimKod = null)
@@ -272,24 +312,30 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
         } else {
             $this->KurulKomisyonTanimKod = $kurulKomisyonTanimKod;
         }
+
         return $this;
     }
+
     /**
      * Get KurulKomisyonTanimValue value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKurulKomisyonTanimValue()
     {
         return isset($this->KurulKomisyonTanimValue) ? $this->KurulKomisyonTanimValue : null;
     }
+
     /**
      * Set KurulKomisyonTanimValue value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kurulKomisyonTanimValue
+     *
      * @return \StructType\KurulKomisyonDetayDVO
      */
     public function setKurulKomisyonTanimValue($kurulKomisyonTanimValue = null)
@@ -303,24 +349,30 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
         } else {
             $this->KurulKomisyonTanimValue = $kurulKomisyonTanimValue;
         }
+
         return $this;
     }
+
     /**
      * Get KurulKomisyonTipKod value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKurulKomisyonTipKod()
     {
         return isset($this->KurulKomisyonTipKod) ? $this->KurulKomisyonTipKod : null;
     }
+
     /**
      * Set KurulKomisyonTipKod value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kurulKomisyonTipKod
+     *
      * @return \StructType\KurulKomisyonDetayDVO
      */
     public function setKurulKomisyonTipKod($kurulKomisyonTipKod = null)
@@ -334,24 +386,30 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
         } else {
             $this->KurulKomisyonTipKod = $kurulKomisyonTipKod;
         }
+
         return $this;
     }
+
     /**
      * Get KurulKomisyonTipValue value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKurulKomisyonTipValue()
     {
         return isset($this->KurulKomisyonTipValue) ? $this->KurulKomisyonTipValue : null;
     }
+
     /**
      * Set KurulKomisyonTipValue value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kurulKomisyonTipValue
+     *
      * @return \StructType\KurulKomisyonDetayDVO
      */
     public function setKurulKomisyonTipValue($kurulKomisyonTipValue = null)
@@ -365,24 +423,30 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
         } else {
             $this->KurulKomisyonTipValue = $kurulKomisyonTipValue;
         }
+
         return $this;
     }
+
     /**
      * Get Unvan value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getUnvan()
     {
         return isset($this->Unvan) ? $this->Unvan : null;
     }
+
     /**
      * Set Unvan value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $unvan
+     *
      * @return \StructType\KurulKomisyonDetayDVO
      */
     public function setUnvan($unvan = null)
@@ -396,22 +460,30 @@ class KurulKomisyonDetayDVO extends AbstractStructBase
         } else {
             $this->Unvan = $unvan;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\KurulKomisyonDetayDVO
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

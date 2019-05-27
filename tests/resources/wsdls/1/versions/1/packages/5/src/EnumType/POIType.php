@@ -6,268 +6,322 @@ namespace EnumType;
  * This class stands for POIType EnumType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:POIType
- * @subpackage Enumerations
+ * - type: tns:POIType.
  */
 class POIType
 {
     /**
-     * Constant for value 'All'
+     * Constant for value 'All'.
+     *
      * @return string 'All'
      */
     const VALUE_ALL = 'All';
     /**
-     * Constant for value 'City'
+     * Constant for value 'City'.
+     *
      * @return string 'City'
      */
     const VALUE_CITY = 'City';
     /**
-     * Constant for value 'Zip'
+     * Constant for value 'Zip'.
+     *
      * @return string 'Zip'
      */
     const VALUE_ZIP = 'Zip';
     /**
-     * Constant for value 'Place'
+     * Constant for value 'Place'.
+     *
      * @return string 'Place'
      */
     const VALUE_PLACE = 'Place';
     /**
-     * Constant for value 'Airport'
+     * Constant for value 'Airport'.
+     *
      * @return string 'Airport'
      */
     const VALUE_AIRPORT = 'Airport';
     /**
-     * Constant for value 'Automotive'
+     * Constant for value 'Automotive'.
+     *
      * @return string 'Automotive'
      */
     const VALUE_AUTOMOTIVE = 'Automotive';
     /**
-     * Constant for value 'WeighStation'
+     * Constant for value 'WeighStation'.
+     *
      * @return string 'WeighStation'
      */
     const VALUE_WEIGH_STATION = 'WeighStation';
     /**
-     * Constant for value 'Dining'
+     * Constant for value 'Dining'.
+     *
      * @return string 'Dining'
      */
     const VALUE_DINING = 'Dining';
     /**
-     * Constant for value 'Education'
+     * Constant for value 'Education'.
+     *
      * @return string 'Education'
      */
     const VALUE_EDUCATION = 'Education';
     /**
-     * Constant for value 'Emergency'
+     * Constant for value 'Emergency'.
+     *
      * @return string 'Emergency'
      */
     const VALUE_EMERGENCY = 'Emergency';
     /**
-     * Constant for value 'Government'
+     * Constant for value 'Government'.
+     *
      * @return string 'Government'
      */
     const VALUE_GOVERNMENT = 'Government';
     /**
-     * Constant for value 'Gas'
+     * Constant for value 'Gas'.
+     *
      * @return string 'Gas'
      */
     const VALUE_GAS = 'Gas';
     /**
-     * Constant for value 'Lodging'
+     * Constant for value 'Lodging'.
+     *
      * @return string 'Lodging'
      */
     const VALUE_LODGING = 'Lodging';
     /**
-     * Constant for value 'Parks'
+     * Constant for value 'Parks'.
+     *
      * @return string 'Parks'
      */
     const VALUE_PARKS = 'Parks';
     /**
-     * Constant for value 'Retail'
+     * Constant for value 'Retail'.
+     *
      * @return string 'Retail'
      */
     const VALUE_RETAIL = 'Retail';
     /**
-     * Constant for value 'RVServices'
+     * Constant for value 'RVServices'.
+     *
      * @return string 'RVServices'
      */
     const VALUE_RVSERVICES = 'RVServices';
     /**
-     * Constant for value 'SportsRec'
+     * Constant for value 'SportsRec'.
+     *
      * @return string 'SportsRec'
      */
     const VALUE_SPORTS_REC = 'SportsRec';
     /**
-     * Constant for value 'Travel'
+     * Constant for value 'Travel'.
+     *
      * @return string 'Travel'
      */
     const VALUE_TRAVEL = 'Travel';
     /**
-     * Constant for value 'TruckServices'
+     * Constant for value 'TruckServices'.
+     *
      * @return string 'TruckServices'
      */
     const VALUE_TRUCK_SERVICES = 'TruckServices';
     /**
-     * Constant for value 'Attractions'
+     * Constant for value 'Attractions'.
+     *
      * @return string 'Attractions'
      */
     const VALUE_ATTRACTIONS = 'Attractions';
     /**
-     * Constant for value 'OilAndGas'
+     * Constant for value 'OilAndGas'.
+     *
      * @return string 'OilAndGas'
      */
     const VALUE_OIL_AND_GAS = 'OilAndGas';
     /**
-     * Constant for value 'AutoDealership'
+     * Constant for value 'AutoDealership'.
+     *
      * @return string 'AutoDealership'
      */
     const VALUE_AUTO_DEALERSHIP = 'AutoDealership';
     /**
-     * Constant for value 'Bank'
+     * Constant for value 'Bank'.
+     *
      * @return string 'Bank'
      */
     const VALUE_BANK = 'Bank';
     /**
-     * Constant for value 'BridgesAndTunnels'
+     * Constant for value 'BridgesAndTunnels'.
+     *
      * @return string 'BridgesAndTunnels'
      */
     const VALUE_BRIDGES_AND_TUNNELS = 'BridgesAndTunnels';
     /**
-     * Constant for value 'BusTaxiLimo'
+     * Constant for value 'BusTaxiLimo'.
+     *
      * @return string 'BusTaxiLimo'
      */
     const VALUE_BUS_TAXI_LIMO = 'BusTaxiLimo';
     /**
-     * Constant for value 'CATScales'
+     * Constant for value 'CATScales'.
+     *
      * @return string 'CATScales'
      */
     const VALUE_CATSCALES = 'CATScales';
     /**
-     * Constant for value 'CityHall'
+     * Constant for value 'CityHall'.
+     *
      * @return string 'CityHall'
      */
     const VALUE_CITY_HALL = 'CityHall';
     /**
-     * Constant for value 'DieselExhaustFluid'
+     * Constant for value 'DieselExhaustFluid'.
+     *
      * @return string 'DieselExhaustFluid'
      */
     const VALUE_DIESEL_EXHAUST_FLUID = 'DieselExhaustFluid';
     /**
-     * Constant for value 'Entertainment'
+     * Constant for value 'Entertainment'.
+     *
      * @return string 'Entertainment'
      */
     const VALUE_ENTERTAINMENT = 'Entertainment';
     /**
-     * Constant for value 'EventFacility'
+     * Constant for value 'EventFacility'.
+     *
      * @return string 'EventFacility'
      */
     const VALUE_EVENT_FACILITY = 'EventFacility';
     /**
-     * Constant for value 'FerryTerminal'
+     * Constant for value 'FerryTerminal'.
+     *
      * @return string 'FerryTerminal'
      */
     const VALUE_FERRY_TERMINAL = 'FerryTerminal';
     /**
-     * Constant for value 'GeographicFeature'
+     * Constant for value 'GeographicFeature'.
+     *
      * @return string 'GeographicFeature'
      */
     const VALUE_GEOGRAPHIC_FEATURE = 'GeographicFeature';
     /**
-     * Constant for value 'GroceryStore'
+     * Constant for value 'GroceryStore'.
+     *
      * @return string 'GroceryStore'
      */
     const VALUE_GROCERY_STORE = 'GroceryStore';
     /**
-     * Constant for value 'GuestHouse'
+     * Constant for value 'GuestHouse'.
+     *
      * @return string 'GuestHouse'
      */
     const VALUE_GUEST_HOUSE = 'GuestHouse';
     /**
-     * Constant for value 'HighwayExit'
+     * Constant for value 'HighwayExit'.
+     *
      * @return string 'HighwayExit'
      */
     const VALUE_HIGHWAY_EXIT = 'HighwayExit';
     /**
-     * Constant for value 'IntermodalRampLarge'
+     * Constant for value 'IntermodalRampLarge'.
+     *
      * @return string 'IntermodalRampLarge'
      */
     const VALUE_INTERMODAL_RAMP_LARGE = 'IntermodalRampLarge';
     /**
-     * Constant for value 'IntermodalRampMedium'
+     * Constant for value 'IntermodalRampMedium'.
+     *
      * @return string 'IntermodalRampMedium'
      */
     const VALUE_INTERMODAL_RAMP_MEDIUM = 'IntermodalRampMedium';
     /**
-     * Constant for value 'IntermodalRampSmall'
+     * Constant for value 'IntermodalRampSmall'.
+     *
      * @return string 'IntermodalRampSmall'
      */
     const VALUE_INTERMODAL_RAMP_SMALL = 'IntermodalRampSmall';
     /**
-     * Constant for value 'LCVLot'
+     * Constant for value 'LCVLot'.
+     *
      * @return string 'LCVLot'
      */
     const VALUE_LCVLOT = 'LCVLot';
     /**
-     * Constant for value 'Marina'
+     * Constant for value 'Marina'.
+     *
      * @return string 'Marina'
      */
     const VALUE_MARINA = 'Marina';
     /**
-     * Constant for value 'Municipal'
+     * Constant for value 'Municipal'.
+     *
      * @return string 'Municipal'
      */
     const VALUE_MUNICIPAL = 'Municipal';
     /**
-     * Constant for value 'HighwayIntersection'
+     * Constant for value 'HighwayIntersection'.
+     *
      * @return string 'HighwayIntersection'
      */
     const VALUE_HIGHWAY_INTERSECTION = 'HighwayIntersection';
     /**
-     * Constant for value 'Other'
+     * Constant for value 'Other'.
+     *
      * @return string 'Other'
      */
     const VALUE_OTHER = 'Other';
     /**
-     * Constant for value 'Parking'
+     * Constant for value 'Parking'.
+     *
      * @return string 'Parking'
      */
     const VALUE_PARKING = 'Parking';
     /**
-     * Constant for value 'PlaceOfWorship'
+     * Constant for value 'PlaceOfWorship'.
+     *
      * @return string 'PlaceOfWorship'
      */
     const VALUE_PLACE_OF_WORSHIP = 'PlaceOfWorship';
     /**
-     * Constant for value 'PoliceStation'
+     * Constant for value 'PoliceStation'.
+     *
      * @return string 'PoliceStation'
      */
     const VALUE_POLICE_STATION = 'PoliceStation';
     /**
-     * Constant for value 'RailwayStation'
+     * Constant for value 'RailwayStation'.
+     *
      * @return string 'RailwayStation'
      */
     const VALUE_RAILWAY_STATION = 'RailwayStation';
     /**
-     * Constant for value 'RentACar'
+     * Constant for value 'RentACar'.
+     *
      * @return string 'RentACar'
      */
     const VALUE_RENT_ACAR = 'RentACar';
     /**
-     * Constant for value 'RestArea'
+     * Constant for value 'RestArea'.
+     *
      * @return string 'RestArea'
      */
     const VALUE_REST_AREA = 'RestArea';
+
     /**
-     * Return true if value is allowed
+     * Return true if value is allowed.
+     *
      * @uses self::getValidValues()
+     *
      * @param mixed $value value
+     *
      * @return bool true|false
      */
     public static function valueIsValid($value)
     {
-        return ($value === null) || in_array($value, self::getValidValues(), true);
+        return (null === $value) || in_array($value, self::getValidValues(), true);
     }
+
     /**
-     * Return allowed values
+     * Return allowed values.
+     *
      * @uses self::VALUE_ALL
      * @uses self::VALUE_CITY
      * @uses self::VALUE_ZIP
@@ -317,6 +371,7 @@ class POIType
      * @uses self::VALUE_RAILWAY_STATION
      * @uses self::VALUE_RENT_ACAR
      * @uses self::VALUE_REST_AREA
+     *
      * @return string[]
      */
     public static function getValidValues()
@@ -373,8 +428,10 @@ class POIType
             self::VALUE_REST_AREA,
         ];
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

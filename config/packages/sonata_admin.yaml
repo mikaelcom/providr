@@ -1,0 +1,94 @@
+sonata_admin:
+    security:
+        handler: sonata.admin.security.handler.role
+    templates:
+        user_block: Sonata/Block/user_block.html.twig
+
+sonata_block:
+    default_contexts: [cms]
+    blocks:
+        # enable the SonataAdminBundle block
+        sonata.admin.block.admin_list:
+            contexts: [admin]
+
+services:
+    providr.admin.email:
+        class: App\Sonata\Admin\EmailAdmin
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: 'email', label: 'entity.email', label_catalogue: 'SonataAdminBundle', on_top: true }
+        arguments:
+            - ~
+            - App\Entity\Email
+            - ~
+        calls:
+            - [setTranslationDomain, [SonataAdminBundle]]
+    providr.admin.user:
+        class: App\Sonata\Admin\UserAdmin
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: 'user', label: 'entity.user', label_catalogue: 'SonataAdminBundle', on_top: true }
+        arguments:
+            - ~
+            - App\Entity\User
+            - ~
+        calls:
+            - [setTranslationDomain, [SonataAdminBundle]]
+    providr.admin.wsdl:
+        class: App\Sonata\Admin\WsdlAdmin
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: 'wsdl', label: 'entity.wsdl', label_catalogue: 'SonataAdminBundle', on_top: true }
+        arguments:
+            - ~
+            - App\Entity\Wsdl
+            - ~
+        calls:
+            - [setTranslationDomain, [SonataAdminBundle]]
+    providr.admin.version:
+        class: App\Sonata\Admin\WsdlVersionAdmin
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: 'version', label: 'entity.version', label_catalogue: 'SonataAdminBundle', on_top: true }
+        arguments:
+            - ~
+            - App\Entity\WsdlVersion
+            - ~
+        calls:
+            - [setTranslationDomain, [SonataAdminBundle]]
+    providr.admin.package:
+        class: App\Sonata\Admin\WsdlPackageAdmin
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: 'package', label: 'entity.package', label_catalogue: 'SonataAdminBundle', on_top: true }
+        arguments:
+            - ~
+            - App\Entity\WsdlPackage
+            - ~
+        calls:
+            - [setTranslationDomain, [SonataAdminBundle]]
+    providr.admin.invoice:
+        class: App\Sonata\Admin\InvoiceAdmin
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: 'invoice', label: 'entity.invoice', label_catalogue: 'SonataAdminBundle', on_top: true }
+        arguments:
+            - ~
+            - App\Entity\Invoice
+            - ~
+        calls:
+            - [setTranslationDomain, [SonataAdminBundle]]
+    providr.admin.vote:
+        class: App\Sonata\Admin\VoteAdmin
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: 'vote', label: 'entity.vote', label_catalogue: 'SonataAdminBundle', on_top: true }
+        arguments:
+            - ~
+            - App\Entity\Vote
+            - ~
+        calls:
+            - [setTranslationDomain, [SonataAdminBundle]]
+    providr.admin.feedback:
+        class: App\Sonata\Admin\FeedbackAdmin
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: 'feedback', label: 'entity.feedback', label_catalogue: 'SonataAdminBundle', on_top: true }
+        arguments:
+            - ~
+            - App\Entity\Feedback
+            - ~
+        calls:
+            - [setTranslationDomain, [SonataAdminBundle]]

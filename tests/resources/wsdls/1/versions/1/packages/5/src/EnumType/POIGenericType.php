@@ -6,98 +6,118 @@ namespace EnumType;
  * This class stands for POIGenericType EnumType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:POIGenericType
- * @subpackage Enumerations
+ * - type: tns:POIGenericType.
  */
 class POIGenericType
 {
     /**
-     * Constant for value 'All'
+     * Constant for value 'All'.
+     *
      * @return string 'All'
      */
     const VALUE_ALL = 'All';
     /**
-     * Constant for value 'WeightStation'
+     * Constant for value 'WeightStation'.
+     *
      * @return string 'WeightStation'
      */
     const VALUE_WEIGHT_STATION = 'WeightStation';
     /**
-     * Constant for value 'CatScale'
+     * Constant for value 'CatScale'.
+     *
      * @return string 'CatScale'
      */
     const VALUE_CAT_SCALE = 'CatScale';
     /**
-     * Constant for value 'LCVLot'
+     * Constant for value 'LCVLot'.
+     *
      * @return string 'LCVLot'
      */
     const VALUE_LCVLOT = 'LCVLot';
     /**
-     * Constant for value 'Hotel'
+     * Constant for value 'Hotel'.
+     *
      * @return string 'Hotel'
      */
     const VALUE_HOTEL = 'Hotel';
     /**
-     * Constant for value 'IntermodalSmall'
+     * Constant for value 'IntermodalSmall'.
+     *
      * @return string 'IntermodalSmall'
      */
     const VALUE_INTERMODAL_SMALL = 'IntermodalSmall';
     /**
-     * Constant for value 'IntermodalMedium'
+     * Constant for value 'IntermodalMedium'.
+     *
      * @return string 'IntermodalMedium'
      */
     const VALUE_INTERMODAL_MEDIUM = 'IntermodalMedium';
     /**
-     * Constant for value 'IntermodalLarge'
+     * Constant for value 'IntermodalLarge'.
+     *
      * @return string 'IntermodalLarge'
      */
     const VALUE_INTERMODAL_LARGE = 'IntermodalLarge';
     /**
-     * Constant for value 'Parking'
+     * Constant for value 'Parking'.
+     *
      * @return string 'Parking'
      */
     const VALUE_PARKING = 'Parking';
     /**
-     * Constant for value 'RestAreaHoS'
+     * Constant for value 'RestAreaHoS'.
+     *
      * @return string 'RestAreaHoS'
      */
     const VALUE_REST_AREA_HO_S = 'RestAreaHoS';
     /**
-     * Constant for value 'TruckStop'
+     * Constant for value 'TruckStop'.
+     *
      * @return string 'TruckStop'
      */
     const VALUE_TRUCK_STOP = 'TruckStop';
     /**
-     * Constant for value 'TruckServiceHoS'
+     * Constant for value 'TruckServiceHoS'.
+     *
      * @return string 'TruckServiceHoS'
      */
     const VALUE_TRUCK_SERVICE_HO_S = 'TruckServiceHoS';
     /**
-     * Constant for value 'HighwayExit'
+     * Constant for value 'HighwayExit'.
+     *
      * @return string 'HighwayExit'
      */
     const VALUE_HIGHWAY_EXIT = 'HighwayExit';
     /**
-     * Constant for value 'MajorAirport'
+     * Constant for value 'MajorAirport'.
+     *
      * @return string 'MajorAirport'
      */
     const VALUE_MAJOR_AIRPORT = 'MajorAirport';
     /**
-     * Constant for value 'EventFacility'
+     * Constant for value 'EventFacility'.
+     *
      * @return string 'EventFacility'
      */
     const VALUE_EVENT_FACILITY = 'EventFacility';
+
     /**
-     * Return true if value is allowed
+     * Return true if value is allowed.
+     *
      * @uses self::getValidValues()
+     *
      * @param mixed $value value
+     *
      * @return bool true|false
      */
     public static function valueIsValid($value)
     {
-        return ($value === null) || in_array($value, self::getValidValues(), true);
+        return (null === $value) || in_array($value, self::getValidValues(), true);
     }
+
     /**
-     * Return allowed values
+     * Return allowed values.
+     *
      * @uses self::VALUE_ALL
      * @uses self::VALUE_WEIGHT_STATION
      * @uses self::VALUE_CAT_SCALE
@@ -113,6 +133,7 @@ class POIGenericType
      * @uses self::VALUE_HIGHWAY_EXIT
      * @uses self::VALUE_MAJOR_AIRPORT
      * @uses self::VALUE_EVENT_FACILITY
+     *
      * @return string[]
      */
     public static function getValidValues()
@@ -135,8 +156,10 @@ class POIGenericType
             self::VALUE_EVENT_FACILITY,
         ];
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

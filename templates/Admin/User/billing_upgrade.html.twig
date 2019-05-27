@@ -1,0 +1,116 @@
+{% extends 'Layouts/admin.base.html.twig' %}
+
+{% trans_default_domain 'UserBilling' %}
+
+{% block content %}
+    <div class="row  border-bottom white-bg dashboard-header">
+        <div class="col-xs-12">
+            <h2>{{ _ctrl.getUserFullName() }}</h2>
+        </div>
+    </div>
+    <div class="wrapper-content" data-ng-controller="BillingController as ctrl">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h3>{{ 'upgrade.title'|trans }}<span class="text-navy">{{ user.getPlanTranslation(plan)|trans }}</span></h3>
+                    </div>
+                    <div class="ibox-content">
+                        {% if user.getPlanFee(plan) > 0 %}
+                            {% include 'Parts/form_errors.html.twig' with {form:upgrade_form} %}
+                            <form method="post" class="form-horizontal" action="{{ _ctrl.getUrl('user_billing_upgrade_update', {plan:plan}) }}" id="upgrade_plan" name="ctrl.upgradeForm">
+                                {{ form_widget(upgrade_form._token) }}
+                                {{ form_widget(upgrade_form.billingPlan) }}
+                                <div class="col-xs-12 col-md-4 col-md-offset-4">
+                                    <div class="panel panel-default">
+                                        <div class="panel-body">
+                                            <div class="form-group text-center">
+                                                <div class="col-xs-6 h2">
+                                                    {{ form_widget(upgrade_form.billingPeriodicity, {attr:{'data-ng-model':'ctrl.billingPeriodicity'}}) }}
+                                                </div>
+                                                <div class="col-xs-6">
+                                                    {% for index,periodicity in periodicities %}
+                                                        <div class="h2 text-navy {{periodicity}}" data-ng-if="ctrl.billingPeriodicity=='{{ periodicity }}'">{{ ('billing.periodicity.'~periodicity~'.cost')|trans({'%price%':user.getPlanFee(plan, periodicity)}) }}</div>
+                                                    {% endfor %}
+                                                </div>
+                                            </div>
+                                            <div class="form-group hidden">
+                                                <div class="col-xs-12">
+                                                    {{ form_widget(upgrade_form.billingMethod, {attr:{'data-ng-model':'ctrl.billingMethod'}}) }}
+                                                </div>
+                                            </div>
+                                            <div class="alert alert-success" data-ng-if="ctrl.billingPeriodicity!=null">
+                                                <h4>{{ 'upgrade.charged.title'|trans }}</h4>
+                                                {% for index,periodicity in periodicities %}
+                                                    <div data-ng-if="ctrl.billingPeriodicity=='{{ periodicity }}'">
+                                                        <strong class="h1 {{periodicity}}">{{ user.getPlanFee(plan, periodicity) }}&euro;</strong>
+                                                        <div>{{ 'upgrade.next_payment.title'|trans }}<strong>{{ _ctrl.getNextPaymentDate(periodicity)|date('Y-m-d') }}</strong></div>
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+                                            <div class="alert alert-danger" data-ng-if="ctrl.errorMessage!=''">
+                                                <h4>{{ 'upgrade.error.title'|trans }}</h4>
+                                                <span data-ng-bind="ctrl.errorMessage"></span>
+                                            </div>
+                                            <div class="method-form row">
+                                                {% for index,method in methods %}
+                                                    <div class="col-xs-12 col-sm-6 payment-method-selection" data-ng-click="ctrl.billingMethod='{{ method }}'">
+                                                        <div class="panel panel-{{ '{{ ctrl.billingMethod == \''~method~'\'? \'primary\' : \'default\' }}' }}">
+                                                            <div class="panel-body">
+                                                                <input type="radio" ng-model="ctrl.billingMethod" value="{{ method }}" />
+                                                                <span class="{{ method }}-logo"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                {% endfor %}
+                                                {% for index,method in methods %}
+                                                    {{ _ctrl.getPaymentForm(method)|raw }}
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                        <div class="panel-footer text-center">
+                                            <a class="btn btn-white" href="{{ _ctrl.getUrl('user_billing') }}" data-ng-show="!ctrl.submitted">{{ 'cancel'|trans }}</a>
+                                            <button class="btn btn-primary" type="submit" data-ng-disabled="!ctrl.canUpgrade()" data-ng-click="ctrl.submitPayment($event)" data-ng-show="!ctrl.submitted">{{ 'upgrade.submit'|trans }}</button>
+                                            <div class="sk-spinner sk-spinner-three-bounce ng-hide" data-ng-show="ctrl.submitted">
+                                                <div class="sk-bounce1"></div>
+                                                <div class="sk-bounce2"></div>
+                                                <div class="sk-bounce3"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                            </form>
+                        {% else %}
+                            {% include 'Parts/form_errors.html.twig' with {form:upgrade_form} %}
+                            <form method="post" class="form-horizontal" action="{{ _ctrl.getUrl('user_billing_upgrade_update', {plan:plan}) }}" id="upgrade_plan" name="ctrl.upgradeForm">
+                                {{ form_widget(upgrade_form._token) }}
+                                {{ form_widget(upgrade_form.billingPlan) }}
+                                {{ form_widget(upgrade_form.billingMethod) }}
+                                {{ form_widget(upgrade_form.billingPeriodicity) }}
+                                <div class="col-xs-12 col-md-4 col-md-offset-4">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading">
+                                            <h4>{{ 'upgrade.free.confirmation'|trans }}</h4>
+                                        </div>
+                                        <div class="panel-body">{{ 'upgrade.free.note'|trans({'%date%':user.getBillingPlanEndAt()|date})|raw }}</div>
+                                        <div class="panel-footer text-center">
+                                            <a class="btn btn-white" href="{{ _ctrl.getUrl('user_billing') }}" data-ng-show="!ctrl.submitted">{{ 'cancel'|trans }}</a>
+                                            <button class="btn btn-primary" type="submit" data-ng-click="ctrl.submitPayment($event)" data-ng-show="!ctrl.submitted">{{ 'proceed'|trans }}</button>
+                                            <div class="sk-spinner sk-spinner-three-bounce ng-hide" data-ng-show="ctrl.submitted">
+                                                <div class="sk-bounce1"></div>
+                                                <div class="sk-bounce2"></div>
+                                                <div class="sk-bounce3"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

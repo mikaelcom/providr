@@ -6,58 +6,70 @@ namespace EnumType;
  * This class stands for SideOfStreetAdherenceLevel EnumType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:SideOfStreetAdherenceLevel
- * @subpackage Enumerations
+ * - type: tns:SideOfStreetAdherenceLevel.
  */
 class SideOfStreetAdherenceLevel
 {
     /**
-     * Constant for value 'Off'
+     * Constant for value 'Off'.
+     *
      * @return string 'Off'
      */
     const VALUE_OFF = 'Off';
     /**
-     * Constant for value 'Minimal'
+     * Constant for value 'Minimal'.
+     *
      * @return string 'Minimal'
      */
     const VALUE_MINIMAL = 'Minimal';
     /**
-     * Constant for value 'Moderate'
+     * Constant for value 'Moderate'.
+     *
      * @return string 'Moderate'
      */
     const VALUE_MODERATE = 'Moderate';
     /**
-     * Constant for value 'Average'
+     * Constant for value 'Average'.
+     *
      * @return string 'Average'
      */
     const VALUE_AVERAGE = 'Average';
     /**
-     * Constant for value 'Strict'
+     * Constant for value 'Strict'.
+     *
      * @return string 'Strict'
      */
     const VALUE_STRICT = 'Strict';
     /**
-     * Constant for value 'Adhere'
+     * Constant for value 'Adhere'.
+     *
      * @return string 'Adhere'
      */
     const VALUE_ADHERE = 'Adhere';
     /**
-     * Constant for value 'StronglyAdhere'
+     * Constant for value 'StronglyAdhere'.
+     *
      * @return string 'StronglyAdhere'
      */
     const VALUE_STRONGLY_ADHERE = 'StronglyAdhere';
+
     /**
-     * Return true if value is allowed
+     * Return true if value is allowed.
+     *
      * @uses self::getValidValues()
+     *
      * @param mixed $value value
+     *
      * @return bool true|false
      */
     public static function valueIsValid($value)
     {
-        return ($value === null) || in_array($value, self::getValidValues(), true);
+        return (null === $value) || in_array($value, self::getValidValues(), true);
     }
+
     /**
-     * Return allowed values
+     * Return allowed values.
+     *
      * @uses self::VALUE_OFF
      * @uses self::VALUE_MINIMAL
      * @uses self::VALUE_MODERATE
@@ -65,6 +77,7 @@ class SideOfStreetAdherenceLevel
      * @uses self::VALUE_STRICT
      * @uses self::VALUE_ADHERE
      * @uses self::VALUE_STRONGLY_ADHERE
+     *
      * @return string[]
      */
     public static function getValidValues()
@@ -79,8 +92,10 @@ class SideOfStreetAdherenceLevel
             self::VALUE_STRONGLY_ADHERE,
         ];
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

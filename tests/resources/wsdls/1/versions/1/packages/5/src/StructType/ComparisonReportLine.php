@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for ComparisonReportLine StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:ComparisonReportLine
- * @subpackage Structs
+ * - type: tns:ComparisonReportLine.
  */
 class ComparisonReportLine extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class ComparisonReportLine extends AbstractStructBase
      * The LeastCostTripOptions
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $LeastCostTripOptions;
@@ -25,7 +25,8 @@ class ComparisonReportLine extends AbstractStructBase
      * The Route
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Route;
@@ -33,7 +34,8 @@ class ComparisonReportLine extends AbstractStructBase
      * The Miles
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Miles;
@@ -41,7 +43,8 @@ class ComparisonReportLine extends AbstractStructBase
      * The Cost
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Cost;
@@ -49,7 +52,8 @@ class ComparisonReportLine extends AbstractStructBase
      * The Hours
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Hours;
@@ -57,7 +61,8 @@ class ComparisonReportLine extends AbstractStructBase
      * The Tolls
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Tolls;
@@ -65,7 +70,8 @@ class ComparisonReportLine extends AbstractStructBase
      * The Labor
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Labor;
@@ -73,7 +79,8 @@ class ComparisonReportLine extends AbstractStructBase
      * The Other
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Other;
@@ -81,7 +88,8 @@ class ComparisonReportLine extends AbstractStructBase
      * The Estghg
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Estghg;
@@ -89,12 +97,15 @@ class ComparisonReportLine extends AbstractStructBase
      * The Fuel
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Fuel;
+
     /**
-     * Constructor method for ComparisonReportLine
+     * Constructor method for ComparisonReportLine.
+     *
      * @uses ComparisonReportLine::setLeastCostTripOptions()
      * @uses ComparisonReportLine::setRoute()
      * @uses ComparisonReportLine::setMiles()
@@ -105,6 +116,7 @@ class ComparisonReportLine extends AbstractStructBase
      * @uses ComparisonReportLine::setOther()
      * @uses ComparisonReportLine::setEstghg()
      * @uses ComparisonReportLine::setFuel()
+     *
      * @param string $leastCostTripOptions
      * @param string $route
      * @param string $miles
@@ -130,22 +142,27 @@ class ComparisonReportLine extends AbstractStructBase
             ->setEstghg($estghg)
             ->setFuel($fuel);
     }
+
     /**
      * Get LeastCostTripOptions value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLeastCostTripOptions()
     {
         return isset($this->LeastCostTripOptions) ? $this->LeastCostTripOptions : null;
     }
+
     /**
      * Set LeastCostTripOptions value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $leastCostTripOptions
+     *
      * @return \StructType\ComparisonReportLine
      */
     public function setLeastCostTripOptions($leastCostTripOptions = null)
@@ -159,24 +176,30 @@ class ComparisonReportLine extends AbstractStructBase
         } else {
             $this->LeastCostTripOptions = $leastCostTripOptions;
         }
+
         return $this;
     }
+
     /**
      * Get Route value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getRoute()
     {
         return isset($this->Route) ? $this->Route : null;
     }
+
     /**
      * Set Route value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $route
+     *
      * @return \StructType\ComparisonReportLine
      */
     public function setRoute($route = null)
@@ -190,24 +213,30 @@ class ComparisonReportLine extends AbstractStructBase
         } else {
             $this->Route = $route;
         }
+
         return $this;
     }
+
     /**
      * Get Miles value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getMiles()
     {
         return isset($this->Miles) ? $this->Miles : null;
     }
+
     /**
      * Set Miles value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $miles
+     *
      * @return \StructType\ComparisonReportLine
      */
     public function setMiles($miles = null)
@@ -221,24 +250,30 @@ class ComparisonReportLine extends AbstractStructBase
         } else {
             $this->Miles = $miles;
         }
+
         return $this;
     }
+
     /**
      * Get Cost value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getCost()
     {
         return isset($this->Cost) ? $this->Cost : null;
     }
+
     /**
      * Set Cost value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $cost
+     *
      * @return \StructType\ComparisonReportLine
      */
     public function setCost($cost = null)
@@ -252,24 +287,30 @@ class ComparisonReportLine extends AbstractStructBase
         } else {
             $this->Cost = $cost;
         }
+
         return $this;
     }
+
     /**
      * Get Hours value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getHours()
     {
         return isset($this->Hours) ? $this->Hours : null;
     }
+
     /**
      * Set Hours value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $hours
+     *
      * @return \StructType\ComparisonReportLine
      */
     public function setHours($hours = null)
@@ -283,24 +324,30 @@ class ComparisonReportLine extends AbstractStructBase
         } else {
             $this->Hours = $hours;
         }
+
         return $this;
     }
+
     /**
      * Get Tolls value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTolls()
     {
         return isset($this->Tolls) ? $this->Tolls : null;
     }
+
     /**
      * Set Tolls value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tolls
+     *
      * @return \StructType\ComparisonReportLine
      */
     public function setTolls($tolls = null)
@@ -314,24 +361,30 @@ class ComparisonReportLine extends AbstractStructBase
         } else {
             $this->Tolls = $tolls;
         }
+
         return $this;
     }
+
     /**
      * Get Labor value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLabor()
     {
         return isset($this->Labor) ? $this->Labor : null;
     }
+
     /**
      * Set Labor value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $labor
+     *
      * @return \StructType\ComparisonReportLine
      */
     public function setLabor($labor = null)
@@ -345,24 +398,30 @@ class ComparisonReportLine extends AbstractStructBase
         } else {
             $this->Labor = $labor;
         }
+
         return $this;
     }
+
     /**
      * Get Other value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getOther()
     {
         return isset($this->Other) ? $this->Other : null;
     }
+
     /**
      * Set Other value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $other
+     *
      * @return \StructType\ComparisonReportLine
      */
     public function setOther($other = null)
@@ -376,24 +435,30 @@ class ComparisonReportLine extends AbstractStructBase
         } else {
             $this->Other = $other;
         }
+
         return $this;
     }
+
     /**
      * Get Estghg value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getEstghg()
     {
         return isset($this->Estghg) ? $this->Estghg : null;
     }
+
     /**
      * Set Estghg value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $estghg
+     *
      * @return \StructType\ComparisonReportLine
      */
     public function setEstghg($estghg = null)
@@ -407,24 +472,30 @@ class ComparisonReportLine extends AbstractStructBase
         } else {
             $this->Estghg = $estghg;
         }
+
         return $this;
     }
+
     /**
      * Get Fuel value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getFuel()
     {
         return isset($this->Fuel) ? $this->Fuel : null;
     }
+
     /**
      * Set Fuel value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $fuel
+     *
      * @return \StructType\ComparisonReportLine
      */
     public function setFuel($fuel = null)
@@ -438,22 +509,30 @@ class ComparisonReportLine extends AbstractStructBase
         } else {
             $this->Fuel = $fuel;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\ComparisonReportLine
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

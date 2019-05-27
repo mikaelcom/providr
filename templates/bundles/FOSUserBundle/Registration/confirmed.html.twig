@@ -1,0 +1,36 @@
+{% extends "bundles/FOSUserBundle/Layouts/base.html.twig" %}
+
+{% trans_default_domain 'FOSUserBundle' %}
+
+{% block body_class %}{{ 'gray-bg' }}{% endblock body_class %}
+
+{% block upper_class %}{{ 'upper' }}{% endblock upper_class %}
+
+{% block content %}
+    <!-- ******Signup Section****** -->
+    <div class="text-center">
+        <h1 class="logo-name">
+            <a href="{{ url('homepage') }}" class="color-ihnerit">Providr.IO</a>
+        </h1>
+    </div>
+    <div class="middle-box text-center loginscreen animated fadeInDown">
+        <div>
+            <h3>Register to Providr.IO</h3>
+            <section class="signup-section access-section section">
+                <div class="form-box col-md-offset-2 col-sm-offset-0 xs-offset-0 col-xs-12 col-md-8">
+                    <div class="form-box-inner">
+                        <p>{{ 'registration.confirmed'|trans({'%username%': user.username}) }}</p>
+                        {% if targetUrl %}
+                            <p><a href="{{ targetUrl }}">{{ 'registration.back'|trans }}</a></p>
+                        {% endif %}
+                    </div>
+                </div>
+            </section>
+        </div>
+        <p class="m-t">
+            <a href="{{ url('homepage') }}">
+                <small class="text-navy">Providr.IO &copy; 2016</small>
+            </a>
+        </p>
+    </div>
+{% endblock content %}

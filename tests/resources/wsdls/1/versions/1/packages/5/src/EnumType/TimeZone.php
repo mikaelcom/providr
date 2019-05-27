@@ -6,88 +6,106 @@ namespace EnumType;
  * This class stands for TimeZone EnumType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:TimeZone
- * @subpackage Enumerations
+ * - type: tns:TimeZone.
  */
 class TimeZone
 {
     /**
-     * Constant for value 'Local'
+     * Constant for value 'Local'.
+     *
      * @return string 'Local'
      */
     const VALUE_LOCAL = 'Local';
     /**
-     * Constant for value 'System'
+     * Constant for value 'System'.
+     *
      * @return string 'System'
      */
     const VALUE_SYSTEM = 'System';
     /**
-     * Constant for value 'Hawaii'
+     * Constant for value 'Hawaii'.
+     *
      * @return string 'Hawaii'
      */
     const VALUE_HAWAII = 'Hawaii';
     /**
-     * Constant for value 'Alaska'
+     * Constant for value 'Alaska'.
+     *
      * @return string 'Alaska'
      */
     const VALUE_ALASKA = 'Alaska';
     /**
-     * Constant for value 'Pacific'
+     * Constant for value 'Pacific'.
+     *
      * @return string 'Pacific'
      */
     const VALUE_PACIFIC = 'Pacific';
     /**
-     * Constant for value 'Arizona'
+     * Constant for value 'Arizona'.
+     *
      * @return string 'Arizona'
      */
     const VALUE_ARIZONA = 'Arizona';
     /**
-     * Constant for value 'Mountain'
+     * Constant for value 'Mountain'.
+     *
      * @return string 'Mountain'
      */
     const VALUE_MOUNTAIN = 'Mountain';
     /**
-     * Constant for value 'Central'
+     * Constant for value 'Central'.
+     *
      * @return string 'Central'
      */
     const VALUE_CENTRAL = 'Central';
     /**
-     * Constant for value 'Eastern'
+     * Constant for value 'Eastern'.
+     *
      * @return string 'Eastern'
      */
     const VALUE_EASTERN = 'Eastern';
     /**
-     * Constant for value 'Atlantic'
+     * Constant for value 'Atlantic'.
+     *
      * @return string 'Atlantic'
      */
     const VALUE_ATLANTIC = 'Atlantic';
     /**
-     * Constant for value 'Newfoundland'
+     * Constant for value 'Newfoundland'.
+     *
      * @return string 'Newfoundland'
      */
     const VALUE_NEWFOUNDLAND = 'Newfoundland';
     /**
-     * Constant for value 'GMT'
+     * Constant for value 'GMT'.
+     *
      * @return string 'GMT'
      */
     const VALUE_GMT = 'GMT';
     /**
-     * Constant for value 'UTC'
+     * Constant for value 'UTC'.
+     *
      * @return string 'UTC'
      */
     const VALUE_UTC = 'UTC';
+
     /**
-     * Return true if value is allowed
+     * Return true if value is allowed.
+     *
      * @uses self::getValidValues()
+     *
      * @param mixed $value value
+     *
      * @return bool true|false
      */
     public static function valueIsValid($value)
     {
-        return ($value === null) || in_array($value, self::getValidValues(), true);
+        return (null === $value) || in_array($value, self::getValidValues(), true);
     }
+
     /**
-     * Return allowed values
+     * Return allowed values.
+     *
      * @uses self::VALUE_LOCAL
      * @uses self::VALUE_SYSTEM
      * @uses self::VALUE_HAWAII
@@ -101,6 +119,7 @@ class TimeZone
      * @uses self::VALUE_NEWFOUNDLAND
      * @uses self::VALUE_GMT
      * @uses self::VALUE_UTC
+     *
      * @return string[]
      */
     public static function getValidValues()
@@ -121,8 +140,10 @@ class TimeZone
             self::VALUE_UTC,
         ];
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

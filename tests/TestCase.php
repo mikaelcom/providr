@@ -13,9 +13,10 @@ use AppBundle\Generator\Options;
 abstract class TestCase extends WebTestCase
 {
     /**
-     * @var Container $container
+     * @var Container
      */
     protected $container;
+
     public function setUp()
     {
         self::bootKernel([
@@ -24,27 +25,34 @@ abstract class TestCase extends WebTestCase
         ]);
         $this->container = static::$kernel->getContainer();
     }
+
     /**
-     * Should return the section
+     * Should return the section.
+     *
      * @return string
      */
     abstract protected function getSection();
+
     /**
      * @param string $subFolder
+     *
      * @return string
      */
     protected function getPath($subFolder)
     {
-        return sprintf(__DIR__ . '/resources/%s/%s', $subFolder, $this->getSection());
+        return sprintf(__DIR__.'/resources/%s/%s', $subFolder, $this->getSection());
     }
+
     /**
      * @param string $name
+     *
      * @return string
      */
     protected function getResourceContent($name, $subFolder)
     {
         return file_get_contents(sprintf('%s/%s', $this->getPath($subFolder), $name));
     }
+
     /**
      * @return WsdlPackage
      */
@@ -52,6 +60,7 @@ abstract class TestCase extends WebTestCase
     {
         $wsdl = (new Wsdl())->setId(1);
         $version = (new WsdlVersion())->setId(1)->setWsdl($wsdl);
+
         return (new WsdlPackage())->setId(1)->setWsdlVersion($version)->setOptions([
             Options::STRUCTS_FOLDER => 'StructType',
             Options::SERVICES_FOLDER => 'ServiceType',
@@ -59,6 +68,7 @@ abstract class TestCase extends WebTestCase
             Options::ENUMS_FOLDER => 'EnumType',
         ]);
     }
+
     /**
      * @return WsdlPackageFile
      */
@@ -72,6 +82,7 @@ abstract class TestCase extends WebTestCase
         $versionFile->setWsdl($package->getWsdlVersion())->setWsdlFile($wsdlFile);
         /** @var \AppBundle\File\WsdlPackageFile $packageFile */
         $packageFile = $this->container->get('providr.basic_wsdl_package_file_test');
+
         return $packageFile->setPackage($package)->setWsdlVersionFile($versionFile);
     }
 }

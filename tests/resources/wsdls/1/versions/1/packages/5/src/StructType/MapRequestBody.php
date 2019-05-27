@@ -2,56 +2,61 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for MapRequestBody StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:MapRequestBody
- * @subpackage Structs
+ * - type: tns:MapRequestBody.
  */
 class MapRequestBody extends AbstractStructBase
 {
     /**
      * The Viewport
      * Meta informations extracted from the WSDL
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\MapViewport
      */
     public $Viewport;
     /**
      * The Projection
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $Projection;
     /**
      * The Style
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $Style;
     /**
      * The ImageOption
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $ImageOption;
     /**
      * The Width
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $Width;
     /**
      * The Height
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $Height;
@@ -59,7 +64,8 @@ class MapRequestBody extends AbstractStructBase
      * The Drawers
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \ArrayType\ArrayOfDrawerType
      */
     public $Drawers;
@@ -67,7 +73,8 @@ class MapRequestBody extends AbstractStructBase
      * The LegendDrawer
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \ArrayType\ArrayOfLegend
      */
     public $LegendDrawer;
@@ -75,7 +82,8 @@ class MapRequestBody extends AbstractStructBase
      * The GeometryDrawer
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \ArrayType\ArrayOfGeometry
      */
     public $GeometryDrawer;
@@ -83,7 +91,8 @@ class MapRequestBody extends AbstractStructBase
      * The PinDrawer
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\PinDrawer
      */
     public $PinDrawer;
@@ -91,7 +100,8 @@ class MapRequestBody extends AbstractStructBase
      * The PinCategories
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \ArrayType\ArrayOfPinCategory
      */
     public $PinCategories;
@@ -99,14 +109,16 @@ class MapRequestBody extends AbstractStructBase
      * The TrafficDrawer
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\TrafficDrawer
      */
     public $TrafficDrawer;
     /**
      * The MapLayering
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $MapLayering;
@@ -114,7 +126,8 @@ class MapRequestBody extends AbstractStructBase
      * The Language
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Language;
@@ -122,12 +135,15 @@ class MapRequestBody extends AbstractStructBase
      * The ImageSource
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ImageSource;
+
     /**
-     * Constructor method for MapRequestBody
+     * Constructor method for MapRequestBody.
+     *
      * @uses MapRequestBody::setViewport()
      * @uses MapRequestBody::setProjection()
      * @uses MapRequestBody::setStyle()
@@ -143,21 +159,22 @@ class MapRequestBody extends AbstractStructBase
      * @uses MapRequestBody::setMapLayering()
      * @uses MapRequestBody::setLanguage()
      * @uses MapRequestBody::setImageSource()
-     * @param \StructType\MapViewport $viewport
-     * @param string $projection
-     * @param string $style
-     * @param string $imageOption
-     * @param int $width
-     * @param int $height
-     * @param \ArrayType\ArrayOfDrawerType $drawers
-     * @param \ArrayType\ArrayOfLegend $legendDrawer
-     * @param \ArrayType\ArrayOfGeometry $geometryDrawer
-     * @param \StructType\PinDrawer $pinDrawer
+     *
+     * @param \StructType\MapViewport       $viewport
+     * @param string                        $projection
+     * @param string                        $style
+     * @param string                        $imageOption
+     * @param int                           $width
+     * @param int                           $height
+     * @param \ArrayType\ArrayOfDrawerType  $drawers
+     * @param \ArrayType\ArrayOfLegend      $legendDrawer
+     * @param \ArrayType\ArrayOfGeometry    $geometryDrawer
+     * @param \StructType\PinDrawer         $pinDrawer
      * @param \ArrayType\ArrayOfPinCategory $pinCategories
-     * @param \StructType\TrafficDrawer $trafficDrawer
-     * @param string $mapLayering
-     * @param string $language
-     * @param string $imageSource
+     * @param \StructType\TrafficDrawer     $trafficDrawer
+     * @param string                        $mapLayering
+     * @param string                        $language
+     * @param string                        $imageSource
      */
     public function __construct(\StructType\MapViewport $viewport = null, $projection = null, $style = null, $imageOption = null, $width = null, $height = null, \ArrayType\ArrayOfDrawerType $drawers = null, \ArrayType\ArrayOfLegend $legendDrawer = null, \ArrayType\ArrayOfGeometry $geometryDrawer = null, \StructType\PinDrawer $pinDrawer = null, \ArrayType\ArrayOfPinCategory $pinCategories = null, \StructType\TrafficDrawer $trafficDrawer = null, $mapLayering = null, $language = null, $imageSource = null)
     {
@@ -178,38 +195,51 @@ class MapRequestBody extends AbstractStructBase
             ->setLanguage($language)
             ->setImageSource($imageSource);
     }
+
     /**
-     * Get Viewport value
+     * Get Viewport value.
+     *
      * @return \StructType\MapViewport|null
      */
     public function getViewport()
     {
         return $this->Viewport;
     }
+
     /**
-     * Set Viewport value
+     * Set Viewport value.
+     *
      * @param \StructType\MapViewport $viewport
+     *
      * @return \StructType\MapRequestBody
      */
     public function setViewport(\StructType\MapViewport $viewport = null)
     {
         $this->Viewport = $viewport;
+
         return $this;
     }
+
     /**
-     * Get Projection value
+     * Get Projection value.
+     *
      * @return string|null
      */
     public function getProjection()
     {
         return $this->Projection;
     }
+
     /**
-     * Set Projection value
+     * Set Projection value.
+     *
      * @uses \EnumType\ProjectionType::valueIsValid()
      * @uses \EnumType\ProjectionType::getValidValues()
+     *
      * @throws \InvalidArgumentException
+     *
      * @param string $projection
+     *
      * @return \StructType\MapRequestBody
      */
     public function setProjection($projection = null)
@@ -219,22 +249,30 @@ class MapRequestBody extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Value "%s" is invalid, please use one of: %s', $projection, implode(', ', \EnumType\ProjectionType::getValidValues())), __LINE__);
         }
         $this->Projection = $projection;
+
         return $this;
     }
+
     /**
-     * Get Style value
+     * Get Style value.
+     *
      * @return string|null
      */
     public function getStyle()
     {
         return $this->Style;
     }
+
     /**
-     * Set Style value
+     * Set Style value.
+     *
      * @uses \EnumType\MapStyle::valueIsValid()
      * @uses \EnumType\MapStyle::getValidValues()
+     *
      * @throws \InvalidArgumentException
+     *
      * @param string $style
+     *
      * @return \StructType\MapRequestBody
      */
     public function setStyle($style = null)
@@ -244,22 +282,30 @@ class MapRequestBody extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Value "%s" is invalid, please use one of: %s', $style, implode(', ', \EnumType\MapStyle::getValidValues())), __LINE__);
         }
         $this->Style = $style;
+
         return $this;
     }
+
     /**
-     * Get ImageOption value
+     * Get ImageOption value.
+     *
      * @return string|null
      */
     public function getImageOption()
     {
         return $this->ImageOption;
     }
+
     /**
-     * Set ImageOption value
+     * Set ImageOption value.
+     *
      * @uses \EnumType\MapImageOption::valueIsValid()
      * @uses \EnumType\MapImageOption::getValidValues()
+     *
      * @throws \InvalidArgumentException
+     *
      * @param string $imageOption
+     *
      * @return \StructType\MapRequestBody
      */
     public function setImageOption($imageOption = null)
@@ -269,19 +315,25 @@ class MapRequestBody extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Value "%s" is invalid, please use one of: %s', $imageOption, implode(', ', \EnumType\MapImageOption::getValidValues())), __LINE__);
         }
         $this->ImageOption = $imageOption;
+
         return $this;
     }
+
     /**
-     * Get Width value
+     * Get Width value.
+     *
      * @return int|null
      */
     public function getWidth()
     {
         return $this->Width;
     }
+
     /**
-     * Set Width value
+     * Set Width value.
+     *
      * @param int $width
+     *
      * @return \StructType\MapRequestBody
      */
     public function setWidth($width = null)
@@ -291,19 +343,25 @@ class MapRequestBody extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($width)), __LINE__);
         }
         $this->Width = $width;
+
         return $this;
     }
+
     /**
-     * Get Height value
+     * Get Height value.
+     *
      * @return int|null
      */
     public function getHeight()
     {
         return $this->Height;
     }
+
     /**
-     * Set Height value
+     * Set Height value.
+     *
      * @param int $height
+     *
      * @return \StructType\MapRequestBody
      */
     public function setHeight($height = null)
@@ -313,24 +371,30 @@ class MapRequestBody extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($height)), __LINE__);
         }
         $this->Height = $height;
+
         return $this;
     }
+
     /**
      * Get Drawers value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \ArrayType\ArrayOfDrawerType|null
      */
     public function getDrawers()
     {
         return isset($this->Drawers) ? $this->Drawers : null;
     }
+
     /**
      * Set Drawers value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \ArrayType\ArrayOfDrawerType $drawers
+     *
      * @return \StructType\MapRequestBody
      */
     public function setDrawers(\ArrayType\ArrayOfDrawerType $drawers = null)
@@ -340,24 +404,30 @@ class MapRequestBody extends AbstractStructBase
         } else {
             $this->Drawers = $drawers;
         }
+
         return $this;
     }
+
     /**
      * Get LegendDrawer value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \ArrayType\ArrayOfLegend|null
      */
     public function getLegendDrawer()
     {
         return isset($this->LegendDrawer) ? $this->LegendDrawer : null;
     }
+
     /**
      * Set LegendDrawer value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \ArrayType\ArrayOfLegend $legendDrawer
+     *
      * @return \StructType\MapRequestBody
      */
     public function setLegendDrawer(\ArrayType\ArrayOfLegend $legendDrawer = null)
@@ -367,24 +437,30 @@ class MapRequestBody extends AbstractStructBase
         } else {
             $this->LegendDrawer = $legendDrawer;
         }
+
         return $this;
     }
+
     /**
      * Get GeometryDrawer value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \ArrayType\ArrayOfGeometry|null
      */
     public function getGeometryDrawer()
     {
         return isset($this->GeometryDrawer) ? $this->GeometryDrawer : null;
     }
+
     /**
      * Set GeometryDrawer value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \ArrayType\ArrayOfGeometry $geometryDrawer
+     *
      * @return \StructType\MapRequestBody
      */
     public function setGeometryDrawer(\ArrayType\ArrayOfGeometry $geometryDrawer = null)
@@ -394,24 +470,30 @@ class MapRequestBody extends AbstractStructBase
         } else {
             $this->GeometryDrawer = $geometryDrawer;
         }
+
         return $this;
     }
+
     /**
      * Get PinDrawer value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\PinDrawer|null
      */
     public function getPinDrawer()
     {
         return isset($this->PinDrawer) ? $this->PinDrawer : null;
     }
+
     /**
      * Set PinDrawer value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\PinDrawer $pinDrawer
+     *
      * @return \StructType\MapRequestBody
      */
     public function setPinDrawer(\StructType\PinDrawer $pinDrawer = null)
@@ -421,24 +503,30 @@ class MapRequestBody extends AbstractStructBase
         } else {
             $this->PinDrawer = $pinDrawer;
         }
+
         return $this;
     }
+
     /**
      * Get PinCategories value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \ArrayType\ArrayOfPinCategory|null
      */
     public function getPinCategories()
     {
         return isset($this->PinCategories) ? $this->PinCategories : null;
     }
+
     /**
      * Set PinCategories value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \ArrayType\ArrayOfPinCategory $pinCategories
+     *
      * @return \StructType\MapRequestBody
      */
     public function setPinCategories(\ArrayType\ArrayOfPinCategory $pinCategories = null)
@@ -448,24 +536,30 @@ class MapRequestBody extends AbstractStructBase
         } else {
             $this->PinCategories = $pinCategories;
         }
+
         return $this;
     }
+
     /**
      * Get TrafficDrawer value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\TrafficDrawer|null
      */
     public function getTrafficDrawer()
     {
         return isset($this->TrafficDrawer) ? $this->TrafficDrawer : null;
     }
+
     /**
      * Set TrafficDrawer value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\TrafficDrawer $trafficDrawer
+     *
      * @return \StructType\MapRequestBody
      */
     public function setTrafficDrawer(\StructType\TrafficDrawer $trafficDrawer = null)
@@ -475,22 +569,30 @@ class MapRequestBody extends AbstractStructBase
         } else {
             $this->TrafficDrawer = $trafficDrawer;
         }
+
         return $this;
     }
+
     /**
-     * Get MapLayering value
+     * Get MapLayering value.
+     *
      * @return string|null
      */
     public function getMapLayering()
     {
         return $this->MapLayering;
     }
+
     /**
-     * Set MapLayering value
+     * Set MapLayering value.
+     *
      * @uses \EnumType\MapLayering::valueIsValid()
      * @uses \EnumType\MapLayering::getValidValues()
+     *
      * @throws \InvalidArgumentException
+     *
      * @param string $mapLayering
+     *
      * @return \StructType\MapRequestBody
      */
     public function setMapLayering($mapLayering = null)
@@ -500,24 +602,30 @@ class MapRequestBody extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Value "%s" is invalid, please use one of: %s', $mapLayering, implode(', ', \EnumType\MapLayering::getValidValues())), __LINE__);
         }
         $this->MapLayering = $mapLayering;
+
         return $this;
     }
+
     /**
      * Get Language value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getLanguage()
     {
         return isset($this->Language) ? $this->Language : null;
     }
+
     /**
      * Set Language value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $language
+     *
      * @return \StructType\MapRequestBody
      */
     public function setLanguage($language = null)
@@ -531,27 +639,35 @@ class MapRequestBody extends AbstractStructBase
         } else {
             $this->Language = $language;
         }
+
         return $this;
     }
+
     /**
      * Get ImageSource value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getImageSource()
     {
         return isset($this->ImageSource) ? $this->ImageSource : null;
     }
+
     /**
      * Set ImageSource value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @uses \EnumType\BackgroundImageProvider::valueIsValid()
      * @uses \EnumType\BackgroundImageProvider::getValidValues()
+     *
      * @throws \InvalidArgumentException
+     *
      * @param string $imageSource
+     *
      * @return \StructType\MapRequestBody
      */
     public function setImageSource($imageSource = null)
@@ -565,22 +681,30 @@ class MapRequestBody extends AbstractStructBase
         } else {
             $this->ImageSource = $imageSource;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\MapRequestBody
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

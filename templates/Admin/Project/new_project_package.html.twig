@@ -1,0 +1,66 @@
+{% extends 'Layouts/admin.base.html.twig' %}
+
+{% trans_default_domain 'GeneratorOptions' %}
+
+{% block content %}
+<div class="row  border-bottom white-bg dashboard-header">
+    <h2>{{ entityVersion.displayName() }} - Create a new package</h2>
+    <ol class="breadcrumb">
+        <li>
+            <a href="{{ url('admin_projects') }}">Projects</a>
+        </li>
+        <li>
+            <a href="{{ url('admin_view_project', {id:entity.id}) }}">
+                <strong>{{ entity.displayName() }}</strong>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url('admin_view_project_version', {id:entity.id,versionId:entityVersion.id}) }}">
+                <strong>{{ entityVersion.displayName() }}</strong>
+            </a>
+        </li>
+    </ol>
+</div>
+<div class="wrapper-content">
+    <div class="row">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>Create a new package</h5>
+            </div>
+            <div class="ibox-content">
+                {% include 'Parts/form_errors.html.twig' with {form:form} %}
+                <form method="post" class="form-horizontal wizard steps" action="{{ url('admin_new_project_package', {id:entity.id,versionId:entityVersion.id}) }}" enctype="application/x-www-form-urlencoded">
+                    {{ form_widget(form._token) }}
+                    <h1>General</h1>
+                    <fieldset>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Name</label>
+                            <div class="col-sm-10">
+                                {{ form_widget(form.name, {attr:{class:'form-control',placeholder:'form.name.placeholder',pattern:'^[a-zA-Z0-9_\-]+$',maxlength:100}, id:'name'}) }}
+                                <span class="help-block m-b-none">Give your package a significant name which will help you identify it later easily.</span>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <h1>Options based on current version</h1>
+               	    <fieldset>
+                        <h2>Packages configuration&nbsp;-&nbsp;<small class="text-navy">the options can be seen at the generator <a href="https://github.com/WsdlToPhp/PackageGenerator/blob/2.x/README.md#options" target="_blank">readme</a>.</small></h2>
+                        {% for name,config in options %}
+                            {% set fieldName = _ctrl.getOptionField(name) %}
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label" for="options">{{ (name~'.title')|trans }}{{ data.isRequired(name) ? '&nbsp;*' : '' }}</label>
+                                <div class="col-sm-9">
+                                    {{ form_widget(form[fieldName]) }}
+                                    {% if form[fieldName].vars.attr is defined and form[fieldName].vars.attr.help is defined %}
+                                        <span class="help-block m-b-none">{{ form[fieldName].vars.attr.help|trans|raw }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                        {% endfor %}
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

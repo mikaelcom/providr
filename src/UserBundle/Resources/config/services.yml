@@ -1,6 +1,0 @@
-services:
-    app.form.registration:
-        class: UserBundle\Form\Type\RegistrationFormType
-        arguments: ["%fos_user.model.user.class%"]
-        tags:
-            - { name: form.type, alias: app_user_registration }

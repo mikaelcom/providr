@@ -1,0 +1,78 @@
+# Read the documentation: https://github.com/FriendsOfSymfony/FOSElasticaBundle/blob/master/Resources/doc/setup.md
+
+fos_elastica:
+    clients:
+        default:
+            host: '%es_host%'
+            port: 9200
+            username: 'providr'
+            password: '%es_password%'
+    indexes:
+        app:
+            index_name: providr-%kernel.environment%-yyyy.mm.dd
+            types:
+                soap_request:
+                    properties:
+                        '@timestamp':
+                            type: date
+                        '@sentAt':
+                            type: date
+                        '@receivedAt':
+                            type: date
+                        userId:
+                            type: integer
+                        wsdlId:
+                            type: integer
+                        versionId:
+                            type: integer
+                        packageId:
+                            type: integer
+                        serviceName:
+                            type: keyword
+                        operationName:
+                            type: keyword
+                        soapHeaders:
+                            type: object
+                            enabled: false
+                        soapParameters:
+                            type: object
+                            enabled: false
+                        onError:
+                            type: boolean
+                        xmlRequest:
+                            type: text
+                            index: false
+                        xmlResponse:
+                            type: text
+                            index: false
+                        headersRequest:
+                            type: object
+                            enabled: false
+                            properties:
+                                Connection:
+                                    type: keyword
+                                Content-Length:
+                                    type: short
+                                Content-Type:
+                                    type: keyword
+                                Host:
+                                    type: keyword
+                                SOAPAction:
+                                    type: keyword
+                                User-Agent:
+                                    type: keyword
+                        headersResponse:
+                            type: object
+                            enabled: false
+                            properties:
+                                Cache-Control:
+                                    type: keyword
+                                Content-Length:
+                                    type: short
+                                Content-Type:
+                                    type: keyword
+                                Server:
+                                    type: keyword
+                                Date:
+                                    type: date
+                                    format: "E, d M Y H:m:s 'GMT'"

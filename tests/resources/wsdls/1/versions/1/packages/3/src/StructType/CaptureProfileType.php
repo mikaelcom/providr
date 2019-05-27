@@ -2,13 +2,13 @@
 
 namespace Capture\StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for CaptureProfileType StructType
  * Meta informations extracted from the WSDL
  * - documentation: Profile used by a capture media service to capture media content. The profile specifies how to make the capture, what media format(s) to output, and how it is processed.
- * @subpackage Structs
+ *
  * @author WsdlToPhp <contact@wsdltophp.com>
  */
 class CaptureProfileType extends ProfileType
@@ -18,7 +18,8 @@ class CaptureProfileType extends ProfileType
      * Meta informations extracted from the WSDL
      * - documentation: Set of parameters that describe the output media format for the captured clip. | Mandatory | Mandatory
      * - maxOccurs: 1
-     * - minOccurs: 1
+     * - minOccurs: 1.
+     *
      * @var \Capture\StructType\TransformAtomType
      */
     public $transformAtom;
@@ -27,7 +28,8 @@ class CaptureProfileType extends ProfileType
      * Meta informations extracted from the WSDL
      * - documentation: Set of transfer parameters for the capture service, used to specify the target location for the output. | Mandatory | Mandatory
      * - maxOccurs: unbounded
-     * - minOccurs: 1
+     * - minOccurs: 1.
+     *
      * @var \Capture\StructType\TransferAtomType[]
      */
     public $transferAtom;
@@ -39,18 +41,22 @@ class CaptureProfileType extends ProfileType
      * transformation; - Format name used for the transformation; - Frame number; - An index or counter which is incremented by 1 for each new file. | Required | Support or not for this parameter. When multiple output files are produced, include details of
      * the patterns. | Optional | Optional
      * - maxOccurs: 1
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $outputFileNamePattern;
+
     /**
-     * Constructor method for CaptureProfileType
+     * Constructor method for CaptureProfileType.
+     *
      * @uses CaptureProfileType::setTransformAtom()
      * @uses CaptureProfileType::setTransferAtom()
      * @uses CaptureProfileType::setOutputFileNamePattern()
-     * @param \Capture\StructType\TransformAtomType $transformAtom
+     *
+     * @param \Capture\StructType\TransformAtomType  $transformAtom
      * @param \Capture\StructType\TransferAtomType[] $transferAtom
-     * @param string $outputFileNamePattern
+     * @param string                                 $outputFileNamePattern
      */
     public function __construct(\Capture\StructType\TransformAtomType $transformAtom = null, array $transferAtom = [], $outputFileNamePattern = null)
     {
@@ -59,36 +65,48 @@ class CaptureProfileType extends ProfileType
             ->setTransferAtom($transferAtom)
             ->setOutputFileNamePattern($outputFileNamePattern);
     }
+
     /**
-     * Get transformAtom value
+     * Get transformAtom value.
+     *
      * @return \Capture\StructType\TransformAtomType
      */
     public function getTransformAtom()
     {
         return $this->transformAtom;
     }
+
     /**
-     * Set transformAtom value
+     * Set transformAtom value.
+     *
      * @param \Capture\StructType\TransformAtomType $transformAtom
+     *
      * @return \Capture\StructType\CaptureProfileType
      */
     public function setTransformAtom(\Capture\StructType\TransformAtomType $transformAtom = null)
     {
         $this->transformAtom = $transformAtom;
+
         return $this;
     }
+
     /**
-     * Get transferAtom value
+     * Get transferAtom value.
+     *
      * @return \Capture\StructType\TransferAtomType[]
      */
     public function getTransferAtom()
     {
         return $this->transferAtom;
     }
+
     /**
-     * Set transferAtom value
+     * Set transferAtom value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\TransferAtomType[] $transferAtom
+     *
      * @return \Capture\StructType\CaptureProfileType
      */
     public function setTransferAtom(array $transferAtom = [])
@@ -100,12 +118,17 @@ class CaptureProfileType extends ProfileType
             }
         }
         $this->transferAtom = $transferAtom;
+
         return $this;
     }
+
     /**
-     * Add item to transferAtom value
+     * Add item to transferAtom value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\TransferAtomType $item
+     *
      * @return \Capture\StructType\CaptureProfileType
      */
     public function addToTransferAtom(\Capture\StructType\TransferAtomType $item)
@@ -115,19 +138,25 @@ class CaptureProfileType extends ProfileType
             throw new \InvalidArgumentException(sprintf('The transferAtom property can only contain items of \Capture\StructType\TransferAtomType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->transferAtom[] = $item;
+
         return $this;
     }
+
     /**
-     * Get outputFileNamePattern value
+     * Get outputFileNamePattern value.
+     *
      * @return string|null
      */
     public function getOutputFileNamePattern()
     {
         return $this->outputFileNamePattern;
     }
+
     /**
-     * Set outputFileNamePattern value
+     * Set outputFileNamePattern value.
+     *
      * @param string $outputFileNamePattern
+     *
      * @return \Capture\StructType\CaptureProfileType
      */
     public function setOutputFileNamePattern($outputFileNamePattern = null)
@@ -137,22 +166,30 @@ class CaptureProfileType extends ProfileType
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($outputFileNamePattern)), __LINE__);
         }
         $this->outputFileNamePattern = $outputFileNamePattern;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \Capture\StructType\CaptureProfileType
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

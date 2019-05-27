@@ -1,0 +1,7 @@
+{% extends ''~(_ctrl.domain()|capitalize)~'/Project/base.html.twig' %}
+
+{% block title %}{{ entity.displayName() }} ~ {{ parent() }}{% endblock title %}
+
+{% block content %}
+    {% include ''~(_ctrl.domain()|capitalize)~'/Project/project_content.html.twig' %}
+{% endblock content %}

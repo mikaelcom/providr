@@ -2,27 +2,30 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for AddGeofenceSetRequestBody StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:AddGeofenceSetRequestBody
- * @subpackage Structs
+ * - type: tns:AddGeofenceSetRequestBody.
  */
 class AddGeofenceSetRequestBody extends AbstractStructBase
 {
     /**
      * The FenceSet
      * Meta informations extracted from the WSDL
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var mixed
      */
     public $FenceSet;
+
     /**
-     * Constructor method for AddGeofenceSetRequestBody
+     * Constructor method for AddGeofenceSetRequestBody.
+     *
      * @uses AddGeofenceSetRequestBody::setFenceSet()
+     *
      * @param mixed $fenceSet
      */
     public function __construct($fenceSet = null)
@@ -30,38 +33,51 @@ class AddGeofenceSetRequestBody extends AbstractStructBase
         $this
             ->setFenceSet($fenceSet);
     }
+
     /**
-     * Get FenceSet value
+     * Get FenceSet value.
+     *
      * @return mixed|null
      */
     public function getFenceSet()
     {
         return $this->FenceSet;
     }
+
     /**
-     * Set FenceSet value
+     * Set FenceSet value.
+     *
      * @param mixed $fenceSet
+     *
      * @return \StructType\AddGeofenceSetRequestBody
      */
     public function setFenceSet($fenceSet = null)
     {
         $this->FenceSet = $fenceSet;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\AddGeofenceSetRequestBody
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

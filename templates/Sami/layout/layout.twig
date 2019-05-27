@@ -1,0 +1,72 @@
+{% extends 'default/layout/layout.twig' %}
+{% from _self import element %}
+
+{% block content %}
+    <div id="content" class="row">
+        <div id="left-column" class="col-lg-3">
+            <div class="ibox float-e-margins">
+                <div class="file-manager">
+                    <div id="searchbox" class="hidden">
+                        <div class="input-group">
+                            <input type="search" placeholder="Search" class="form-control" />
+                            <span class="input-group-btn">
+                                <button type="button" class="btn btn-white" disabled="disabled">
+                                    <i class="fa fa-times"></i>
+                                </button>
+                            </span>
+                        </div>
+                        <hr />
+                    </div>
+                    {{ element(tree, project.config('default_opened_level'), 0)|replace({"'": "\\'", "\n": ''})|raw }}
+                </div>
+            </div>
+        </div>
+        <div id="right-column" class="col-lg-9">
+            {{ block('menu') }}
+            <div id="page-content">
+                {% block page_content '' %}
+            </div>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+{% endblock %}
+
+{% block menu %}
+    <div class="pull-right">
+        <a href="{{ path('classes.html') }}" class="btn btn-primary">Classes</a>
+        {% if has_namespaces %}
+            <a href="{{ path('namespaces.html') }}" class="btn btn-warning">Namespaces</a>
+        {% endif %}
+        <a href="{{ path('doc-index.html') }}" class="btn btn-info">Index</a>
+    </div>
+{% endblock %}
+
+
+{% macro element(tree, opened, depth) %}
+    {% from _self import element %}
+    <ul class="folder-list">
+        {%- for element in tree -%}
+            {% if element[2] %}
+                {% set namespacePath = namespace_path(element[1]) %}
+                {% set invalidNamespacePath = namespacePath is same as('.html')  or namespacePath is same as('../.html') %}
+                <li data-name="namespace:{{ element[1]|replace({'\\': '_'})|raw }}" {% if depth < opened %}class="opened"{% endif %}>
+                    <div style="padding-left:{{ (depth * 18)|raw }}px" class="hd">
+                        <i class="fa fa-play"></i>
+                        {% if not project.config('simulate_namespaces') %}<a href="{{ invalidNamespacePath ? '#' : namespacePath }}">{% endif %}
+                        {{ element[0]|raw }}
+                        {% if not project.config('simulate_namespaces') %}</a>{% endif %}
+                    </div>
+                    <div class="bd">
+                        {{ element(element[2], opened, depth + 1) -}}
+                    </div>
+                </li>
+            {% else %}
+                <li data-name="class:{{ (element[1].name)|replace({'\\': '_'}) }}" {% if depth < opened %}class="opened"{% endif %}>
+                    <div style="padding-left:{{ 8 + (depth * 18) }}px" class="hd leaf">
+                        <a title="{{ element[0] }}" href="{{ class_path(element[1]) }}"><i class="fa fa-file-text"></i>{{ element[0] }}</a>
+                    </div>
+                </li>
+            {% endif %}
+        {%- endfor %}
+    </ul>
+{% endmacro %}

@@ -2,21 +2,21 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for RequestHeader StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:RequestHeader
- * @subpackage Structs
+ * - type: tns:RequestHeader.
  */
 class RequestHeader extends AbstractStructBase
 {
     /**
      * The RecievedByServiceTime
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $RecievedByServiceTime;
@@ -26,14 +26,16 @@ class RequestHeader extends AbstractStructBase
      * - minOccurs: 0
      * - nillable: true
      * - pattern: [\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}
-     * - type: tns:guid
+     * - type: tns:guid.
+     *
      * @var string
      */
     public $RequestKey;
     /**
      * The SendByClientTime
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $SendByClientTime;
@@ -43,16 +45,20 @@ class RequestHeader extends AbstractStructBase
      * - minOccurs: 0
      * - nillable: true
      * - pattern: [\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}
-     * - type: tns:guid
+     * - type: tns:guid.
+     *
      * @var string
      */
     public $UserGuid;
+
     /**
-     * Constructor method for RequestHeader
+     * Constructor method for RequestHeader.
+     *
      * @uses RequestHeader::setRecievedByServiceTime()
      * @uses RequestHeader::setRequestKey()
      * @uses RequestHeader::setSendByClientTime()
      * @uses RequestHeader::setUserGuid()
+     *
      * @param string $recievedByServiceTime
      * @param string $requestKey
      * @param string $sendByClientTime
@@ -66,17 +72,22 @@ class RequestHeader extends AbstractStructBase
             ->setSendByClientTime($sendByClientTime)
             ->setUserGuid($userGuid);
     }
+
     /**
-     * Get RecievedByServiceTime value
+     * Get RecievedByServiceTime value.
+     *
      * @return string|null
      */
     public function getRecievedByServiceTime()
     {
         return $this->RecievedByServiceTime;
     }
+
     /**
-     * Set RecievedByServiceTime value
+     * Set RecievedByServiceTime value.
+     *
      * @param string $recievedByServiceTime
+     *
      * @return \StructType\RequestHeader
      */
     public function setRecievedByServiceTime($recievedByServiceTime = null)
@@ -86,19 +97,25 @@ class RequestHeader extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($recievedByServiceTime)), __LINE__);
         }
         $this->RecievedByServiceTime = $recievedByServiceTime;
+
         return $this;
     }
+
     /**
-     * Get RequestKey value
+     * Get RequestKey value.
+     *
      * @return string|null
      */
     public function getRequestKey()
     {
         return $this->RequestKey;
     }
+
     /**
-     * Set RequestKey value
+     * Set RequestKey value.
+     *
      * @param string $requestKey
+     *
      * @return \StructType\RequestHeader
      */
     public function setRequestKey($requestKey = null)
@@ -112,19 +129,25 @@ class RequestHeader extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($requestKey)), __LINE__);
         }
         $this->RequestKey = $requestKey;
+
         return $this;
     }
+
     /**
-     * Get SendByClientTime value
+     * Get SendByClientTime value.
+     *
      * @return string|null
      */
     public function getSendByClientTime()
     {
         return $this->SendByClientTime;
     }
+
     /**
-     * Set SendByClientTime value
+     * Set SendByClientTime value.
+     *
      * @param string $sendByClientTime
+     *
      * @return \StructType\RequestHeader
      */
     public function setSendByClientTime($sendByClientTime = null)
@@ -134,19 +157,25 @@ class RequestHeader extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($sendByClientTime)), __LINE__);
         }
         $this->SendByClientTime = $sendByClientTime;
+
         return $this;
     }
+
     /**
-     * Get UserGuid value
+     * Get UserGuid value.
+     *
      * @return string|null
      */
     public function getUserGuid()
     {
         return $this->UserGuid;
     }
+
     /**
-     * Set UserGuid value
+     * Set UserGuid value.
+     *
      * @param string $userGuid
+     *
      * @return \StructType\RequestHeader
      */
     public function setUserGuid($userGuid = null)
@@ -160,22 +189,30 @@ class RequestHeader extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($userGuid)), __LINE__);
         }
         $this->UserGuid = $userGuid;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\RequestHeader
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

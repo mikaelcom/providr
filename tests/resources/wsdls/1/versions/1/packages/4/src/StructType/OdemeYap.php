@@ -2,11 +2,10 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
- * This class stands for OdemeYap StructType
- * @subpackage Structs
+ * This class stands for OdemeYap StructType.
  */
 class OdemeYap extends AbstractStructBase
 {
@@ -14,7 +13,8 @@ class OdemeYap extends AbstractStructBase
      * The macId
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $macId;
@@ -22,7 +22,8 @@ class OdemeYap extends AbstractStructBase
      * The kartNo
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $kartNo;
@@ -30,7 +31,8 @@ class OdemeYap extends AbstractStructBase
      * The kullaniciAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $kullaniciAdi;
@@ -38,16 +40,20 @@ class OdemeYap extends AbstractStructBase
      * The sifre
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $sifre;
+
     /**
-     * Constructor method for OdemeYap
+     * Constructor method for OdemeYap.
+     *
      * @uses OdemeYap::setMacId()
      * @uses OdemeYap::setKartNo()
      * @uses OdemeYap::setKullaniciAdi()
      * @uses OdemeYap::setSifre()
+     *
      * @param string $macId
      * @param string $kartNo
      * @param string $kullaniciAdi
@@ -61,22 +67,27 @@ class OdemeYap extends AbstractStructBase
             ->setKullaniciAdi($kullaniciAdi)
             ->setSifre($sifre);
     }
+
     /**
      * Get macId value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getMacId()
     {
         return isset($this->macId) ? $this->macId : null;
     }
+
     /**
      * Set macId value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $macId
+     *
      * @return \StructType\OdemeYap
      */
     public function setMacId($macId = null)
@@ -90,24 +101,30 @@ class OdemeYap extends AbstractStructBase
         } else {
             $this->macId = $macId;
         }
+
         return $this;
     }
+
     /**
      * Get kartNo value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKartNo()
     {
         return isset($this->kartNo) ? $this->kartNo : null;
     }
+
     /**
      * Set kartNo value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kartNo
+     *
      * @return \StructType\OdemeYap
      */
     public function setKartNo($kartNo = null)
@@ -121,24 +138,30 @@ class OdemeYap extends AbstractStructBase
         } else {
             $this->kartNo = $kartNo;
         }
+
         return $this;
     }
+
     /**
      * Get kullaniciAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKullaniciAdi()
     {
         return isset($this->kullaniciAdi) ? $this->kullaniciAdi : null;
     }
+
     /**
      * Set kullaniciAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kullaniciAdi
+     *
      * @return \StructType\OdemeYap
      */
     public function setKullaniciAdi($kullaniciAdi = null)
@@ -152,24 +175,30 @@ class OdemeYap extends AbstractStructBase
         } else {
             $this->kullaniciAdi = $kullaniciAdi;
         }
+
         return $this;
     }
+
     /**
      * Get sifre value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSifre()
     {
         return isset($this->sifre) ? $this->sifre : null;
     }
+
     /**
      * Set sifre value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sifre
+     *
      * @return \StructType\OdemeYap
      */
     public function setSifre($sifre = null)
@@ -183,22 +212,30 @@ class OdemeYap extends AbstractStructBase
         } else {
             $this->sifre = $sifre;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\OdemeYap
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

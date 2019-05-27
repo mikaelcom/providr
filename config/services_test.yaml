@@ -1,0 +1,63 @@
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices/configuration.html#application-related-configuration
+parameters:
+    locale: 'en'
+    timezone: 'Europe/Paris'
+
+    #wsdls
+    web_directory: '%kernel.project_dir%/tests/resources/'
+    upload_directory: '%kernel.project_dir%/public/uploads'
+    wsdl_directory: 'wsdls'
+    wsdl_versions_directory: 'versions'
+    wsdl_packages_directory: 'packages'
+    sami: '%php_path% %kernel.project_dir%/src/AppBundle/Resources/sami/bin/sami.phar -q'
+
+    #emails
+    email.from_email: 'contact@providr.io'
+    email.from_name: 'Providr.IO'
+
+    # pingomatic
+    # see https://inkplant.com/code/blog-ping
+    ping_services:
+        - http://rpc.pingomatic.com
+        - http://blogsearch.google.com/ping/RPC2
+        - http://rpc.weblogs.com/RPC2
+        - http://services.newsgator.com/ngws/xmlrpcping.aspx
+        - http://xping.pubsub.com/ping/
+        - http://www.blogpeople.net/servlet/weblogUpdates
+
+    # Payment methods
+    payment.methods: ['stripe','paypal']
+    payment.periodicities: ['monthly','yearly']
+    payment.periodicities_factor: [1,12]
+
+    # Product
+    product_version: '2.0.3'
+
+    # GA
+    ga.id: '%env(GA_ID)%'
+
+    # ES
+    es_host: '%env(ES_HOST)%'
+    es_password: '%env(ES_PASSWORD)%'
+    es_enabled: '%env(ES_ENABLED)%'
+
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+        public: true
+
+    providr.basic_wsdl_file_test:
+        class: AppBundle\File\WsdlFile
+        arguments: ['%web_directory%','%wsdl_directory%']
+    providr.basic_wsdl_version_file_test:
+        class: AppBundle\File\WsdlVersionFile
+        arguments: ['%web_directory%','%wsdl_versions_directory%']
+    providr.basic_wsdl_package_file_test:
+        class: AppBundle\File\WsdlPackageFile
+        arguments: ['%web_directory%','%wsdl_packages_directory%']

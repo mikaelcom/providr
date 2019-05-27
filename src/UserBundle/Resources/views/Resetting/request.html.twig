@@ -1,9 +1,0 @@
-{% extends "UserBundle:Layouts:base.html.twig" %}
-
-{% trans_default_domain 'FOSUserBundle' %}
-
-{% block title %}{{ 'page.request_new_password_title'|trans }} - {{ parent() }}{% endblock %}
-
-{% block content %}
-    {% include "UserBundle:Resetting:request_content.html.twig" %}
-{% endblock content %}

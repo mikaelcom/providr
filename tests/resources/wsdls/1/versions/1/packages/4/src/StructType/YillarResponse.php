@@ -2,21 +2,21 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for YillarResponse StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:YillarResponse
- * @subpackage Structs
+ * - type: tns:YillarResponse.
  */
 class YillarResponse extends AbstractStructBase
 {
     /**
      * The ID
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $ID;
@@ -24,14 +24,16 @@ class YillarResponse extends AbstractStructBase
      * The aktifDonemID
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var int
      */
     public $aktifDonemID;
     /**
      * The alive
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var bool
      */
     public $alive;
@@ -39,7 +41,8 @@ class YillarResponse extends AbstractStructBase
      * The devamsizlikSaati
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var int
      */
     public $devamsizlikSaati;
@@ -49,28 +52,32 @@ class YillarResponse extends AbstractStructBase
      * - minOccurs: 0
      * - nillable: true
      * - pattern: [\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}
-     * - type: tns:guid
+     * - type: tns:guid.
+     *
      * @var string
      */
     public $guid;
     /**
      * The status
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var bool
      */
     public $status;
     /**
      * The yil1
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $yil1;
     /**
      * The yil2
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $yil2;
@@ -78,12 +85,15 @@ class YillarResponse extends AbstractStructBase
      * The yilAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $yilAdi;
+
     /**
-     * Constructor method for YillarResponse
+     * Constructor method for YillarResponse.
+     *
      * @uses YillarResponse::setID()
      * @uses YillarResponse::setAktifDonemID()
      * @uses YillarResponse::setAlive()
@@ -93,14 +103,15 @@ class YillarResponse extends AbstractStructBase
      * @uses YillarResponse::setYil1()
      * @uses YillarResponse::setYil2()
      * @uses YillarResponse::setYilAdi()
-     * @param int $iD
-     * @param int $aktifDonemID
-     * @param bool $alive
-     * @param int $devamsizlikSaati
+     *
+     * @param int    $iD
+     * @param int    $aktifDonemID
+     * @param bool   $alive
+     * @param int    $devamsizlikSaati
      * @param string $guid
-     * @param bool $status
-     * @param int $yil1
-     * @param int $yil2
+     * @param bool   $status
+     * @param int    $yil1
+     * @param int    $yil2
      * @param string $yilAdi
      */
     public function __construct($iD = null, $aktifDonemID = null, $alive = null, $devamsizlikSaati = null, $guid = null, $status = null, $yil1 = null, $yil2 = null, $yilAdi = null)
@@ -116,17 +127,22 @@ class YillarResponse extends AbstractStructBase
             ->setYil2($yil2)
             ->setYilAdi($yilAdi);
     }
+
     /**
-     * Get ID value
+     * Get ID value.
+     *
      * @return int|null
      */
     public function getID()
     {
         return $this->ID;
     }
+
     /**
-     * Set ID value
+     * Set ID value.
+     *
      * @param int $iD
+     *
      * @return \StructType\YillarResponse
      */
     public function setID($iD = null)
@@ -136,24 +152,30 @@ class YillarResponse extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($iD)), __LINE__);
         }
         $this->ID = $iD;
+
         return $this;
     }
+
     /**
      * Get aktifDonemID value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return int|null
      */
     public function getAktifDonemID()
     {
         return isset($this->aktifDonemID) ? $this->aktifDonemID : null;
     }
+
     /**
      * Set aktifDonemID value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param int $aktifDonemID
+     *
      * @return \StructType\YillarResponse
      */
     public function setAktifDonemID($aktifDonemID = null)
@@ -167,42 +189,54 @@ class YillarResponse extends AbstractStructBase
         } else {
             $this->aktifDonemID = $aktifDonemID;
         }
+
         return $this;
     }
+
     /**
-     * Get alive value
+     * Get alive value.
+     *
      * @return bool|null
      */
     public function getAlive()
     {
         return $this->alive;
     }
+
     /**
-     * Set alive value
+     * Set alive value.
+     *
      * @param bool $alive
+     *
      * @return \StructType\YillarResponse
      */
     public function setAlive($alive = null)
     {
         $this->alive = $alive;
+
         return $this;
     }
+
     /**
      * Get devamsizlikSaati value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return int|null
      */
     public function getDevamsizlikSaati()
     {
         return isset($this->devamsizlikSaati) ? $this->devamsizlikSaati : null;
     }
+
     /**
      * Set devamsizlikSaati value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param int $devamsizlikSaati
+     *
      * @return \StructType\YillarResponse
      */
     public function setDevamsizlikSaati($devamsizlikSaati = null)
@@ -216,19 +250,25 @@ class YillarResponse extends AbstractStructBase
         } else {
             $this->devamsizlikSaati = $devamsizlikSaati;
         }
+
         return $this;
     }
+
     /**
-     * Get guid value
+     * Get guid value.
+     *
      * @return string|null
      */
     public function getGuid()
     {
         return $this->guid;
     }
+
     /**
-     * Set guid value
+     * Set guid value.
+     *
      * @param string $guid
+     *
      * @return \StructType\YillarResponse
      */
     public function setGuid($guid = null)
@@ -242,37 +282,49 @@ class YillarResponse extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($guid)), __LINE__);
         }
         $this->guid = $guid;
+
         return $this;
     }
+
     /**
-     * Get status value
+     * Get status value.
+     *
      * @return bool|null
      */
     public function getStatus()
     {
         return $this->status;
     }
+
     /**
-     * Set status value
+     * Set status value.
+     *
      * @param bool $status
+     *
      * @return \StructType\YillarResponse
      */
     public function setStatus($status = null)
     {
         $this->status = $status;
+
         return $this;
     }
+
     /**
-     * Get yil1 value
+     * Get yil1 value.
+     *
      * @return int|null
      */
     public function getYil1()
     {
         return $this->yil1;
     }
+
     /**
-     * Set yil1 value
+     * Set yil1 value.
+     *
      * @param int $yil1
+     *
      * @return \StructType\YillarResponse
      */
     public function setYil1($yil1 = null)
@@ -282,19 +334,25 @@ class YillarResponse extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($yil1)), __LINE__);
         }
         $this->yil1 = $yil1;
+
         return $this;
     }
+
     /**
-     * Get yil2 value
+     * Get yil2 value.
+     *
      * @return int|null
      */
     public function getYil2()
     {
         return $this->yil2;
     }
+
     /**
-     * Set yil2 value
+     * Set yil2 value.
+     *
      * @param int $yil2
+     *
      * @return \StructType\YillarResponse
      */
     public function setYil2($yil2 = null)
@@ -304,24 +362,30 @@ class YillarResponse extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($yil2)), __LINE__);
         }
         $this->yil2 = $yil2;
+
         return $this;
     }
+
     /**
      * Get yilAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getYilAdi()
     {
         return isset($this->yilAdi) ? $this->yilAdi : null;
     }
+
     /**
      * Set yilAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $yilAdi
+     *
      * @return \StructType\YillarResponse
      */
     public function setYilAdi($yilAdi = null)
@@ -335,22 +399,30 @@ class YillarResponse extends AbstractStructBase
         } else {
             $this->yilAdi = $yilAdi;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\YillarResponse
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

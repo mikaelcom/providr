@@ -2,14 +2,14 @@
 
 namespace Capture\StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for ProfileType StructType
  * Meta informations extracted from the WSDL
  * - documentation: A profile used by a FIMS media service to perform a job on media content. For example, it may represent the profile of a transfer media service for transferring media content and, as such, may specify the media format to be produced
  * in output. The profile provides a mechanism to specify service-provider-specific information for each operation.
- * @subpackage Structs
+ *
  * @author WsdlToPhp <contact@wsdltophp.com>
  */
 abstract class ProfileType extends ResourceType
@@ -19,7 +19,8 @@ abstract class ProfileType extends ResourceType
      * Meta informations extracted from the WSDL
      * - documentation: Details of the service that has been selected to execute this profile. | Optional | Optional
      * - maxOccurs: 1
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\ServiceType
      */
     public $service;
@@ -27,7 +28,8 @@ abstract class ProfileType extends ResourceType
      * The name
      * Meta informations extracted from the WSDL
      * - documentation: Name of the profile. | Optional | Optional
-     * - use: optional
+     * - use: optional.
+     *
      * @var string
      */
     public $name;
@@ -35,18 +37,22 @@ abstract class ProfileType extends ResourceType
      * The description
      * Meta informations extracted from the WSDL
      * - documentation: Description of the profile. | Optional | Optional
-     * - use: optional
+     * - use: optional.
+     *
      * @var string
      */
     public $description;
+
     /**
-     * Constructor method for ProfileType
+     * Constructor method for ProfileType.
+     *
      * @uses ProfileType::setService()
      * @uses ProfileType::setName()
      * @uses ProfileType::setDescription()
+     *
      * @param \Capture\StructType\ServiceType $service
-     * @param string $name
-     * @param string $description
+     * @param string                          $name
+     * @param string                          $description
      */
     public function __construct(\Capture\StructType\ServiceType $service = null, $name = null, $description = null)
     {
@@ -55,35 +61,46 @@ abstract class ProfileType extends ResourceType
             ->setName($name)
             ->setDescription($description);
     }
+
     /**
-     * Get service value
+     * Get service value.
+     *
      * @return \Capture\StructType\ServiceType|null
      */
     public function getService()
     {
         return $this->service;
     }
+
     /**
-     * Set service value
+     * Set service value.
+     *
      * @param \Capture\StructType\ServiceType $service
+     *
      * @return \Capture\StructType\ProfileType
      */
     public function setService(\Capture\StructType\ServiceType $service = null)
     {
         $this->service = $service;
+
         return $this;
     }
+
     /**
-     * Get name value
+     * Get name value.
+     *
      * @return string|null
      */
     public function getName()
     {
         return $this->name;
     }
+
     /**
-     * Set name value
+     * Set name value.
+     *
      * @param string $name
+     *
      * @return \Capture\StructType\ProfileType
      */
     public function setName($name = null)
@@ -93,19 +110,25 @@ abstract class ProfileType extends ResourceType
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($name)), __LINE__);
         }
         $this->name = $name;
+
         return $this;
     }
+
     /**
-     * Get description value
+     * Get description value.
+     *
      * @return string|null
      */
     public function getDescription()
     {
         return $this->description;
     }
+
     /**
-     * Set description value
+     * Set description value.
+     *
      * @param string $description
+     *
      * @return \Capture\StructType\ProfileType
      */
     public function setDescription($description = null)
@@ -115,22 +138,30 @@ abstract class ProfileType extends ResourceType
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($description)), __LINE__);
         }
         $this->description = $description;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \Capture\StructType\ProfileType
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

@@ -1,7 +1,0 @@
-services:
-    # request for password reset for an unknown user
-    providr.user.send_password_reset:
-        class: UserBundle\EventListener\UserListener
-        arguments: ['@service_container']
-        tags:
-            - { name: "kernel.event_listener", event: "fos_user.resetting.send_email.initialize", method: "onResettingSendEmailInitialize" }

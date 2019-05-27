@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for HaliSahaRezervasyonDetayRequest StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:HaliSahaRezervasyonDetayRequest
- * @subpackage Structs
+ * - type: tns:HaliSahaRezervasyonDetayRequest.
  */
 class HaliSahaRezervasyonDetayRequest extends RequestBase
 {
@@ -17,14 +16,16 @@ class HaliSahaRezervasyonDetayRequest extends RequestBase
      * The KullaniciAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KullaniciAdi;
     /**
      * The RezervID
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $RezervID;
@@ -32,17 +33,21 @@ class HaliSahaRezervasyonDetayRequest extends RequestBase
      * The Sifre
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Sifre;
+
     /**
-     * Constructor method for HaliSahaRezervasyonDetayRequest
+     * Constructor method for HaliSahaRezervasyonDetayRequest.
+     *
      * @uses HaliSahaRezervasyonDetayRequest::setKullaniciAdi()
      * @uses HaliSahaRezervasyonDetayRequest::setRezervID()
      * @uses HaliSahaRezervasyonDetayRequest::setSifre()
+     *
      * @param string $kullaniciAdi
-     * @param int $rezervID
+     * @param int    $rezervID
      * @param string $sifre
      */
     public function __construct($kullaniciAdi = null, $rezervID = null, $sifre = null)
@@ -52,22 +57,27 @@ class HaliSahaRezervasyonDetayRequest extends RequestBase
             ->setRezervID($rezervID)
             ->setSifre($sifre);
     }
+
     /**
      * Get KullaniciAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKullaniciAdi()
     {
         return isset($this->KullaniciAdi) ? $this->KullaniciAdi : null;
     }
+
     /**
      * Set KullaniciAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kullaniciAdi
+     *
      * @return \StructType\HaliSahaRezervasyonDetayRequest
      */
     public function setKullaniciAdi($kullaniciAdi = null)
@@ -81,19 +91,25 @@ class HaliSahaRezervasyonDetayRequest extends RequestBase
         } else {
             $this->KullaniciAdi = $kullaniciAdi;
         }
+
         return $this;
     }
+
     /**
-     * Get RezervID value
+     * Get RezervID value.
+     *
      * @return int|null
      */
     public function getRezervID()
     {
         return $this->RezervID;
     }
+
     /**
-     * Set RezervID value
+     * Set RezervID value.
+     *
      * @param int $rezervID
+     *
      * @return \StructType\HaliSahaRezervasyonDetayRequest
      */
     public function setRezervID($rezervID = null)
@@ -103,24 +119,30 @@ class HaliSahaRezervasyonDetayRequest extends RequestBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($rezervID)), __LINE__);
         }
         $this->RezervID = $rezervID;
+
         return $this;
     }
+
     /**
      * Get Sifre value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSifre()
     {
         return isset($this->Sifre) ? $this->Sifre : null;
     }
+
     /**
      * Set Sifre value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sifre
+     *
      * @return \StructType\HaliSahaRezervasyonDetayRequest
      */
     public function setSifre($sifre = null)
@@ -134,22 +156,30 @@ class HaliSahaRezervasyonDetayRequest extends RequestBase
         } else {
             $this->Sifre = $sifre;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\HaliSahaRezervasyonDetayRequest
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

@@ -2,21 +2,21 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for GoogleOrgUnitRequest StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:GoogleOrgUnitRequest
- * @subpackage Structs
+ * - type: tns:GoogleOrgUnitRequest.
  */
 class GoogleOrgUnitRequest extends RequestBase
 {
     /**
      * The BirimId
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $BirimId;
@@ -24,7 +24,8 @@ class GoogleOrgUnitRequest extends RequestBase
      * The KullaniciAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KullaniciAdi;
@@ -32,7 +33,8 @@ class GoogleOrgUnitRequest extends RequestBase
      * The Name
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Name;
@@ -40,7 +42,8 @@ class GoogleOrgUnitRequest extends RequestBase
      * The ParentOrgUnitPath
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ParentOrgUnitPath;
@@ -48,18 +51,22 @@ class GoogleOrgUnitRequest extends RequestBase
      * The Sifre
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Sifre;
+
     /**
-     * Constructor method for GoogleOrgUnitRequest
+     * Constructor method for GoogleOrgUnitRequest.
+     *
      * @uses GoogleOrgUnitRequest::setBirimId()
      * @uses GoogleOrgUnitRequest::setKullaniciAdi()
      * @uses GoogleOrgUnitRequest::setName()
      * @uses GoogleOrgUnitRequest::setParentOrgUnitPath()
      * @uses GoogleOrgUnitRequest::setSifre()
-     * @param int $birimId
+     *
+     * @param int    $birimId
      * @param string $kullaniciAdi
      * @param string $name
      * @param string $parentOrgUnitPath
@@ -74,17 +81,22 @@ class GoogleOrgUnitRequest extends RequestBase
             ->setParentOrgUnitPath($parentOrgUnitPath)
             ->setSifre($sifre);
     }
+
     /**
-     * Get BirimId value
+     * Get BirimId value.
+     *
      * @return int|null
      */
     public function getBirimId()
     {
         return $this->BirimId;
     }
+
     /**
-     * Set BirimId value
+     * Set BirimId value.
+     *
      * @param int $birimId
+     *
      * @return \StructType\GoogleOrgUnitRequest
      */
     public function setBirimId($birimId = null)
@@ -94,24 +106,30 @@ class GoogleOrgUnitRequest extends RequestBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($birimId)), __LINE__);
         }
         $this->BirimId = $birimId;
+
         return $this;
     }
+
     /**
      * Get KullaniciAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKullaniciAdi()
     {
         return isset($this->KullaniciAdi) ? $this->KullaniciAdi : null;
     }
+
     /**
      * Set KullaniciAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kullaniciAdi
+     *
      * @return \StructType\GoogleOrgUnitRequest
      */
     public function setKullaniciAdi($kullaniciAdi = null)
@@ -125,24 +143,30 @@ class GoogleOrgUnitRequest extends RequestBase
         } else {
             $this->KullaniciAdi = $kullaniciAdi;
         }
+
         return $this;
     }
+
     /**
      * Get Name value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getName()
     {
         return isset($this->Name) ? $this->Name : null;
     }
+
     /**
      * Set Name value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $name
+     *
      * @return \StructType\GoogleOrgUnitRequest
      */
     public function setName($name = null)
@@ -156,24 +180,30 @@ class GoogleOrgUnitRequest extends RequestBase
         } else {
             $this->Name = $name;
         }
+
         return $this;
     }
+
     /**
      * Get ParentOrgUnitPath value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getParentOrgUnitPath()
     {
         return isset($this->ParentOrgUnitPath) ? $this->ParentOrgUnitPath : null;
     }
+
     /**
      * Set ParentOrgUnitPath value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $parentOrgUnitPath
+     *
      * @return \StructType\GoogleOrgUnitRequest
      */
     public function setParentOrgUnitPath($parentOrgUnitPath = null)
@@ -187,24 +217,30 @@ class GoogleOrgUnitRequest extends RequestBase
         } else {
             $this->ParentOrgUnitPath = $parentOrgUnitPath;
         }
+
         return $this;
     }
+
     /**
      * Get Sifre value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSifre()
     {
         return isset($this->Sifre) ? $this->Sifre : null;
     }
+
     /**
      * Set Sifre value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sifre
+     *
      * @return \StructType\GoogleOrgUnitRequest
      */
     public function setSifre($sifre = null)
@@ -218,22 +254,30 @@ class GoogleOrgUnitRequest extends RequestBase
         } else {
             $this->Sifre = $sifre;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\GoogleOrgUnitRequest
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

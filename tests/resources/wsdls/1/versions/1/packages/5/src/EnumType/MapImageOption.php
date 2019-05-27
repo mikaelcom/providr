@@ -6,41 +6,50 @@ namespace EnumType;
  * This class stands for MapImageOption EnumType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:MapImageOption
- * @subpackage Enumerations
+ * - type: tns:MapImageOption.
  */
 class MapImageOption
 {
     /**
-     * Constant for value 'Both'
+     * Constant for value 'Both'.
+     *
      * @return string 'Both'
      */
     const VALUE_BOTH = 'Both';
     /**
-     * Constant for value 'Background'
+     * Constant for value 'Background'.
+     *
      * @return string 'Background'
      */
     const VALUE_BACKGROUND = 'Background';
     /**
-     * Constant for value 'Foreground'
+     * Constant for value 'Foreground'.
+     *
      * @return string 'Foreground'
      */
     const VALUE_FOREGROUND = 'Foreground';
+
     /**
-     * Return true if value is allowed
+     * Return true if value is allowed.
+     *
      * @uses self::getValidValues()
+     *
      * @param mixed $value value
+     *
      * @return bool true|false
      */
     public static function valueIsValid($value)
     {
-        return ($value === null) || in_array($value, self::getValidValues(), true);
+        return (null === $value) || in_array($value, self::getValidValues(), true);
     }
+
     /**
-     * Return allowed values
+     * Return allowed values.
+     *
      * @uses self::VALUE_BOTH
      * @uses self::VALUE_BACKGROUND
      * @uses self::VALUE_FOREGROUND
+     *
      * @return string[]
      */
     public static function getValidValues()
@@ -51,8 +60,10 @@ class MapImageOption
             self::VALUE_FOREGROUND,
         ];
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

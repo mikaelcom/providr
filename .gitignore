@@ -13,19 +13,39 @@
 !var/sessions/.gitkeep
 !var/SymfonyRequirements.php
 /vendor/
-/web/bundles/
 .buildpath
 .project
 .settings
 .rocketeer/logs
-composer.phar
-web/assets/vendor/*
-web/assetic
-web/js
-web/css
-/web/wsdls/*
-!/web/wsdls/.htaccess
-/web/uploads/*
-!/web/uploads/.htaccess
+/public/wsdls/*
+!/public/wsdls/.htaccess
+/public/uploads/*
+!/public/uploads/.htaccess
 code-coverage/
 .idea
+.env
+.env.test
+
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> symfony/webpack-encore-bundle ###
+/node_modules/
+npm-debug.log
+yarn-error.log
+###< symfony/webpack-encore-bundle ###
+
+###> friendsofphp/php-cs-fixer ###
+/.php_cs
+/.php_cs.cache
+###< friendsofphp/php-cs-fixer ###
+
+###> symfony/phpunit-bridge ###
+.phpunit
+/phpunit.xml
+###< symfony/phpunit-bridge ###

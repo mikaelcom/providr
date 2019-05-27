@@ -2,11 +2,10 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
- * This class stands for GetGorevlendirmeMaddeleriResponse StructType
- * @subpackage Structs
+ * This class stands for GetGorevlendirmeMaddeleriResponse StructType.
  */
 class GetGorevlendirmeMaddeleriResponse extends AbstractStructBase
 {
@@ -14,13 +13,17 @@ class GetGorevlendirmeMaddeleriResponse extends AbstractStructBase
      * The GetGorevlendirmeMaddeleriResult
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\GorevlendirmeMaddeleriResponse
      */
     public $GetGorevlendirmeMaddeleriResult;
+
     /**
-     * Constructor method for GetGorevlendirmeMaddeleriResponse
+     * Constructor method for GetGorevlendirmeMaddeleriResponse.
+     *
      * @uses GetGorevlendirmeMaddeleriResponse::setGetGorevlendirmeMaddeleriResult()
+     *
      * @param \StructType\GorevlendirmeMaddeleriResponse $getGorevlendirmeMaddeleriResult
      */
     public function __construct(\StructType\GorevlendirmeMaddeleriResponse $getGorevlendirmeMaddeleriResult = null)
@@ -28,22 +31,27 @@ class GetGorevlendirmeMaddeleriResponse extends AbstractStructBase
         $this
             ->setGetGorevlendirmeMaddeleriResult($getGorevlendirmeMaddeleriResult);
     }
+
     /**
      * Get GetGorevlendirmeMaddeleriResult value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\GorevlendirmeMaddeleriResponse|null
      */
     public function getGetGorevlendirmeMaddeleriResult()
     {
         return isset($this->GetGorevlendirmeMaddeleriResult) ? $this->GetGorevlendirmeMaddeleriResult : null;
     }
+
     /**
      * Set GetGorevlendirmeMaddeleriResult value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\GorevlendirmeMaddeleriResponse $getGorevlendirmeMaddeleriResult
+     *
      * @return \StructType\GetGorevlendirmeMaddeleriResponse
      */
     public function setGetGorevlendirmeMaddeleriResult(\StructType\GorevlendirmeMaddeleriResponse $getGorevlendirmeMaddeleriResult = null)
@@ -53,22 +61,30 @@ class GetGorevlendirmeMaddeleriResponse extends AbstractStructBase
         } else {
             $this->GetGorevlendirmeMaddeleriResult = $getGorevlendirmeMaddeleriResult;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\GetGorevlendirmeMaddeleriResponse
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

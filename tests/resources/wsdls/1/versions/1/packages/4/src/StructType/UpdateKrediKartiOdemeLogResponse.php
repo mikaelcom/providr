@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for UpdateKrediKartiOdemeLogResponse StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:UpdateKrediKartiOdemeLogResponse
- * @subpackage Structs
+ * - type: tns:UpdateKrediKartiOdemeLogResponse.
  */
 class UpdateKrediKartiOdemeLogResponse extends ResponseBase
 {
@@ -17,7 +16,8 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
      * The adSoyad
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $adSoyad;
@@ -25,7 +25,8 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
      * The baslangicTarihi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $baslangicTarihi;
@@ -33,7 +34,8 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
      * The bitisTarihi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $bitisTarihi;
@@ -41,14 +43,16 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
      * The hataMesaji
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $hataMesaji;
     /**
      * The kayitBasarilimi
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var bool
      */
     public $kayitBasarilimi;
@@ -56,7 +60,8 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
      * The rezervasyonAktiviteID
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $rezervasyonAktiviteID;
@@ -64,7 +69,8 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
      * The rezervasyonUygulamaID
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $rezervasyonUygulamaID;
@@ -72,7 +78,8 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
      * The tcKimlik
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $tcKimlik;
@@ -80,7 +87,8 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
      * The toplamTutar
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $toplamTutar;
@@ -88,7 +96,8 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
      * The tutar
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $tutar;
@@ -96,12 +105,15 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
      * The UpdateKrediKartiOdemeLogResult
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\UpdateKrediKartiOdemeLogResponse
      */
     public $UpdateKrediKartiOdemeLogResult;
+
     /**
-     * Constructor method for UpdateKrediKartiOdemeLogResponse
+     * Constructor method for UpdateKrediKartiOdemeLogResponse.
+     *
      * @uses UpdateKrediKartiOdemeLogResponse::setAdSoyad()
      * @uses UpdateKrediKartiOdemeLogResponse::setBaslangicTarihi()
      * @uses UpdateKrediKartiOdemeLogResponse::setBitisTarihi()
@@ -113,16 +125,17 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
      * @uses UpdateKrediKartiOdemeLogResponse::setToplamTutar()
      * @uses UpdateKrediKartiOdemeLogResponse::setTutar()
      * @uses UpdateKrediKartiOdemeLogResponse::setUpdateKrediKartiOdemeLogResult()
-     * @param string $adSoyad
-     * @param string $baslangicTarihi
-     * @param string $bitisTarihi
-     * @param string $hataMesaji
-     * @param bool $kayitBasarilimi
-     * @param string $rezervasyonAktiviteID
-     * @param string $rezervasyonUygulamaID
-     * @param string $tcKimlik
-     * @param string $toplamTutar
-     * @param string $tutar
+     *
+     * @param string                                       $adSoyad
+     * @param string                                       $baslangicTarihi
+     * @param string                                       $bitisTarihi
+     * @param string                                       $hataMesaji
+     * @param bool                                         $kayitBasarilimi
+     * @param string                                       $rezervasyonAktiviteID
+     * @param string                                       $rezervasyonUygulamaID
+     * @param string                                       $tcKimlik
+     * @param string                                       $toplamTutar
+     * @param string                                       $tutar
      * @param \StructType\UpdateKrediKartiOdemeLogResponse $updateKrediKartiOdemeLogResult
      */
     public function __construct($adSoyad = null, $baslangicTarihi = null, $bitisTarihi = null, $hataMesaji = null, $kayitBasarilimi = null, $rezervasyonAktiviteID = null, $rezervasyonUygulamaID = null, $tcKimlik = null, $toplamTutar = null, $tutar = null, \StructType\UpdateKrediKartiOdemeLogResponse $updateKrediKartiOdemeLogResult = null)
@@ -140,22 +153,27 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
             ->setTutar($tutar)
             ->setUpdateKrediKartiOdemeLogResult($updateKrediKartiOdemeLogResult);
     }
+
     /**
      * Get adSoyad value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getAdSoyad()
     {
         return isset($this->adSoyad) ? $this->adSoyad : null;
     }
+
     /**
      * Set adSoyad value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $adSoyad
+     *
      * @return \StructType\UpdateKrediKartiOdemeLogResponse
      */
     public function setAdSoyad($adSoyad = null)
@@ -169,24 +187,30 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
         } else {
             $this->adSoyad = $adSoyad;
         }
+
         return $this;
     }
+
     /**
      * Get baslangicTarihi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBaslangicTarihi()
     {
         return isset($this->baslangicTarihi) ? $this->baslangicTarihi : null;
     }
+
     /**
      * Set baslangicTarihi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $baslangicTarihi
+     *
      * @return \StructType\UpdateKrediKartiOdemeLogResponse
      */
     public function setBaslangicTarihi($baslangicTarihi = null)
@@ -200,24 +224,30 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
         } else {
             $this->baslangicTarihi = $baslangicTarihi;
         }
+
         return $this;
     }
+
     /**
      * Get bitisTarihi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBitisTarihi()
     {
         return isset($this->bitisTarihi) ? $this->bitisTarihi : null;
     }
+
     /**
      * Set bitisTarihi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $bitisTarihi
+     *
      * @return \StructType\UpdateKrediKartiOdemeLogResponse
      */
     public function setBitisTarihi($bitisTarihi = null)
@@ -231,24 +261,30 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
         } else {
             $this->bitisTarihi = $bitisTarihi;
         }
+
         return $this;
     }
+
     /**
      * Get hataMesaji value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getHataMesaji()
     {
         return isset($this->hataMesaji) ? $this->hataMesaji : null;
     }
+
     /**
      * Set hataMesaji value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $hataMesaji
+     *
      * @return \StructType\UpdateKrediKartiOdemeLogResponse
      */
     public function setHataMesaji($hataMesaji = null)
@@ -262,42 +298,54 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
         } else {
             $this->hataMesaji = $hataMesaji;
         }
+
         return $this;
     }
+
     /**
-     * Get kayitBasarilimi value
+     * Get kayitBasarilimi value.
+     *
      * @return bool|null
      */
     public function getKayitBasarilimi()
     {
         return $this->kayitBasarilimi;
     }
+
     /**
-     * Set kayitBasarilimi value
+     * Set kayitBasarilimi value.
+     *
      * @param bool $kayitBasarilimi
+     *
      * @return \StructType\UpdateKrediKartiOdemeLogResponse
      */
     public function setKayitBasarilimi($kayitBasarilimi = null)
     {
         $this->kayitBasarilimi = $kayitBasarilimi;
+
         return $this;
     }
+
     /**
      * Get rezervasyonAktiviteID value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getRezervasyonAktiviteID()
     {
         return isset($this->rezervasyonAktiviteID) ? $this->rezervasyonAktiviteID : null;
     }
+
     /**
      * Set rezervasyonAktiviteID value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $rezervasyonAktiviteID
+     *
      * @return \StructType\UpdateKrediKartiOdemeLogResponse
      */
     public function setRezervasyonAktiviteID($rezervasyonAktiviteID = null)
@@ -311,24 +359,30 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
         } else {
             $this->rezervasyonAktiviteID = $rezervasyonAktiviteID;
         }
+
         return $this;
     }
+
     /**
      * Get rezervasyonUygulamaID value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getRezervasyonUygulamaID()
     {
         return isset($this->rezervasyonUygulamaID) ? $this->rezervasyonUygulamaID : null;
     }
+
     /**
      * Set rezervasyonUygulamaID value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $rezervasyonUygulamaID
+     *
      * @return \StructType\UpdateKrediKartiOdemeLogResponse
      */
     public function setRezervasyonUygulamaID($rezervasyonUygulamaID = null)
@@ -342,24 +396,30 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
         } else {
             $this->rezervasyonUygulamaID = $rezervasyonUygulamaID;
         }
+
         return $this;
     }
+
     /**
      * Get tcKimlik value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTcKimlik()
     {
         return isset($this->tcKimlik) ? $this->tcKimlik : null;
     }
+
     /**
      * Set tcKimlik value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tcKimlik
+     *
      * @return \StructType\UpdateKrediKartiOdemeLogResponse
      */
     public function setTcKimlik($tcKimlik = null)
@@ -373,24 +433,30 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
         } else {
             $this->tcKimlik = $tcKimlik;
         }
+
         return $this;
     }
+
     /**
      * Get toplamTutar value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getToplamTutar()
     {
         return isset($this->toplamTutar) ? $this->toplamTutar : null;
     }
+
     /**
      * Set toplamTutar value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $toplamTutar
+     *
      * @return \StructType\UpdateKrediKartiOdemeLogResponse
      */
     public function setToplamTutar($toplamTutar = null)
@@ -404,24 +470,30 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
         } else {
             $this->toplamTutar = $toplamTutar;
         }
+
         return $this;
     }
+
     /**
      * Get tutar value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTutar()
     {
         return isset($this->tutar) ? $this->tutar : null;
     }
+
     /**
      * Set tutar value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tutar
+     *
      * @return \StructType\UpdateKrediKartiOdemeLogResponse
      */
     public function setTutar($tutar = null)
@@ -435,24 +507,30 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
         } else {
             $this->tutar = $tutar;
         }
+
         return $this;
     }
+
     /**
      * Get UpdateKrediKartiOdemeLogResult value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\UpdateKrediKartiOdemeLogResponse|null
      */
     public function getUpdateKrediKartiOdemeLogResult()
     {
         return isset($this->UpdateKrediKartiOdemeLogResult) ? $this->UpdateKrediKartiOdemeLogResult : null;
     }
+
     /**
      * Set UpdateKrediKartiOdemeLogResult value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \StructType\UpdateKrediKartiOdemeLogResponse $updateKrediKartiOdemeLogResult
+     *
      * @return \StructType\UpdateKrediKartiOdemeLogResponse
      */
     public function setUpdateKrediKartiOdemeLogResult(\StructType\UpdateKrediKartiOdemeLogResponse $updateKrediKartiOdemeLogResult = null)
@@ -462,22 +540,30 @@ class UpdateKrediKartiOdemeLogResponse extends ResponseBase
         } else {
             $this->UpdateKrediKartiOdemeLogResult = $updateKrediKartiOdemeLogResult;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\UpdateKrediKartiOdemeLogResponse
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

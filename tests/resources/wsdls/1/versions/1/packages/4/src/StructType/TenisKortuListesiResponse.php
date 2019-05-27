@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for TenisKortuListesiResponse StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:TenisKortuListesiResponse
- * @subpackage Structs
+ * - type: tns:TenisKortuListesiResponse.
  */
 class TenisKortuListesiResponse extends AbstractStructBase
 {
@@ -17,14 +16,16 @@ class TenisKortuListesiResponse extends AbstractStructBase
      * The mekanBaslik
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $mekanBaslik;
     /**
      * The mekanID
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $mekanID;
@@ -32,27 +33,32 @@ class TenisKortuListesiResponse extends AbstractStructBase
      * The tenisKortuBaslik
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $tenisKortuBaslik;
     /**
      * The tenisKortuID
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $tenisKortuID;
+
     /**
-     * Constructor method for TenisKortuListesiResponse
+     * Constructor method for TenisKortuListesiResponse.
+     *
      * @uses TenisKortuListesiResponse::setMekanBaslik()
      * @uses TenisKortuListesiResponse::setMekanID()
      * @uses TenisKortuListesiResponse::setTenisKortuBaslik()
      * @uses TenisKortuListesiResponse::setTenisKortuID()
+     *
      * @param string $mekanBaslik
-     * @param int $mekanID
+     * @param int    $mekanID
      * @param string $tenisKortuBaslik
-     * @param int $tenisKortuID
+     * @param int    $tenisKortuID
      */
     public function __construct($mekanBaslik = null, $mekanID = null, $tenisKortuBaslik = null, $tenisKortuID = null)
     {
@@ -62,22 +68,27 @@ class TenisKortuListesiResponse extends AbstractStructBase
             ->setTenisKortuBaslik($tenisKortuBaslik)
             ->setTenisKortuID($tenisKortuID);
     }
+
     /**
      * Get mekanBaslik value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getMekanBaslik()
     {
         return isset($this->mekanBaslik) ? $this->mekanBaslik : null;
     }
+
     /**
      * Set mekanBaslik value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $mekanBaslik
+     *
      * @return \StructType\TenisKortuListesiResponse
      */
     public function setMekanBaslik($mekanBaslik = null)
@@ -91,19 +102,25 @@ class TenisKortuListesiResponse extends AbstractStructBase
         } else {
             $this->mekanBaslik = $mekanBaslik;
         }
+
         return $this;
     }
+
     /**
-     * Get mekanID value
+     * Get mekanID value.
+     *
      * @return int|null
      */
     public function getMekanID()
     {
         return $this->mekanID;
     }
+
     /**
-     * Set mekanID value
+     * Set mekanID value.
+     *
      * @param int $mekanID
+     *
      * @return \StructType\TenisKortuListesiResponse
      */
     public function setMekanID($mekanID = null)
@@ -113,24 +130,30 @@ class TenisKortuListesiResponse extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($mekanID)), __LINE__);
         }
         $this->mekanID = $mekanID;
+
         return $this;
     }
+
     /**
      * Get tenisKortuBaslik value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getTenisKortuBaslik()
     {
         return isset($this->tenisKortuBaslik) ? $this->tenisKortuBaslik : null;
     }
+
     /**
      * Set tenisKortuBaslik value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $tenisKortuBaslik
+     *
      * @return \StructType\TenisKortuListesiResponse
      */
     public function setTenisKortuBaslik($tenisKortuBaslik = null)
@@ -144,19 +167,25 @@ class TenisKortuListesiResponse extends AbstractStructBase
         } else {
             $this->tenisKortuBaslik = $tenisKortuBaslik;
         }
+
         return $this;
     }
+
     /**
-     * Get tenisKortuID value
+     * Get tenisKortuID value.
+     *
      * @return int|null
      */
     public function getTenisKortuID()
     {
         return $this->tenisKortuID;
     }
+
     /**
-     * Set tenisKortuID value
+     * Set tenisKortuID value.
+     *
      * @param int $tenisKortuID
+     *
      * @return \StructType\TenisKortuListesiResponse
      */
     public function setTenisKortuID($tenisKortuID = null)
@@ -166,22 +195,30 @@ class TenisKortuListesiResponse extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($tenisKortuID)), __LINE__);
         }
         $this->tenisKortuID = $tenisKortuID;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\TenisKortuListesiResponse
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

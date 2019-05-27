@@ -6,41 +6,50 @@ namespace EnumType;
  * This class stands for DateOption EnumType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:DateOption
- * @subpackage Enumerations
+ * - type: tns:DateOption.
  */
 class DateOption
 {
     /**
-     * Constant for value 'Current'
+     * Constant for value 'Current'.
+     *
      * @return string 'Current'
      */
     const VALUE_CURRENT = 'Current';
     /**
-     * Constant for value 'Specific'
+     * Constant for value 'Specific'.
+     *
      * @return string 'Specific'
      */
     const VALUE_SPECIFIC = 'Specific';
     /**
-     * Constant for value 'DayOfWeek'
+     * Constant for value 'DayOfWeek'.
+     *
      * @return string 'DayOfWeek'
      */
     const VALUE_DAY_OF_WEEK = 'DayOfWeek';
+
     /**
-     * Return true if value is allowed
+     * Return true if value is allowed.
+     *
      * @uses self::getValidValues()
+     *
      * @param mixed $value value
+     *
      * @return bool true|false
      */
     public static function valueIsValid($value)
     {
-        return ($value === null) || in_array($value, self::getValidValues(), true);
+        return (null === $value) || in_array($value, self::getValidValues(), true);
     }
+
     /**
-     * Return allowed values
+     * Return allowed values.
+     *
      * @uses self::VALUE_CURRENT
      * @uses self::VALUE_SPECIFIC
      * @uses self::VALUE_DAY_OF_WEEK
+     *
      * @return string[]
      */
     public static function getValidValues()
@@ -51,8 +60,10 @@ class DateOption
             self::VALUE_DAY_OF_WEEK,
         ];
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

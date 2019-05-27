@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for BirimDVO StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:BirimDVO
- * @subpackage Structs
+ * - type: tns:BirimDVO.
  */
 class BirimDVO extends AbstractStructBase
 {
@@ -17,7 +16,8 @@ class BirimDVO extends AbstractStructBase
      * The BirimAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $BirimAdi;
@@ -25,7 +25,8 @@ class BirimDVO extends AbstractStructBase
      * The BirimId
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $BirimId;
@@ -33,7 +34,8 @@ class BirimDVO extends AbstractStructBase
      * The BirimKodu
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $BirimKodu;
@@ -41,7 +43,8 @@ class BirimDVO extends AbstractStructBase
      * The BirimTipId
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $BirimTipId;
@@ -49,7 +52,8 @@ class BirimDVO extends AbstractStructBase
      * The BirimTipi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $BirimTipi;
@@ -57,7 +61,8 @@ class BirimDVO extends AbstractStructBase
      * The Eposta1
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Eposta1;
@@ -65,7 +70,8 @@ class BirimDVO extends AbstractStructBase
      * The Eposta2
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Eposta2;
@@ -73,12 +79,15 @@ class BirimDVO extends AbstractStructBase
      * The UstBirimID
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $UstBirimID;
+
     /**
-     * Constructor method for BirimDVO
+     * Constructor method for BirimDVO.
+     *
      * @uses BirimDVO::setBirimAdi()
      * @uses BirimDVO::setBirimId()
      * @uses BirimDVO::setBirimKodu()
@@ -87,6 +96,7 @@ class BirimDVO extends AbstractStructBase
      * @uses BirimDVO::setEposta1()
      * @uses BirimDVO::setEposta2()
      * @uses BirimDVO::setUstBirimID()
+     *
      * @param string $birimAdi
      * @param string $birimId
      * @param string $birimKodu
@@ -108,22 +118,27 @@ class BirimDVO extends AbstractStructBase
             ->setEposta2($eposta2)
             ->setUstBirimID($ustBirimID);
     }
+
     /**
      * Get BirimAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBirimAdi()
     {
         return isset($this->BirimAdi) ? $this->BirimAdi : null;
     }
+
     /**
      * Set BirimAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $birimAdi
+     *
      * @return \StructType\BirimDVO
      */
     public function setBirimAdi($birimAdi = null)
@@ -137,24 +152,30 @@ class BirimDVO extends AbstractStructBase
         } else {
             $this->BirimAdi = $birimAdi;
         }
+
         return $this;
     }
+
     /**
      * Get BirimId value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBirimId()
     {
         return isset($this->BirimId) ? $this->BirimId : null;
     }
+
     /**
      * Set BirimId value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $birimId
+     *
      * @return \StructType\BirimDVO
      */
     public function setBirimId($birimId = null)
@@ -168,24 +189,30 @@ class BirimDVO extends AbstractStructBase
         } else {
             $this->BirimId = $birimId;
         }
+
         return $this;
     }
+
     /**
      * Get BirimKodu value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBirimKodu()
     {
         return isset($this->BirimKodu) ? $this->BirimKodu : null;
     }
+
     /**
      * Set BirimKodu value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $birimKodu
+     *
      * @return \StructType\BirimDVO
      */
     public function setBirimKodu($birimKodu = null)
@@ -199,24 +226,30 @@ class BirimDVO extends AbstractStructBase
         } else {
             $this->BirimKodu = $birimKodu;
         }
+
         return $this;
     }
+
     /**
      * Get BirimTipId value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBirimTipId()
     {
         return isset($this->BirimTipId) ? $this->BirimTipId : null;
     }
+
     /**
      * Set BirimTipId value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $birimTipId
+     *
      * @return \StructType\BirimDVO
      */
     public function setBirimTipId($birimTipId = null)
@@ -230,24 +263,30 @@ class BirimDVO extends AbstractStructBase
         } else {
             $this->BirimTipId = $birimTipId;
         }
+
         return $this;
     }
+
     /**
      * Get BirimTipi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBirimTipi()
     {
         return isset($this->BirimTipi) ? $this->BirimTipi : null;
     }
+
     /**
      * Set BirimTipi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $birimTipi
+     *
      * @return \StructType\BirimDVO
      */
     public function setBirimTipi($birimTipi = null)
@@ -261,24 +300,30 @@ class BirimDVO extends AbstractStructBase
         } else {
             $this->BirimTipi = $birimTipi;
         }
+
         return $this;
     }
+
     /**
      * Get Eposta1 value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getEposta1()
     {
         return isset($this->Eposta1) ? $this->Eposta1 : null;
     }
+
     /**
      * Set Eposta1 value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $eposta1
+     *
      * @return \StructType\BirimDVO
      */
     public function setEposta1($eposta1 = null)
@@ -292,24 +337,30 @@ class BirimDVO extends AbstractStructBase
         } else {
             $this->Eposta1 = $eposta1;
         }
+
         return $this;
     }
+
     /**
      * Get Eposta2 value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getEposta2()
     {
         return isset($this->Eposta2) ? $this->Eposta2 : null;
     }
+
     /**
      * Set Eposta2 value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $eposta2
+     *
      * @return \StructType\BirimDVO
      */
     public function setEposta2($eposta2 = null)
@@ -323,24 +374,30 @@ class BirimDVO extends AbstractStructBase
         } else {
             $this->Eposta2 = $eposta2;
         }
+
         return $this;
     }
+
     /**
      * Get UstBirimID value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getUstBirimID()
     {
         return isset($this->UstBirimID) ? $this->UstBirimID : null;
     }
+
     /**
      * Set UstBirimID value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $ustBirimID
+     *
      * @return \StructType\BirimDVO
      */
     public function setUstBirimID($ustBirimID = null)
@@ -354,22 +411,30 @@ class BirimDVO extends AbstractStructBase
         } else {
             $this->UstBirimID = $ustBirimID;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\BirimDVO
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

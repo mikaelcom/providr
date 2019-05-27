@@ -2,21 +2,21 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for GetPersonelWithSayfalamaResponse StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:GetPersonelWithSayfalamaResponse
- * @subpackage Structs
+ * - type: tns:GetPersonelWithSayfalamaResponse.
  */
 class GetPersonelWithSayfalamaResponse extends AbstractStructBase
 {
     /**
      * The ID
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $ID;
@@ -24,7 +24,8 @@ class GetPersonelWithSayfalamaResponse extends AbstractStructBase
      * The adSoyad
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $adSoyad;
@@ -32,7 +33,8 @@ class GetPersonelWithSayfalamaResponse extends AbstractStructBase
      * The ePosta
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $ePosta;
@@ -42,7 +44,8 @@ class GetPersonelWithSayfalamaResponse extends AbstractStructBase
      * - minOccurs: 0
      * - nillable: true
      * - pattern: [\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}
-     * - type: tns:guid
+     * - type: tns:guid.
+     *
      * @var string
      */
     public $guid;
@@ -50,21 +53,24 @@ class GetPersonelWithSayfalamaResponse extends AbstractStructBase
      * The resim
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $resim;
     /**
      * The totalPages
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var float
      */
     public $totalPages;
     /**
      * The totalRecords
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $totalRecords;
@@ -72,12 +78,15 @@ class GetPersonelWithSayfalamaResponse extends AbstractStructBase
      * The GetPersonelWithSayfalamaResult
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \ArrayType\ArrayOfGetPersonelWithSayfalamaResponse
      */
     public $GetPersonelWithSayfalamaResult;
+
     /**
-     * Constructor method for GetPersonelWithSayfalamaResponse
+     * Constructor method for GetPersonelWithSayfalamaResponse.
+     *
      * @uses GetPersonelWithSayfalamaResponse::setID()
      * @uses GetPersonelWithSayfalamaResponse::setAdSoyad()
      * @uses GetPersonelWithSayfalamaResponse::setEPosta()
@@ -86,13 +95,14 @@ class GetPersonelWithSayfalamaResponse extends AbstractStructBase
      * @uses GetPersonelWithSayfalamaResponse::setTotalPages()
      * @uses GetPersonelWithSayfalamaResponse::setTotalRecords()
      * @uses GetPersonelWithSayfalamaResponse::setGetPersonelWithSayfalamaResult()
-     * @param int $iD
-     * @param string $adSoyad
-     * @param string $ePosta
-     * @param string $guid
-     * @param string $resim
-     * @param float $totalPages
-     * @param int $totalRecords
+     *
+     * @param int                                                $iD
+     * @param string                                             $adSoyad
+     * @param string                                             $ePosta
+     * @param string                                             $guid
+     * @param string                                             $resim
+     * @param float                                              $totalPages
+     * @param int                                                $totalRecords
      * @param \ArrayType\ArrayOfGetPersonelWithSayfalamaResponse $getPersonelWithSayfalamaResult
      */
     public function __construct($iD = null, $adSoyad = null, $ePosta = null, $guid = null, $resim = null, $totalPages = null, $totalRecords = null, \ArrayType\ArrayOfGetPersonelWithSayfalamaResponse $getPersonelWithSayfalamaResult = null)
@@ -107,17 +117,22 @@ class GetPersonelWithSayfalamaResponse extends AbstractStructBase
             ->setTotalRecords($totalRecords)
             ->setGetPersonelWithSayfalamaResult($getPersonelWithSayfalamaResult);
     }
+
     /**
-     * Get ID value
+     * Get ID value.
+     *
      * @return int|null
      */
     public function getID()
     {
         return $this->ID;
     }
+
     /**
-     * Set ID value
+     * Set ID value.
+     *
      * @param int $iD
+     *
      * @return \StructType\GetPersonelWithSayfalamaResponse
      */
     public function setID($iD = null)
@@ -127,24 +142,30 @@ class GetPersonelWithSayfalamaResponse extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($iD)), __LINE__);
         }
         $this->ID = $iD;
+
         return $this;
     }
+
     /**
      * Get adSoyad value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getAdSoyad()
     {
         return isset($this->adSoyad) ? $this->adSoyad : null;
     }
+
     /**
      * Set adSoyad value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $adSoyad
+     *
      * @return \StructType\GetPersonelWithSayfalamaResponse
      */
     public function setAdSoyad($adSoyad = null)
@@ -158,24 +179,30 @@ class GetPersonelWithSayfalamaResponse extends AbstractStructBase
         } else {
             $this->adSoyad = $adSoyad;
         }
+
         return $this;
     }
+
     /**
      * Get ePosta value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getEPosta()
     {
         return isset($this->ePosta) ? $this->ePosta : null;
     }
+
     /**
      * Set ePosta value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $ePosta
+     *
      * @return \StructType\GetPersonelWithSayfalamaResponse
      */
     public function setEPosta($ePosta = null)
@@ -189,19 +216,25 @@ class GetPersonelWithSayfalamaResponse extends AbstractStructBase
         } else {
             $this->ePosta = $ePosta;
         }
+
         return $this;
     }
+
     /**
-     * Get guid value
+     * Get guid value.
+     *
      * @return string|null
      */
     public function getGuid()
     {
         return $this->guid;
     }
+
     /**
-     * Set guid value
+     * Set guid value.
+     *
      * @param string $guid
+     *
      * @return \StructType\GetPersonelWithSayfalamaResponse
      */
     public function setGuid($guid = null)
@@ -215,24 +248,30 @@ class GetPersonelWithSayfalamaResponse extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($guid)), __LINE__);
         }
         $this->guid = $guid;
+
         return $this;
     }
+
     /**
      * Get resim value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getResim()
     {
         return isset($this->resim) ? $this->resim : null;
     }
+
     /**
      * Set resim value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $resim
+     *
      * @return \StructType\GetPersonelWithSayfalamaResponse
      */
     public function setResim($resim = null)
@@ -246,37 +285,49 @@ class GetPersonelWithSayfalamaResponse extends AbstractStructBase
         } else {
             $this->resim = $resim;
         }
+
         return $this;
     }
+
     /**
-     * Get totalPages value
+     * Get totalPages value.
+     *
      * @return float|null
      */
     public function getTotalPages()
     {
         return $this->totalPages;
     }
+
     /**
-     * Set totalPages value
+     * Set totalPages value.
+     *
      * @param float $totalPages
+     *
      * @return \StructType\GetPersonelWithSayfalamaResponse
      */
     public function setTotalPages($totalPages = null)
     {
         $this->totalPages = $totalPages;
+
         return $this;
     }
+
     /**
-     * Get totalRecords value
+     * Get totalRecords value.
+     *
      * @return int|null
      */
     public function getTotalRecords()
     {
         return $this->totalRecords;
     }
+
     /**
-     * Set totalRecords value
+     * Set totalRecords value.
+     *
      * @param int $totalRecords
+     *
      * @return \StructType\GetPersonelWithSayfalamaResponse
      */
     public function setTotalRecords($totalRecords = null)
@@ -286,24 +337,30 @@ class GetPersonelWithSayfalamaResponse extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($totalRecords)), __LINE__);
         }
         $this->totalRecords = $totalRecords;
+
         return $this;
     }
+
     /**
      * Get GetPersonelWithSayfalamaResult value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \ArrayType\ArrayOfGetPersonelWithSayfalamaResponse|null
      */
     public function getGetPersonelWithSayfalamaResult()
     {
         return isset($this->GetPersonelWithSayfalamaResult) ? $this->GetPersonelWithSayfalamaResult : null;
     }
+
     /**
      * Set GetPersonelWithSayfalamaResult value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \ArrayType\ArrayOfGetPersonelWithSayfalamaResponse $getPersonelWithSayfalamaResult
+     *
      * @return \StructType\GetPersonelWithSayfalamaResponse
      */
     public function setGetPersonelWithSayfalamaResult(\ArrayType\ArrayOfGetPersonelWithSayfalamaResponse $getPersonelWithSayfalamaResult = null)
@@ -313,22 +370,30 @@ class GetPersonelWithSayfalamaResponse extends AbstractStructBase
         } else {
             $this->GetPersonelWithSayfalamaResult = $getPersonelWithSayfalamaResult;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\GetPersonelWithSayfalamaResponse
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

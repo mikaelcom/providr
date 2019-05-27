@@ -1,0 +1,221 @@
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices/configuration.html#application-related-configuration
+parameters:
+    locale: 'en'
+    timezone: 'Europe/Paris'
+    router.request_context.host: '%env(REQUEST_CONTEXT_HOST)%'
+    router.request_context.scheme: '%env(REQUEST_CONTEXT_SCHEME)%'
+    router.request_context.base_url: ''
+    asset.request_context.base_path: '%router.request_context.base_url%'
+
+    #wsdls
+    web_directory: '%kernel.project_dir%/public'
+    upload_directory: '%kernel.project_dir%/public/uploads'
+    wsdl_directory: 'wsdls'
+    wsdl_versions_directory: 'versions'
+    wsdl_packages_directory: 'packages'
+    php_path: '%env(PHP_PATH)%'
+    sami: '%php_path% %kernel.project_dir%/bin/sami.phar -q'
+    sami_theme: '%kernel.project_dir%/templates/Sami/'
+    web_directory_test: '%kernel.project_dir%/tests/resources/'
+
+    #emails
+    email.from_email: 'contact@providr.io'
+    email.from_name: 'Providr.IO'
+
+    # pingomatic
+    # see https://inkplant.com/code/blog-ping
+    ping_services:
+        - http://rpc.pingomatic.com
+        - http://blogsearch.google.com/ping/RPC2
+        - http://rpc.weblogs.com/RPC2
+        - http://services.newsgator.com/ngws/xmlrpcping.aspx
+        - http://xping.pubsub.com/ping/
+        - http://www.blogpeople.net/servlet/weblogUpdates
+
+    # Payment methods
+    payment.methods: ['stripe','paypal']
+    payment.periodicities: ['monthly','yearly']
+    payment.periodicities_factor: [1,12]
+
+    # Product
+    product_version: '3.0.0'
+
+    # GA
+    ga.id: '%env(GA_ID)%'
+
+    # ES
+    es_host: '%env(ES_HOST)%'
+    es_password: '%env(ES_PASSWORD)%'
+    es_enabled: '%env(ES_ENABLED)%'
+
+    payment:
+        general:
+            seller_name: '%env(SELLER_NAME)%'
+        paypal:
+            version: '204.0'
+            username: '%env(PAYPAL_USERNAME)%'
+            password: '%env(PAYPAL_PASSWORD)%'
+            signature: '%env(PAYPAL_SIGNATURE)%'
+            environment: '%env(PAYPAL_ENV)%'
+            endpoint: '%env(PAYPAL_ENDPOINT)%'
+            checkoutUrl: '%env(PAYPAL_CHECKOUT_URL)%'
+            wsdlUrl: 'https://www.paypalobjects.com/wsdl/PayPalSvc.wsdl'
+            ipnUrl: '%env(PAYPAL_IPN_URL)%'
+        stripe:
+            secret_key: '%env(STRIPE_SECRET_KEY)%'
+            publishable_key: '%env(STRIPE_PUBLISHABLE_KEY)%'
+
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+        bind:
+            $fromEmail: '%email.from_email%'
+            $fromName: '%email.from_name%'
+            $webDirectory: '%web_directory%'
+            $targetDirectory: '' # required for AbstractContainerAwareFile but not used
+            $wsdlsDirectory: '%wsdl_directory%'
+            $wsdlVersionsDirectory: '%wsdl_versions_directory%'
+            $wsdlPackagesDirectory: '%wsdl_packages_directory%'
+            $productVersion: '%product_version%'
+            $pingServices: '%ping_services%'
+            $samiPath: '%sami%'
+            $samiThemePath: '%sami_theme%'
+            $userManager: '@fos_user.user_manager'
+            $env: '%env(APP_ENV)%'
+
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/*'
+        exclude: '../src/{DependencyInjection,Entity,Migrations,Tests,Kernel.php}'
+
+    # controllers are imported separately to make sure services can be injected
+    # as action arguments even if you don't extend any base controller class
+    App\Controller\:
+        resource: '../src/Controller'
+        tags: ['controller.service_arguments']
+
+    App\Controller\Admin\AdminUserBillingController:
+        calls:
+            - [setPaymentMethods, {'$paymentMethods': {'paypal': '@App\Payment\PayPal\PayPalPayment', 'stripe': '@App\Payment\Stripe\StripePayment'}}]
+
+    App\Controller\Payment\PaymentController:
+        calls:
+            - [setPaymentMethods, {'$paymentMethods': {'paypal': '@App\Payment\PayPal\PayPalPayment', 'stripe': '@App\Payment\Stripe\StripePayment'}}]
+
+    # security voters
+    App\Security\Voter\AdminVoter:
+        tags:
+            - { name: security.voter }
+    App\Security\Voter\FrontVoter:
+        tags:
+            - { name: security.voter }
+    App\Security\Voter\ProjectVoter:
+        tags:
+            - { name: security.voter }
+
+    # payment settings
+    App\Payment\PaymentSettings:
+        arguments: ['%payment%']
+
+    # paypal manager
+    App\Payment\PayPal\PayPalManager:
+        arguments: ['@App\Payment\PaymentSettings','paypal']
+
+    # paypal payment
+    App\Payment\PayPal\PayPalPayment:
+        arguments: ['@App\Payment\PayPal\PayPalManager']
+
+    # stripe manager
+    App\Payment\Stripe\StripeManager:
+        arguments: ['@App\Payment\PaymentSettings','stripe']
+
+    # stripe payment
+    App\Payment\Stripe\StripePayment:
+        arguments: ['@App\Payment\Stripe\StripeManager']
+
+    # ElasticSearch
+    App\Elastic\Type:
+        arguments: ['@fos_elastica.index.app.soap_request', '%es_enabled%']
+
+    App\Form\Type\RegistrationFormType:
+        arguments: ["%fos_user.model.user.class%"]
+        tags:
+            - { name: form.type, alias: app_user_registration }
+
+    # LISTENERS
+    App\EventListener\ResponseListener:
+        tags:
+            - { name: "kernel.event_listener", event: "kernel.response", method: "onKernelResponse" }
+    # packages actions
+    App\EventListener\WsdlPackagesListener:
+        tags:
+            - { name: "kernel.event_listener", event: "packages.being.generated", method: "onPackagesBeingGenerated" }
+            - { name: "kernel.event_listener", event: "package.generation.starts", method: "onPackageGenerationStarts" }
+            - { name: "kernel.event_listener", event: "package.generation.ends", method: "onPackageGenerationEnds" }
+            - { name: "kernel.event_listener", event: "package.generation.fails", method: "onPackageGenerationFails" }
+            - { name: "kernel.event_listener", event: "package.doc.generation.starts", method: "onPackageDocGenerationStarts" }
+            - { name: "kernel.event_listener", event: "package.doc.generation.ends", method: "onPackageDocGenerationEnds" }
+    # console events
+    App\EventListener\ConsoleListener:
+        arguments: ['@logger']
+        tags:
+            - { name: "kernel.event_listener", event: "console.exception", method: "onConsoleException" }
+            - { name: "kernel.event_listener", event: "console.terminate", method: "onConsoleTerminate" }
+    # delete package listener
+    App\EventListener\WsdlPackageListener:
+        calls:
+            - ['setFile', ['@App\File\WsdlPackageContainerAwareFile']]
+        tags:
+            - { name: "kernel.event_listener", event: "delete.package", method: "onDeletePackage" }
+    # delete version listener
+    App\EventListener\WsdlVersionListener:
+        calls:
+            - ['setFile', ['@App\File\WsdlVersionContainerAwareFile']]
+        tags:
+            - { name: "kernel.event_listener", event: "delete.version", method: "onDeleteVersion" }
+    # delete wsdl listener
+    App\EventListener\WsdlListener:
+        calls:
+            - ['setFile', ['@App\File\WsdlContainerAwareFile']]
+        tags:
+            - { name: "kernel.event_listener", event: "delete.wsdl", method: "onDeleteWsdl" }
+            - { name: "kernel.event_listener", event: "update.wsdl.content", method: "onUpdateWsdl" }
+    # stripe listener
+    App\EventListener\Payment\StripeListener:
+        tags:
+            - { name: "kernel.event_listener", event: "stripe.event", method: "onStripeEvent" }
+    # paypal listener
+    App\EventListener\Payment\PayPalListener:
+        tags:
+            - { name: "kernel.event_listener", event: "paypal.event", method: "onPayPalEvent" }
+    # global payment listener
+    App\EventListener\Payment\PaymentListener:
+        tags:
+            - { name: "kernel.event_listener", event: "payment.invoice.created", method: "onInvoiceCreated" }
+            - { name: "kernel.event_listener", event: "payment.invoice.paid", method: "onInvoicePaid" }
+            - { name: "kernel.event_listener", event: "payment.invoice.unpaid", method: "onInvoiceUnPaid" }
+            - { name: "kernel.event_listener", event: "payment.subscription.created", method: "onSubscriptionCreated" }
+    # Soap request listener
+    App\EventListener\SoapRequestListener:
+        arguments: ['@App\Elastic\Type']
+        tags:
+            - { name: "kernel.event_listener", event: "soap.request.before", method: "onBeforeSendRequest" }
+            - { name: "kernel.event_listener", event: "soap.request.after", method: "onAfterSendRequest" }
+    # feedback
+    App\EventListener\FeedbackListener:
+        tags:
+            - { name: "kernel.event_listener", event: "feedback.new", method: "onNewFeedback" }
+
+    App\EventListener\UserListener:
+        tags:
+            - { name: "kernel.event_listener", event: "fos_user.resetting.send_email.initialize", method: "onResettingSendEmailInitialize" }
+            - { name: "kernel.event_listener", event: "fos_user.registration.success", method: "onRegistrationSuccess" }
+            - { name: "kernel.event_listener", event: "fos_user.resetting.reset.success", method: "onResetSuccess" }
+            - { name: "kernel.event_listener", event: "delete.user", method: "onDeleteUser" }

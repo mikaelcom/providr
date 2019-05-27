@@ -2,11 +2,11 @@
 
 namespace Capture\StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
- * This class stands for rightsType StructType
- * @subpackage Structs
+ * This class stands for rightsType StructType.
+ *
  * @author WsdlToPhp <contact@wsdltophp.com>
  */
 class RightsType extends AbstractStructBase
@@ -15,42 +15,48 @@ class RightsType extends AbstractStructBase
      * The rightsExpression
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\TextElementType[]
      */
     public $rightsExpression;
     /**
      * The rightsLink
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var string
      */
     public $rightsLink;
     /**
      * The rightsHolder
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\EntityType
      */
     public $rightsHolder;
     /**
      * The exploitationIssues
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\TextElementType
      */
     public $exploitationIssues;
     /**
      * The coverage
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\CoverageType
      */
     public $coverage;
     /**
      * The rightsClearanceFlag
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var bool
      */
     public $rightsClearanceFlag;
@@ -58,7 +64,8 @@ class RightsType extends AbstractStructBase
      * The disclaimer
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\TextElementType[]
      */
     public $disclaimer;
@@ -66,7 +73,8 @@ class RightsType extends AbstractStructBase
      * The rightsId
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\IdentifierType[]
      */
     public $rightsId;
@@ -74,32 +82,39 @@ class RightsType extends AbstractStructBase
      * The contactDetails
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var \Capture\StructType\ContactDetailsType[]
      */
     public $contactDetails;
     /**
-     * The typeLabel
+     * The typeLabel.
+     *
      * @var string
      */
     public $typeLabel;
     /**
-     * The typeDefinition
+     * The typeDefinition.
+     *
      * @var string
      */
     public $typeDefinition;
     /**
-     * The typeLink
+     * The typeLink.
+     *
      * @var string
      */
     public $typeLink;
     /**
-     * The typeLanguage
+     * The typeLanguage.
+     *
      * @var string
      */
     public $typeLanguage;
+
     /**
-     * Constructor method for rightsType
+     * Constructor method for rightsType.
+     *
      * @uses RightsType::setRightsExpression()
      * @uses RightsType::setRightsLink()
      * @uses RightsType::setRightsHolder()
@@ -113,19 +128,20 @@ class RightsType extends AbstractStructBase
      * @uses RightsType::setTypeDefinition()
      * @uses RightsType::setTypeLink()
      * @uses RightsType::setTypeLanguage()
-     * @param \Capture\StructType\TextElementType[] $rightsExpression
-     * @param string $rightsLink
-     * @param \Capture\StructType\EntityType $rightsHolder
-     * @param \Capture\StructType\TextElementType $exploitationIssues
-     * @param \Capture\StructType\CoverageType $coverage
-     * @param bool $rightsClearanceFlag
-     * @param \Capture\StructType\TextElementType[] $disclaimer
-     * @param \Capture\StructType\IdentifierType[] $rightsId
+     *
+     * @param \Capture\StructType\TextElementType[]    $rightsExpression
+     * @param string                                   $rightsLink
+     * @param \Capture\StructType\EntityType           $rightsHolder
+     * @param \Capture\StructType\TextElementType      $exploitationIssues
+     * @param \Capture\StructType\CoverageType         $coverage
+     * @param bool                                     $rightsClearanceFlag
+     * @param \Capture\StructType\TextElementType[]    $disclaimer
+     * @param \Capture\StructType\IdentifierType[]     $rightsId
      * @param \Capture\StructType\ContactDetailsType[] $contactDetails
-     * @param string $typeLabel
-     * @param string $typeDefinition
-     * @param string $typeLink
-     * @param string $typeLanguage
+     * @param string                                   $typeLabel
+     * @param string                                   $typeDefinition
+     * @param string                                   $typeLink
+     * @param string                                   $typeLanguage
      */
     public function __construct(array $rightsExpression = [], $rightsLink = null, \Capture\StructType\EntityType $rightsHolder = null, \Capture\StructType\TextElementType $exploitationIssues = null, \Capture\StructType\CoverageType $coverage = null, $rightsClearanceFlag = null, array $disclaimer = [], array $rightsId = [], array $contactDetails = [], $typeLabel = null, $typeDefinition = null, $typeLink = null, $typeLanguage = null)
     {
@@ -144,18 +160,24 @@ class RightsType extends AbstractStructBase
             ->setTypeLink($typeLink)
             ->setTypeLanguage($typeLanguage);
     }
+
     /**
-     * Get rightsExpression value
+     * Get rightsExpression value.
+     *
      * @return \Capture\StructType\TextElementType[]|null
      */
     public function getRightsExpression()
     {
         return $this->rightsExpression;
     }
+
     /**
-     * Set rightsExpression value
+     * Set rightsExpression value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\TextElementType[] $rightsExpression
+     *
      * @return \Capture\StructType\RightsType
      */
     public function setRightsExpression(array $rightsExpression = [])
@@ -167,12 +189,17 @@ class RightsType extends AbstractStructBase
             }
         }
         $this->rightsExpression = $rightsExpression;
+
         return $this;
     }
+
     /**
-     * Add item to rightsExpression value
+     * Add item to rightsExpression value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\TextElementType $item
+     *
      * @return \Capture\StructType\RightsType
      */
     public function addToRightsExpression(\Capture\StructType\TextElementType $item)
@@ -182,19 +209,25 @@ class RightsType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The rightsExpression property can only contain items of \Capture\StructType\TextElementType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->rightsExpression[] = $item;
+
         return $this;
     }
+
     /**
-     * Get rightsLink value
+     * Get rightsLink value.
+     *
      * @return string|null
      */
     public function getRightsLink()
     {
         return $this->rightsLink;
     }
+
     /**
-     * Set rightsLink value
+     * Set rightsLink value.
+     *
      * @param string $rightsLink
+     *
      * @return \Capture\StructType\RightsType
      */
     public function setRightsLink($rightsLink = null)
@@ -204,92 +237,123 @@ class RightsType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($rightsLink)), __LINE__);
         }
         $this->rightsLink = $rightsLink;
+
         return $this;
     }
+
     /**
-     * Get rightsHolder value
+     * Get rightsHolder value.
+     *
      * @return \Capture\StructType\EntityType|null
      */
     public function getRightsHolder()
     {
         return $this->rightsHolder;
     }
+
     /**
-     * Set rightsHolder value
+     * Set rightsHolder value.
+     *
      * @param \Capture\StructType\EntityType $rightsHolder
+     *
      * @return \Capture\StructType\RightsType
      */
     public function setRightsHolder(\Capture\StructType\EntityType $rightsHolder = null)
     {
         $this->rightsHolder = $rightsHolder;
+
         return $this;
     }
+
     /**
-     * Get exploitationIssues value
+     * Get exploitationIssues value.
+     *
      * @return \Capture\StructType\TextElementType|null
      */
     public function getExploitationIssues()
     {
         return $this->exploitationIssues;
     }
+
     /**
-     * Set exploitationIssues value
+     * Set exploitationIssues value.
+     *
      * @param \Capture\StructType\TextElementType $exploitationIssues
+     *
      * @return \Capture\StructType\RightsType
      */
     public function setExploitationIssues(\Capture\StructType\TextElementType $exploitationIssues = null)
     {
         $this->exploitationIssues = $exploitationIssues;
+
         return $this;
     }
+
     /**
-     * Get coverage value
+     * Get coverage value.
+     *
      * @return \Capture\StructType\CoverageType|null
      */
     public function getCoverage()
     {
         return $this->coverage;
     }
+
     /**
-     * Set coverage value
+     * Set coverage value.
+     *
      * @param \Capture\StructType\CoverageType $coverage
+     *
      * @return \Capture\StructType\RightsType
      */
     public function setCoverage(\Capture\StructType\CoverageType $coverage = null)
     {
         $this->coverage = $coverage;
+
         return $this;
     }
+
     /**
-     * Get rightsClearanceFlag value
+     * Get rightsClearanceFlag value.
+     *
      * @return bool|null
      */
     public function getRightsClearanceFlag()
     {
         return $this->rightsClearanceFlag;
     }
+
     /**
-     * Set rightsClearanceFlag value
+     * Set rightsClearanceFlag value.
+     *
      * @param bool $rightsClearanceFlag
+     *
      * @return \Capture\StructType\RightsType
      */
     public function setRightsClearanceFlag($rightsClearanceFlag = null)
     {
         $this->rightsClearanceFlag = $rightsClearanceFlag;
+
         return $this;
     }
+
     /**
-     * Get disclaimer value
+     * Get disclaimer value.
+     *
      * @return \Capture\StructType\TextElementType[]|null
      */
     public function getDisclaimer()
     {
         return $this->disclaimer;
     }
+
     /**
-     * Set disclaimer value
+     * Set disclaimer value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\TextElementType[] $disclaimer
+     *
      * @return \Capture\StructType\RightsType
      */
     public function setDisclaimer(array $disclaimer = [])
@@ -301,12 +365,17 @@ class RightsType extends AbstractStructBase
             }
         }
         $this->disclaimer = $disclaimer;
+
         return $this;
     }
+
     /**
-     * Add item to disclaimer value
+     * Add item to disclaimer value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\TextElementType $item
+     *
      * @return \Capture\StructType\RightsType
      */
     public function addToDisclaimer(\Capture\StructType\TextElementType $item)
@@ -316,20 +385,27 @@ class RightsType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The disclaimer property can only contain items of \Capture\StructType\TextElementType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->disclaimer[] = $item;
+
         return $this;
     }
+
     /**
-     * Get rightsId value
+     * Get rightsId value.
+     *
      * @return \Capture\StructType\IdentifierType[]|null
      */
     public function getRightsId()
     {
         return $this->rightsId;
     }
+
     /**
-     * Set rightsId value
+     * Set rightsId value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\IdentifierType[] $rightsId
+     *
      * @return \Capture\StructType\RightsType
      */
     public function setRightsId(array $rightsId = [])
@@ -341,12 +417,17 @@ class RightsType extends AbstractStructBase
             }
         }
         $this->rightsId = $rightsId;
+
         return $this;
     }
+
     /**
-     * Add item to rightsId value
+     * Add item to rightsId value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\IdentifierType $item
+     *
      * @return \Capture\StructType\RightsType
      */
     public function addToRightsId(\Capture\StructType\IdentifierType $item)
@@ -356,20 +437,27 @@ class RightsType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The rightsId property can only contain items of \Capture\StructType\IdentifierType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->rightsId[] = $item;
+
         return $this;
     }
+
     /**
-     * Get contactDetails value
+     * Get contactDetails value.
+     *
      * @return \Capture\StructType\ContactDetailsType[]|null
      */
     public function getContactDetails()
     {
         return $this->contactDetails;
     }
+
     /**
-     * Set contactDetails value
+     * Set contactDetails value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\ContactDetailsType[] $contactDetails
+     *
      * @return \Capture\StructType\RightsType
      */
     public function setContactDetails(array $contactDetails = [])
@@ -381,12 +469,17 @@ class RightsType extends AbstractStructBase
             }
         }
         $this->contactDetails = $contactDetails;
+
         return $this;
     }
+
     /**
-     * Add item to contactDetails value
+     * Add item to contactDetails value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \Capture\StructType\ContactDetailsType $item
+     *
      * @return \Capture\StructType\RightsType
      */
     public function addToContactDetails(\Capture\StructType\ContactDetailsType $item)
@@ -396,19 +489,25 @@ class RightsType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('The contactDetails property can only contain items of \Capture\StructType\ContactDetailsType, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->contactDetails[] = $item;
+
         return $this;
     }
+
     /**
-     * Get typeLabel value
+     * Get typeLabel value.
+     *
      * @return string|null
      */
     public function getTypeLabel()
     {
         return $this->typeLabel;
     }
+
     /**
-     * Set typeLabel value
+     * Set typeLabel value.
+     *
      * @param string $typeLabel
+     *
      * @return \Capture\StructType\RightsType
      */
     public function setTypeLabel($typeLabel = null)
@@ -418,19 +517,25 @@ class RightsType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($typeLabel)), __LINE__);
         }
         $this->typeLabel = $typeLabel;
+
         return $this;
     }
+
     /**
-     * Get typeDefinition value
+     * Get typeDefinition value.
+     *
      * @return string|null
      */
     public function getTypeDefinition()
     {
         return $this->typeDefinition;
     }
+
     /**
-     * Set typeDefinition value
+     * Set typeDefinition value.
+     *
      * @param string $typeDefinition
+     *
      * @return \Capture\StructType\RightsType
      */
     public function setTypeDefinition($typeDefinition = null)
@@ -440,19 +545,25 @@ class RightsType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($typeDefinition)), __LINE__);
         }
         $this->typeDefinition = $typeDefinition;
+
         return $this;
     }
+
     /**
-     * Get typeLink value
+     * Get typeLink value.
+     *
      * @return string|null
      */
     public function getTypeLink()
     {
         return $this->typeLink;
     }
+
     /**
-     * Set typeLink value
+     * Set typeLink value.
+     *
      * @param string $typeLink
+     *
      * @return \Capture\StructType\RightsType
      */
     public function setTypeLink($typeLink = null)
@@ -462,19 +573,25 @@ class RightsType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($typeLink)), __LINE__);
         }
         $this->typeLink = $typeLink;
+
         return $this;
     }
+
     /**
-     * Get typeLanguage value
+     * Get typeLanguage value.
+     *
      * @return string|null
      */
     public function getTypeLanguage()
     {
         return $this->typeLanguage;
     }
+
     /**
-     * Set typeLanguage value
+     * Set typeLanguage value.
+     *
      * @param string $typeLanguage
+     *
      * @return \Capture\StructType\RightsType
      */
     public function setTypeLanguage($typeLanguage = null)
@@ -484,22 +601,30 @@ class RightsType extends AbstractStructBase
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a string, "%s" given', gettype($typeLanguage)), __LINE__);
         }
         $this->typeLanguage = $typeLanguage;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \Capture\StructType\RightsType
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

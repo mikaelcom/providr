@@ -2,14 +2,13 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for HaliSahaRezervasyonListesiRequest StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:HaliSahaRezervasyonListesiRequest
- * @subpackage Structs
+ * - type: tns:HaliSahaRezervasyonListesiRequest.
  */
 class HaliSahaRezervasyonListesiRequest extends RequestBase
 {
@@ -17,7 +16,8 @@ class HaliSahaRezervasyonListesiRequest extends RequestBase
      * The KullaniciAdi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $KullaniciAdi;
@@ -25,7 +25,8 @@ class HaliSahaRezervasyonListesiRequest extends RequestBase
      * The Sifre
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $Sifre;
@@ -33,7 +34,8 @@ class HaliSahaRezervasyonListesiRequest extends RequestBase
      * The baslangicTarihi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $baslangicTarihi;
@@ -41,7 +43,8 @@ class HaliSahaRezervasyonListesiRequest extends RequestBase
      * The bitisTarihi
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $bitisTarihi;
@@ -49,17 +52,21 @@ class HaliSahaRezervasyonListesiRequest extends RequestBase
      * The haliSahaID
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var string
      */
     public $haliSahaID;
+
     /**
-     * Constructor method for HaliSahaRezervasyonListesiRequest
+     * Constructor method for HaliSahaRezervasyonListesiRequest.
+     *
      * @uses HaliSahaRezervasyonListesiRequest::setKullaniciAdi()
      * @uses HaliSahaRezervasyonListesiRequest::setSifre()
      * @uses HaliSahaRezervasyonListesiRequest::setBaslangicTarihi()
      * @uses HaliSahaRezervasyonListesiRequest::setBitisTarihi()
      * @uses HaliSahaRezervasyonListesiRequest::setHaliSahaID()
+     *
      * @param string $kullaniciAdi
      * @param string $sifre
      * @param string $baslangicTarihi
@@ -75,22 +82,27 @@ class HaliSahaRezervasyonListesiRequest extends RequestBase
             ->setBitisTarihi($bitisTarihi)
             ->setHaliSahaID($haliSahaID);
     }
+
     /**
      * Get KullaniciAdi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getKullaniciAdi()
     {
         return isset($this->KullaniciAdi) ? $this->KullaniciAdi : null;
     }
+
     /**
      * Set KullaniciAdi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $kullaniciAdi
+     *
      * @return \StructType\HaliSahaRezervasyonListesiRequest
      */
     public function setKullaniciAdi($kullaniciAdi = null)
@@ -104,24 +116,30 @@ class HaliSahaRezervasyonListesiRequest extends RequestBase
         } else {
             $this->KullaniciAdi = $kullaniciAdi;
         }
+
         return $this;
     }
+
     /**
      * Get Sifre value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getSifre()
     {
         return isset($this->Sifre) ? $this->Sifre : null;
     }
+
     /**
      * Set Sifre value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $sifre
+     *
      * @return \StructType\HaliSahaRezervasyonListesiRequest
      */
     public function setSifre($sifre = null)
@@ -135,24 +153,30 @@ class HaliSahaRezervasyonListesiRequest extends RequestBase
         } else {
             $this->Sifre = $sifre;
         }
+
         return $this;
     }
+
     /**
      * Get baslangicTarihi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBaslangicTarihi()
     {
         return isset($this->baslangicTarihi) ? $this->baslangicTarihi : null;
     }
+
     /**
      * Set baslangicTarihi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $baslangicTarihi
+     *
      * @return \StructType\HaliSahaRezervasyonListesiRequest
      */
     public function setBaslangicTarihi($baslangicTarihi = null)
@@ -166,24 +190,30 @@ class HaliSahaRezervasyonListesiRequest extends RequestBase
         } else {
             $this->baslangicTarihi = $baslangicTarihi;
         }
+
         return $this;
     }
+
     /**
      * Get bitisTarihi value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getBitisTarihi()
     {
         return isset($this->bitisTarihi) ? $this->bitisTarihi : null;
     }
+
     /**
      * Set bitisTarihi value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $bitisTarihi
+     *
      * @return \StructType\HaliSahaRezervasyonListesiRequest
      */
     public function setBitisTarihi($bitisTarihi = null)
@@ -197,24 +227,30 @@ class HaliSahaRezervasyonListesiRequest extends RequestBase
         } else {
             $this->bitisTarihi = $bitisTarihi;
         }
+
         return $this;
     }
+
     /**
      * Get haliSahaID value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return string|null
      */
     public function getHaliSahaID()
     {
         return isset($this->haliSahaID) ? $this->haliSahaID : null;
     }
+
     /**
      * Set haliSahaID value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param string $haliSahaID
+     *
      * @return \StructType\HaliSahaRezervasyonListesiRequest
      */
     public function setHaliSahaID($haliSahaID = null)
@@ -228,22 +264,30 @@ class HaliSahaRezervasyonListesiRequest extends RequestBase
         } else {
             $this->haliSahaID = $haliSahaID;
         }
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\HaliSahaRezervasyonListesiRequest
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

@@ -2,21 +2,21 @@
 
 namespace StructType;
 
-use \WsdlToPhp\PackageBase\AbstractStructBase;
+use WsdlToPhp\PackageBase\AbstractStructBase;
 
 /**
  * This class stands for GeofenceSet StructType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:GeofenceSet
- * @subpackage Structs
+ * - type: tns:GeofenceSet.
  */
 class GeofenceSet extends AddGeofenceSet
 {
     /**
      * The Deleted
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var bool
      */
     public $Deleted;
@@ -24,25 +24,30 @@ class GeofenceSet extends AddGeofenceSet
      * The Fences
      * Meta informations extracted from the WSDL
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \ArrayType\ArrayOfGeofence
      */
     public $Fences;
     /**
      * The Id
      * Meta informations extracted from the WSDL
-     * - minOccurs: 0
+     * - minOccurs: 0.
+     *
      * @var int
      */
     public $Id;
+
     /**
-     * Constructor method for GeofenceSet
+     * Constructor method for GeofenceSet.
+     *
      * @uses GeofenceSet::setDeleted()
      * @uses GeofenceSet::setFences()
      * @uses GeofenceSet::setId()
-     * @param bool $deleted
+     *
+     * @param bool                       $deleted
      * @param \ArrayType\ArrayOfGeofence $fences
-     * @param int $id
+     * @param int                        $id
      */
     public function __construct($deleted = null, \ArrayType\ArrayOfGeofence $fences = null, $id = null)
     {
@@ -51,40 +56,51 @@ class GeofenceSet extends AddGeofenceSet
             ->setFences($fences)
             ->setId($id);
     }
+
     /**
-     * Get Deleted value
+     * Get Deleted value.
+     *
      * @return bool|null
      */
     public function getDeleted()
     {
         return $this->Deleted;
     }
+
     /**
-     * Set Deleted value
+     * Set Deleted value.
+     *
      * @param bool $deleted
+     *
      * @return \StructType\GeofenceSet
      */
     public function setDeleted($deleted = null)
     {
         $this->Deleted = $deleted;
+
         return $this;
     }
+
     /**
      * Get Fences value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \ArrayType\ArrayOfGeofence|null
      */
     public function getFences()
     {
         return isset($this->Fences) ? $this->Fences : null;
     }
+
     /**
      * Set Fences value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @param \ArrayType\ArrayOfGeofence $fences
+     *
      * @return \StructType\GeofenceSet
      */
     public function setFences(\ArrayType\ArrayOfGeofence $fences = null)
@@ -94,19 +110,25 @@ class GeofenceSet extends AddGeofenceSet
         } else {
             $this->Fences = $fences;
         }
+
         return $this;
     }
+
     /**
-     * Get Id value
+     * Get Id value.
+     *
      * @return int|null
      */
     public function getId()
     {
         return $this->Id;
     }
+
     /**
-     * Set Id value
+     * Set Id value.
+     *
      * @param int $id
+     *
      * @return \StructType\GeofenceSet
      */
     public function setId($id = null)
@@ -116,22 +138,30 @@ class GeofenceSet extends AddGeofenceSet
             throw new \InvalidArgumentException(sprintf('Invalid value, please provide a numeric value, "%s" given', gettype($id)), __LINE__);
         }
         $this->Id = $id;
+
         return $this;
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructBase::__set_state()
+     *
      * @uses AbstractStructBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \StructType\GeofenceSet
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()

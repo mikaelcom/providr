@@ -2,14 +2,13 @@
 
 namespace ArrayType;
 
-use \WsdlToPhp\PackageBase\AbstractStructArrayBase;
+use WsdlToPhp\PackageBase\AbstractStructArrayBase;
 
 /**
  * This class stands for ArrayOfGeometry ArrayType
  * Meta informations extracted from the WSDL
  * - nillable: true
- * - type: tns:ArrayOfGeometry
- * @subpackage Arrays
+ * - type: tns:ArrayOfGeometry.
  */
 class ArrayOfGeometry extends AbstractStructArrayBase
 {
@@ -18,13 +17,17 @@ class ArrayOfGeometry extends AbstractStructArrayBase
      * Meta informations extracted from the WSDL
      * - maxOccurs: unbounded
      * - minOccurs: 0
-     * - nillable: true
+     * - nillable: true.
+     *
      * @var \StructType\Geometry[]
      */
     public $Geometry;
+
     /**
-     * Constructor method for ArrayOfGeometry
+     * Constructor method for ArrayOfGeometry.
+     *
      * @uses ArrayOfGeometry::setGeometry()
+     *
      * @param \StructType\Geometry[] $geometry
      */
     public function __construct(array $geometry = [])
@@ -32,23 +35,29 @@ class ArrayOfGeometry extends AbstractStructArrayBase
         $this
             ->setGeometry($geometry);
     }
+
     /**
      * Get Geometry value
      * An additional test has been added (isset) before returning the property value as
      * this property may have been unset before, due to the fact that this property is
-     * removable from the request (nillable=true+minOccurs=0)
+     * removable from the request (nillable=true+minOccurs=0).
+     *
      * @return \StructType\Geometry[]|null
      */
     public function getGeometry()
     {
         return isset($this->Geometry) ? $this->Geometry : null;
     }
+
     /**
      * Set Geometry value
      * This property is removable from request (nillable=true+minOccurs=0), therefore
-     * if the value assigned to this property is null, it is removed from this object
+     * if the value assigned to this property is null, it is removed from this object.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \StructType\Geometry[] $geometry
+     *
      * @return \ArrayType\ArrayOfGeometry
      */
     public function setGeometry(array $geometry = [])
@@ -64,12 +73,17 @@ class ArrayOfGeometry extends AbstractStructArrayBase
         } else {
             $this->Geometry = $geometry;
         }
+
         return $this;
     }
+
     /**
-     * Add item to Geometry value
+     * Add item to Geometry value.
+     *
      * @throws \InvalidArgumentException
+     *
      * @param \StructType\Geometry $item
+     *
      * @return \ArrayType\ArrayOfGeometry
      */
     public function addToGeometry(\StructType\Geometry $item)
@@ -79,78 +93,106 @@ class ArrayOfGeometry extends AbstractStructArrayBase
             throw new \InvalidArgumentException(sprintf('The Geometry property can only contain items of \StructType\Geometry, "%s" given', is_object($item) ? get_class($item) : gettype($item)), __LINE__);
         }
         $this->Geometry[] = $item;
+
         return $this;
     }
+
     /**
-     * Returns the current element
+     * Returns the current element.
+     *
      * @see AbstractStructArrayBase::current()
+     *
      * @return \StructType\Geometry|null
      */
     public function current()
     {
         return parent::current();
     }
+
     /**
-     * Returns the indexed element
+     * Returns the indexed element.
+     *
      * @see AbstractStructArrayBase::item()
+     *
      * @param int $index
+     *
      * @return \StructType\Geometry|null
      */
     public function item($index)
     {
         return parent::item($index);
     }
+
     /**
-     * Returns the first element
+     * Returns the first element.
+     *
      * @see AbstractStructArrayBase::first()
+     *
      * @return \StructType\Geometry|null
      */
     public function first()
     {
         return parent::first();
     }
+
     /**
-     * Returns the last element
+     * Returns the last element.
+     *
      * @see AbstractStructArrayBase::last()
+     *
      * @return \StructType\Geometry|null
      */
     public function last()
     {
         return parent::last();
     }
+
     /**
-     * Returns the element at the offset
+     * Returns the element at the offset.
+     *
      * @see AbstractStructArrayBase::offsetGet()
+     *
      * @param int $offset
+     *
      * @return \StructType\Geometry|null
      */
     public function offsetGet($offset)
     {
         return parent::offsetGet($offset);
     }
+
     /**
-     * Returns the attribute name
+     * Returns the attribute name.
+     *
      * @see AbstractStructArrayBase::getAttributeName()
+     *
      * @return string Geometry
      */
     public function getAttributeName()
     {
         return 'Geometry';
     }
+
     /**
      * Method called when an object has been exported with var_export() functions
-     * It allows to return an object instantiated with the values
+     * It allows to return an object instantiated with the values.
+     *
      * @see AbstractStructArrayBase::__set_state()
+     *
      * @uses AbstractStructArrayBase::__set_state()
+     *
      * @param array $array the exported values
+     *
      * @return \ArrayType\ArrayOfGeometry
      */
     public static function __set_state(array $array)
     {
         return parent::__set_state($array);
     }
+
     /**
-     * Method returning the class name
+     * Method returning the class name.
+     *
      * @return string __CLASS__
      */
     public function __toString()
