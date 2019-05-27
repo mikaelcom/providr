@@ -42,7 +42,7 @@ parameters:
     payment.periodicities_factor: [1,12]
 
     # Product
-    product_version: '2.0.3'
+    product_version: '3.0.0'
 
     # GA
     ga.id: '%env(GA_ID)%'
