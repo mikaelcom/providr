@@ -1,5 +1,11 @@
 # Releases
 
+## 3.1.0 - 2019-08-219
+- Use latest wsdltophp dependencies releases:
+    - packagebase: ~2
+    - packagegenerator: 3.2.3
+    - package-paypal: 204.3.0
+
 ## 3.0.3 - 2019-05-27
 - Finalize/Validate decoration of form.resolved_type_factory service
 

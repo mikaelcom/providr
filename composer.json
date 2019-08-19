@@ -34,8 +34,9 @@
     "symfony/validator": "^4.2",
     "symfony/webpack-encore-bundle": "^1.5",
     "symfony/yaml": "^4.2",
-    "wsdltophp/package-paypal": "~204",
-    "wsdltophp/packagegenerator": "~2.0"
+    "wsdltophp/package-paypal": "^204.3",
+    "wsdltophp/packagebase": "^2.0",
+    "wsdltophp/packagegenerator": "^3.2"
   },
   "require-dev" : {
     "doctrine/doctrine-fixtures-bundle": "^3.1",
@@ -52,8 +53,7 @@
   },
   "autoload" : {
     "psr-4" : {
-        "App\\" : "src",
-        "UserBundle\\" : "UserBundle"
+        "App\\" : "src"
     }
   },
   "type" : "project",
