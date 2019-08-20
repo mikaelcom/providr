@@ -1,6 +1,9 @@
 # Releases
 
-## 3.1.0 - 2019-08-219
+## 3.1.1 - 2019-08-20
+- Ensure starting/ending space are not taken into account for WSDL update
+
+## 3.1.0 - 2019-08-19
 - Use latest wsdltophp dependencies releases:
     - packagebase: ~2
     - packagegenerator: 3.2.3
