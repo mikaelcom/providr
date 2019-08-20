@@ -96,7 +96,7 @@ class DetectWsdlUpdateCommand extends AbstractCommand
         if (empty($currentWsdlContent)) {
             return $this->writeln("\t\tCurrent empty content, can't do anything!");
         }
-        if ($localWsdlContent === $currentWsdlContent) {
+        if (trim($localWsdlContent) === trim($currentWsdlContent)) {
             return $this->writeln("\t\tSame content, nothing to do!");
         }
         $this->dispatchEvent(UpdateWsdlContentEvent::NAME, new UpdateWsdlContentEvent($wsdl, $currentWsdlContent));
