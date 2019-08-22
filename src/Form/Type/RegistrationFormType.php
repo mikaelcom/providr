@@ -15,17 +15,14 @@ class RegistrationFormType extends BaseRegistrationFormType
         $builder->add('email', EmailType::class, [
             'label' => 'form.email',
             'translation_domain' => 'FOSUserBundle',
-            'error_bubbling' => true,
         ])->add('username', null, [
             'label' => 'form.username',
             'translation_domain' => 'FOSUserBundle',
-            'error_bubbling' => true,
             'attr' => [
                 'pattern' => '[a-zA-Z0-9_\-]*',
             ],
         ])->add('plainPassword', RepeatedType::class, [
             'type' => PasswordType::class,
-            'error_bubbling' => true,
             'options' => [
                 'translation_domain' => 'FOSUserBundle',
             ],
