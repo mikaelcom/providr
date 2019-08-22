@@ -17,7 +17,6 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
  * @ORM\Entity
  * @ORM\Table(name="user")
  * @ORM\HasLifecycleCallbacks()
- * @UniqueEntity(fields={"email"}, message="user.email.already_used")
  * @ORM\Entity(repositoryClass="App\Repository\UserRepository")
  */
 class User extends FOSUSer
@@ -147,6 +146,7 @@ class User extends FOSUSer
     public $currentPassword;
     /**
      * @var string
+     * @Assert\IsNull()
      * @ORM\Column(type="string", nullable=true, options={"default":""})
      */
     public $phoneNumberIQY446;
