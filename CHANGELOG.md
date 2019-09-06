@@ -1,5 +1,8 @@
 # Releases
 
+## 3.1.3 - 2019-09-06
+- Add token as invoice identification field for PayPal event
+
 ## 3.1.2 - 2019-08-22
 - Block false use registrations,
 - Remove duplicated message for unique email entity,
