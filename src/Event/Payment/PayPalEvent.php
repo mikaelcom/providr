@@ -195,6 +195,7 @@ class PayPalEvent extends AbstractPaymentEvent
     public function getInvoiceIdentificationFields()
     {
         return [
+            'token' => $this->getInvoiceToken(),
             'payPalToken' => $this->getPaymentToken(),
             'paymentMethod' => PayPalManager::METHOD,
         ];
