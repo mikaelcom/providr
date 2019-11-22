@@ -14,7 +14,11 @@ use Doctrine\Common\Collections\Criteria;
  */
 class Wsdl
 {
-    use Traits\SeoIndexable, Traits\Timestampable, Traits\HavingOptions, Traits\ArrayUtility, Traits\Deleteable;
+    use Traits\SeoIndexable;
+    use Traits\Timestampable;
+    use Traits\HavingOptions;
+    use Traits\ArrayUtility;
+    use Traits\Deleteable;
     /**
      * Project is public.
      *

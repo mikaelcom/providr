@@ -11,7 +11,6 @@ use Doctrine\Common\Collections\Criteria;
 use FOS\UserBundle\Model\User as FOSUSer;
 use EmailChecker\Constraints as EmailCheckerAssert;
 use Symfony\Component\Validator\Constraints as Assert;
-use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 /**
  * @ORM\Entity
@@ -21,7 +20,9 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
  */
 class User extends FOSUSer
 {
-    use Traits\SeoIndexable, Traits\Timestampable, Traits\ArrayUtility;
+    use Traits\SeoIndexable;
+    use Traits\Timestampable;
+    use Traits\ArrayUtility;
     /**
      * free default plan.
      *
@@ -147,9 +148,9 @@ class User extends FOSUSer
     /**
      * @var string
      * @Assert\IsNull()
-     * @ORM\Column(type="string", nullable=true, options={"default":""})
+     * @ORM\Column(type="string", nullable=true, options={"default":NULL})
      */
-    public $phoneNumberIQY446;
+    public $phoneNumberIQY446 = null;
     /**
      * @var ArrayCollection
      * @ORM\OneToMany(targetEntity="App\Entity\Wsdl", mappedBy="user")
