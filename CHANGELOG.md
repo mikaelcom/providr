@@ -1,5 +1,8 @@
 # Releases
 
+## 3.1.4 - 2019-11-22
+- Update phoneNumberIQY446 default value, lint source code
+
 ## 3.1.3 - 2019-09-06
 - Add token as invoice identification field for PayPal event
 

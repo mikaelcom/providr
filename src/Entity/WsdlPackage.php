@@ -12,7 +12,10 @@ use Doctrine\ORM\Mapping as ORM;
  */
 class WsdlPackage
 {
-    use Traits\SeoIndexable, Traits\Timestampable, Traits\HavingOptions, Traits\Deleteable;
+    use Traits\SeoIndexable;
+    use Traits\Timestampable;
+    use Traits\HavingOptions;
+    use Traits\Deleteable;
     const STATE_WAITING = -1;
     const STATE_GENERATING = 0;
     const STATE_GENERATED = 1;
