@@ -36,7 +36,7 @@ class PayPalListener extends PaymentListener
      */
     protected function onPayPalEventUnHandledEvent(PayPalEvent $event)
     {
-        $this->getLogger()->warn(sprintf('PayPal event not handled details: %s', print_r($event, true)));
+        $this->getLogger()->warning(sprintf('PayPal event not handled details: %s', print_r($event, true)));
 
         return null;
     }

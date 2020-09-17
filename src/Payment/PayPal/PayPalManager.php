@@ -107,6 +107,9 @@ class PayPalManager extends AbstractPaymentManager
      */
     public function getCreateRecurringPaymentsProfileRequest(GetExpressCheckoutDetailsResponseType $details, UpgradePlan $plan)
     {
+        $total = clone $this->getPaymentDetails($details, $plan)->getOrderTotal();
+        // Initial amount should be 0 as payment has been charged just before
+        $total->_set('0');
         $req = new CreateRecurringPaymentsProfileReq();
         $profileDetails = new CreateRecurringPaymentsProfileRequestDetailsType();
         $scheduleDetails = new ScheduleDetailsType();
@@ -115,7 +118,7 @@ class PayPalManager extends AbstractPaymentManager
             ->setPaymentPeriod($this->getBillingPeriodDetails($details, $plan))
             ->setActivationDetails(
                 new ActivationDetailsType(
-                    clone $this->getPaymentDetails($details, $plan)->getOrderTotal(),
+                    $total,
                     FailedPaymentActionType::VALUE_CONTINUE_ON_FAILURE));
         $profileDetails
             ->setRecurringPaymentsProfileDetails($this->getRecurringPaymentsProfileDetails($plan))
