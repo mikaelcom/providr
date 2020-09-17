@@ -1,5 +1,10 @@
 # Releases
 
+## 3.1.5 - 2020-09-17
+- Upgrade dependencies
+- Fix double PayPal payment on recurring profile creation
+- Replace warn to warning call on logger
+
 ## 3.1.4 - 2019-11-22
 - Update phoneNumberIQY446 default value, lint source code
 

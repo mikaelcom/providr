@@ -143,3 +143,10 @@ Array
 	[shipping] => 0.00
 	[ipn_track_id] => 1b21e7de14675
 )
+
+// Flavio Pellizer at 2020-09-11
+Transaction made
+mc_gross=55.00&protection_eligibility=Eligible&payer_id=33GQ7DLABE7R8&tax=0.00&payment_date=00:48:31 Sep 11, 2020 PDT&payment_status=Completed&charset=windows-1252&first_name=Flavio&mc_fee=1.95&notify_version=3.9&custom={"payPalPlanToken":"private_plan","payPalPaymentToken":"EC-6PH7142578499930G","payPalProvidrIpnEvent":true}&payer_status=verified&business=paypal@mikael-delsol.fr&quantity=1&verify_sign=AN4XRN8hndSHaMPH7yIR.UwEtOiRAjl95XMi3lbdtUtWUTHZf3JqVThG&payer_email=flappio_pelliccia@libero.it&txn_id=2DE11809CJ7391259&payment_type=instant&last_name=Pellizzer&receiver_email=paypal@mikael-delsol.fr&payment_fee=&shipping_discount=0.00&insurance_amount=0.00&receiver_id=JJTGHG5FXQETY&txn_type=express_checkout&item_name=&discount=0.00&mc_currency=EUR&item_number=&residence_country=IT&handling_amount=0.00&shipping_method=Default&transaction_subject=&payment_gross=&shipping=0.00&ipn_track_id=73445769b2709
+
+Recurring payment profile
+payment_cycle=Yearly&txn_type=recurring_payment_profile_created&last_name=Pellizzer&initial_payment_status=Completed&next_payment_date=03:00:00 Sep 11, 2021 PDT&residence_country=IT&initial_payment_amount=55.00&currency_code=EUR&time_created=00:48:33 Sep 11, 2020 PDT&verify_sign=AHYvTMLtl0azadR93i4AQG6jQ0UfAvRjweynrFNDJluiVbn6nK2MdREO&period_type= Regular&payer_status=verified&tax=0.00&payer_email=flappio_pelliccia@libero.it&first_name=Flavio&receiver_email=paypal@mikael-delsol.fr&payer_id=33GQ7DLABE7R8&product_type=1&initial_payment_txn_id=70Y335497P882464L&shipping=0.00&amount_per_cycle=55.00&profile_status=Active&charset=windows-1252&notify_version=3.9&amount=55.00&outstanding_balance=0.00&recurring_payment_id=I-JSEM8GWDMK43&product_name=Providr.IO subscription plan&ipn_track_id=c3d5597d18bf1

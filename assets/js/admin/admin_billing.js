@@ -90,14 +90,14 @@
             }
             return methodCanUpgrade && angular.isDefined(vm.billingMethod) && vm.billingMethod !== null && angular.isDefined(vm.billingPeriodicity) && vm.billingPeriodicity !== null;
         }
-        // generic payment method dispathing call to the right method
+        // generic payment method dispatching call to the right method
         function submitPayment(event) {
-            event.preventDefault();
             vm.errorMessage = '';
             vm.submitted = true;
             gaEvent(vm.billingMethod + '-payment', 'submit');
             switch (vm.billingMethod) {
                 case 'stripe':
+                    event.preventDefault();
                     submitStripePayment();
                     break;
                 default:
