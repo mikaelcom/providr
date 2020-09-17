@@ -36,7 +36,6 @@ return [
         'public/uploads',
         'vendor',
         '.env',
-        'var',
     ],
 
     // Execution
