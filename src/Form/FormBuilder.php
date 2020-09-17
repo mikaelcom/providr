@@ -47,7 +47,7 @@ class FormBuilder extends BaseFormBuilder
         }
     }
 
-    public static function isValidName($name)
+    public static function isValidName(?string $name): bool
     {
         return '' === $name || null === $name || preg_match('/^[\p{L}\p{N}_][\p{L}\p{N}_\-:]*$/Du', $name);
     }

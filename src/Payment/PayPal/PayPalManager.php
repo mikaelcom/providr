@@ -110,8 +110,17 @@ class PayPalManager extends AbstractPaymentManager
         $req = new CreateRecurringPaymentsProfileReq();
         $profileDetails = new CreateRecurringPaymentsProfileRequestDetailsType();
         $scheduleDetails = new ScheduleDetailsType();
-        $scheduleDetails->setDescription($plan->getDescription())->setPaymentPeriod($this->getBillingPeriodDetails($details, $plan))->setActivationDetails(new ActivationDetailsType(clone $this->getPaymentDetails($details, $plan)->getOrderTotal(), FailedPaymentActionType::VALUE_CONTINUE_ON_FAILURE));
-        $profileDetails->setRecurringPaymentsProfileDetails($this->getRecurringPaymentsProfileDetails($plan))->setScheduleDetails($scheduleDetails)->setToken($plan->getPaymentToken());
+        $scheduleDetails
+            ->setDescription($plan->getDescription())
+            ->setPaymentPeriod($this->getBillingPeriodDetails($details, $plan))
+            ->setActivationDetails(
+                new ActivationDetailsType(
+                    clone $this->getPaymentDetails($details, $plan)->getOrderTotal(),
+                    FailedPaymentActionType::VALUE_CONTINUE_ON_FAILURE));
+        $profileDetails
+            ->setRecurringPaymentsProfileDetails($this->getRecurringPaymentsProfileDetails($plan))
+            ->setScheduleDetails($scheduleDetails)
+            ->setToken($plan->getPaymentToken());
 
         return $req->setCreateRecurringPaymentsProfileRequest($this->initiateRequest(new CreateRecurringPaymentsProfileRequestType($profileDetails)));
     }
@@ -125,9 +134,16 @@ class PayPalManager extends AbstractPaymentManager
     public function getDoExpressCheckoutPaymentRequest(GetExpressCheckoutDetailsResponseType $details, UpgradePlan $plan)
     {
         $req = new DoExpressCheckoutPaymentReq();
-        $paymentDetails = new DoExpressCheckoutPaymentRequestDetailsType(PaymentActionCodeType::VALUE_SALE, $plan->getPaymentToken(), $plan->getUser()->getPayPalCustomerId(), null, null, [
-            $this->getPaymentDetails($details, $plan),
-        ]);
+        $paymentDetails = new DoExpressCheckoutPaymentRequestDetailsType(
+            PaymentActionCodeType::VALUE_SALE,
+            $plan->getPaymentToken(),
+            $plan->getUser()->getPayPalCustomerId(),
+            null,
+            null,
+            [
+                $this->getPaymentDetails($details, $plan),
+            ]
+        );
 
         return $req->setDoExpressCheckoutPaymentRequest($this->initiateRequest(new DoExpressCheckoutPaymentRequestType($paymentDetails)));
     }
