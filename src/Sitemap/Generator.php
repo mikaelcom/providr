@@ -2,13 +2,13 @@
 
 namespace App\Sitemap;
 
+use App\Entity\User;
+use App\Entity\Wsdl;
+use App\Entity\WsdlPackage;
+use App\Entity\WsdlVersion;
 use DateTime;
 use Doctrine\Common\Persistence\ManagerRegistry;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use App\Entity\Wsdl;
-use App\Entity\WsdlVersion;
-use App\Entity\WsdlPackage;
-use App\Entity\User;
 use Symfony\Component\Routing\RouterInterface;
 
 class Generator
@@ -120,11 +120,9 @@ class Generator
     }
 
     /**
-     * @param string        $route
-     * @param array         $params
-     * @param DateTime|null $lastmod
-     * @param null          $changefreq
-     * @param null          $priority
+     * @param string $route
+     * @param null   $changefreq
+     * @param null   $priority
      */
     protected function addUrl($route, array $params = [], DateTime $lastmod = null, $changefreq = null, $priority = null)
     {

@@ -2,11 +2,11 @@
 
 namespace Tests\Payment\Stripe;
 
-use Tests\TestCase;
-use AppBundle\Payment\Stripe\StripePayment;
-use AppBundle\Payment\Stripe\StripeManager;
 use AppBundle\Entity\UpgradePlan;
 use AppBundle\Entity\User;
+use AppBundle\Payment\Stripe\StripeManager;
+use AppBundle\Payment\Stripe\StripePayment;
+use Tests\TestCase;
 
 class StripePaymentTest extends TestCase
 {

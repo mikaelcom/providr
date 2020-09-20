@@ -37,8 +37,6 @@ class WsdlContainerAwareFile extends AbstractContainerAwareFile
     }
 
     /**
-     * @param Wsdl $wsdl
-     *
      * @return WsdlContainerAwareFile
      */
     public function setWsdl(Wsdl $wsdl)

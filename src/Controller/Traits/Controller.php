@@ -2,31 +2,31 @@
 
 namespace App\Controller\Traits;
 
+use App\ClassInspector\Inspector;
+use App\Entity\User;
 use App\Entity\Vote;
 use App\Entity\Wsdl;
+use App\Entity\WsdlPackage;
 use App\Entity\WsdlVersion;
+use App\File\WsdlContainerAwareFile;
+use App\File\WsdlPackageContainerAwareFile;
+use App\File\WsdlVersionContainerAwareFile;
+use App\Form\DataToStructMapper;
 use App\Form\StructFieldGenerator;
+use App\Repository\VoteRepository;
+use App\Repository\WsdlPackageRepository;
+use App\Repository\WsdlRepository;
+use App\Repository\WsdlVersionRepository;
+use App\ServiceType\ServiceCaller;
 use DateTime;
 use Doctrine\Common\Persistence\ManagerRegistry;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\EventDispatcher\Event;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
-use App\Repository\WsdlRepository;
-use App\Repository\WsdlVersionRepository;
-use App\Repository\WsdlPackageRepository;
-use App\File\WsdlPackageContainerAwareFile;
-use App\File\WsdlVersionContainerAwareFile;
-use App\File\WsdlContainerAwareFile;
-use App\Entity\User;
-use App\Repository\VoteRepository;
-use App\ClassInspector\Inspector;
-use App\Entity\WsdlPackage;
-use App\Form\DataToStructMapper;
-use App\ServiceType\ServiceCaller;
 
 trait Controller
 {
@@ -114,11 +114,7 @@ trait Controller
     /**
      * Used to pass some default parameters.
      *
-     * @param string   $view
-     * @param array    $parameters
      * @param Response $response
-     *
-     * @return Response
      *
      * @throws \Exception
      */
@@ -221,8 +217,6 @@ trait Controller
     }
 
     /**
-     * @param WsdlPackage|null $wsdlPackage
-     *
      * @return WsdlPackageContainerAwareFile
      */
     public function getWsdlPackageFile(WsdlPackage $wsdlPackage = null)
@@ -253,8 +247,6 @@ trait Controller
     }
 
     /**
-     * @param WsdlPackage|null $wsdlPackage
-     *
      * @return Inspector
      */
     public function getPackageInspector(WsdlPackage $wsdlPackage = null)
@@ -303,7 +295,6 @@ trait Controller
 
     /**
      * @param string $name
-     * @param Event  $event
      *
      * @return
      */

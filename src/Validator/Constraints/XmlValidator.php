@@ -4,8 +4,8 @@ namespace App\Validator\Constraints;
 
 use DOMDocument;
 use Exception;
-use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Constraint;
+use Symfony\Component\Validator\ConstraintValidator;
 
 class XmlValidator extends ConstraintValidator
 {

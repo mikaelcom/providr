@@ -2,16 +2,14 @@
 
 namespace App\EventListener\Payment;
 
-use App\Event\Payment\AbstractPaymentEvent;
-use App\Entity\User;
 use App\Entity\Invoice;
+use App\Entity\User;
+use App\Event\Payment\AbstractPaymentEvent;
 use DateTime;
 
 class PaymentListener extends AbstractPaymentListener
 {
     /**
-     * @param AbstractPaymentEvent $event
-     *
      * @throws \App\Exception\UndefinedPropertyException
      */
     public function onSubscriptionCreated(AbstractPaymentEvent $event)
@@ -24,8 +22,6 @@ class PaymentListener extends AbstractPaymentListener
     }
 
     /**
-     * @param AbstractPaymentEvent $event
-     *
      * @throws \App\Exception\UndefinedPropertyException
      */
     public function onInvoiceCreated(AbstractPaymentEvent $event)
@@ -34,8 +30,6 @@ class PaymentListener extends AbstractPaymentListener
     }
 
     /**
-     * @param AbstractPaymentEvent $event
-     *
      * @throws \Exception
      */
     public function onInvoicePaid(AbstractPaymentEvent $event)
@@ -61,8 +55,6 @@ class PaymentListener extends AbstractPaymentListener
     }
 
     /**
-     * @param AbstractPaymentEvent $event
-     *
      * @throws \App\Exception\UndefinedPropertyException
      */
     public function onInvoiceUnPaid(AbstractPaymentEvent $event)
@@ -78,8 +70,6 @@ class PaymentListener extends AbstractPaymentListener
     }
 
     /**
-     * @param AbstractPaymentEvent $event
-     *
      * @return User
      *
      * @throws \App\Exception\UndefinedPropertyException
@@ -90,8 +80,6 @@ class PaymentListener extends AbstractPaymentListener
     }
 
     /**
-     * @param AbstractPaymentEvent $event
-     *
      * @return Invoice|null
      *
      * @throws \App\Exception\UndefinedPropertyException

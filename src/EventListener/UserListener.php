@@ -27,8 +27,6 @@ class UserListener extends AbstractListener
     }
 
     /**
-     * @param GetResponseNullableUserEvent $event
-     *
      * @throws \Twig\Error\Error
      */
     public function onResettingSendEmailInitialize(GetResponseNullableUserEvent $event)

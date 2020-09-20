@@ -3,9 +3,9 @@
 namespace App\Email;
 
 use App\Entity\Email;
+use App\Repository\EmailRepository;
 use Doctrine\Common\Persistence\ManagerRegistry;
 use Doctrine\ORM\EntityManager;
-use App\Repository\EmailRepository;
 use FOS\UserBundle\Model\UserInterface;
 use Swift_Mailer;
 use Swift_Message;
@@ -66,7 +66,6 @@ class Emailer
      * @param string        $recipient
      * @param string        $subject
      * @param string        $tpl
-     * @param array         $values
      * @param UserInterface $user
      *
      * @return bool
@@ -102,7 +101,6 @@ class Emailer
      * @param string        $recipient
      * @param string        $subject
      * @param string        $tpl
-     * @param array         $values
      * @param UserInterface $user
      *
      * @return bool
@@ -121,7 +119,6 @@ class Emailer
     /**
      * @param string        $subject
      * @param string        $tpl
-     * @param array         $values
      * @param UserInterface $user
      *
      * @return bool
@@ -169,8 +166,7 @@ class Emailer
     }
 
     /**
-     * @param Email $email
-     * @param bool  $now
+     * @param bool $now
      *
      * @return bool
      *

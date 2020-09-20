@@ -2,27 +2,26 @@
 
 namespace App\Controller\Admin;
 
-use App\File\WsdlPackageContainerAwareFile;
-use App\Entity\Wsdl;
-use App\Entity\WsdlVersion;
-use App\Entity\WsdlPackage;
-use App\Entity\ProjectCreation;
 use App\Entity\DeleteEntity;
 use App\Entity\PackageCreation;
+use App\Entity\ProjectCreation;
+use App\Entity\Wsdl;
+use App\Entity\WsdlPackage;
+use App\Entity\WsdlVersion;
+use App\File\WsdlPackageContainerAwareFile;
 use App\Generator\Options;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilder;
-use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormInterface;
-use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Validator\Constraints\NotBlank;
 
 class AdminController extends AbstractAdminController
 {
     /**
-     * @param FormBuilder $form
      * @param WsdlVersion $version
      * @param Wsdl        $wsdl
      */
@@ -78,8 +77,7 @@ class AdminController extends AbstractAdminController
     }
 
     /**
-     * @param WsdlPackageContainerAwareFile $packageFile
-     * @param string                        $message
+     * @param string $message
      *
      * @return string
      *
@@ -169,9 +167,8 @@ class AdminController extends AbstractAdminController
     }
 
     /**
-     * @param Request $request
-     * @param int     $id
-     * @param string  $action
+     * @param int    $id
+     * @param string $action
      *
      * @return FormInterface
      */
@@ -204,13 +201,10 @@ class AdminController extends AbstractAdminController
     }
 
     /**
-     * @param Request     $request
-     * @param Wsdl        $wsdl
      * @param WsdlVersion $version
      * @param WsdlPackage $package
      * @param string      $dirname
      * @param string      $filename
-     * @param array       $args
      *
      * @return \Symfony\Component\HttpFoundation\Response
      *
@@ -248,8 +242,7 @@ class AdminController extends AbstractAdminController
     }
 
     /**
-     * @param Request $request
-     * @param int     $id
+     * @param int $id
      *
      * @return bool
      */

@@ -2,10 +2,10 @@
 
 namespace Tests\Entity;
 
-use Tests\TestCase;
+use AppBundle\Entity\UpgradePlan;
 use AppBundle\Entity\User;
 use AppBundle\Entity\Wsdl;
-use AppBundle\Entity\UpgradePlan;
+use Tests\TestCase;
 
 class UserTest extends TestCase
 {

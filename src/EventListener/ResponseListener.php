@@ -33,8 +33,6 @@ class ResponseListener
 
     /**
      * Handle HTML compactification.
-     *
-     * @param FilterResponseEvent $event
      */
     public function onKernelResponse(FilterResponseEvent $event)
     {

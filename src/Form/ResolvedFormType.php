@@ -7,8 +7,8 @@ namespace App\Form;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\Form\ButtonTypeInterface;
 use Symfony\Component\Form\FormFactoryInterface;
-use Symfony\Component\Form\SubmitButtonTypeInterface;
 use Symfony\Component\Form\ResolvedFormType as BaseResolvedFormType;
+use Symfony\Component\Form\SubmitButtonTypeInterface;
 
 class ResolvedFormType extends BaseResolvedFormType
 {

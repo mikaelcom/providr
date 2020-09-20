@@ -2,14 +2,14 @@
 
 namespace App\Ping;
 
-use Psr\Log\LoggerInterface;
-use Symfony\Bridge\Twig\TwigEngine;
-use GuzzleHttp\Psr7\Request as HttpRequest;
+use App\Entity\WsdlPackage;
 use GuzzleHttp\Client as HttpClient;
 use GuzzleHttp\Exception\RequestException;
-use Psr\Http\Message\ResponseInterface;
-use App\Entity\WsdlPackage;
+use GuzzleHttp\Psr7\Request as HttpRequest;
 use Monolog\Logger;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Log\LoggerInterface;
+use Symfony\Bridge\Twig\TwigEngine;
 use Twig\Environment;
 
 class Pingomatic
@@ -40,8 +40,6 @@ class Pingomatic
     }
 
     /**
-     * @param WsdlPackage $package
-     *
      * @throws \Twig\Error\Error
      */
     public function sendPackage(WsdlPackage $package)
@@ -53,7 +51,6 @@ class Pingomatic
 
     /**
      * @param string $tpl
-     * @param array  $data
      *
      * @throws \Twig\Error\Error
      */

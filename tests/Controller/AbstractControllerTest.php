@@ -2,8 +2,8 @@
 
 namespace Tests\Controller;
 
-use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Bundle\FrameworkBundle\Client;
+use Symfony\Component\DomCrawler\Crawler;
 use Tests\TestCase;
 
 abstract class AbstractControllerTest extends TestCase
@@ -17,7 +17,6 @@ abstract class AbstractControllerTest extends TestCase
      * @param string $method
      * @param string $uri
      * @param string $content
-     * @param array  $parameters
      *
      * @return Crawler
      */

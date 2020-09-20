@@ -2,10 +2,10 @@
 
 namespace App\Repository;
 
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use App\Entity\ExploreSearchForm;
 use App\Entity\User;
 use App\Entity\Wsdl;
-use App\Entity\ExploreSearchForm;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class WsdlRepository extends EntityRepository
 {
@@ -122,8 +122,6 @@ class WsdlRepository extends EntityRepository
     }
 
     /**
-     * @param User $user
-     *
      * @return Wsdl[]
      */
     public function findPublicProjectsByUser(User $user)

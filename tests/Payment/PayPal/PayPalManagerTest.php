@@ -2,13 +2,13 @@
 
 namespace Tests\Payment\PayPal;
 
-use Tests\TestCase;
 use AppBundle\Payment\PayPal\PayPalManager;
-use PayPal\ServiceType\Set;
 use PayPal\ServiceType\_Do;
 use PayPal\ServiceType\Create;
 use PayPal\ServiceType\Get;
 use PayPal\ServiceType\Manage;
+use PayPal\ServiceType\Set;
+use Tests\TestCase;
 
 class PayPalManagerTest extends TestCase
 {

@@ -7,8 +7,6 @@ use App\Event\Payment\StripeEvent;
 class StripeListener extends PaymentListener
 {
     /**
-     * @param StripeEvent $event
-     *
      * @return |null |null |null
      */
     public function onStripeEvent(StripeEvent $event)
@@ -29,9 +27,6 @@ class StripeListener extends PaymentListener
         return null;
     }
 
-    /**
-     * @param StripeEvent $event
-     */
     protected function onStripeEventUnHandledEvent(StripeEvent $event)
     {
         return null;
@@ -40,8 +35,6 @@ class StripeListener extends PaymentListener
     /**
      * https://stripe.com/docs/api#event_types-customer.subscription.created
      * Occurs whenever a customer with no subscription is signed up for a plan.
-     *
-     * @param StripeEvent $event
      */
     protected function onStripeEventCustomerSubscriptionCreated(StripeEvent $event)
     {
@@ -51,8 +44,6 @@ class StripeListener extends PaymentListener
     /**
      * https://stripe.com/docs/api#event_types-customer.subscription.deleted
      * Occurs whenever a customer ends their subscription.
-     *
-     * @param StripeEvent $event
      */
     protected function onStripeEventCustomerSubscriptionDeleted(StripeEvent $event)
     {
@@ -62,8 +53,6 @@ class StripeListener extends PaymentListener
     /**
      * https://stripe.com/docs/api#event_types-invoice.payment_succeeded
      * Occurs whenever an invoice attempts to be paid, and the payment succeeds.
-     *
-     * @param StripeEvent $event
      */
     protected function onStripeEventInvoicePaymentSucceeded(StripeEvent $event)
     {
@@ -75,8 +64,6 @@ class StripeListener extends PaymentListener
      * Occurs whenever an invoice attempts to be paid, and the payment fails.
      * This can occur either due to a declined payment, or because the customer has no active card.
      * A particular case of note is that if a customer with no active card reaches the end of its free trial, an invoice.payment_failed notification will occur.
-     *
-     * @param StripeEvent $event
      */
     protected function onStripeEventInvoicePaymentFailed(StripeEvent $event)
     {
@@ -90,8 +77,6 @@ class StripeListener extends PaymentListener
      * the only exception here is on the first invoice, which gets created and paid immediately when you subscribe a customer to a plan.
      * If your webhooks do not all respond successfully, Stripe will continue retrying the webhooks every hour and will not attempt to pay the invoice.
      * After 3 days, Stripe will attempt to pay the invoice regardless of whether or not your webhooks have succeeded. See how to respond to a webhook.
-     *
-     * @param StripeEvent $event
      */
     protected function onStripeEventInvoiceCreated(StripeEvent $event)
     {

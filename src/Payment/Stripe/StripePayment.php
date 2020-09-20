@@ -2,18 +2,18 @@
 
 namespace App\Payment\Stripe;
 
+use App\Entity\UpgradePlan;
+use App\Entity\User;
+use App\Event\Payment\StripeEvent;
+use App\Payment\AbstractPayment;
+use App\Payment\Exception\StripeCustomerCreationException;
+use App\Payment\Exception\StripeSubscriptionException;
 use Exception;
 use InvalidArgumentException;
 use stdClass;
 use Stripe\Customer;
 use Stripe\Event;
 use Stripe\Subscription;
-use App\Payment\AbstractPayment;
-use App\Entity\UpgradePlan;
-use App\Entity\User;
-use App\Payment\Exception\StripeCustomerCreationException;
-use App\Payment\Exception\StripeSubscriptionException;
-use App\Event\Payment\StripeEvent;
 use Symfony\Component\HttpFoundation\Request;
 
 class StripePayment extends AbstractPayment
@@ -76,7 +76,6 @@ class StripePayment extends AbstractPayment
     /**
      * Check wether the user has a Stripe account or not.
      *
-     * @param User $user
      * @param $token
      *
      * @return string
@@ -111,8 +110,6 @@ class StripePayment extends AbstractPayment
     }
 
     /**
-     * @param UpgradePlan $upgradePlan
-     *
      * @throws StripeSubscriptionException|StripeCustomerCreationException
      *
      * @return bool
@@ -135,8 +132,6 @@ class StripePayment extends AbstractPayment
     }
 
     /**
-     * @param UpgradePlan $upgradePlan
-     *
      * @throws StripeSubscriptionException|StripeCustomerCreationException
      *
      * @return bool
@@ -165,8 +160,6 @@ class StripePayment extends AbstractPayment
     }
 
     /**
-     * @param UpgradePlan $plan
-     *
      * @return string
      */
     public static function getStripePlan(UpgradePlan $plan)

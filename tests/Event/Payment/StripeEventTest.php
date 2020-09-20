@@ -2,10 +2,10 @@
 
 namespace Tests\Event\Payment;
 
-use AppBundle\Event\Payment\StripeEvent;
-use Stripe\Event;
 use AppBundle\Entity\UpgradePlan;
+use AppBundle\Event\Payment\StripeEvent;
 use AppBundle\Payment\Stripe\StripeManager;
+use Stripe\Event;
 
 class StripeEventTest extends AbstractPaymentEventTest
 {

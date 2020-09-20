@@ -2,9 +2,9 @@
 
 namespace App\Event;
 
+use App\Entity\WsdlPackage;
 use DateTime;
 use Symfony\Component\EventDispatcher\Event;
-use App\Entity\WsdlPackage;
 
 class PackageDocGenerationEndsEvent extends Event
 {
@@ -23,9 +23,7 @@ class PackageDocGenerationEndsEvent extends Event
     public $duration;
 
     /**
-     * @param WsdlPackage $package
-     * @param DateTime    $at
-     * @param float       $duration
+     * @param float $duration
      */
     public function __construct(WsdlPackage $package, DateTime $at, $duration)
     {

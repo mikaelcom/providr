@@ -2,10 +2,10 @@
 
 namespace App\ClassInspector;
 
-use App\Generator\Options;
 use App\Entity\WsdlPackage;
-use App\File\WsdlPackageContainerAwareFile;
 use App\File\SplFileInfo;
+use App\File\WsdlPackageContainerAwareFile;
+use App\Generator\Options;
 use ReflectionClass;
 use ReflectionMethod;
 
@@ -33,8 +33,6 @@ class Inspector
     }
 
     /**
-     * @param WsdlPackage $wsdlPackage
-     *
      * @return Inspector
      */
     public function setWsdlPackage(WsdlPackage $wsdlPackage)

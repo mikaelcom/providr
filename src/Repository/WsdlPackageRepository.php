@@ -2,21 +2,20 @@
 
 namespace App\Repository;
 
+use App\Entity\User;
+use App\Entity\Wsdl;
+use App\Entity\WsdlPackage;
+use App\Entity\WsdlVersion;
 use DateTime;
 use Doctrine\DBAL\Driver\Statement;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use App\Entity\WsdlPackage;
-use App\Entity\WsdlVersion;
-use App\Entity\User;
-use App\Entity\Wsdl;
 
 class WsdlPackageRepository extends EntityRepository
 {
     /**
      * Find latest packages.
      *
-     * @param WsdlVersion $version
-     * @param bool        $throwNotFoundException
+     * @param bool $throwNotFoundException
      *
      * @return WsdlPackage[]
      *
@@ -44,7 +43,6 @@ class WsdlPackageRepository extends EntityRepository
      * @param int  $wsdlId
      * @param int  $versionId
      * @param int  $packageId
-     * @param User $user
      * @param bool $throwNotFoundException
      *
      * @return WsdlPackage
@@ -189,8 +187,6 @@ class WsdlPackageRepository extends EntityRepository
     }
 
     /**
-     * @param WsdlPackage $package
-     *
      * @throws \Doctrine\ORM\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
      */
@@ -203,9 +199,6 @@ class WsdlPackageRepository extends EntityRepository
 
     /**
      * Update generation started at.
-     *
-     * @param WsdlPackage $package
-     * @param DateTime    $startedAt
      *
      * @return mixed|Statement|null
      *
@@ -220,9 +213,6 @@ class WsdlPackageRepository extends EntityRepository
     /**
      * Update generation started at.
      *
-     * @param WsdlPackage $package
-     * @param DateTime    $startedAt
-     *
      * @return mixed|Statement|null
      *
      * @throws \Doctrine\ORM\ORMException
@@ -236,13 +226,11 @@ class WsdlPackageRepository extends EntityRepository
     /**
      * Update generation ended at.
      *
-     * @param WsdlPackage $package
      * @param $filesCount
      * @param $linesCount
      * @param $foldersCount
      * @param $size
-     * @param DateTime $endedAt
-     * @param float    $duration
+     * @param float $duration
      *
      * @return mixed|Statement|null
      *
@@ -263,9 +251,7 @@ class WsdlPackageRepository extends EntityRepository
     /**
      * Update doc generation ended at.
      *
-     * @param WsdlPackage $package
-     * @param DateTime    $endedAt
-     * @param float       $duration
+     * @param float $duration
      *
      * @return mixed|Statement|null
      *
@@ -278,9 +264,7 @@ class WsdlPackageRepository extends EntityRepository
     }
 
     /**
-     * @param WsdlPackage $package
-     * @param DateTime    $failedAt
-     * @param string      $trace
+     * @param string $trace
      *
      * @throws \Doctrine\ORM\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
@@ -291,8 +275,7 @@ class WsdlPackageRepository extends EntityRepository
     }
 
     /**
-     * @param WsdlPackage $package
-     * @param int         $count
+     * @param int $count
      *
      * @throws \Doctrine\ORM\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException

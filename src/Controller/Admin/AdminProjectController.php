@@ -2,20 +2,20 @@
 
 namespace App\Controller\Admin;
 
-use Symfony\Component\HttpFoundation\File\UploadedFile;
-use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\HttpFoundation\Request;
+use App\Entity\PackageCreation;
+use App\Entity\ProjectCreation;
+use App\Entity\User;
+use App\Entity\Wsdl;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormInterface;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
-use Symfony\Component\Form\Extension\Core\Type\FileType;
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Validator\Constraints\NotBlank;
-use App\Entity\ProjectCreation;
-use App\Entity\Wsdl;
-use App\Entity\PackageCreation;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use App\Entity\User;
 
 /**
  * @Route("/admin/project")
@@ -24,8 +24,6 @@ class AdminProjectController extends AdminController
 {
     /**
      * @Route("/{id}/delete", name="admin_delete_project", requirements={"id":"\d+"}, methods={"DELETE"})
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse
      *
@@ -148,8 +146,6 @@ class AdminProjectController extends AdminController
     /**
      * @Route("/new/", name="admin_new_project", methods={"GET","POST"})
      *
-     * @param Request $request
-     *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|\Symfony\Component\HttpFoundation\Response
      *
      * @throws \Exception
@@ -204,8 +200,6 @@ class AdminProjectController extends AdminController
 
     /**
      * @Route("/{id}", name="admin_view_project", requirements={"id":"\d+"}, methods={"GET"})
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\Response
      *

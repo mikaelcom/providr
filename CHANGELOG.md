@@ -1,5 +1,8 @@
 # Releases
 
+## 3.1.7 - 2020-09-20
+- Fix Sami doc generation command line (Process usage had changed)
+
 ## 3.1.6 - 2020-09-17
 - Add missing Sonata bundles
 

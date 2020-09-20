@@ -2,9 +2,9 @@
 
 namespace Tests\Entity;
 
-use Tests\TestCase;
 use AppBundle\Entity\UpgradePlan;
 use AppBundle\Entity\User;
+use Tests\TestCase;
 
 class UpgradePlanTest extends TestCase
 {

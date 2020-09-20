@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Form;
 
-use Symfony\Component\Form\ResolvedFormTypeFactoryInterface;
 use Symfony\Component\Form\FormTypeInterface;
+use Symfony\Component\Form\ResolvedFormTypeFactoryInterface;
 use Symfony\Component\Form\ResolvedFormTypeInterface;
 
 class ResolvedFormTypeFactory implements ResolvedFormTypeFactoryInterface

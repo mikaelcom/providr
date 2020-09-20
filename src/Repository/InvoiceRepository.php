@@ -2,13 +2,12 @@
 
 namespace App\Repository;
 
-use App\Entity\User;
 use App\Entity\Invoice;
+use App\Entity\User;
 
 class InvoiceRepository extends EntityRepository
 {
     /**
-     * @param User   $user
      * @param string $token
      *
      * @return Invoice|null
