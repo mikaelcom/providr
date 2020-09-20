@@ -2,14 +2,14 @@
 
 namespace App\Controller\Front;
 
-use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Form\FormInterface;
 use App\Entity\ExploreSearchForm;
-use Symfony\Component\Form\Extension\Core\Type\SearchType;
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\ResetType;
+use Symfony\Component\Form\Extension\Core\Type\SearchType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class FrontExploreController extends AbstractFrontController
 {
@@ -22,8 +22,6 @@ class FrontExploreController extends AbstractFrontController
 
     /**
      * @Route("/explore", name="explore_homepage", methods={"GET","POST"})
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\Response
      *
@@ -44,8 +42,6 @@ class FrontExploreController extends AbstractFrontController
     }
 
     /**
-     * @param Request $request
-     *
      * @return FormInterface
      */
     protected function getSearchForm(Request $request)

@@ -2,11 +2,11 @@
 
 namespace App\Form;
 
-use App\ClassInspector\Inspector;
 use App\ClassInspector\AbstractGeneratedStruct;
-use App\ClassInspector\StructArray;
-use App\ClassInspector\Struct;
+use App\ClassInspector\Inspector;
 use App\ClassInspector\Property;
+use App\ClassInspector\Struct;
+use App\ClassInspector\StructArray;
 use App\Entity\WsdlPackage;
 
 class DataToStructMapper
@@ -16,9 +16,6 @@ class DataToStructMapper
      */
     protected $inspector;
 
-    /**
-     * @param Inspector $inspector
-     */
     public function __construct(Inspector $inspector)
     {
         $this->inspector = $inspector;
@@ -33,9 +30,8 @@ class DataToStructMapper
     }
 
     /**
-     * @param WsdlPackage $wsdlPackage
-     * @param string      $operationName
-     * @param mixed[]     $data
+     * @param string  $operationName
+     * @param mixed[] $data
      *
      * @return mixed
      */

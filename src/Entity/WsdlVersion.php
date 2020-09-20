@@ -3,9 +3,9 @@
 namespace App\Entity;
 
 use DateTime;
-use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Criteria;
+use Doctrine\ORM\Mapping as ORM;
 
 /**
  * @ORM\Entity(repositoryClass="App\Repository\WsdlVersionRepository")
@@ -290,8 +290,6 @@ class WsdlVersion
     /**
      * Add package.
      *
-     * @param WsdlPackage $package
-     *
      * @return WsdlVersion
      */
     public function addPackage(WsdlPackage $package)
@@ -303,8 +301,6 @@ class WsdlVersion
 
     /**
      * Remove package.
-     *
-     * @param WsdlPackage $package
      */
     public function removePackage(WsdlPackage $package)
     {

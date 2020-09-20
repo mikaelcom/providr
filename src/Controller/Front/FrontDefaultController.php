@@ -2,10 +2,10 @@
 
 namespace App\Controller\Front;
 
-use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\HttpFoundation\Request;
-use App\Form\Type\VoteFormType;
 use App\Entity\FeatureVote;
+use App\Form\Type\VoteFormType;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Annotation\Route;
 
 /**
  * @Route("", name="homepage", methods={"GET"})

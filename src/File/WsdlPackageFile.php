@@ -2,12 +2,12 @@
 
 namespace App\File;
 
-use App\Exception\UndefinedPropertyException;
 use App\Entity\WsdlPackage;
+use App\Exception\UndefinedPropertyException;
+use App\Sami\ConfigFile;
+use Composer\Package\Archiver\ZipArchiver;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
-use Composer\Package\Archiver\ZipArchiver;
-use App\Sami\ConfigFile;
 
 class WsdlPackageFile extends AbstractFile
 {
@@ -404,8 +404,6 @@ class WsdlPackageFile extends AbstractFile
     }
 
     /**
-     * @param WsdlPackage $package
-     *
      * @return WsdlPackageFile
      */
     public function setPackage(WsdlPackage $package)
@@ -424,8 +422,6 @@ class WsdlPackageFile extends AbstractFile
     }
 
     /**
-     * @param WsdlVersionFile $file
-     *
      * @return WsdlPackageFile
      */
     public function setWsdlVersionFile(WsdlVersionFile $file)

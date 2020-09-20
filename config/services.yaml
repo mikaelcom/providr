@@ -12,7 +12,7 @@ parameters:
     asset.request_context.base_path: '%router.request_context.base_url%'
 
     # Product
-    product_version: '3.1.6'
+    product_version: '3.1.7'
 
     #wsdls
     web_directory: '%kernel.project_dir%/public'
@@ -21,7 +21,7 @@ parameters:
     wsdl_versions_directory: 'versions'
     wsdl_packages_directory: 'packages'
     php_path: '%env(PHP_PATH)%'
-    sami: '%php_path% %kernel.project_dir%/bin/sami.phar -q'
+    sami: '%php_path% %kernel.project_dir%/bin/sami.phar -q update'
     sami_theme: '%kernel.project_dir%/templates/Sami/'
     web_directory_test: '%kernel.project_dir%/tests/resources/'
 

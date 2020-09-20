@@ -2,9 +2,9 @@
 
 namespace Tests\Payment\PayPal;
 
-use Tests\TestCase;
-use AppBundle\Payment\PayPal\PayPalPayment;
 use AppBundle\Payment\PayPal\PayPalManager;
+use AppBundle\Payment\PayPal\PayPalPayment;
+use Tests\TestCase;
 
 class PayPalPaymentTest extends TestCase
 {

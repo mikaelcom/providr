@@ -2,13 +2,13 @@
 
 namespace App\Controller;
 
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\HttpFoundation\Request;
-use App\Form\Type\FeedbackFormType;
 use App\Entity\Feedback;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use App\Event\NewFeedbackEvent;
+use App\Form\Type\FeedbackFormType;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Annotation\Route;
 
 /**
  * @Route("/feedback", methods={"POST"})
@@ -20,8 +20,6 @@ class FeedbackController extends AbstractController
     /**
      * @Route("/ajax", name="send_ajax_feedback", condition="request.isXmlHttpRequest()")
      *
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     public function sendAjaxFeedbackAction(Request $request)
@@ -30,8 +28,6 @@ class FeedbackController extends AbstractController
     }
 
     /**
-     * @param Request $request
-     *
      * @return bool
      */
     protected function handleFeedbackRequest(Request $request)

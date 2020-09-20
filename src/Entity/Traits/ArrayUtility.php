@@ -10,8 +10,6 @@ trait ArrayUtility
     private $specialCollections = [];
 
     /**
-     * @param Collection $array
-     *
      * @return mixed|null
      */
     protected function getFirst(Collection $array)
@@ -24,8 +22,6 @@ trait ArrayUtility
     }
 
     /**
-     * @param Collection $array
-     *
      * @return mixed|null
      */
     protected function getLast(Collection $array)
@@ -40,9 +36,7 @@ trait ArrayUtility
     /**
      * Avoid several same queries.
      *
-     * @param string     $index
-     * @param Collection $collection
-     * @param Criteria   $criteria
+     * @param string $index
      *
      * @return mixed
      */

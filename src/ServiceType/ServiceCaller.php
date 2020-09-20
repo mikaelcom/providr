@@ -2,13 +2,13 @@
 
 namespace App\ServiceType;
 
-use App\Form\DataToStructMapper;
 use App\Entity\WsdlPackage;
+use App\Event\SoapAfterRequestEvent;
+use App\Event\SoapBeforeRequestEvent;
+use App\Form\DataToStructMapper;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use WsdlToPhp\PackageBase\AbstractSoapClientBase;
 use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
-use App\Event\SoapBeforeRequestEvent;
-use App\Event\SoapAfterRequestEvent;
 
 class ServiceCaller
 {
@@ -30,9 +30,7 @@ class ServiceCaller
     }
 
     /**
-     * @param WsdlPackage $wsdlPackage
-     * @param string      $operationName
-     * @param array       $formData
+     * @param string $operationName
      *
      * @return ServiceDecorator
      *

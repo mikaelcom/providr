@@ -2,23 +2,23 @@
 
 namespace App\EventListener;
 
+use App\Email\Emailer;
+use App\Email\UserEmailer;
 use App\Entity\Invoice;
 use App\Entity\User;
 use App\Entity\Wsdl;
 use App\Entity\WsdlPackage;
 use App\Entity\WsdlVersion;
-use Doctrine\Bundle\DoctrineBundle\Registry;
 use App\File\AbstractContainerAwareFile;
-use App\Repository\WsdlPackageRepository;
-use App\Repository\WsdlVersionRepository;
-use App\Repository\WsdlRepository;
-use App\Repository\UserRepository;
-use App\Email\Emailer;
-use App\Email\UserEmailer;
 use App\Ping\Pingomatic;
 use App\Repository\InvoiceRepository;
-use Monolog\Logger;
+use App\Repository\UserRepository;
+use App\Repository\WsdlPackageRepository;
+use App\Repository\WsdlRepository;
+use App\Repository\WsdlVersionRepository;
+use Doctrine\Bundle\DoctrineBundle\Registry;
 use Doctrine\Common\Persistence\ManagerRegistry;
+use Monolog\Logger;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 

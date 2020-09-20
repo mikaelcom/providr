@@ -2,10 +2,10 @@
 
 namespace App\Event;
 
+use App\Entity\WsdlPackage;
 use DateTime;
 use Exception;
 use Symfony\Component\EventDispatcher\Event;
-use App\Entity\WsdlPackage;
 
 class PackageGenerationFailsEvent extends Event
 {
@@ -23,11 +23,6 @@ class PackageGenerationFailsEvent extends Event
      */
     public $exception;
 
-    /**
-     * @param WsdlPackage $package
-     * @param DateTime    $at
-     * @param Exception   $exception
-     */
     public function __construct(WsdlPackage $package, DateTime $at, Exception $exception)
     {
         $this->package = $package;

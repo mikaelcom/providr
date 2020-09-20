@@ -7,8 +7,7 @@ use App\File\WsdlPackageContainerAwareFile;
 class FrontController extends AbstractFrontController
 {
     /**
-     * @param WsdlPackageContainerAwareFile $packageFile
-     * @param string                        $message
+     * @param string $message
      *
      * @return string
      */

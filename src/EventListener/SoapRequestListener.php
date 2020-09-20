@@ -2,9 +2,9 @@
 
 namespace App\EventListener;
 
-use App\Event\SoapBeforeRequestEvent;
 use App\Elastic\Type;
 use App\Event\SoapAfterRequestEvent;
+use App\Event\SoapBeforeRequestEvent;
 use DateTime;
 
 class SoapRequestListener
@@ -14,17 +14,12 @@ class SoapRequestListener
      */
     protected $type;
 
-    /**
-     * @param Type $type
-     */
     public function __construct(Type $type)
     {
         $this->type = $type;
     }
 
     /**
-     * @param SoapBeforeRequestEvent $event
-     *
      * @throws \Exception
      */
     public function onBeforeSendRequest(SoapBeforeRequestEvent $event)
@@ -44,9 +39,6 @@ class SoapRequestListener
         ], $event->getEsDocumentId());
     }
 
-    /**
-     * @param SoapAfterRequestEvent $event
-     */
     public function onAfterSendRequest(SoapAfterRequestEvent $event)
     {
         $this->type->update($event->getEsDocumentId(), [

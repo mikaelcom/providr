@@ -2,15 +2,13 @@
 
 namespace App\EventListener\Payment;
 
-use App\Event\Payment\PayPalEvent;
-use App\Entity\User;
 use App\Entity\Invoice;
+use App\Entity\User;
+use App\Event\Payment\PayPalEvent;
 
 class PayPalListener extends PaymentListener
 {
     /**
-     * @param PayPalEvent $event
-     *
      * @return |null |null |null
      */
     public function onPayPalEvent(PayPalEvent $event)
@@ -31,9 +29,6 @@ class PayPalListener extends PaymentListener
         return null;
     }
 
-    /**
-     * @param PayPalEvent $event
-     */
     protected function onPayPalEventUnHandledEvent(PayPalEvent $event)
     {
         $this->getLogger()->warning(sprintf('PayPal event not handled details: %s', print_r($event, true)));
@@ -44,8 +39,6 @@ class PayPalListener extends PaymentListener
     /**
      * https://developer.paypal.com/webapps/developer/docs/classic/ipn/integration-guide/IPNandPDTVariables/#ipn-transaction-types
      * Monthly subscription paid for Website Payments Pro, Reference transactions, or Billing Agreement payments.
-     *
-     * @param PayPalEvent $event
      */
     protected function onPayPalEventMerchPmt(PayPalEvent $event)
     {
@@ -56,8 +49,6 @@ class PayPalListener extends PaymentListener
     /**
      * https://developer.paypal.com/webapps/developer/docs/classic/ipn/integration-guide/IPNandPDTVariables/#ipn-transaction-types
      * Monthly subscription paid for Website Payments Pro, Reference transactions, or Billing Agreement payments.
-     *
-     * @param PayPalEvent $event
      */
     protected function onPayPalEventRecurringPayment(PayPalEvent $event)
     {
@@ -68,8 +59,6 @@ class PayPalListener extends PaymentListener
     /**
      * https://developer.paypal.com/webapps/developer/docs/classic/ipn/integration-guide/IPNandPDTVariables/#ipn-transaction-types
      * Monthly subscription paid for Website Payments Pro, Reference transactions, or Billing Agreement payments.
-     *
-     * @param PayPalEvent $event
      */
     protected function onPayPalEventRecurringPaymentProfileCreated(PayPalEvent $event)
     {
@@ -80,8 +69,6 @@ class PayPalListener extends PaymentListener
     /**
      * https://developer.paypal.com/webapps/developer/docs/classic/ipn/integration-guide/IPNandPDTVariables/#ipn-transaction-types
      *    Payment received for a single item; source is Express Checkout.
-     *
-     * @param PayPalEvent $event
      *
      * @throws \App\Exception\UndefinedPropertyException
      */

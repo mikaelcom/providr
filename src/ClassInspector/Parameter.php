@@ -16,11 +16,6 @@ class Parameter extends AbstractGeneratedStruct
      */
     protected $operation;
 
-    /**
-     * @param Inspector           $inspector
-     * @param Operation           $operation
-     * @param ReflectionParameter $parameter
-     */
     public function __construct(Inspector $inspector, Operation $operation, ReflectionParameter $parameter)
     {
         parent::__construct($inspector);

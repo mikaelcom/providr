@@ -2,16 +2,14 @@
 
 namespace App\EventListener;
 
+use App\Entity\WsdlPackage;
+use App\Entity\WsdlVersion;
 use App\Event\DeleteWsdlEvent;
 use App\Event\UpdateWsdlContentEvent;
-use App\Entity\WsdlVersion;
-use App\Entity\WsdlPackage;
 
 class WsdlListener extends AbstractListener
 {
     /**
-     * @param DeleteWsdlEvent $event
-     *
      * @throws \App\Exception\UndefinedPropertyException
      */
     public function onDeleteWsdl(DeleteWsdlEvent $event)
@@ -21,8 +19,6 @@ class WsdlListener extends AbstractListener
     }
 
     /**
-     * @param UpdateWsdlContentEvent $event
-     *
      * @throws \Doctrine\ORM\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
      * @throws \Twig\Error\LoaderError

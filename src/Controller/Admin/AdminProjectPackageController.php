@@ -2,22 +2,22 @@
 
 namespace App\Controller\Admin;
 
-use InvalidArgumentException;
-use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Validator\Constraints\NotBlank;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Form\FormBuilder;
-use Symfony\Component\Form\Extension\Core\Type\SubmitType;
-use App\Entity\WsdlVersion;
-use App\Entity\PackageCreation;
-use App\ClassInspector\Inspector;
 use App\ClassInspector\AbstractGeneratedStruct;
+use App\ClassInspector\Inspector;
 use App\ClassInspector\Struct;
 use App\ClassInspector\StructArray;
 use App\ClassInspector\StructEnum;
+use App\Entity\PackageCreation;
+use App\Entity\WsdlVersion;
+use InvalidArgumentException;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\FormBuilder;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Validator\Constraints\NotBlank;
 
 /**
  * @Route("/admin/project/{id}/version/{versionId}/package", requirements={"id":"\d+","versionId":"\d+"})
@@ -26,8 +26,6 @@ class AdminProjectPackageController extends AdminController
 {
     /**
      * @Route("/{packageId}/delete", name="admin_delete_project_package", requirements={"packageId":"\d+"}, methods={"DELETE"})
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse
      *
@@ -51,8 +49,6 @@ class AdminProjectPackageController extends AdminController
     /**
      * @Route("/{packageId}/download", name="admin_download_project_package", requirements={"packageId":"\d+"}, methods={"GET"})
      *
-     * @param Request $request
-     *
      * @return \Symfony\Component\HttpFoundation\BinaryFileResponse
      *
      * @throws \App\Exception\UndefinedPropertyException
@@ -64,8 +60,6 @@ class AdminProjectPackageController extends AdminController
     }
 
     /**
-     * @param WsdlVersion $version
-     *
      * @return \Symfony\Component\Form\FormInterface
      */
     protected function getNewProjectPackageForm(WsdlVersion $version)
@@ -85,8 +79,6 @@ class AdminProjectPackageController extends AdminController
 
     /**
      * @Route("/new", name="admin_new_project_package", methods={"GET","POST"})
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|Response
      *
@@ -121,8 +113,6 @@ class AdminProjectPackageController extends AdminController
     /**
      * @Route("/{packageId}/dir/{dirName}", name="admin_view_project_package_directory", requirements={"packageId":"\d+","dirName":".*"}, methods={"GET"})
      *
-     * @param Request $request
-     *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|Response
      *
      * @throws \Doctrine\ORM\NonUniqueResultException
@@ -145,7 +135,6 @@ class AdminProjectPackageController extends AdminController
     /**
      * @Route("/{packageId}/documentation/{fileName}", name="admin_view_project_package_documentation", requirements={"packageId":"\d+","fileName":".*"}, methods={"GET"})
      *
-     * @param Request $request
      * @param $fileName
      *
      * @return Response
@@ -165,8 +154,6 @@ class AdminProjectPackageController extends AdminController
     /**
      * @Route("/{packageId}/execution", name="admin_view_project_package_execution", requirements={"packageId":"\d+"}, methods={"GET"})
      *
-     * @param Request $request
-     *
      * @return Response
      *
      * @throws \Doctrine\ORM\NonUniqueResultException
@@ -185,8 +172,6 @@ class AdminProjectPackageController extends AdminController
 
     /**
      * @Route("/{packageId}/execution/{operation}/formpart", name="admin_view_project_package_execution_operation_formpart", requirements={"packageId":"\d+","operation":".*"}, condition="request.isXmlHttpRequest()", methods={"GET"})
-     *
-     * @param Request $request
      *
      * @return Response
      *
@@ -226,7 +211,6 @@ class AdminProjectPackageController extends AdminController
     /**
      * @Route("/{packageId}/execution/{operation}/request", name="admin_view_project_package_execution_operation_request", requirements={"packageId":"\d+","operation":".*"}, condition="request.isXmlHttpRequest()", methods={"POST"})
      *
-     * @param Request $request
      * @param $operation
      *
      * @return JsonResponse
@@ -261,7 +245,6 @@ class AdminProjectPackageController extends AdminController
     /**
      * @Route("/{packageId}/execution/{operation}", name="admin_view_project_package_execution_operation", requirements={"packageId":"\d+","operation":".*"}, methods={"GET"})
      *
-     * @param Request $request
      * @param $operation
      *
      * @return Response
@@ -287,8 +270,6 @@ class AdminProjectPackageController extends AdminController
     /**
      * @Route("/{packageId}/file/{fileName}/download", name="admin_download_project_package_file", requirements={"packageId":"\d+","fileName":".*"}, methods={"GET"})
      *
-     * @param Request $request
-     *
      * @return \Symfony\Component\HttpFoundation\BinaryFileResponse
      *
      * @throws \App\Exception\UndefinedPropertyException
@@ -304,8 +285,6 @@ class AdminProjectPackageController extends AdminController
 
     /**
      * @Route("/{packageId}/file/{fileName}/raw", name="admin_view_raw_project_package_file", requirements={"packageId":"\d+","fileName":".*"}, methods={"GET"})
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\BinaryFileResponse
      *
@@ -323,8 +302,6 @@ class AdminProjectPackageController extends AdminController
     /**
      * @Route("/{packageId}/file/{fileName}", name="admin_view_project_package_file", requirements={"packageId":"\d+","fileName":".*"}, methods={"GET"})
      *
-     * @param Request $request
-     *
      * @return Response
      *
      * @throws \Doctrine\ORM\NonUniqueResultException
@@ -338,8 +315,6 @@ class AdminProjectPackageController extends AdminController
 
     /**
      * @Route("/{packageId}/options", name="admin_view_project_package_options", requirements={"packageId":"\d+"}, methods={"GET"})
-     *
-     * @param Request $request
      *
      * @return Response
      *
@@ -357,8 +332,6 @@ class AdminProjectPackageController extends AdminController
     /**
      * @Route("/{packageId}", name="admin_view_project_package", requirements={"packageId":"\d+"}, methods={"GET"})
      *
-     * @param Request $request
-     *
      * @return Response
      *
      * @throws \Doctrine\ORM\NonUniqueResultException
@@ -371,8 +344,7 @@ class AdminProjectPackageController extends AdminController
     }
 
     /**
-     * @param Inspector $inspector
-     * @param string    $operation
+     * @param string $operation
      *
      * @return FormBuilder
      */
@@ -429,9 +401,7 @@ class AdminProjectPackageController extends AdminController
     }
 
     /**
-     * @param FormBuilder             $form
-     * @param AbstractGeneratedStruct $struct
-     * @param string                  $baseFormName
+     * @param string $baseFormName
      */
     protected function addFieldsFromParameter(FormBuilder $form, AbstractGeneratedStruct $struct, $baseFormName)
     {

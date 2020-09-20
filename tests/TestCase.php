@@ -2,13 +2,13 @@
 
 namespace Tests;
 
-use Symfony\Component\DependencyInjection\Dump\Container;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use AppBundle\File\WsdlPackageFile;
+use AppBundle\Generator\Options;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\DependencyInjection\Dump\Container;
+use Tests\Entity\Wsdl;
 use Tests\Entity\WsdlPackage;
 use Tests\Entity\WsdlVersion;
-use Tests\Entity\Wsdl;
-use AppBundle\Generator\Options;
 
 abstract class TestCase extends WebTestCase
 {

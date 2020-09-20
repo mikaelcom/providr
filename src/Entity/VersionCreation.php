@@ -2,8 +2,8 @@
 
 namespace App\Entity;
 
-use Symfony\Component\Validator\Constraints as Assert;
 use App\Validator\Constraints;
+use Symfony\Component\Validator\Constraints as Assert;
 
 class VersionCreation extends PackageCreation
 {
@@ -29,8 +29,6 @@ class VersionCreation extends PackageCreation
     public $file;
 
     /**
-     * @param Wsdl $wsdl
-     *
      * @return WsdlVersion
      */
     public function hydrateVersion(Wsdl $wsdl)

@@ -2,8 +2,8 @@
 
 namespace App\Controller\Front;
 
-use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Annotation\Route;
 
 /**
  * @Route("/project/{id}", requirements={"id":"\d+"}, methods={"GET"})
@@ -17,8 +17,6 @@ class FrontProjectController extends FrontController
 
     /**
      * @Route("", name="public_view_project")
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\Response
      *

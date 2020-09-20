@@ -2,8 +2,8 @@
 
 namespace App\Controller\Admin;
 
-use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Annotation\Route;
 
 /**
  * @Route("/admin/dashboard")
@@ -12,8 +12,6 @@ class AdminDashboardController extends AdminController
 {
     /**
      * @Route("", name="admin_dashboard", methods={"GET"})
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\Response
      *

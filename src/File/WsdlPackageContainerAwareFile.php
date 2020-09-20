@@ -133,8 +133,6 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
     }
 
     /**
-     * @param WsdlPackage|null $package
-     *
      * @return string
      *
      * @throws \App\Exception\UndefinedPropertyException
@@ -255,8 +253,6 @@ class WsdlPackageContainerAwareFile extends AbstractContainerAwareFile
     }
 
     /**
-     * @param WsdlPackage $package
-     *
      * @return WsdlPackageContainerAwareFile
      */
     public function setPackage(WsdlPackage $package)

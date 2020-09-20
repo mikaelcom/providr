@@ -12,8 +12,7 @@ class Type
     protected $type;
 
     /**
-     * @param EsType $type
-     * @param bool   $enabled
+     * @param bool $enabled
      */
     public function __construct(EsType $type, $enabled = true)
     {

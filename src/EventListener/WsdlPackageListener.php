@@ -7,8 +7,6 @@ use App\Event\DeletePackageEvent;
 class WsdlPackageListener extends AbstractListener
 {
     /**
-     * @param DeletePackageEvent $event
-     *
      * @throws \App\Exception\UndefinedPropertyException
      */
     public function onDeletePackage(DeletePackageEvent $event)

@@ -2,8 +2,8 @@
 
 namespace App\Controller\Front;
 
-use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Annotation\Route;
 
 class FrontStandalonePagesController extends AbstractFrontController
 {
@@ -14,8 +14,6 @@ class FrontStandalonePagesController extends AbstractFrontController
 
     /**
      * @Route("/terms", name="terms_homepage", methods={"GET"})
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\Response
      *
@@ -28,8 +26,6 @@ class FrontStandalonePagesController extends AbstractFrontController
 
     /**
      * @Route("/privacy", name="privacy_homepage", methods={"GET"})
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\Response
      *

@@ -2,9 +2,9 @@
 
 namespace App\Security\Voter;
 
-use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use App\Entity\User;
 use App\Entity\Wsdl;
+use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 
 class ProjectVoter extends AbstractProjectVoter
 {
@@ -48,7 +48,6 @@ class ProjectVoter extends AbstractProjectVoter
 
     /**
      * @param User $user
-     * @param Wsdl $wsdl
      *
      * @return bool
      *

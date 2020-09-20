@@ -7,8 +7,6 @@ use App\Event\NewFeedbackEvent;
 class FeedbackListener extends AbstractListener
 {
     /**
-     * @param NewFeedbackEvent $event
-     *
      * @throws \Doctrine\ORM\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
      * @throws \Twig\Error\LoaderError

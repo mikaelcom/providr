@@ -13,9 +13,6 @@ abstract class AbstractInspectorAware
      */
     protected $inspector;
 
-    /**
-     * @param Inspector $inspector
-     */
     public function __construct(Inspector $inspector)
     {
         $this->inspector = $inspector;

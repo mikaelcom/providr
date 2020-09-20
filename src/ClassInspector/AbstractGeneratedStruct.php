@@ -278,8 +278,6 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
     }
 
     /**
-     * @param array $values
-     *
      * @return object
      */
     public function getInstanceFromStateValues(array $values)
@@ -451,8 +449,6 @@ abstract class AbstractGeneratedStruct extends AbstractInspectorAware
     }
 
     /**
-     * @param ReflectionClass $parentClass
-     *
      * @return ReflectionClass[]
      *
      * @throws \ReflectionException

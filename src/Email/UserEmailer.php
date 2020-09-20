@@ -10,8 +10,6 @@ use FOS\UserBundle\Model\UserInterface;
 class UserEmailer extends Emailer implements MailerInterface
 {
     /**
-     * @param UserInterface $user
-     *
      * @return bool
      *
      * @throws \Doctrine\ORM\ORMException
@@ -28,8 +26,6 @@ class UserEmailer extends Emailer implements MailerInterface
     }
 
     /**
-     * @param WsdlPackage $package
-     *
      * @return bool
      *
      * @throws \Doctrine\ORM\ORMException
@@ -44,8 +40,6 @@ class UserEmailer extends Emailer implements MailerInterface
     }
 
     /**
-     * @param WsdlPackage $package
-     *
      * @return bool
      *
      * @throws \Doctrine\ORM\ORMException
@@ -60,8 +54,6 @@ class UserEmailer extends Emailer implements MailerInterface
     }
 
     /**
-     * @param WsdlPackage $package
-     *
      * @return bool
      *
      * @throws \Doctrine\ORM\ORMException
@@ -76,9 +68,8 @@ class UserEmailer extends Emailer implements MailerInterface
     }
 
     /**
-     * @param string      $tpl
-     * @param string      $subject
-     * @param WsdlPackage $package
+     * @param string $tpl
+     * @param string $subject
      *
      * @return bool
      *
@@ -105,8 +96,6 @@ class UserEmailer extends Emailer implements MailerInterface
 
     /**
      * @see \FOS\UserBundle\Mailer::sendConfirmationEmailMessage()
-     *
-     * @param UserInterface $user
      */
     public function sendConfirmationEmailMessage(UserInterface $user)
     {
@@ -114,8 +103,6 @@ class UserEmailer extends Emailer implements MailerInterface
     }
 
     /**
-     * @param UserInterface $user
-     *
      * @return bool
      *
      * @throws \Doctrine\ORM\ORMException

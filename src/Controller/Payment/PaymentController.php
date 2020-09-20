@@ -2,12 +2,12 @@
 
 namespace App\Controller\Payment;
 
+use App\Payment\AbstractPayment;
 use InvalidArgumentException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use App\Payment\AbstractPayment;
-use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
 
 /**
  * @Route("/payment")
@@ -36,8 +36,7 @@ class PaymentController extends AbstractController
     /**
      * @Route("/{type}/ipn", name="payment_ipn_action", methods={"POST","GET"})
      *
-     * @param string  $type
-     * @param Request $request
+     * @param string $type
      *
      * @return mixed|Response
      */
