@@ -17,8 +17,6 @@ class EmailRepository extends EntityRepository
     }
 
     /**
-     * @param Email $email
-     *
      * @return mixed|Statement|null
      *
      * @throws \Doctrine\ORM\ORMException

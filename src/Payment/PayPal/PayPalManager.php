@@ -2,45 +2,45 @@
 
 namespace App\Payment\PayPal;
 
-use App\Payment\AbstractPaymentManager;
 use App\Entity\UpgradePlan;
 use App\Event\Payment\PayPalEvent;
+use App\Payment\AbstractPaymentManager;
 use DateInterval;
 use DateTime;
-use PayPal\ServiceType\Set;
-use PayPal\ServiceType\Create;
+use PayPal\ClassMap;
+use PayPal\EnumType\BillingPeriodType;
+use PayPal\EnumType\DetailLevelCodeType;
+use PayPal\EnumType\FailedPaymentActionType;
+use PayPal\EnumType\PaymentActionCodeType;
+use PayPal\EnumType\StatusChangeActionType;
 use PayPal\ServiceType\_Do;
+use PayPal\ServiceType\Create;
 use PayPal\ServiceType\Get;
 use PayPal\ServiceType\Manage;
-use PayPal\EnumType\DetailLevelCodeType;
-use PayPal\EnumType\PaymentActionCodeType;
-use PayPal\EnumType\BillingPeriodType;
-use PayPal\EnumType\FailedPaymentActionType;
-use PayPal\EnumType\StatusChangeActionType;
-use PayPal\StructType\PaymentDetailsType;
-use PayPal\StructType\CustomSecurityHeaderType;
-use PayPal\StructType\UserIdPasswordType;
-use PayPal\StructType\SetExpressCheckoutReq;
-use PayPal\StructType\SetExpressCheckoutRequestType;
+use PayPal\ServiceType\Set;
 use PayPal\StructType\AbstractRequestType;
+use PayPal\StructType\ActivationDetailsType;
+use PayPal\StructType\BillingPeriodDetailsType;
+use PayPal\StructType\CreateRecurringPaymentsProfileReq;
+use PayPal\StructType\CreateRecurringPaymentsProfileRequestDetailsType;
+use PayPal\StructType\CreateRecurringPaymentsProfileRequestType;
+use PayPal\StructType\CustomSecurityHeaderType;
+use PayPal\StructType\DoExpressCheckoutPaymentReq;
+use PayPal\StructType\DoExpressCheckoutPaymentRequestDetailsType;
+use PayPal\StructType\DoExpressCheckoutPaymentRequestType;
 use PayPal\StructType\GetExpressCheckoutDetailsReq;
 use PayPal\StructType\GetExpressCheckoutDetailsRequestType;
-use PayPal\StructType\CreateRecurringPaymentsProfileReq;
-use PayPal\StructType\CreateRecurringPaymentsProfileRequestType;
-use PayPal\StructType\CreateRecurringPaymentsProfileRequestDetailsType;
-use PayPal\StructType\RecurringPaymentsProfileDetailsType;
-use PayPal\StructType\ScheduleDetailsType;
-use PayPal\StructType\BillingPeriodDetailsType;
-use PayPal\StructType\ActivationDetailsType;
-use PayPal\StructType\DoExpressCheckoutPaymentReq;
-use PayPal\StructType\DoExpressCheckoutPaymentRequestType;
-use PayPal\StructType\DoExpressCheckoutPaymentRequestDetailsType;
 use PayPal\StructType\GetExpressCheckoutDetailsResponseType;
 use PayPal\StructType\ManageRecurringPaymentsProfileStatusReq;
-use PayPal\StructType\ManageRecurringPaymentsProfileStatusRequestType;
 use PayPal\StructType\ManageRecurringPaymentsProfileStatusRequestDetailsType;
+use PayPal\StructType\ManageRecurringPaymentsProfileStatusRequestType;
+use PayPal\StructType\PaymentDetailsType;
+use PayPal\StructType\RecurringPaymentsProfileDetailsType;
+use PayPal\StructType\ScheduleDetailsType;
+use PayPal\StructType\SetExpressCheckoutReq;
+use PayPal\StructType\SetExpressCheckoutRequestType;
+use PayPal\StructType\UserIdPasswordType;
 use WsdlToPhp\PackageBase\AbstractSoapClientBase;
-use PayPal\ClassMap;
 
 class PayPalManager extends AbstractPaymentManager
 {
@@ -98,9 +98,6 @@ class PayPalManager extends AbstractPaymentManager
     }
 
     /**
-     * @param GetExpressCheckoutDetailsResponseType $details
-     * @param UpgradePlan                           $plan
-     *
      * @return CreateRecurringPaymentsProfileReq
      *
      * @throws \Exception
@@ -119,7 +116,9 @@ class PayPalManager extends AbstractPaymentManager
             ->setActivationDetails(
                 new ActivationDetailsType(
                     $total,
-                    FailedPaymentActionType::VALUE_CONTINUE_ON_FAILURE));
+                    FailedPaymentActionType::VALUE_CONTINUE_ON_FAILURE
+                )
+            );
         $profileDetails
             ->setRecurringPaymentsProfileDetails($this->getRecurringPaymentsProfileDetails($plan))
             ->setScheduleDetails($scheduleDetails)
@@ -129,9 +128,6 @@ class PayPalManager extends AbstractPaymentManager
     }
 
     /**
-     * @param GetExpressCheckoutDetailsResponseType $details
-     * @param UpgradePlan                           $plan
-     *
      * @return DoExpressCheckoutPaymentReq
      */
     public function getDoExpressCheckoutPaymentRequest(GetExpressCheckoutDetailsResponseType $details, UpgradePlan $plan)
@@ -208,8 +204,6 @@ class PayPalManager extends AbstractPaymentManager
     }
 
     /**
-     * @param AbstractRequestType $request
-     *
      * @return AbstractRequestType
      */
     protected function initiateRequest(AbstractRequestType $request)
@@ -220,8 +214,7 @@ class PayPalManager extends AbstractPaymentManager
     }
 
     /**
-     * @param AbstractSoapClientBase $caller
-     * @param string                 $method
+     * @param string $method
      */
     public function logSoap(AbstractSoapClientBase $caller, $method)
     {
@@ -232,9 +225,6 @@ class PayPalManager extends AbstractPaymentManager
     }
 
     /**
-     * @param GetExpressCheckoutDetailsResponseType $details
-     * @param UpgradePlan                           $plan
-     *
      * @return BillingPeriodDetailsType
      */
     protected function getBillingPeriodDetails(GetExpressCheckoutDetailsResponseType $details, UpgradePlan $plan)
@@ -253,8 +243,6 @@ class PayPalManager extends AbstractPaymentManager
     }
 
     /**
-     * @param UpgradePlan $plan
-     *
      * @return RecurringPaymentsProfileDetailsType
      *
      * @throws \Exception
@@ -275,9 +263,6 @@ class PayPalManager extends AbstractPaymentManager
     }
 
     /**
-     * @param GetExpressCheckoutDetailsResponseType $details
-     * @param UpgradePlan                           $plan
-     *
      * @return PaymentDetailsType
      */
     protected function getPaymentDetails(GetExpressCheckoutDetailsResponseType $details, UpgradePlan $plan)

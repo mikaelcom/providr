@@ -2,18 +2,16 @@
 
 namespace App\EventListener;
 
-use App\Event\PackagesBeingGeneratedEvent;
-use App\Event\PackageGenerationStartsEvent;
+use App\Event\PackageDocGenerationEndsEvent;
+use App\Event\PackageDocGenerationStartsEvent;
 use App\Event\PackageGenerationEndsEvent;
 use App\Event\PackageGenerationFailsEvent;
-use App\Event\PackageDocGenerationStartsEvent;
-use App\Event\PackageDocGenerationEndsEvent;
+use App\Event\PackageGenerationStartsEvent;
+use App\Event\PackagesBeingGeneratedEvent;
 
 class WsdlPackagesListener extends AbstractListener
 {
     /**
-     * @param PackagesBeingGeneratedEvent $event
-     *
      * @throws \App\Exception\UndefinedPropertyException
      */
     public function onPackagesBeingGenerated(PackagesBeingGeneratedEvent $event)
@@ -22,8 +20,6 @@ class WsdlPackagesListener extends AbstractListener
     }
 
     /**
-     * @param PackageGenerationStartsEvent $event
-     *
      * @throws \App\Exception\UndefinedPropertyException
      * @throws \Doctrine\ORM\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
@@ -34,8 +30,6 @@ class WsdlPackagesListener extends AbstractListener
     }
 
     /**
-     * @param PackageGenerationEndsEvent $event
-     *
      * @throws \App\Exception\UndefinedPropertyException
      * @throws \Doctrine\ORM\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
@@ -55,8 +49,6 @@ class WsdlPackagesListener extends AbstractListener
     }
 
     /**
-     * @param PackageGenerationFailsEvent $event
-     *
      * @throws \App\Exception\UndefinedPropertyException
      * @throws \Doctrine\ORM\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
@@ -71,8 +63,6 @@ class WsdlPackagesListener extends AbstractListener
     }
 
     /**
-     * @param PackageDocGenerationStartsEvent $event
-     *
      * @throws \App\Exception\UndefinedPropertyException
      * @throws \Doctrine\ORM\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException
@@ -83,8 +73,6 @@ class WsdlPackagesListener extends AbstractListener
     }
 
     /**
-     * @param PackageDocGenerationEndsEvent $event
-     *
      * @throws \App\Exception\UndefinedPropertyException
      * @throws \Doctrine\ORM\ORMException
      * @throws \Doctrine\ORM\OptimisticLockException

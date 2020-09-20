@@ -42,8 +42,6 @@ class WsdlFile extends AbstractFile implements WsdlFileInterface
     }
 
     /**
-     * @param Wsdl $wsdl
-     *
      * @return WsdlFile
      */
     public function setWsdl(Wsdl $wsdl)

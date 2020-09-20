@@ -4,12 +4,12 @@ namespace App\Entity;
 
 use DateInterval;
 use DateTime;
-use Doctrine\Common\Collections\Collection;
-use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\Common\Collections\Criteria;
-use FOS\UserBundle\Model\User as FOSUSer;
+use Doctrine\ORM\Mapping as ORM;
 use EmailChecker\Constraints as EmailCheckerAssert;
+use FOS\UserBundle\Model\User as FOSUSer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -579,8 +579,6 @@ class User extends FOSUSer
     /**
      * Add wsdl.
      *
-     * @param Wsdl $wsdl
-     *
      * @return User
      */
     public function addWsdl(Wsdl $wsdl)
@@ -592,8 +590,6 @@ class User extends FOSUSer
 
     /**
      * Remove wsdl.
-     *
-     * @param Wsdl $wsdl
      */
     public function removeWsdl(Wsdl $wsdl)
     {
@@ -663,8 +659,6 @@ class User extends FOSUSer
     /**
      * Add email.
      *
-     * @param Email $email
-     *
      * @return User
      */
     public function addEmail(Email $email)
@@ -676,8 +670,6 @@ class User extends FOSUSer
 
     /**
      * Remove email.
-     *
-     * @param Email $email
      */
     public function removeEmail(Email $email)
     {
@@ -913,8 +905,6 @@ class User extends FOSUSer
     /**
      * Add invoice.
      *
-     * @param Invoice $invoice
-     *
      * @return User
      */
     public function addInvoice(Invoice $invoice)
@@ -926,8 +916,6 @@ class User extends FOSUSer
 
     /**
      * Remove invoice.
-     *
-     * @param Invoice $invoice
      */
     public function removeInvoice(Invoice $invoice)
     {
@@ -1019,8 +1007,6 @@ class User extends FOSUSer
     /**
      * Add feedback.
      *
-     * @param Feedback $feedback
-     *
      * @return User
      */
     public function addFeedback(Feedback $feedback)
@@ -1032,8 +1018,6 @@ class User extends FOSUSer
 
     /**
      * Remove feedback.
-     *
-     * @param Feedback $feedback
      */
     public function removeFeedback(Feedback $feedback)
     {

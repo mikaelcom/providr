@@ -2,9 +2,9 @@
 
 namespace Tests\Security\Voter;
 
-use AppBundle\Security\Voter\ProjectVoter;
-use AppBundle\Entity\Wsdl;
 use AppBundle\Entity\User;
+use AppBundle\Entity\Wsdl;
+use AppBundle\Security\Voter\ProjectVoter;
 
 class ProjectVoterTest extends AbstractVoterTest
 {

@@ -25,11 +25,6 @@ class Property extends AbstractGeneratedStruct
      */
     private $isValueAnEnumerationValue;
 
-    /**
-     * @param Inspector               $inspector
-     * @param AbstractGeneratedStruct $parameter
-     * @param ReflectionProperty      $property
-     */
     public function __construct(Inspector $inspector, AbstractGeneratedStruct $parameter, ReflectionProperty $property)
     {
         parent::__construct($inspector);

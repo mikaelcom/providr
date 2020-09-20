@@ -2,15 +2,15 @@
 
 namespace App\Command;
 
+use App\Entity\WsdlPackage;
+use App\Event\PackageDocGenerationEndsEvent;
+use App\Event\PackageDocGenerationStartsEvent;
 use App\File\WsdlPackageContainerAwareFile;
 use App\Sami\Service;
 use DateTime;
 use Doctrine\Common\Persistence\ManagerRegistry;
-use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\InputInterface;
-use App\Entity\WsdlPackage;
-use App\Event\PackageDocGenerationStartsEvent;
-use App\Event\PackageDocGenerationEndsEvent;
+use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 class GenerateSamiCommand extends AbstractCommand
@@ -50,9 +50,6 @@ class GenerateSamiCommand extends AbstractCommand
     }
 
     /**
-     * @param InputInterface  $input
-     * @param OutputInterface $output
-     *
      * @throws \Exception
      *
      * @see Command::execute()
@@ -71,8 +68,6 @@ class GenerateSamiCommand extends AbstractCommand
     }
 
     /**
-     * @param WsdlPackage $package
-     *
      * @throws \Exception
      */
     protected function generatePackageDoc(WsdlPackage $package)
@@ -83,6 +78,9 @@ class GenerateSamiCommand extends AbstractCommand
         $result = $this->sami->generate($this->wsdlPackageContainerAwareFile->setPackage($package), $this->output);
         if (0 === (int) $result) {
             $this->dispatchEvent(PackageDocGenerationEndsEvent::NAME, new PackageDocGenerationEndsEvent($package, new DateTime(), microtime(true) - $startsAt));
+            $this->writeln(sprintf('Doc for package #%s named %s generated', $package->getId(), $package->displayName()));
+        } else {
+            $this->writeln(sprintf('Doc for package #%s named %s not generated', $package->getId(), $package->displayName()));
         }
     }
 }

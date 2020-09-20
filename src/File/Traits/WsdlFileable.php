@@ -2,13 +2,13 @@
 
 namespace App\File\Traits;
 
-use WsdlToPhp\PackageGenerator\Generator\Utils;
-use App\Exception\UnableToExtractWsdlArchiveException;
+use App\Entity\Wsdl;
 use App\Exception\EmptyWsdlContentException;
 use App\Exception\EmptyWsdlFromUriException;
-use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
+use App\Exception\UnableToExtractWsdlArchiveException;
 use Symfony\Component\Finder\Finder;
-use App\Entity\Wsdl;
+use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
+use WsdlToPhp\PackageGenerator\Generator\Utils;
 use ZipArchive;
 
 trait WsdlFileable

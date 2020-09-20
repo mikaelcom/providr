@@ -4,16 +4,16 @@ namespace App\Controller\Admin;
 
 use Doctrine\Common\Persistence\ManagerRegistry;
 use FOS\UserBundle\Doctrine\UserManager;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\PasswordType;
+use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
-use Symfony\Component\Form\Extension\Core\Type\PasswordType;
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
-use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Security\Core\Validator\Constraints\UserPassword;
-use Symfony\Component\Form\Extension\Core\Type\EmailType;
 
 /**
  * @Route("/admin/user/profile")
@@ -35,10 +35,9 @@ class AdminUserProfileController extends AdminUserController
     /**
      * @Route("", name="admin_user_profile", methods={"GET"})
      *
-     * @param null    $profileForm
-     * @param null    $passwordForm
-     * @param null    $deleteForm
-     * @param Request $request
+     * @param null $profileForm
+     * @param null $passwordForm
+     * @param null $deleteForm
      *
      * @return \Symfony\Component\HttpFoundation\Response
      *
@@ -55,8 +54,6 @@ class AdminUserProfileController extends AdminUserController
 
     /**
      * @Route("/update/", name="admin_user_profile_update", methods={"POST"})
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|\Symfony\Component\HttpFoundation\Response
      *
@@ -80,8 +77,6 @@ class AdminUserProfileController extends AdminUserController
 
     /**
      * @Route("/updatepassword/", name="admin_user_profile_update_password", methods={"POST"})
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|\Symfony\Component\HttpFoundation\Response
      *
@@ -113,8 +108,6 @@ class AdminUserProfileController extends AdminUserController
 
     /**
      * @Route("/delete/", name="admin_user_profile_delete", methods={"POST"})
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|\Symfony\Component\HttpFoundation\Response
      *

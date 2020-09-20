@@ -2,11 +2,11 @@
 
 namespace App\Entity;
 
+use App\Generator\Options;
+use App\Validator\Constraints;
 use ReflectionClass;
 use Symfony\Component\Validator\Constraints as Assert;
 use WsdlToPhp\PackageGenerator\Generator\Generator;
-use App\Generator\Options;
-use App\Validator\Constraints;
 
 class PackageCreation
 {
@@ -132,8 +132,6 @@ class PackageCreation
     }
 
     /**
-     * @param WsdlVersion $version
-     *
      * @return WsdlPackage
      */
     public function hydrateWsdlPackage(WsdlVersion $version)

@@ -2,30 +2,30 @@
 
 namespace App\Payment\PayPal;
 
-use App\Payment\AbstractPayment;
 use App\Entity\UpgradePlan;
+use App\Event\Payment\PayPalEvent;
+use App\Payment\AbstractPayment;
 use App\Payment\Exception\PaymentException;
 use App\Payment\Exception\PayPalExpressChekoutAckErrorException;
 use InvalidArgumentException;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\RedirectResponse;
-use Symfony\Component\Routing\Router;
-use PayPal\StructType\SetExpressCheckoutResponseType;
-use PayPal\StructType\SetExpressCheckoutRequestDetailsType;
-use PayPal\StructType\PaymentDetailsType;
-use PayPal\StructType\BasicAmountType;
-use PayPal\StructType\BillingAgreementDetailsType;
-use PayPal\StructType\GetExpressCheckoutDetailsResponseType;
-use PayPal\StructType\CreateRecurringPaymentsProfileResponseType;
-use PayPal\StructType\DoExpressCheckoutPaymentResponseType;
-use PayPal\EnumType\PaymentActionCodeType;
-use PayPal\EnumType\CurrencyCodeType;
-use PayPal\EnumType\LandingPageType;
 use PayPal\EnumType\AckCodeType;
 use PayPal\EnumType\BillingCodeType;
+use PayPal\EnumType\CurrencyCodeType;
+use PayPal\EnumType\LandingPageType;
 use PayPal\EnumType\MerchantPullPaymentCodeType;
-use App\Event\Payment\PayPalEvent;
+use PayPal\EnumType\PaymentActionCodeType;
+use PayPal\StructType\BasicAmountType;
+use PayPal\StructType\BillingAgreementDetailsType;
+use PayPal\StructType\CreateRecurringPaymentsProfileResponseType;
+use PayPal\StructType\DoExpressCheckoutPaymentResponseType;
+use PayPal\StructType\GetExpressCheckoutDetailsResponseType;
 use PayPal\StructType\ManageRecurringPaymentsProfileStatusResponseType;
+use PayPal\StructType\PaymentDetailsType;
+use PayPal\StructType\SetExpressCheckoutRequestDetailsType;
+use PayPal\StructType\SetExpressCheckoutResponseType;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Router;
 
 class PayPalPayment extends AbstractPayment
 {
@@ -59,8 +59,6 @@ class PayPalPayment extends AbstractPayment
     /**
      * Called after customer confirmed on providr.IO, back from PayPal login/billing agreement, when the customer accepts the plan.
      *
-     * @param UpgradePlan $plan
-     *
      * @return PayPalPayment
      *
      * @throws PayPalExpressChekoutAckErrorException
@@ -90,9 +88,6 @@ class PayPalPayment extends AbstractPayment
     }
 
     /**
-     * @param GetExpressCheckoutDetailsResponseType $details
-     * @param UpgradePlan                           $plan
-     *
      * @throws PayPalExpressChekoutAckErrorException
      * @throws PaymentException
      *

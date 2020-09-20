@@ -3,16 +3,16 @@
 namespace App\Command;
 
 use App\Entity\User;
-use App\Event\DeleteUserEvent;
-use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Command\Command;
 use App\Entity\Wsdl;
-use App\Entity\WsdlVersion;
 use App\Entity\WsdlPackage;
+use App\Entity\WsdlVersion;
 use App\Event\DeletePackageEvent;
+use App\Event\DeleteUserEvent;
 use App\Event\DeleteVersionEvent;
 use App\Event\DeleteWsdlEvent;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
 
 class DeleteDataCommand extends AbstractCommand
 {
@@ -28,9 +28,6 @@ class DeleteDataCommand extends AbstractCommand
     }
 
     /**
-     * @param InputInterface  $input
-     * @param OutputInterface $output
-     *
      * @see Command::execute()
      */
     protected function execute(InputInterface $input, OutputInterface $output)
@@ -57,8 +54,6 @@ class DeleteDataCommand extends AbstractCommand
     }
 
     /**
-     * @param WsdlPackage $package
-     *
      * @return DeleteDataCommand
      */
     protected function deletePackage(WsdlPackage $package)
@@ -82,8 +77,6 @@ class DeleteDataCommand extends AbstractCommand
     }
 
     /**
-     * @param WsdlVersion $version
-     *
      * @return DeleteDataCommand
      */
     protected function deleteVersion(WsdlVersion $version)
@@ -107,8 +100,6 @@ class DeleteDataCommand extends AbstractCommand
     }
 
     /**
-     * @param Wsdl $wsdl
-     *
      * @return DeleteDataCommand
      */
     protected function deleteWsdl(Wsdl $wsdl)
@@ -132,8 +123,6 @@ class DeleteDataCommand extends AbstractCommand
     }
 
     /**
-     * @param User $user
-     *
      * @return DeleteDataCommand
      */
     protected function deleteUser(User $user)

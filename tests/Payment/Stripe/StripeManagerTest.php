@@ -2,8 +2,8 @@
 
 namespace Tests\Payment\Stripe;
 
-use Tests\TestCase;
 use AppBundle\Payment\Stripe\StripeManager;
+use Tests\TestCase;
 
 abstract class StripeManagerTest extends TestCase
 {

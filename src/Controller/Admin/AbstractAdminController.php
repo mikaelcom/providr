@@ -3,13 +3,13 @@
 namespace App\Controller\Admin;
 
 use App\Controller\AbstractProjectController;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\Request;
 use App\Entity\User;
-use App\Entity\WsdlPackage;
-use App\Payment\AbstractPayment;
-use App\Entity\WsdlVersion;
 use App\Entity\Wsdl;
+use App\Entity\WsdlPackage;
+use App\Entity\WsdlVersion;
+use App\Payment\AbstractPayment;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 abstract class AbstractAdminController extends AbstractProjectController
 {
@@ -30,11 +30,7 @@ abstract class AbstractAdminController extends AbstractProjectController
     /**
      * Used to pass some default parameters.
      *
-     * @param string   $view
-     * @param array    $parameters
      * @param Response $response
-     *
-     * @return Response
      *
      * @throws \Exception
      */
@@ -73,8 +69,7 @@ abstract class AbstractAdminController extends AbstractProjectController
     }
 
     /**
-     * @param Request $request
-     * @param bool    $throwNotFoundException
+     * @param bool $throwNotFoundException
      *
      * @return WsdlPackage
      *
@@ -86,8 +81,7 @@ abstract class AbstractAdminController extends AbstractProjectController
     }
 
     /**
-     * @param Request $request
-     * @param bool    $throwNotFoundException
+     * @param bool $throwNotFoundException
      *
      * @return WsdlVersion
      *
@@ -99,8 +93,7 @@ abstract class AbstractAdminController extends AbstractProjectController
     }
 
     /**
-     * @param Request $request
-     * @param bool    $throwNotFoundException
+     * @param bool $throwNotFoundException
      *
      * @return Wsdl
      *

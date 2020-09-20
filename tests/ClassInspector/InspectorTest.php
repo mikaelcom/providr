@@ -2,16 +2,16 @@
 
 namespace Tests\ClassInspector;
 
+use AppBundle\ClassInspector\Inspector;
+use AppBundle\ClassInspector\Operation;
+use AppBundle\ClassInspector\Parameter;
+use AppBundle\ClassInspector\SoapHeader;
+use AppBundle\Generator\Options;
 use Tests\TestCase;
 use TokenReflection\Broker;
 use TokenReflection\Broker\Backend\Memory;
-use TokenReflection\ReflectionMethod;
 use TokenReflection\ReflectionClass;
-use AppBundle\ClassInspector\Inspector;
-use AppBundle\Generator\Options;
-use AppBundle\ClassInspector\Operation;
-use AppBundle\ClassInspector\SoapHeader;
-use AppBundle\ClassInspector\Parameter;
+use TokenReflection\ReflectionMethod;
 
 class InspectorTest extends TestCase
 {

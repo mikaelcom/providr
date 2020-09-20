@@ -2,11 +2,11 @@
 
 namespace App\Form;
 
-use Symfony\Component\Form\FormFactoryInterface;
-use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\Form\FormFactory;
 use App\Form\Type\FeedbackFormType;
+use Symfony\Component\Form\FormFactory;
+use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormView;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 class Service
 {
@@ -21,8 +21,7 @@ class Service
     protected $formFactory;
 
     /**
-     * @param RequestStack $request
-     * @param FormFactory  $formFactory
+     * @param FormFactory $formFactory
      */
     public function __construct(
         RequestStack $request,

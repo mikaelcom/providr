@@ -2,10 +2,10 @@
 
 namespace App\Event\Payment;
 
-use Stripe\Event as EventStripe;
+use App\Entity\UpgradePlan;
 use App\Payment\Stripe\StripeManager;
 use App\Payment\Stripe\StripePayment;
-use App\Entity\UpgradePlan;
+use Stripe\Event as EventStripe;
 
 class StripeEvent extends AbstractPaymentEvent
 {
@@ -54,9 +54,6 @@ class StripeEvent extends AbstractPaymentEvent
      */
     private $event;
 
-    /**
-     * @param EventStripe $event
-     */
     public function __construct(EventStripe $event)
     {
         $this->event = $event;

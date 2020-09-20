@@ -2,11 +2,11 @@
 
 namespace App\Payment;
 
+use Monolog\Logger;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Routing\Router;
-use Monolog\Logger;
 use Symfony\Component\Routing\RouterInterface;
 use Twig\Environment;
 
@@ -43,7 +43,6 @@ abstract class AbstractPaymentManager
     private $eventDispatcher;
 
     /**
-     * @param PaymentSettings    $settings
      * @param string             $section
      * @param ContainerInterface $container
      */

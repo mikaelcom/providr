@@ -2,8 +2,8 @@
 
 namespace Tests\Event\Payment;
 
-use AppBundle\Event\Payment\PayPalEvent;
 use AppBundle\Entity\UpgradePlan;
+use AppBundle\Event\Payment\PayPalEvent;
 use AppBundle\Payment\PayPal\PayPalManager;
 
 class PayPalEventTest extends AbstractPaymentEventTest

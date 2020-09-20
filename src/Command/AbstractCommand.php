@@ -4,20 +4,20 @@ namespace App\Command;
 
 use App\Entity\Email;
 use App\Entity\User;
+use App\Entity\Wsdl;
+use App\Entity\WsdlPackage;
+use App\Entity\WsdlVersion;
+use App\Repository\EmailRepository;
+use App\Repository\EntityRepository;
 use App\Repository\UserRepository;
+use App\Repository\WsdlPackageRepository;
+use App\Repository\WsdlRepository;
+use App\Repository\WsdlVersionRepository;
 use Doctrine\Common\Persistence\ManagerRegistry;
 use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Command\LockableTrait;
-use App\Repository\WsdlPackageRepository;
-use App\Repository\WsdlVersionRepository;
-use App\Repository\EntityRepository;
-use App\Repository\WsdlRepository;
-use App\Repository\EmailRepository;
-use App\Entity\Wsdl;
-use App\Entity\WsdlVersion;
-use App\Entity\WsdlPackage;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 abstract class AbstractCommand extends Command

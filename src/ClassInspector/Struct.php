@@ -11,10 +11,6 @@ class Struct extends AbstractGeneratedStruct
      */
     protected $struct;
 
-    /**
-     * @param Inspector       $inspector
-     * @param ReflectionClass $struct
-     */
     public function __construct(Inspector $inspector, ReflectionClass $struct)
     {
         parent::__construct($inspector);

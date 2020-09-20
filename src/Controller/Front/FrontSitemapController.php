@@ -4,8 +4,8 @@ namespace App\Controller\Front;
 
 use App\Sitemap\Generator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Annotation\Route;
 
 /**
  * @Route("sitemap.xml", name="sitemap", defaults={"_format"="xml"})

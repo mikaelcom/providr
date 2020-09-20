@@ -2,11 +2,11 @@
 
 namespace App\Event;
 
+use App\ServiceType\ServiceDecorator;
 use DateTime;
 use DateTimeZone;
 use SoapFault;
 use Symfony\Component\EventDispatcher\Event;
-use App\ServiceType\ServiceDecorator;
 
 class SoapAfterRequestEvent extends Event
 {
@@ -29,8 +29,7 @@ class SoapAfterRequestEvent extends Event
     protected $onError;
 
     /**
-     * @param string|number    $esDocumentId
-     * @param ServiceDecorator $service
+     * @param string|number $esDocumentId
      *
      * @throws \Exception
      */
@@ -70,8 +69,6 @@ class SoapAfterRequestEvent extends Event
     }
 
     /**
-     * @param ServiceDecorator $service
-     *
      * @return SoapAfterRequestEvent
      */
     public function setService(ServiceDecorator $service)
@@ -90,8 +87,6 @@ class SoapAfterRequestEvent extends Event
     }
 
     /**
-     * @param DateTime $receivedAt
-     *
      * @return SoapAfterRequestEvent
      */
     public function setReceivedAt(DateTime $receivedAt)

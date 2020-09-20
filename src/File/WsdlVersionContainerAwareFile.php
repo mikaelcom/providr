@@ -42,8 +42,6 @@ class WsdlVersionContainerAwareFile extends AbstractContainerAwareFile
     }
 
     /**
-     * @param WsdlVersion $version
-     *
      * @return WsdlVersionContainerAwareFile
      */
     public function setVersion(WsdlVersion $version)

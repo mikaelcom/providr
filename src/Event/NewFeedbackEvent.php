@@ -2,8 +2,8 @@
 
 namespace App\Event;
 
-use Symfony\Component\EventDispatcher\Event;
 use App\Entity\Feedback;
+use Symfony\Component\EventDispatcher\Event;
 
 class NewFeedbackEvent extends Event
 {
@@ -13,9 +13,6 @@ class NewFeedbackEvent extends Event
      */
     public $feedback;
 
-    /**
-     * @param Feedback $feedback
-     */
     public function __construct(Feedback $feedback)
     {
         $this->feedback = $feedback;

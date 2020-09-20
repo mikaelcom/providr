@@ -2,8 +2,8 @@
 
 namespace App\Controller\Front;
 
-use Symfony\Component\Routing\Annotation\Route;
 use App\Entity\User;
+use Symfony\Component\Routing\Annotation\Route;
 
 class FrontUserController extends AbstractFrontController
 {
@@ -14,8 +14,6 @@ class FrontUserController extends AbstractFrontController
 
     /**
      * @Route("/user/{id}", name="public_view_user_profile", requirements={"id":"\d+"}, methods={"GET"})
-     *
-     * @param User $user
      *
      * @return \Symfony\Component\HttpFoundation\Response
      *

@@ -48,14 +48,9 @@ class SoapBeforeRequestEvent extends Event
     protected $sentAt;
 
     /**
-     * @param string      $esDocumentId
-     * @param WsdlPackage $package
-     * @param string      $serviceName
-     * @param string      $operationName
-     * @param array       $soapOptions
-     * @param array       $soapHeaders
-     * @param array       $httpHeaders
-     * @param array       $soapParameters
+     * @param string $esDocumentId
+     * @param string $serviceName
+     * @param string $operationName
      *
      * @throws \Exception
      */
@@ -103,8 +98,6 @@ class SoapBeforeRequestEvent extends Event
     }
 
     /**
-     * @param WsdlPackage $package
-     *
      * @return SoapBeforeRequestEvent
      */
     public function setPackage(WsdlPackage $package)
@@ -163,8 +156,6 @@ class SoapBeforeRequestEvent extends Event
     }
 
     /**
-     * @param array $soapOptions
-     *
      * @return SoapBeforeRequestEvent
      */
     public function setSoapOptions(array $soapOptions)
@@ -183,8 +174,6 @@ class SoapBeforeRequestEvent extends Event
     }
 
     /**
-     * @param array $soapHeaders
-     *
      * @return SoapBeforeRequestEvent
      */
     public function setSoapHeaders(array $soapHeaders)
@@ -203,8 +192,6 @@ class SoapBeforeRequestEvent extends Event
     }
 
     /**
-     * @param array $httpHeaders
-     *
      * @return SoapBeforeRequestEvent
      */
     public function setHttpHeaders(array $httpHeaders)
@@ -223,8 +210,6 @@ class SoapBeforeRequestEvent extends Event
     }
 
     /**
-     * @param array $soapParameters
-     *
      * @return SoapBeforeRequestEvent
      */
     public function setSoapParameters(array $soapParameters)
@@ -243,8 +228,6 @@ class SoapBeforeRequestEvent extends Event
     }
 
     /**
-     * @param DateTime $sentAt
-     *
      * @return SoapBeforeRequestEvent
      */
     public function setSentAt(DateTime $sentAt)

@@ -8,9 +8,6 @@ class DeleteVersionEvent extends AbstractDeleteEntityEvent
 {
     const NAME = 'delete.version';
 
-    /**
-     * @param WsdlVersion $version
-     */
     public function __construct(WsdlVersion $version)
     {
         parent::__construct($version);

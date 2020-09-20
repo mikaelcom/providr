@@ -2,9 +2,9 @@
 
 namespace App\Event;
 
-use Symfony\Component\EventDispatcher\Event;
 use App\Entity\WsdlPackage;
 use App\Exception\NotAnArrayOfWsdlPackageException;
+use Symfony\Component\EventDispatcher\Event;
 
 class PackagesBeingGeneratedEvent extends Event
 {

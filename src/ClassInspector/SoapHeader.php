@@ -32,11 +32,10 @@ class SoapHeader extends AbstractGeneratedStruct
     protected $enumerationValues;
 
     /**
-     * @param Inspector $inspector
-     * @param string    $name
-     * @param string    $namespace
-     * @param string    $classname
-     * @param bool      $required
+     * @param string $name
+     * @param string $namespace
+     * @param string $classname
+     * @param bool   $required
      *
      * @throws \ReflectionException
      */

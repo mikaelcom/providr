@@ -2,13 +2,13 @@
 
 namespace App\Controller\Front;
 
-use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\HttpFoundation\Request;
-use App\Form\Type\VoteFormType;
 use App\Entity\JsonResponse as JsonResponseEntity;
-use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Response;
 use App\Entity\Vote;
+use App\Form\Type\VoteFormType;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
 
 /**
  * @Route("/vote", methods={"POST"})
@@ -17,8 +17,6 @@ class FrontVoteController extends FrontController
 {
     /**
      * @Route("/feature", name="public_vote_for_feature")
-     *
-     * @param Request $request
      *
      * @return JsonResponse
      */

@@ -2,14 +2,14 @@
 
 namespace App\Controller\Admin;
 
-use Symfony\Component\HttpFoundation\File\UploadedFile;
-use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\HttpFoundation\Request;
 use App\Entity\VersionCreation;
 use App\Entity\Wsdl;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
 /**
@@ -19,8 +19,6 @@ class AdminProjectVersionController extends AdminController
 {
     /**
      * @Route("/{versionId}/delete", name="admin_delete_project_version", requirements={"versionId":"\d+"}, methods={"DELETE"})
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse
      *
@@ -41,8 +39,6 @@ class AdminProjectVersionController extends AdminController
     }
 
     /**
-     * @param Wsdl $wsdl
-     *
      * @return \Symfony\Component\Form\FormInterface
      */
     protected function getNewVersionForm(Wsdl $wsdl)
@@ -83,8 +79,6 @@ class AdminProjectVersionController extends AdminController
 
     /**
      * @Route("/new", name="admin_new_project_version", methods={"GET","POST"})
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|\Symfony\Component\HttpFoundation\Response
      *
@@ -129,8 +123,6 @@ class AdminProjectVersionController extends AdminController
 
     /**
      * @Route("/{versionId}", name="admin_view_project_version", requirements={"versionId":"\d+"}, methods={"GET"})
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\Response
      *

@@ -2,15 +2,14 @@
 
 namespace App\Repository;
 
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use App\Entity\User;
 use App\Entity\Wsdl;
 use App\Entity\WsdlVersion;
-use App\Entity\User;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class WsdlVersionRepository extends EntityRepository
 {
     /**
-     * @param Wsdl $wsdl
      * @param bool $throwNotFoundException
      *
      * @return WsdlVersion
@@ -38,7 +37,6 @@ class WsdlVersionRepository extends EntityRepository
     /**
      * @param int  $wsdlId
      * @param int  $versionId
-     * @param User $user
      * @param bool $throwNotFoundException
      *
      * @return WsdlVersion

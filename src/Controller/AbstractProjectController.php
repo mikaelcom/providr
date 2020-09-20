@@ -2,14 +2,14 @@
 
 namespace App\Controller;
 
+use App\Entity\Wsdl;
+use App\Entity\WsdlPackage;
+use App\Entity\WsdlVersion;
+use App\Security\Voter\ProjectVoter;
 use InvalidArgumentException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\HttpFoundation\Request;
-use App\Entity\Wsdl;
-use App\Entity\WsdlVersion;
-use App\Entity\WsdlPackage;
-use App\Security\Voter\ProjectVoter;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 abstract class AbstractProjectController extends AbstractController
 {
@@ -66,7 +66,6 @@ abstract class AbstractProjectController extends AbstractController
 
     /**
      * @param string $route         The name of the route
-     * @param array  $args
      * @param int    $referenceType The type of reference (one of the constants in UrlGeneratorInterface)
      *
      * @return string
@@ -87,13 +86,10 @@ abstract class AbstractProjectController extends AbstractController
     }
 
     /**
-     * @param Request     $request
-     * @param Wsdl        $wsdl
      * @param WsdlVersion $version
      * @param WsdlPackage $package
      * @param string      $dirname
      * @param string      $filename
-     * @param array       $args
      *
      * @return \Symfony\Component\HttpFoundation\Response
      *
@@ -182,7 +178,6 @@ abstract class AbstractProjectController extends AbstractController
     }
 
     /**
-     * @param Wsdl $wsdl
      * @param bool $denyAccessException
      *
      * @return bool

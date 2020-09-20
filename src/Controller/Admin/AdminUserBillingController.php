@@ -2,23 +2,23 @@
 
 namespace App\Controller\Admin;
 
-use DateTime;
-use Exception;
-use Symfony\Component\Form\FormInterface;
-use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\RedirectResponse;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\Extension\Core\Type\CountryType;
-use Symfony\Component\Form\Extension\Core\Type\HiddenType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use App\Entity\User;
-use App\Entity\UpgradePlan;
 use App\Entity\Invoice;
+use App\Entity\UpgradePlan;
+use App\Entity\User;
 use App\Payment\Exception\AbstractPaymentException;
 use App\Payment\Exception\PayPalExpressChekoutAckErrorException;
 use App\Payment\PayPal\PayPalPayment;
+use DateTime;
+use Exception;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\CountryType;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
 
 /**
  * @Route("/admin/user/billing")
@@ -28,8 +28,7 @@ class AdminUserBillingController extends AdminUserController
     /**
      * @Route("", name="admin_user_billing", methods={"GET"})
      *
-     * @param Request $request
-     * @param null    $billingForm
+     * @param null $billingForm
      *
      * @return Response
      *
@@ -44,8 +43,6 @@ class AdminUserBillingController extends AdminUserController
 
     /**
      * @Route("/update", name="admin_user_billing_update", methods={"POST"})
-     *
-     * @param Request $request
      *
      * @return RedirectResponse|Response
      *
@@ -71,8 +68,7 @@ class AdminUserBillingController extends AdminUserController
      * @Route("/upgrade/{plan}", name="admin_user_billing_upgrade", requirements={"plan":"\d+"}, methods={"GET"})
      *
      * @param $plan
-     * @param Request $request
-     * @param null    $upragdeForm
+     * @param null $upragdeForm
      *
      * @return Response
      *
@@ -120,7 +116,6 @@ class AdminUserBillingController extends AdminUserController
      * @Route("/upgrade/{plan}/update", name="admin_user_billing_upgrade_update", requirements={"plan":"\d+"}, methods={"POST"})
      *
      * @param $plan
-     * @param Request $request
      *
      * @return mixed|RedirectResponse|Response
      *
@@ -194,11 +189,10 @@ class AdminUserBillingController extends AdminUserController
     /**
      * @Route("/upgrade/{plan}/method/{method}/periodicity/{periodicity}/error/{error}", name="admin_user_billing_upgrade_failed", requirements={"plan":"\d+","method":"[a-z]+","periodicity":"[a-z]*","error":"[a-zA-Z0-1_\-]+"}, methods={"GET"})
      *
-     * @param string  $plan
-     * @param string  $method
-     * @param string  $periodicity
-     * @param string  $error
-     * @param Request $request
+     * @param string $plan
+     * @param string $method
+     * @param string $periodicity
+     * @param string $error
      *
      * @return Response
      *
@@ -220,7 +214,6 @@ class AdminUserBillingController extends AdminUserController
      * @param $plan
      * @param $method
      * @param $periodicity
-     * @param Request $request
      *
      * @return RedirectResponse|Response
      *
@@ -430,8 +423,6 @@ class AdminUserBillingController extends AdminUserController
     }
 
     /**
-     * @param UpgradePlan $plan
-     *
      * @return FormInterface
      */
     protected function getConfirmPayPalForm(UpgradePlan $plan)

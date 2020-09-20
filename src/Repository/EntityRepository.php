@@ -2,9 +2,9 @@
 
 namespace App\Repository;
 
+use App\Entity\Entity;
 use Doctrine\DBAL\Driver\Statement;
 use Doctrine\ORM\EntityRepository as ORMEntityRepository;
-use App\Entity\Entity;
 
 class EntityRepository extends ORMEntityRepository
 {

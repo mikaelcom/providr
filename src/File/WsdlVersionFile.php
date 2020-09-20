@@ -46,8 +46,6 @@ class WsdlVersionFile extends AbstractFile
     }
 
     /**
-     * @param WsdlVersion $version
-     *
      * @return WsdlVersionFile
      */
     public function setWsdl(WsdlVersion $version)
@@ -58,8 +56,6 @@ class WsdlVersionFile extends AbstractFile
     }
 
     /**
-     * @param WsdlFile $file
-     *
      * @return WsdlVersionFile
      */
     public function setWsdlFile(WsdlFile $file)

@@ -21,9 +21,6 @@ class ServiceDecorator
      */
     protected $requestMethod;
 
-    /**
-     * @param AbstractSoapClientBase $service
-     */
     public function __construct(AbstractSoapClientBase $service)
     {
         $this->service = $service;

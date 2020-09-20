@@ -2,8 +2,8 @@
 
 namespace App\Sami;
 
-use Symfony\Component\Console\Output\OutputInterface;
 use App\File\WsdlPackageContainerAwareFile;
+use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Process\Process;
 
 class Service
@@ -24,16 +24,15 @@ class Service
     }
 
     /**
-     * @param WsdlPackageContainerAwareFile $packageFile
-     * @param OutputInterface               $output
-     *
      * @return int
      *
      * @throws \App\Exception\UndefinedPropertyException
      */
     public function generate(WsdlPackageContainerAwareFile $packageFile, OutputInterface $output)
     {
-        $process = new Process(sprintf('%s update %s', $this->sami, $packageFile->getSamiPath($packageFile->getPackage())));
+        $process = new Process(array_merge(explode(' ', $this->sami), [
+            $packageFile->getSamiPath($packageFile->getPackage()),
+        ]));
         $process->setTimeout(3600);
         $output->writeln($process->getCommandLine());
 

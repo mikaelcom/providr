@@ -2,9 +2,9 @@
 
 namespace App\Controller\Front;
 
-use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
 
 /**
  * @Route("/project/{id}/version/{versionId}/package/{packageId}", requirements={"id":"\d+","versionId":"\d+","packageId":"\d+"}, methods={"GET"})
@@ -18,8 +18,6 @@ class FrontProjectPackageController extends FrontController
 
     /**
      * @Route("/download", name="public_download_project_package")
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\BinaryFileResponse
      *
@@ -39,8 +37,6 @@ class FrontProjectPackageController extends FrontController
     /**
      * @Route("", name="public_view_project_package")
      *
-     * @param Request $request
-     *
      * @return Response
      *
      * @throws \Doctrine\ORM\NonUniqueResultException
@@ -54,8 +50,6 @@ class FrontProjectPackageController extends FrontController
 
     /**
      * @Route("/options", name="public_view_project_package_options")
-     *
-     * @param Request $request
      *
      * @return Response
      *
@@ -72,8 +66,6 @@ class FrontProjectPackageController extends FrontController
 
     /**
      * @Route("/dir/{dirName}", name="public_view_project_package_directory", requirements={"dirName":".*"})
-     *
-     * @param Request $request
      *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse|Response
      *
@@ -97,8 +89,6 @@ class FrontProjectPackageController extends FrontController
     /**
      * @Route("/file/{fileName}/download", name="public_download_project_package_file", requirements={"fileName":".*"})
      *
-     * @param Request $request
-     *
      * @return \Symfony\Component\HttpFoundation\BinaryFileResponse
      *
      * @throws \App\Exception\UndefinedPropertyException
@@ -116,8 +106,6 @@ class FrontProjectPackageController extends FrontController
     /**
      * @Route("/file/{fileName}/raw", name="public_view_raw_project_package_file", requirements={"fileName":".*"})
      *
-     * @param Request $request
-     *
      * @return \Symfony\Component\HttpFoundation\BinaryFileResponse
      *
      * @throws \App\Exception\UndefinedPropertyException
@@ -134,8 +122,6 @@ class FrontProjectPackageController extends FrontController
 
     /**
      * @Route("/file/{fileName}", name="public_view_project_package_file", requirements={"fileName":".*"})
-     *
-     * @param Request $request
      *
      * @return Response
      *

@@ -2,16 +2,16 @@
 
 namespace App\Command;
 
+use App\Entity\Wsdl;
+use App\Entity\WsdlVersion;
+use App\Event\UpdateWsdlContentEvent;
 use App\File\WsdlFile;
 use App\File\WsdlPackageFile;
 use App\File\WsdlVersionFile;
 use Doctrine\Common\Persistence\ManagerRegistry;
-use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Command\Command;
-use App\Entity\Wsdl;
-use App\Event\UpdateWsdlContentEvent;
-use App\Entity\WsdlVersion;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
@@ -50,9 +50,6 @@ class DetectWsdlUpdateCommand extends AbstractCommand
     }
 
     /**
-     * @param InputInterface  $input
-     * @param OutputInterface $output
-     *
      * @see Command::execute()
      */
     protected function execute(InputInterface $input, OutputInterface $output)

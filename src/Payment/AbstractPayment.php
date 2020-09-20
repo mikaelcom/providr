@@ -2,11 +2,11 @@
 
 namespace App\Payment;
 
-use App\Entity\User;
-use App\Entity\UpgradePlan;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\Request;
 use App\Controller\Admin\AbstractAdminController;
+use App\Entity\UpgradePlan;
+use App\Entity\User;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 abstract class AbstractPayment
 {
@@ -15,9 +15,6 @@ abstract class AbstractPayment
      */
     private $manager;
 
-    /**
-     * @param AbstractPaymentManager $manager
-     */
     public function __construct(AbstractPaymentManager $manager)
     {
         $this->manager = $manager;
@@ -40,8 +37,7 @@ abstract class AbstractPayment
     }
 
     /**
-     * @param User                    $user
-     * @param AbstractAdminController $controller
+     * @param User $user
      *
      * @return string
      *
@@ -57,8 +53,7 @@ abstract class AbstractPayment
     }
 
     /**
-     * @param UpgradePlan $upgradePlan
-     * @param null        $note
+     * @param null $note
      *
      * @return mixed
      */
@@ -99,23 +94,18 @@ abstract class AbstractPayment
     abstract protected function getPaymentFormTpl();
 
     /**
-     * @param UpgradePlan $upgradePlan
-     *
      * @return bool|Response
      */
     abstract protected function proceedSubscriptionUsingUpgradePlan(UpgradePlan $upgradePlan);
 
     /**
-     * @param UpgradePlan $upgradePlan
-     * @param string      $note
+     * @param string $note
      *
      * @return bool|Response
      */
     abstract protected function cancelSubscriptionUsingUpgradePlan(UpgradePlan $upgradePlan, $note = null);
 
     /**
-     * @param Request $request
-     *
      * @return bool|Response
      */
     abstract protected function handleIpnEvent(Request $request);

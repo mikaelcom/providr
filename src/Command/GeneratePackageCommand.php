@@ -2,28 +2,28 @@
 
 namespace App\Command;
 
-use DateTime;
-use Doctrine\Common\Persistence\ManagerRegistry;
-use Exception;
-use InvalidArgumentException;
-use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
-use Symfony\Component\Filesystem\Exception\IOException;
-use Symfony\Component\Console\Command\Command;
-use App\Event\PackagesBeingGeneratedEvent;
-use App\Event\PackageGenerationStartsEvent;
+use App\Entity\WsdlPackage;
 use App\Event\PackageGenerationEndsEvent;
 use App\Event\PackageGenerationFailsEvent;
-use App\Exception\NotAnArrayOfWsdlPackageException;
+use App\Event\PackageGenerationStartsEvent;
+use App\Event\PackagesBeingGeneratedEvent;
 use App\Exception\EmptyWsdlContentException;
 use App\Exception\EmptyWsdlFromUriException;
+use App\Exception\NotAnArrayOfWsdlPackageException;
 use App\Exception\UnableToExtractWsdlArchiveException;
 use App\Exception\UndefinedPropertyException;
 use App\File\WsdlFile;
 use App\File\WsdlPackageFile;
 use App\File\WsdlVersionFile;
-use App\Entity\WsdlPackage;
+use DateTime;
+use Doctrine\Common\Persistence\ManagerRegistry;
+use Exception;
+use InvalidArgumentException;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Component\Filesystem\Exception\IOException;
 use WsdlToPhp\PackageGenerator\ConfigurationReader\GeneratorOptions;
 use WsdlToPhp\PackageGenerator\Generator\Generator;
 
@@ -56,9 +56,6 @@ class GeneratePackageCommand extends AbstractCommand
     }
 
     /**
-     * @param InputInterface  $input
-     * @param OutputInterface $output
-     *
      * @see Command::execute()
      */
     protected function execute(InputInterface $input, OutputInterface $output)
@@ -132,8 +129,6 @@ class GeneratePackageCommand extends AbstractCommand
     }
 
     /**
-     * @param WsdlPackage $package
-     *
      * @return WsdlPackageFile
      *
      * @throws EmptyWsdlContentException

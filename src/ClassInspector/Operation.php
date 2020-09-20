@@ -35,9 +35,6 @@ class Operation extends AbstractInspectorAware
 
     /**
      * Inspector $inspector.
-     *
-     * @param Inspector        $inspector
-     * @param ReflectionMethod $method
      */
     public function __construct(Inspector $inspector, ReflectionMethod $method)
     {

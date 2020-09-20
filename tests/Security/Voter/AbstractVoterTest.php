@@ -2,12 +2,12 @@
 
 namespace Tests\Security\Voter;
 
-use Tests\TestCase;
-use Tests\Entity\User;
-use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Component\BrowserKit\Client;
-use Symfony\Component\Security\Core\Authentication\Token\AnonymousToken;
 use Symfony\Component\BrowserKit\Cookie;
+use Symfony\Component\Security\Core\Authentication\Token\AnonymousToken;
+use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
+use Tests\Entity\User;
+use Tests\TestCase;
 
 abstract class AbstractVoterTest extends TestCase
 {
