@@ -12,7 +12,7 @@ parameters:
     asset.request_context.base_path: '%router.request_context.base_url%'
 
     # Product
-    product_version: '3.1.6'
+    product_version: '3.1.7'
 
     #wsdls
     web_directory: '%kernel.project_dir%/public'
