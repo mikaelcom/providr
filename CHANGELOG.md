@@ -1,5 +1,8 @@
 # Releases
 
+## 3.1.8 - 2020-09-30
+- Avoid Sami doc generation to be limited by memory
+
 ## 3.1.7 - 2020-09-20
 - Fix Sami doc generation command line (Process usage had changed)
 
