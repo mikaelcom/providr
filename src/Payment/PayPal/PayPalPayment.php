@@ -145,14 +145,22 @@ class PayPalPayment extends AbstractPayment
         // configure checkout
         $details = new SetExpressCheckoutRequestDetailsType();
         $paymentDetails = new PaymentDetailsType();
-        $paymentDetails->setItemTotal(new BasicAmountType(CurrencyCodeType::VALUE_EUR, '0'))->setPaymentAction(PaymentActionCodeType::VALUE_SALE)->setNotifyURL($this->getIpnUrl());
+        $paymentDetails
+            ->setItemTotal(new BasicAmountType(CurrencyCodeType::VALUE_EUR, '0'))
+            ->setPaymentAction(PaymentActionCodeType::VALUE_SALE)
+            ->setNotifyURL($this->getIpnUrl());
         $paymentDetails = [
             $paymentDetails,
         ];
         $billingAgreements = [
-            new BillingAgreementDetailsType(BillingCodeType::VALUE_RECURRING_PAYMENTS, $upgradePlan->getDescription(), MerchantPullPaymentCodeType::VALUE_INSTANT_ONLY),
+            new BillingAgreementDetailsType(
+                BillingCodeType::VALUE_RECURRING_PAYMENTS,
+                $upgradePlan->getDescription(),
+                MerchantPullPaymentCodeType::VALUE_INSTANT_ONLY
+            ),
         ];
-        $details->setBillingAgreementDetails($billingAgreements)
+        $details
+            ->setBillingAgreementDetails($billingAgreements)
             ->setBrandName('Providr.IO')
             ->setCpp_cart_border_color('1ab394')
             ->setCpp_header_back_color('1ab394')

@@ -9,7 +9,7 @@ dev: https://www.sandbox.paypal.com/cgi-bin/webscr?cmd=_express-checkout&token=
 prod : https://www.paypal.com/cgi-bin/webscr?cmd=_express-checkout&token=
 
 Account:
-contact-buyer@providr.io / losledm8
+contact-buyer@providr.io / wa8MLMy27s@xeQUP
 contact-facilitator@providr.io / losledm8
 
 parameters.yml
