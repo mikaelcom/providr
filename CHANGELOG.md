@@ -1,5 +1,8 @@
 # Releases
 
+## 3.1.9 - 2020-12-20
+- Fix PayPal recurring profile creation
+
 ## 3.1.8 - 2020-09-30
 - Avoid Sami doc generation to be limited by memory
 
