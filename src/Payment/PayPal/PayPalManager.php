@@ -106,7 +106,7 @@ class PayPalManager extends AbstractPaymentManager
     {
         $total = clone $this->getPaymentDetails($details, $plan)->getOrderTotal();
         // Initial amount should be 0 as payment has been charged just before
-        $total->_set('0');
+        $total->set_('0');
         $req = new CreateRecurringPaymentsProfileReq();
         $profileDetails = new CreateRecurringPaymentsProfileRequestDetailsType();
         $scheduleDetails = new ScheduleDetailsType();
