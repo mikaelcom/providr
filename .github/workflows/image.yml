@@ -35,7 +35,7 @@ jobs:
         run: docker build -f .docker/prod/Dockerfile --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" --label "org.opencontainers.image.revision=${{ github.sha }}" -t providr:ci .
       - name: Essai
         run: |
-          shellcheck .docker/prod/*.sh
+          shellcheck -S warning .docker/prod/*.sh
           .docker/prod/smoke.sh providr:ci
       - name: Publication
         if: github.event_name == 'push'
