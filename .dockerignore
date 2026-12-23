@@ -1,0 +1,19 @@
+# Contexte de l'image de production (.docker/prod/Dockerfile) : ni secrets, ni dépendances
+# locales, ni données.
+.git
+.github
+.idea
+.env
+.env.*
+.rocketeer
+docker-compose.yml
+bitbucket-pipelines.yml
+node_modules
+vendor
+tests
+var/cache/*
+var/log
+var/logs
+var/sessions/*
+public/uploads/*
+public/wsdls/*

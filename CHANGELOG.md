@@ -1,5 +1,10 @@
 # Releases
 
+## Unreleased
+- Production image and GitHub Actions workflow for the Kubernetes infrastructure (`.docker/prod`)
+- Production logs go to stderr
+- Generated packages get `wsdltophp/packagebase` from the image, as Packagist does not support Composer 1 anymore
+
 ## 3.1.9 - 2020-12-20
 - Fix PayPal recurring profile creation
 
