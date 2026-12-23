@@ -1,0 +1,53 @@
+name: Image
+
+# Construit l'image de production (.docker/prod/Dockerfile), l'essaie avec une base jetable, puis la
+# publie sur GHCR, où Flux la repère (dépôt mikaelcom/k8s, image-automation/providr.yaml) :
+#   - develop      -> develop-<date>-<heure>-<sha> (UTC) : déployée en staging ;
+#   - tag vX.Y.Z   -> X.Y.Z                              : déployée en prod.
+# Le préfixe v est facultatif : les tags de Providr n'en ont pas (3.1.9).
+# Sur une PR : construction et essai seulement.
+on:
+  pull_request:
+  push:
+    branches: [develop]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+', '[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  IMAGE: ghcr.io/mikaelcom/providr
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Construction
+        run: docker build -f .docker/prod/Dockerfile --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" --label "org.opencontainers.image.revision=${{ github.sha }}" -t providr:ci .
+      - name: Essai
+        run: |
+          shellcheck -S warning .docker/prod/*.sh
+          .docker/prod/smoke.sh providr:ci
+      - name: Publication
+        if: github.event_name == 'push'
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag="${GITHUB_REF_NAME#v}"
+          else
+            tag="develop-$(TZ=UTC git show -s --date=format-local:%Y%m%d-%H%M%S --format=%cd-%h --abbrev=7 HEAD)"
+          fi
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag providr:ci "$IMAGE:$tag"
+          docker push "$IMAGE:$tag"
+          echo "Image publiée : \`$IMAGE:$tag\`" >> "$GITHUB_STEP_SUMMARY"
